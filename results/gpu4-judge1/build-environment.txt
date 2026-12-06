@@ -1,0 +1,19 @@
+2026-12-06T14:19:28+00:00
+gpu4
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun_09_02:43:40_PM_PDT_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+/usr/local/cuda-13.3/bin/nvcc -O3 -std=c++17 -arch=sm_120 -o hw4a driver_gemm.cu gemm.cu
+8ba2d485cc59599a2e31b7ed02ecb10dc3c50886269217228c9116ec715ae7fe  gemm.cu
+1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475  gemm_device.cuh
+5b171fbba4edc50157dbc26ae32ce8a2100d663c03476dc99386b4c3a00aa9b0  gemm_dispatch_v2.cuh
+d59fb2c8f6900e0f5911dc623d2f68686b204893294aefa52ece66ead226c66c  gemm_dispatch_v3.cuh
+331a58c46ef29c70494d3159f0197dca54625585537bb8f786f1da9b3e689542  gemm_dispatch_v4.cuh
+ff5a6a49caac31c2e91a3b881bf773d52827468fc582c6d09a600cb1ff545bf1  gemm_int8.cuh
+2979bbcad782c4c3df72ca95bfc16ee7edc466b1d1dec9ab1fd979f7bd36d4ac  gemm_ptx_v3.cuh
+7bb9294c55f3f2ec3bc53fd62d08103dabea8732d0312a0e4c8a337fc342d26f  gemm_v2.cuh
+9510877bcdbbbc2af2ee12e5975310d246050ac415a20bd061d3159bc06446e7  gemm_w123_float.cuh
+def76ed78557fa76f423f54a03dfad2f982d83e01b591e4fa465f811a83ec0b0  gemm_w45_int.cuh
+86ba0c4507a035b9d9f73a4cf49b8c97e9225e0227253b3cad826338df14709a  gemm_w689_shape.cuh

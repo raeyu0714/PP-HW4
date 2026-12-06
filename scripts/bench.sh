@@ -3,7 +3,7 @@
 set -uo pipefail
 if (( $# < 2 )); then echo "usage: bash bench.sh MODE CASE [CASE ...]" >&2; exit 2; fi
 mode=$1; shift
-case "$mode" in auto|naive|tiled|reg|fp32|half|bf16|mixed3|mixed4|skinny|split) ;; *) echo "invalid mode" >&2; exit 2;; esac
+case "$mode" in auto|naive|tiled|reg|fp32|half|bf16|mixed3|mixed4|skinny|split|auto2|v2_native32|v2_native64|v2_scaled|v2_mixed3|v2_mixed4|v2_int6|v2_int7|v2_int8|v2_fp32|v2_split32|v2_split64|v2_splitmixed) ;; *) echo "invalid mode" >&2; exit 2;; esac
 out="bench_logs/$(date +%Y%m%d_%H%M%S)_${mode}"
 mkdir -p "$out"
 printf 'case\tmode\ttrial\texit_code\tlog\n' > "$out/index.tsv"

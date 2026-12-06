@@ -1,0 +1,47 @@
+srun: job 254307 queued and waiting for resources
+srun: job 254307 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 3.752 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 3.773 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 34.806 ms, max err 2.940e-05 at (0,4421,1737)
+time: 3.752 3.773 34.806 ms, median 3.773 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=3.773 limit_ms=12.000 workspace_mib=128.0
+TIMING mode=v4_native_group
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 6.717 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 3.756 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 44.466 ms, max err 2.940e-05 at (0,4421,1737)
+time: 6.717 3.756 44.466 ms, median 6.717 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=6.717 limit_ms=12.000 workspace_mib=128.0
+TRACE mode=judge
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+run 1: 3.779 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 3.910 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 3.771 ms, max err 2.940e-05 at (0,4421,1737)
+time: 3.779 3.910 3.771 ms, median 3.779 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=3.779 limit_ms=12.000 workspace_mib=128.0
+TRACE mode=v4_native_group
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+run 1: 3.768 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 6.423 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 3.783 ms, max err 2.940e-05 at (0,4421,1737)
+time: 3.768 6.423 3.783 ms, median 3.783 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=3.783 limit_ms=12.000 workspace_mib=128.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a1-native-tensor/initial-extra/a03-v4_native_group. Check numerical status, dispatch and timing manually; this script does not select winners.

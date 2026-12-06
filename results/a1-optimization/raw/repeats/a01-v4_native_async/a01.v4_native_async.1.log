@@ -1,0 +1,46 @@
+srun: job 254419 queued and waiting for resources
+srun: job 254419 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.222 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 1.228 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 1.197 ms, max err 4.287e-07 at (0,1179,798)
+time: 1.222 1.228 1.197 ms, median 1.222 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=1.222 limit_ms=4.000 workspace_mib=64.0
+TIMING mode=v4_native_async
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 2.742 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 2.639 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 2.757 ms, max err 4.287e-07 at (0,1179,798)
+time: 2.742 2.639 2.757 ms, median 2.742 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=2.742 limit_ms=4.000 workspace_mib=64.0
+TRACE mode=judge
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+run 1: 1.264 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 1.226 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 1.198 ms, max err 4.287e-07 at (0,1179,798)
+time: 1.264 1.226 1.198 ms, median 1.226 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=1.226 limit_ms=4.000 workspace_mib=64.0
+TRACE mode=v4_native_async
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_native_async split=1
+PP_GEMM path=v4_native_async split=1
+PP_GEMM path=v4_native_async split=1
+PP_GEMM path=v4_native_async split=1
+run 1: 1.159 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 1.181 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 1.151 ms, max err 4.287e-07 at (0,1179,798)
+time: 1.159 1.181 1.151 ms, median 1.159 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=1.159 limit_ms=4.000 workspace_mib=64.0

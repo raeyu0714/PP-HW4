@@ -1,0 +1,9 @@
+category,mode,case,paired_trials,attempted_trials,baseline_median_ms,candidate_median_ms,paired_ratio_median,speedup_percent,candidate_dispatch,status
+a1-native-tensor,v3_ptx_swizzle,a04,2,3,0.426500,0.427000,1.001521,-0.15,v3_ptx_swizzle,mixed; inspect row counts
+a1-native-tensor,v3_ptx_swizzle,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,2,3,0.426500,0.427000,1.001172,-0.12,case-level; see rows,PARTIAL: not full category total; cases=a04
+a1-native-tensor,v4_native64x32,a04,3,3,0.448000,0.467000,0.970183,2.98,v4_native64x32,AC
+a1-native-tensor,v4_native64x32,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,3,3,0.448000,0.467000,1.042411,-4.24,case-level; see rows,PARTIAL: not full category total; cases=a04
+a1-native-tensor,v4_native_async,a01,3,3,1.178000,1.119000,0.958869,4.11,v4_native_async,AC
+a1-native-tensor,v4_native_async,a02,3,3,7.928000,7.234000,0.915001,8.50,v4_native_async,AC
+a1-native-tensor,v4_native_async,a03,3,3,3.852000,3.663000,0.946243,5.38,v4_native_async,AC
+a1-native-tensor,v4_native_async,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,9,9,12.958000,12.016000,0.927304,7.27,case-level; see rows,"PARTIAL: not full category total; cases=a01,a02,a03"

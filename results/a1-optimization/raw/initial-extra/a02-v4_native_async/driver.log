@@ -1,0 +1,47 @@
+srun: job 254302 queued and waiting for resources
+srun: job 254302 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a02: gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 7.808 ms, max err 6.806e-07 at (0,7723,721)
+run 2: 7.790 ms, max err 6.806e-07 at (0,7723,721)
+run 3: 7.785 ms, max err 6.806e-07 at (0,7723,721)
+time: 7.808 7.790 7.785 ms, median 7.790 ms, limit 34.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a02 status=AC err=6.806e-07 at=(0,7723,721) time_ms=7.790 limit_ms=34.000 workspace_mib=32.0
+TIMING mode=v4_native_async
+case a02: gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 7.166 ms, max err 6.806e-07 at (0,7723,721)
+run 2: 7.137 ms, max err 6.806e-07 at (0,7723,721)
+run 3: 7.145 ms, max err 6.806e-07 at (0,7723,721)
+time: 7.166 7.137 7.145 ms, median 7.145 ms, limit 34.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a02 status=AC err=6.806e-07 at=(0,7723,721) time_ms=7.145 limit_ms=34.000 workspace_mib=32.0
+TRACE mode=judge
+case a02: gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+run 1: 7.837 ms, max err 6.806e-07 at (0,7723,721)
+run 2: 7.915 ms, max err 6.806e-07 at (0,7723,721)
+run 3: 7.801 ms, max err 6.806e-07 at (0,7723,721)
+time: 7.837 7.915 7.801 ms, median 7.837 ms, limit 34.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a02 status=AC err=6.806e-07 at=(0,7723,721) time_ms=7.837 limit_ms=34.000 workspace_mib=32.0
+TRACE mode=v4_native_async
+case a02: gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_native_async split=1
+PP_GEMM path=v4_native_async split=1
+PP_GEMM path=v4_native_async split=1
+PP_GEMM path=v4_native_async split=1
+run 1: 7.201 ms, max err 6.806e-07 at (0,7723,721)
+run 2: 7.168 ms, max err 6.806e-07 at (0,7723,721)
+run 3: 7.172 ms, max err 6.806e-07 at (0,7723,721)
+time: 7.201 7.168 7.172 ms, median 7.172 ms, limit 34.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a02 status=AC err=6.806e-07 at=(0,7723,721) time_ms=7.172 limit_ms=34.000 workspace_mib=32.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a1-native-tensor/initial-extra/a02-v4_native_async. Check numerical status, dispatch and timing manually; this script does not select winners.

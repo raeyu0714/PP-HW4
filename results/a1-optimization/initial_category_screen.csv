@@ -1,0 +1,2 @@
+category,initial_screen_rows,valid_paired_rows,unique_cases_tested,median_pair_ratio,tested_subset_sum_baseline_ms,tested_subset_sum_candidate_ms,interpretation
+a1-native-tensor,7,5,4,0.956175,13.775000,12.844000,initial valid candidate-pair subset only; not category total

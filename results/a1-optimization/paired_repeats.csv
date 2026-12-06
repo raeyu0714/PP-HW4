@@ -1,0 +1,16 @@
+category,case,mode,trial,baseline_status,baseline_ms,candidate_status,candidate_ms,ratio,baseline_error,candidate_error,baseline_dispatch,candidate_dispatch,baseline_trace_status,candidate_trace_status,log
+a1-native-tensor,a01,v4_native_async,1,AC,1.222,AC,2.742,2.2438625204582654,4.287e-07,4.287e-07,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a01-v4_native_async/a01.v4_native_async.1.log
+a1-native-tensor,a01,v4_native_async,2,AC,1.178,AC,1.101,0.934634974533107,4.287e-07,4.287e-07,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a01-v4_native_async/a01.v4_native_async.2.log
+a1-native-tensor,a01,v4_native_async,3,AC,1.167,AC,1.119,0.9588688946015423,4.287e-07,4.287e-07,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a01-v4_native_async/a01.v4_native_async.3.log
+a1-native-tensor,a02,v4_native_async,1,AC,7.984,AC,7.219,0.904183366733467,6.806e-07,6.806e-07,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a02-v4_native_async/a02.v4_native_async.1.log
+a1-native-tensor,a02,v4_native_async,2,AC,7.906,AC,7.234,0.9150012648621301,6.806e-07,6.806e-07,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a02-v4_native_async/a02.v4_native_async.2.log
+a1-native-tensor,a02,v4_native_async,3,AC,7.928,AC,7.259,0.9156155398587286,6.806e-07,6.806e-07,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a02-v4_native_async/a02.v4_native_async.3.log
+a1-native-tensor,a03,v4_native_async,1,AC,7.999,AC,7.569,0.9462432804100512,2.940e-05,2.940e-05,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a03-v4_native_async/a03.v4_native_async.1.log
+a1-native-tensor,a03,v4_native_async,2,AC,3.852,AC,3.624,0.9408099688473521,2.940e-05,2.940e-05,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a03-v4_native_async/a03.v4_native_async.2.log
+a1-native-tensor,a03,v4_native_async,3,AC,3.84,AC,3.663,0.95390625,2.940e-05,2.940e-05,v4_native_group,v4_native_async,AC,AC,results/a1-native-tensor/repeats/a03-v4_native_async/a03.v4_native_async.3.log
+a1-native-tensor,a04,v3_ptx_swizzle,1,AC,0.417,TLE,2.557,6.13189448441247,2.531e-04,2.531e-04,v3_ptx_async,v3_ptx_swizzle,AC,AC,results/a1-native-tensor/repeats/a04-v3_ptx_swizzle/a04.v3_ptx_swizzle.1.log
+a1-native-tensor,a04,v3_ptx_swizzle,2,AC,0.415,AC,0.421,1.0144578313253012,2.531e-04,2.531e-04,v3_ptx_async,v3_ptx_swizzle,AC,AC,results/a1-native-tensor/repeats/a04-v3_ptx_swizzle/a04.v3_ptx_swizzle.2.log
+a1-native-tensor,a04,v3_ptx_swizzle,3,AC,0.438,AC,0.433,0.9885844748858448,2.531e-04,2.531e-04,v3_ptx_async,v3_ptx_swizzle,AC,AC,results/a1-native-tensor/repeats/a04-v3_ptx_swizzle/a04.v3_ptx_swizzle.3.log
+a1-native-tensor,a04,v4_native64x32,1,AC,0.448,AC,0.471,1.0513392857142856,2.531e-04,2.531e-04,v3_ptx_async,v4_native64x32,AC,AC,results/a1-native-tensor/repeats/a04-v4_native64x32/a04.v4_native64x32.1.log
+a1-native-tensor,a04,v4_native64x32,2,AC,0.436,AC,0.423,0.9701834862385321,2.531e-04,2.531e-04,v3_ptx_async,v4_native64x32,AC,AC,results/a1-native-tensor/repeats/a04-v4_native64x32/a04.v4_native64x32.2.log
+a1-native-tensor,a04,v4_native64x32,3,AC,0.485,AC,0.467,0.9628865979381445,2.531e-04,2.531e-04,v3_ptx_async,v4_native64x32,AC,AC,results/a1-native-tensor/repeats/a04-v4_native64x32/a04.v4_native64x32.3.log

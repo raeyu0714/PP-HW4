@@ -1,0 +1,5 @@
+category,mode,case,paired_trials,attempted_trials,baseline_median_ms,candidate_median_ms,paired_ratio_median,speedup_percent,candidate_dispatch,status
+a2-reduced-precision,v4_mixed3_seg,a08,3,3,19.583000,29.652000,1.515345,-51.53,v4_mixed3_seg,AC
+a2-reduced-precision,v4_mixed3_seg,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,3,3,19.583000,29.652000,1.514170,-51.42,case-level; see rows,PARTIAL: not full category total; cases=a08
+a2-reduced-precision,v4_scaled_seg,a05,3,3,13.818000,16.681000,1.215349,-21.53,v4_scaled_seg,AC
+a2-reduced-precision,v4_scaled_seg,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,3,3,13.818000,16.681000,1.207194,-20.72,case-level; see rows,PARTIAL: not full category total; cases=a05

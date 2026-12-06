@@ -1,0 +1,7 @@
+category,case,mode,trial,baseline_status,baseline_ms,candidate_status,candidate_ms,ratio,baseline_error,candidate_error,baseline_dispatch,candidate_dispatch,baseline_trace_status,candidate_trace_status,log
+a2-reduced-precision,a05,v4_scaled_seg,1,AC,13.708,AC,16.66,1.215348701488182,1.841e-05,1.827e-05,v4_scaled,v4_scaled_seg,AC,AC,results/a2-reduced-precision/repeats/a05-v4_scaled_seg/a05.v4_scaled_seg.1.log
+a2-reduced-precision,a05,v4_scaled_seg,2,AC,13.981,AC,16.681,1.1931192332451184,1.841e-05,1.827e-05,v4_scaled,v4_scaled_seg,AC,AC,results/a2-reduced-precision/repeats/a05-v4_scaled_seg/a05.v4_scaled_seg.2.log
+a2-reduced-precision,a05,v4_scaled_seg,3,AC,13.818,AC,16.803,1.2160225792444639,1.841e-05,1.827e-05,v4_scaled,v4_scaled_seg,AC,AC,results/a2-reduced-precision/repeats/a05-v4_scaled_seg/a05.v4_scaled_seg.3.log
+a2-reduced-precision,a08,v4_mixed3_seg,1,AC,19.717,AC,29.621,1.5023076532941118,1.766e-05,2.260e-08,v4_scaled_budget,v4_mixed3_seg,AC,AC,results/a2-reduced-precision/repeats/a08-v4_mixed3_seg/a08.v4_mixed3_seg.1.log
+a2-reduced-precision,a08,v4_mixed3_seg,2,AC,19.346,AC,29.652,1.5327199421068955,1.766e-05,2.260e-08,v4_scaled_budget,v4_mixed3_seg,AC,AC,results/a2-reduced-precision/repeats/a08-v4_mixed3_seg/a08.v4_mixed3_seg.2.log
+a2-reduced-precision,a08,v4_mixed3_seg,3,AC,19.583,AC,29.675,1.5153449420415668,1.766e-05,2.260e-08,v4_scaled_budget,v4_mixed3_seg,AC,AC,results/a2-reduced-precision/repeats/a08-v4_mixed3_seg/a08.v4_mixed3_seg.3.log

@@ -1,0 +1,15 @@
+Generating SQLite file /home/pp26s108/hw4-stage3-f745972/results/profiling/a16-v3_adaptive_int-nsys.sqlite from /home/pp26s108/hw4-stage3-f745972/results/profiling/a16-v3_adaptive_int-nsys.nsys-rep
+Processing [/home/pp26s108/hw4-stage3-f745972/results/profiling/a16-v3_adaptive_int-nsys.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+35.9,9601700,1,9601700.0,9601700.0,9601700,9601700,0.0,"void ppd::k_ref_gemm<double>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+33.5,8969667,4,2242416.8,2238848.5,2192033,2299937,47170.2,"void <unnamed>::v3::ptx_tiles<(int)8, (bool)1, (bool)0, (bool)1, (bool)1, (bool)1, (bool)0>(pp_gemm_desc, const void *, const void *, void *, long, long, long, long, const int *, const int *)"
+14.0,3735906,8,466988.3,466896.5,464576,469408,1931.6,"void <unnamed>::v2::pack_vectors<(int)8, (bool)1>(pp_gemm_desc, const void *, void *, int *, int *, bool, double)"
+10.3,2755744,12,229645.3,315952.0,54112,323488,129573.5,"void ppd::k_generate<double>(T1 *, ppd::GenSpec, ppd::GenKey)"
+4.1,1100065,8,137508.1,137536.0,136512,138144,558.2,"<unnamed>::v3::digit_norms(pp_gemm_desc, const void *, const signed char *, const int *, unsigned long long *, bool)"
+1.7,441600,3,147200.0,147296.0,146976,147328,194.6,"void ppd::k_gemm_err<double>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.2,51776,2,25888.0,25888.0,12256,39520,19278.6,"void ppd::k_norms<double>(const T1 *, double *, int, long, long, long, int)"
+0.1,33472,2,16736.0,16736.0,16704,16768,45.3,"void ppd::k_scan_values<double>(const T1 *, ppd::Geo, unsigned long long *)"
+0.1,28160,2,14080.0,14080.0,14016,14144,90.5,"void ppd::k_negate<double>(T1 *, ppd::Geo)"
+0.1,19424,3,6474.7,6464.0,6464,6496,18.5,"void ppd::k_check_padding<double>(const T1 *, ppd::Geo, unsigned long long *)"
+0.1,15488,1,15488.0,15488.0,15488,15488,0.0,"void ppd::k_ref_combine<double>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+

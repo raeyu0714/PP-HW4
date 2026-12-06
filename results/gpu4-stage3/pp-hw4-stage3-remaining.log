@@ -1,0 +1,12 @@
+allocation phase=integer time=2026-12-06T11:09:14+00:00
+srun: job 247564 queued and waiting for resources
+srun: job 247564 has been allocated resources
+allocation phase=integer exit=0 time=2026-12-06T11:09:47+00:00
+allocation phase=regression time=2026-12-06T11:09:47+00:00
+srun: job 247586 queued and waiting for resources
+srun: job 247586 has been allocated resources
+allocation phase=regression exit=0 time=2026-12-06T11:09:55+00:00
+allocation phase=auto3 time=2026-12-06T11:09:55+00:00
+srun: job 247590 queued and waiting for resources
+srun: job 247590 has been allocated resources
+allocation phase=auto3 exit=0 time=2026-12-06T11:10:35+00:00

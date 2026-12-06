@@ -1,0 +1,9 @@
+allocation phase=ptx time=2026-12-06T11:07:35+00:00
+srun: job 247506 queued and waiting for resources
+srun: job 247506 has been allocated resources
+allocation phase=ptx exit=0 time=2026-12-06T11:07:55+00:00
+allocation phase=precision time=2026-12-06T11:07:55+00:00
+srun: job 247517 queued and waiting for resources
+srun: job 247517 has been allocated resources
+allocation phase=precision exit=0 time=2026-12-06T11:08:39+00:00
+PHASE BLOCKED precision; stop for inspection

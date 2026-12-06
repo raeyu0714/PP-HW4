@@ -1,0 +1,2 @@
+v3_scaled	a08	existing/new trace lacks exact intended path; labels=['v3_fallback_fp64']
+v3_tf32	a08	existing/new trace lacks exact intended path; labels=['v3_fallback_fp64']

@@ -1,0 +1,14 @@
+Generating SQLite file /home/pp26s108/hw4-stage3-f745972/results/profiling/a05-v3_scaled_async-nsys.sqlite from /home/pp26s108/hw4-stage3-f745972/results/profiling/a05-v3_scaled_async-nsys.nsys-rep
+Processing [/home/pp26s108/hw4-stage3-f745972/results/profiling/a05-v3_scaled_async-nsys.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+91.1,695009193,1,695009193.0,695009193.0,695009193,695009193,0.0,"void ppd::k_ref_gemm<float>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+6.1,46349876,4,11587469.0,11585077.0,11553957,11625765,29498.1,"void <unnamed>::v3::ptx_tiles<(int)1, (bool)0, (bool)0, (bool)1, (bool)1, (bool)1, (bool)1>(pp_gemm_desc, const void *, const void *, void *, long, long, long, long, const int *, const int *)"
+1.4,10408710,8,1301088.8,1301136.5,1205761,1395521,100094.1,"void <unnamed>::v2::pack_vectors<(int)1, (bool)0>(pp_gemm_desc, const void *, void *, int *, int *, bool, double)"
+0.6,4263427,3,1421142.3,1421345.0,1419009,1423073,2039.6,"void ppd::k_gemm_err<float>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.5,3753025,12,312752.1,386960.0,160096,397056,112206.2,"void ppd::k_generate<float>(T1 *, ppd::GenSpec, ppd::GenKey)"
+0.1,797057,2,398528.5,398528.5,183521,613536,304066.5,"void ppd::k_norms<float>(const T1 *, double *, int, long, long, long, int)"
+0.1,728000,2,364000.0,364000.0,363584,364416,588.3,"void ppd::k_negate<float>(T1 *, ppd::Geo)"
+0.1,683808,1,683808.0,683808.0,683808,683808,0.0,"void ppd::k_ref_combine<float>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+0.1,502528,2,251264.0,251264.0,247360,255168,5521.1,"void ppd::k_scan_values<float>(const T1 *, ppd::Geo, unsigned long long *)"
+0.0,216096,3,72032.0,72064.0,71936,72096,84.7,"void ppd::k_check_padding<float>(const T1 *, ppd::Geo, unsigned long long *)"
+

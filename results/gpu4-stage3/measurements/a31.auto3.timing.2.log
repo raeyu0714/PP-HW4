@@ -1,0 +1,7 @@
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+run 1: 0.208 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.209 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.204 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.208 0.209 0.204 ms, median 0.208 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.208 limit_ms=1.000 workspace_mib=32.0

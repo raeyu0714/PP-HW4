@@ -1,0 +1,12 @@
+repeat phase=ptx time=2026-12-06T11:12:51+00:00
+repeat phase=ptx rc=0 time=2026-12-06T11:13:18+00:00
+repeat phase=precision time=2026-12-06T11:13:18+00:00
+repeat phase=precision rc=0 time=2026-12-06T11:14:14+00:00
+repeat phase=integer time=2026-12-06T11:14:14+00:00
+srun: job 247654 queued and waiting for resources
+srun: job 247654 has been allocated resources
+repeat phase=integer rc=0 time=2026-12-06T11:15:00+00:00
+repeat phase=auto3 time=2026-12-06T11:15:00+00:00
+srun: job 247674 queued and waiting for resources
+srun: job 247674 has been allocated resources
+repeat phase=auto3 rc=0 time=2026-12-06T11:16:05+00:00

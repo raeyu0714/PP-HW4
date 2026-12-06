@@ -1,0 +1,11 @@
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=v3_ptx_vector split=1
+PP_GEMM path=v3_ptx_vector split=1
+PP_GEMM path=v3_ptx_vector split=1
+PP_GEMM path=v3_ptx_vector split=1
+run 1: 11.636 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 7.266 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 7.234 ms, max err 2.940e-05 at (0,4421,1737)
+time: 11.636 7.266 7.234 ms, median 7.266 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=7.266 limit_ms=12.000 workspace_mib=128.0

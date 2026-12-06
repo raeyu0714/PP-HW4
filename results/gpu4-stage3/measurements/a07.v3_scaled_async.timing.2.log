@@ -1,0 +1,7 @@
+case a07: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 2.860 ms, max err 2.333e-05 at (0,1668,1363)
+run 2: 2.872 ms, max err 2.333e-05 at (0,1668,1363)
+run 3: 2.870 ms, max err 2.333e-05 at (0,1668,1363)
+time: 2.860 2.872 2.870 ms, median 2.870 ms, limit 7.400 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a07 status=AC err=2.333e-05 at=(0,1668,1363) time_ms=2.870 limit_ms=7.400 workspace_mib=128.0

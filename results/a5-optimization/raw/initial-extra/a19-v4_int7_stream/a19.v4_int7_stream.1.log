@@ -1,0 +1,50 @@
+srun: job 254344 queued and waiting for resources
+srun: job 254344 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a19: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11
+run 1: 26.807 ms, max err 6.332e-15 at (0,1792,2769)
+run 2: 26.761 ms, max err 6.332e-15 at (0,1792,2769)
+run 3: 26.791 ms, max err 6.332e-15 at (0,1792,2769)
+time: 26.807 26.761 26.791 ms, median 26.791 ms, limit 43.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a19 status=AC err=6.332e-15 at=(0,1792,2769) time_ms=26.791 limit_ms=43.000 workspace_mib=320.0
+TIMING mode=v4_int7_stream
+case a19: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11
+run 1: 25.069 ms, max err 6.332e-15 at (0,1792,2769)
+run 2: 24.997 ms, max err 6.332e-15 at (0,1792,2769)
+run 3: 24.996 ms, max err 6.332e-15 at (0,1792,2769)
+time: 25.069 24.997 24.996 ms, median 24.997 ms, limit 43.000 ms
+workspace: 288.0 MiB (limit 4096 MiB)
+RESULT case=a19 status=AC err=6.332e-15 at=(0,1792,2769) time_ms=24.997 limit_ms=43.000 workspace_mib=288.0
+TRACE mode=judge
+case a19: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+run 1: 26.864 ms, max err 6.332e-15 at (0,1792,2769)
+run 2: 26.735 ms, max err 6.332e-15 at (0,1792,2769)
+run 3: 26.852 ms, max err 6.332e-15 at (0,1792,2769)
+time: 26.864 26.735 26.852 ms, median 26.852 ms, limit 43.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a19 status=AC err=6.332e-15 at=(0,1792,2769) time_ms=26.852 limit_ms=43.000 workspace_mib=320.0
+TRACE mode=v4_int7_stream
+case a19: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11
+PP_GEMM path=v4_int7_stream split=1
+PP_GEMM path=v4_int7_stream split=1
+PP_GEMM path=v4_int7_stream split=1
+PP_GEMM path=v4_int7_stream split=1
+run 1: 25.074 ms, max err 6.332e-15 at (0,1792,2769)
+run 2: 25.016 ms, max err 6.332e-15 at (0,1792,2769)
+run 3: 25.015 ms, max err 6.332e-15 at (0,1792,2769)
+time: 25.074 25.016 25.015 ms, median 25.016 ms, limit 43.000 ms
+workspace: 288.0 MiB (limit 4096 MiB)
+RESULT case=a19 status=AC err=6.332e-15 at=(0,1792,2769) time_ms=25.016 limit_ms=43.000 workspace_mib=288.0

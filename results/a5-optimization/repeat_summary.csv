@@ -1,0 +1,10 @@
+category,mode,case,paired_trials,attempted_trials,baseline_median_ms,candidate_median_ms,paired_ratio_median,speedup_percent,candidate_dispatch,status
+a5-wide-range-fp64,v3_adaptive_int,a17,3,3,188.202000,198.808000,1.055648,-5.56,v3_adaptive_int8,AC
+a5-wide-range-fp64,v3_adaptive_int,a18,3,3,25.672000,23.064000,0.951250,4.88,v3_adaptive_int7,AC
+a5-wide-range-fp64,v3_adaptive_int,a20,3,3,98.526000,92.516000,0.940300,5.97,v3_adaptive_int7,AC
+a5-wide-range-fp64,v3_adaptive_int,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,9,9,312.400000,314.388000,1.006364,-0.64,case-level; see rows,"PARTIAL: not full category total; cases=a17,a18,a20"
+a5-wide-range-fp64,v4_adaptive_int,a17,3,3,187.882000,190.635000,1.014653,-1.47,v4_adaptive_int8,AC
+a5-wide-range-fp64,v4_adaptive_int,a20,3,3,97.567000,100.003000,1.024967,-2.50,v4_adaptive_int7,AC
+a5-wide-range-fp64,v4_adaptive_int,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,6,6,285.449000,290.638000,1.018178,-1.82,case-level; see rows,"PARTIAL: not full category total; cases=a17,a20"
+a5-wide-range-fp64,v4_int7_stream,a19,3,3,26.925000,24.942000,0.926054,7.39,v4_int7_stream,AC
+a5-wide-range-fp64,v4_int7_stream,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,3,3,26.925000,24.942000,0.926351,7.36,case-level; see rows,PARTIAL: not full category total; cases=a19

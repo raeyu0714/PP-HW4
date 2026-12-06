@@ -1,0 +1,54 @@
+srun: job 254568 queued and waiting for resources
+srun: job 254568 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 97.997 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 98.118 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 97.977 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.997 98.118 97.977 ms, median 97.997 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.997 limit_ms=130.000 workspace_mib=832.0
+TIMING mode=v3_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 92.506 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 92.516 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 92.537 ms, max err 6.856e-16 at (0,659,2956)
+time: 92.506 92.516 92.537 ms, median 92.516 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=92.516 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+run 1: 97.823 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 97.671 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 97.711 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.823 97.671 97.711 ms, median 97.711 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.711 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=v3_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+run 1: 92.769 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 92.769 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 92.832 ms, max err 6.856e-16 at (0,659,2956)
+time: 92.769 92.769 92.832 ms, median 92.769 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=92.769 limit_ms=130.000 workspace_mib=832.0

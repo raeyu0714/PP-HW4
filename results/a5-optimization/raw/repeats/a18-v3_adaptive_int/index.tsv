@@ -1,0 +1,4 @@
+case	candidate	trial	exit	log
+a18	v3_adaptive_int	1	0	/home/pp26s108/hw4-category-study-8d0333d/results/a5-wide-range-fp64/repeats/a18-v3_adaptive_int/a18.v3_adaptive_int.1.log
+a18	v3_adaptive_int	2	0	/home/pp26s108/hw4-category-study-8d0333d/results/a5-wide-range-fp64/repeats/a18-v3_adaptive_int/a18.v3_adaptive_int.2.log
+a18	v3_adaptive_int	3	0	/home/pp26s108/hw4-category-study-8d0333d/results/a5-wide-range-fp64/repeats/a18-v3_adaptive_int/a18.v3_adaptive_int.3.log

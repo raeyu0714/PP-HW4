@@ -1,0 +1,163 @@
+srun: job 254580 queued and waiting for resources
+srun: job 254580 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 97.068 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 97.588 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 97.567 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.068 97.588 97.567 ms, median 97.567 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.567 limit_ms=130.000 workspace_mib=832.0
+TIMING mode=v4_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 99.603 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 100.003 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 100.194 ms, max err 6.856e-16 at (0,659,2956)
+time: 99.603 100.003 100.194 ms, median 100.003 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=100.003 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+run 1: 97.382 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 97.927 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 97.838 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.382 97.927 97.838 ms, median 97.838 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.838 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=v4_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+run 1: 100.169 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 100.741 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 100.515 ms, max err 6.856e-16 at (0,659,2956)
+time: 100.169 100.741 100.515 ms, median 100.515 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=100.515 limit_ms=130.000 workspace_mib=832.0
+srun: job 254584 queued and waiting for resources
+srun: job 254584 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=v4_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 100.154 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 100.071 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 100.042 ms, max err 6.856e-16 at (0,659,2956)
+time: 100.154 100.071 100.042 ms, median 100.071 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=100.071 limit_ms=130.000 workspace_mib=832.0
+TIMING mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 97.227 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 97.305 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 97.225 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.227 97.305 97.225 ms, median 97.227 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.227 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+run 1: 97.759 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 97.699 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 97.616 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.759 97.699 97.616 ms, median 97.699 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.699 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=v4_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+run 1: 99.888 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 99.831 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 99.875 ms, max err 6.856e-16 at (0,659,2956)
+time: 99.888 99.831 99.875 ms, median 99.875 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=99.875 limit_ms=130.000 workspace_mib=832.0
+srun: job 254591 queued and waiting for resources
+srun: job 254591 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 97.825 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 97.776 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 97.697 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.825 97.776 97.697 ms, median 97.776 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.776 limit_ms=130.000 workspace_mib=832.0
+TIMING mode=v4_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 99.954 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 100.065 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 100.000 ms, max err 6.856e-16 at (0,659,2956)
+time: 99.954 100.065 100.000 ms, median 100.000 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=100.000 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=judge
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+run 1: 97.442 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 97.317 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 101.891 ms, max err 6.856e-16 at (0,659,2956)
+time: 97.442 97.317 101.891 ms, median 97.442 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=97.442 limit_ms=130.000 workspace_mib=832.0
+TRACE mode=v4_adaptive_int
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_adaptive_int7 split=1
+run 1: 99.826 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 99.648 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 126.124 ms, max err 6.856e-16 at (0,659,2956)
+time: 99.826 99.648 126.124 ms, median 99.826 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=99.826 limit_ms=130.000 workspace_mib=832.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a5-wide-range-fp64/repeats/a20-v4_adaptive_int. Check numerical status, dispatch and timing manually; this script does not select winners.

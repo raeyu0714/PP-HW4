@@ -1,0 +1,54 @@
+srun: job 254520 queued and waiting for resources
+srun: job 254520 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a18: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 24.580 ms, max err 3.102e-15 at (0,1397,3199)
+run 2: 29.983 ms, max err 3.102e-15 at (0,1397,3199)
+run 3: 25.672 ms, max err 3.102e-15 at (0,1397,3199)
+time: 24.580 29.983 25.672 ms, median 25.672 ms, limit 43.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a18 status=AC err=3.102e-15 at=(0,1397,3199) time_ms=25.672 limit_ms=43.000 workspace_mib=320.0
+TIMING mode=v3_adaptive_int
+case a18: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 23.006 ms, max err 3.102e-15 at (0,1397,3199)
+run 2: 22.950 ms, max err 3.102e-15 at (0,1397,3199)
+run 3: 23.039 ms, max err 3.102e-15 at (0,1397,3199)
+time: 23.006 22.950 23.039 ms, median 23.006 ms, limit 43.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a18 status=AC err=3.102e-15 at=(0,1397,3199) time_ms=23.006 limit_ms=43.000 workspace_mib=320.0
+TRACE mode=judge
+case a18: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v4_fused_int7 split=1
+run 1: 24.959 ms, max err 3.102e-15 at (0,1397,3199)
+run 2: 24.600 ms, max err 3.102e-15 at (0,1397,3199)
+run 3: 24.161 ms, max err 3.102e-15 at (0,1397,3199)
+time: 24.959 24.600 24.161 ms, median 24.600 ms, limit 43.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a18 status=AC err=3.102e-15 at=(0,1397,3199) time_ms=24.600 limit_ms=43.000 workspace_mib=320.0
+TRACE mode=v3_adaptive_int
+case a18: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=v3_adaptive_int7 split=1
+run 1: 22.988 ms, max err 3.102e-15 at (0,1397,3199)
+run 2: 22.983 ms, max err 3.102e-15 at (0,1397,3199)
+run 3: 22.962 ms, max err 3.102e-15 at (0,1397,3199)
+time: 22.988 22.983 22.962 ms, median 22.983 ms, limit 43.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a18 status=AC err=3.102e-15 at=(0,1397,3199) time_ms=22.983 limit_ms=43.000 workspace_mib=320.0

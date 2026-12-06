@@ -1,0 +1,20 @@
+allocation phase=targeted time=2026-12-06T10:10:46+00:00
+srun: job 246251 queued and waiting for resources
+srun: job 246251 has been allocated resources
+allocation phase=targeted exit=0 time=2026-12-06T10:13:02+00:00
+allocation phase=integer-gate time=2026-12-06T10:13:02+00:00
+srun: job 246259 queued and waiting for resources
+srun: job 246259 has been allocated resources
+allocation phase=integer-gate exit=0 time=2026-12-06T10:13:32+00:00
+allocation phase=integer-followup time=2026-12-06T10:13:32+00:00
+srun: job 246266 queued and waiting for resources
+srun: job 246266 has been allocated resources
+allocation phase=integer-followup exit=0 time=2026-12-06T10:13:58+00:00
+allocation phase=split time=2026-12-06T10:13:58+00:00
+srun: job 246274 queued and waiting for resources
+srun: job 246274 has been allocated resources
+allocation phase=split exit=0 time=2026-12-06T10:14:22+00:00
+allocation phase=auto2 time=2026-12-06T10:14:22+00:00
+srun: job 246281 queued and waiting for resources
+srun: job 246281 has been allocated resources
+allocation phase=auto2 exit=0 time=2026-12-06T10:15:23+00:00

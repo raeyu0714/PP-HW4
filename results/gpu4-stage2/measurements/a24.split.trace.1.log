@@ -1,0 +1,11 @@
+case a24: gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=skinny_cols_fp64 split=2
+PP_GEMM path=skinny_cols_fp64 split=2
+PP_GEMM path=skinny_cols_fp64 split=2
+PP_GEMM path=skinny_cols_fp64 split=2
+run 1: 97.995 ms, max err 1.642e-10 at (0,53,36)
+run 2: 98.230 ms, max err 1.642e-10 at (0,53,36)
+run 3: 98.863 ms, max err 1.642e-10 at (0,53,36)
+time: 97.995 98.230 98.863 ms, median 98.230 ms, limit 18.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a24 status=TLE err=1.642e-10 at=(0,53,36) time_ms=98.230 limit_ms=18.000 workspace_mib=32.0

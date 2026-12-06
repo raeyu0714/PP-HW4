@@ -1,0 +1,7 @@
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 578.237 ms, max err 5.938e-17 at (0,6828,2500)
+run 2: 578.065 ms, max err 5.938e-17 at (0,6828,2500)
+run 3: 578.100 ms, max err 5.938e-17 at (0,6828,2500)
+time: 578.237 578.065 578.100 ms, median 578.100 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=TLE err=5.938e-17 at=(0,6828,2500) time_ms=578.100 limit_ms=290.000 workspace_mib=1088.0

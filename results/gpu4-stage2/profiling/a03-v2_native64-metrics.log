@@ -1,0 +1,11 @@
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+==PROF== Connected to process 529069 (/home/pp26s108/hw4-stage2-781b048/experiment/hw4a)
+==PROF== Profiling "float_tiles": 0%....50%....100% - 4 passes
+run 1: 1164.155 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 31.039 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 31.002 ms, max err 2.940e-05 at (0,4421,1737)
+time: 1164.155 31.039 31.002 ms, median 31.039 ms, limit 12.000 ms
+workspace: 1092.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=TLE err=2.940e-05 at=(0,4421,1737) time_ms=31.039 limit_ms=12.000 workspace_mib=1092.0
+==PROF== Disconnected from process 529069
+==PROF== Report: /home/pp26s108/hw4-stage2-781b048/results/profiling/a03-v2_native64-metrics.ncu-repz

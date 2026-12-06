@@ -1,0 +1,14 @@
+Generating SQLite file /home/pp26s108/hw4-stage2-781b048/results/profiling/a05-v2_scaled32-nsys.sqlite from /home/pp26s108/hw4-stage2-781b048/results/profiling/a05-v2_scaled32-nsys.nsys-rep
+Processing [/home/pp26s108/hw4-stage2-781b048/results/profiling/a05-v2_scaled32-nsys.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+87.3,823730830,1,823730830.0,823730830.0,823730830,823730830,0.0,"void ppd::k_ref_gemm<float>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+10.1,95048558,4,23762139.5,23756115.5,23735571,23800756,30529.6,"void <unnamed>::v2::float_tiles<__half, (int)1, (int)1, (bool)1, (int)1, (int)256>(pp_gemm_desc, const void *, const void *, void *, const int *, const int *, double *, int)"
+1.3,12178139,8,1522267.4,1521555.5,1435395,1611651,92743.5,"void <unnamed>::v2::pack_vectors<(int)1, (bool)0>(pp_gemm_desc, const void *, void *, int *, int *, bool, double)"
+0.5,5034924,3,1678308.0,1677540.0,1677220,1680164,1615.3,"void ppd::k_gemm_err<float>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.5,4403913,12,366992.8,462385.0,168896,472481,145605.0,"void ppd::k_generate<float>(T1 *, ppd::GenSpec, ppd::GenKey)"
+0.1,889986,2,444993.0,444993.0,216673,673313,322893.2,"void ppd::k_norms<float>(const T1 *, double *, int, long, long, long, int)"
+0.1,736098,2,368049.0,368049.0,367745,368353,429.9,"void ppd::k_negate<float>(T1 *, ppd::Geo)"
+0.1,687457,1,687457.0,687457.0,687457,687457,0.0,"void ppd::k_ref_combine<float>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+0.1,584706,2,292353.0,292353.0,291393,293313,1357.6,"void ppd::k_scan_values<float>(const T1 *, ppd::Geo, unsigned long long *)"
+0.0,263200,3,87733.3,88128.0,86432,88640,1155.7,"void ppd::k_check_padding<float>(const T1 *, ppd::Geo, unsigned long long *)"
+

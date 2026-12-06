@@ -1,0 +1,11 @@
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+PP_GEMM path=v2_fallback_fp64 split=1
+PP_GEMM path=v2_fallback_fp64 split=1
+PP_GEMM path=v2_fallback_fp64 split=1
+PP_GEMM path=v2_fallback_fp64 split=1
+run 1: 625.265 ms, max err 2.814e-09 at (0,5280,5747)
+run 2: 623.469 ms, max err 2.814e-09 at (0,5280,5747)
+run 3: 621.432 ms, max err 2.814e-09 at (0,5280,5747)
+time: 625.265 623.469 621.432 ms, median 623.469 ms, limit 55.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=TLE err=2.814e-09 at=(0,5280,5747) time_ms=623.469 limit_ms=55.000 workspace_mib=320.0

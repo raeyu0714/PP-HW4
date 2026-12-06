@@ -1,0 +1,71 @@
+time	phase	case	mode	reason
+2026-12-06T09:57:02+0000	native	a03	auto	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	native	a03	v2_native32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	native	a03	v2_native64	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	native	a01	auto	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	native	a01	v2_native32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	native	a01	v2_native64	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a05	auto	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a05	v2_fp32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a05	v2_scaled32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a05	v2_scaled	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a07	auto	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a07	v2_fp32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a07	v2_scaled32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a07	v2_scaled	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a08	auto	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a08	v2_fp32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a08	v2_scaled32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	scaled	a08	v2_scaled	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a09	v2_fp32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a09	v2_scaled32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a09	v2_mixed3_full	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a09	v2_mixed3	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a09	v2_mixed4	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a12	v2_fp32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a12	v2_scaled32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a12	v2_mixed3_full	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a12	v2_mixed3	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a12	v2_mixed4	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a11	v2_fp32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a11	v2_scaled32	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a11	v2_mixed3_full	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a11	v2_mixed3	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T09:57:02+0000	mixed	a11	v2_mixed4	no trace: timing timed out, crashed, or lacks official RESULT
+2026-12-06T10:11:35+0000	native	a03	auto	existing timing artifact preserved; status=TLE
+2026-12-06T10:11:35+0000	native	a03	auto	existing trace artifact preserved; status=unknown
+2026-12-06T10:11:35+0000	native	a03	v2_native32	existing timing artifact preserved; status=TLE
+2026-12-06T10:11:35+0000	native	a03	v2_native32	existing trace artifact preserved; status=unknown
+2026-12-06T10:11:35+0000	native	a03	v2_native64	existing timing artifact preserved; status=TLE
+2026-12-06T10:13:57+0000	integer	a13	v2_int6	requires same-width a16 official AC and intended path
+2026-12-06T10:13:57+0000	integer	a17	v2_int6	requires same-width a16 official AC and intended path
+2026-12-06T10:13:58+0000	integer	a17	v2_int7	a17 requires same-width a13 official AC and intended path
+2026-12-06T10:13:58+0000	integer	a13	v2_int8	requires same-width a16 official AC and intended path
+2026-12-06T10:13:58+0000	integer	a17	v2_int8	requires same-width a16 official AC and intended path
+2026-12-06T10:22:16+0000	scaled	a08	v2_scaled32	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:22:16+0000	scaled	a08	v2_scaled	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:22:20+0000	mixed	a09	v2_scaled32	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:22:37+0000	mixed	a12	v2_scaled32	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:22:50+0000	mixed	a11	v2_scaled32	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:23:03+0000	integer	a16	v2_int6	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:23:04+0000	integer	a16	v2_int8	repeat excluded: 17.288 ms is not faster than 11.072 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:04+0000	integer	a13	v2_int6	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:23:06+0000	integer	a13	v2_int8	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:23:06+0000	integer	a17	v2_int6	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:23:06+0000	integer	a17	v2_int7	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:23:06+0000	integer	a17	v2_int8	repeat excluded: no matching official AC/TLE result and intended non-fallback trace
+2026-12-06T10:23:10+0000	integrated	a02	auto2	repeat excluded: 102.103 ms is not faster than 91.387 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:20+0000	integrated	a07	auto2	repeat excluded: 14.141 ms is not faster than 10.945 ms baseline (../results/measurements/a07.auto.timing.1.log)
+2026-12-06T10:23:38+0000	integrated	a13	auto2	repeat excluded: 89.175 ms is not faster than 70.973 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:38+0000	integrated	a14	auto2	repeat excluded: 578.659 ms is not faster than 563.133 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:38+0000	integrated	a15	auto2	repeat excluded: 145.75 ms is not faster than 141.672 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:38+0000	integrated	a16	auto2	repeat excluded: 11.075 ms is not faster than 11.072 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:49+0000	integrated	a19	auto2	repeat excluded: 77.917 ms is not faster than 71.419 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:49+0000	integrated	a20	auto2	repeat excluded: 298.532 ms is not faster than 283.37 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:49+0000	integrated	a21	auto2	repeat excluded: 1.946 ms is not faster than 1.152 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:49+0000	integrated	a22	auto2	repeat excluded: 55.818 ms is not faster than 12.554 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:49+0000	integrated	a23	auto2	repeat excluded: 2.263 ms is not faster than 2.194 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:50+0000	integrated	a25	auto2	repeat excluded: 0.008 ms is not faster than 0.008 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:50+0000	integrated	a26	auto2	repeat excluded: 10.483 ms is not faster than 9.826 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:50+0000	integrated	a27	auto2	repeat excluded: 2.917 ms is not faster than 2.576 ms baseline (../stage1-summary.csv)
+2026-12-06T10:23:52+0000	integrated	a31	auto2	repeat excluded: 7.219 ms is not faster than 1.268 ms baseline (../stage1-summary.csv)

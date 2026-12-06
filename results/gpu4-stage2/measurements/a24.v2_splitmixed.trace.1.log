@@ -1,0 +1,11 @@
+case a24: gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v2_mixed3 split=43
+PP_GEMM path=v2_mixed3 split=43
+PP_GEMM path=v2_mixed3 split=43
+PP_GEMM path=v2_mixed3 split=43
+run 1: 21.525 ms, max err 1.348e-09 at (0,102,84)
+run 2: 21.634 ms, max err 1.348e-09 at (0,102,84)
+run 3: 21.603 ms, max err 1.348e-09 at (0,102,84)
+time: 21.525 21.634 21.603 ms, median 21.603 ms, limit 18.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a24 status=TLE err=1.348e-09 at=(0,102,84) time_ms=21.603 limit_ms=18.000 workspace_mib=1088.0

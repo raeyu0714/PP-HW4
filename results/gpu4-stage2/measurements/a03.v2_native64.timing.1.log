@@ -1,0 +1,9 @@
+srun: job 246190 queued and waiting for resources
+srun: job 246190 has been allocated resources
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 30.969 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 30.962 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 30.805 ms, max err 2.940e-05 at (0,4421,1737)
+time: 30.969 30.962 30.805 ms, median 30.962 ms, limit 12.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=TLE err=2.940e-05 at=(0,4421,1737) time_ms=30.962 limit_ms=12.000 workspace_mib=32.0

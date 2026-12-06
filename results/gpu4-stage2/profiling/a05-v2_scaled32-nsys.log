@@ -1,0 +1,12 @@
+case a05: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 29.112 ms, max err 1.841e-05 at (0,4455,8019)
+run 2: 29.021 ms, max err 1.841e-05 at (0,4455,8019)
+run 3: 28.730 ms, max err 1.841e-05 at (0,4455,8019)
+time: 29.112 29.021 28.730 ms, median 29.021 ms, limit 56.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a05 status=AC err=1.841e-05 at=(0,4455,8019) time_ms=29.021 limit_ms=56.000 workspace_mib=320.0
+Collecting data...
+Generating '/tmp/nsys-report-d518.qdstrm'
+[1/1] [0%                          ] a05-v2_scaled32-nsys.nsys-rep[1/1] [0%                          ] a05-v2_scaled32-nsys.nsys-rep[1/1] [14%                         ] a05-v2_scaled32-nsys.nsys-rep[1/1] [====28%                     ] a05-v2_scaled32-nsys.nsys-rep[1/1] [==========47%               ] a05-v2_scaled32-nsys.nsys-rep[1/1] [===============66%          ] a05-v2_scaled32-nsys.nsys-rep[1/1] [===================81%      ] a05-v2_scaled32-nsys.nsys-rep[1/1] [=======================95%  ] a05-v2_scaled32-nsys.nsys-rep[1/1] [=======================96%  ] a05-v2_scaled32-nsys.nsys-rep[1/1] [========================97% ] a05-v2_scaled32-nsys.nsys-rep[1/1] [========================98% ] a05-v2_scaled32-nsys.nsys-rep[1/1] [========================100%] a05-v2_scaled32-nsys.nsys-rep[1/1] [========================100%] a05-v2_scaled32-nsys.nsys-rep
+Generated:
+	/home/pp26s108/hw4-stage2-781b048/results/profiling/a05-v2_scaled32-nsys.nsys-rep

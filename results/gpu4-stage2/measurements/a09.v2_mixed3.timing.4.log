@@ -1,0 +1,7 @@
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 152.139 ms, max err 2.314e-08 at (0,222,475)
+run 2: 129.758 ms, max err 2.314e-08 at (0,222,475)
+run 3: 174.007 ms, max err 2.314e-08 at (0,222,475)
+time: 152.139 129.758 174.007 ms, median 152.139 ms, limit 59.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=TLE err=2.314e-08 at=(0,222,475) time_ms=152.139 limit_ms=59.000 workspace_mib=576.0

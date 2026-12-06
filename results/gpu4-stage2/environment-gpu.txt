@@ -1,0 +1,22 @@
+srun: job 246582 queued and waiting for resources
+srun: job 246582 has been allocated resources
+2026-12-06T10:24:49+00:00
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun_09_02:43:40_PM_PDT_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2026 NVIDIA Corporation
+Version 2026.3.1.0 (build 38829034) (public-release)
+NVIDIA Nsight Systems version 2026.1.3.425-261338342291v0
+Linux gpu4 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux
+e7076e95461021333c527f4c6244cad4fe8a7b462e340c1839e288cc745ce90d  gemm.cu
+1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475  gemm_device.cuh
+7bb9294c55f3f2ec3bc53fd62d08103dabea8732d0312a0e4c8a337fc342d26f  gemm_v2.cuh
+ff5a6a49caac31c2e91a3b881bf773d52827468fc582c6d09a600cb1ff545bf1  gemm_int8.cuh
+5b171fbba4edc50157dbc26ae32ce8a2100d663c03476dc99386b4c3a00aa9b0  gemm_dispatch_v2.cuh
+9ebf2d42781b5617aeff7e82840ad3f6ac98856db1f468925280020bed6b0646  hw4a

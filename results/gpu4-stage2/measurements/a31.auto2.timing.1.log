@@ -1,0 +1,7 @@
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+run 1: 7.234 ms, max err 1.623e-07 at (1712,53,12)
+run 2: 7.219 ms, max err 1.623e-07 at (1712,53,12)
+run 3: 7.200 ms, max err 1.623e-07 at (1712,53,12)
+time: 7.234 7.219 7.200 ms, median 7.219 ms, limit 1.000 ms
+workspace: 192.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=TLE err=1.623e-07 at=(1712,53,12) time_ms=7.219 limit_ms=1.000 workspace_mib=192.0

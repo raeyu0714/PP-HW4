@@ -1,0 +1,7 @@
+case a24: gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 22.009 ms, max err 1.348e-09 at (0,102,84)
+run 2: 22.005 ms, max err 1.348e-09 at (0,102,84)
+run 3: 22.100 ms, max err 1.348e-09 at (0,102,84)
+time: 22.009 22.005 22.100 ms, median 22.009 ms, limit 18.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a24 status=TLE err=1.348e-09 at=(0,102,84) time_ms=22.009 limit_ms=18.000 workspace_mib=1088.0

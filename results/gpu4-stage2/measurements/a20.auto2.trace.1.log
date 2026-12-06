@@ -1,0 +1,11 @@
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=v2_int8_8 split=1
+PP_GEMM path=v2_int8_8 split=1
+PP_GEMM path=v2_int8_8 split=1
+PP_GEMM path=v2_int8_8 split=1
+run 1: 298.949 ms, max err 4.004e-17 at (0,3352,204)
+run 2: 298.974 ms, max err 4.004e-17 at (0,3352,204)
+run 3: 309.312 ms, max err 4.004e-17 at (0,3352,204)
+time: 298.949 298.974 309.312 ms, median 298.974 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=TLE err=4.004e-17 at=(0,3352,204) time_ms=298.974 limit_ms=130.000 workspace_mib=832.0

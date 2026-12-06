@@ -1,0 +1,11 @@
+srun: job 246453 queued and waiting for resources
+srun: job 246453 has been allocated resources
+usage: run_stage2_batch.py [-h]
+                           --phase {targeted,integer-gate,integer-followup,split,auto2}
+                           [--config CONFIG] [--cases CASES] [--out OUT]
+                           [--executable EXECUTABLE]
+                           [--allocation-seconds ALLOCATION_SECONDS]
+                           [--margin-seconds MARGIN_SECONDS] [--lock-held]
+                           [--stage1-csv STAGE1_CSV] [--repeat-batch]
+run_stage2_batch.py: error: the following arguments are required: --phase
+srun: error: gpu4: task 0: Exited with exit code 2

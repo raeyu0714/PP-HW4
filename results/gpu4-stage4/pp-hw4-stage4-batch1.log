@@ -1,0 +1,14 @@
+srun: job 250276 queued and waiting for resources
+srun: job 250276 has been allocated resources
+Traceback (most recent call last):
+  File "/home/pp26s108/hw4-stage4-4037b92/experiment/scripts/run_stage4_batch.py", line 179, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/home/pp26s108/hw4-stage4-4037b92/experiment/scripts/run_stage4_batch.py", line 178, in main
+    run(a)
+    ~~~^^^
+  File "/home/pp26s108/hw4-stage4-4037b92/experiment/scripts/run_stage4_batch.py", line 149, in run
+    if result is False: stopped.add(mode)
+                        ^^^^^^^
+NameError: name 'stopped' is not defined
+srun: error: gpu4: task 0: Exited with exit code 1

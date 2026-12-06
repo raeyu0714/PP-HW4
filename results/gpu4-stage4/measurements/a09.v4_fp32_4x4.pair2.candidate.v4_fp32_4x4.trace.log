@@ -1,0 +1,11 @@
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_fp32_4x4 split=1
+PP_GEMM path=v4_fp32_4x4 split=1
+PP_GEMM path=v4_fp32_4x4 split=1
+PP_GEMM path=v4_fp32_4x4 split=1
+run 1: 34.550 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 35.433 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 38.021 ms, max err 2.781e-07 at (0,6464,5439)
+time: 34.550 35.433 38.021 ms, median 35.433 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=35.433 limit_ms=59.000 workspace_mib=32.0

@@ -1,0 +1,4 @@
+case,candidate,baseline,pair,baseline_ms,candidate_ms,candidate_over_baseline,clock,marker
+a31,v4_batch_fp32,auto3,pair2,0.205,0.137,0.6682926829268293,UNAVAILABLE,results/gpu4-stage4/measurements/a31.v4_batch_fp32.pair2.auto3.complete
+a31,v4_batch_fp32,auto3,pair3,0.204,0.135,0.661764705882353,UNAVAILABLE,results/gpu4-stage4/measurements/a31.v4_batch_fp32.pair3.auto3.complete
+a31,v4_batch_fp32,auto3,pair4,0.206,0.136,0.6601941747572816,UNAVAILABLE,results/gpu4-stage4/measurements/a31.v4_batch_fp32.pair4.auto3.complete

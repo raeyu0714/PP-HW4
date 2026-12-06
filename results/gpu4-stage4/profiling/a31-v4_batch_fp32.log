@@ -1,0 +1,11 @@
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 364530 (/home/pp26s108/hw4-stage4-4037b92/experiment/hw4a)
+==PROF== Profiling "simt_fp32": 0%....50%....100% - 21 passes
+run 1: 1297.189 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.231 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 1.078 ms, max err 2.446e-07 at (2670,47,23)
+time: 1297.189 0.231 1.078 ms, median 1.078 ms, limit 1.000 ms
+workspace: 728.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=TLE err=2.446e-07 at=(2670,47,23) time_ms=1.078 limit_ms=1.000 workspace_mib=728.0
+==PROF== Disconnected from process 364530
+==PROF== Report: /home/pp26s108/hw4-stage4-4037b92/results/profiling/a31-v4_batch_fp32.ncu-repz

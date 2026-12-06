@@ -1,0 +1,14 @@
+Generating SQLite file /home/pp26s108/hw4-stage4-4037b92/results/profiling/a08-v4_scaled_budget-nsys.sqlite from /home/pp26s108/hw4-stage4-4037b92/results/profiling/a08-v4_scaled_budget-nsys.nsys-rep
+Processing [/home/pp26s108/hw4-stage4-4037b92/results/profiling/a08-v4_scaled_budget-nsys.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+90.7,694534947,1,694534947.0,694534947.0,694534947,694534947,0.0,"void ppd::k_ref_gemm<float>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+6.5,49559372,4,12389843.0,12391539.0,12381763,12394531,5584.9,"void <unnamed>::v4_float::rectangular_tiles<(int)64, (int)32, (int)1, (bool)0, (bool)1, (bool)1, (int)128>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long, const int *, const int *)"
+1.4,10418081,8,1302260.1,1301376.0,1207040,1399744,101520.2,"void <unnamed>::v2::pack_vectors<(int)1, (bool)0>(pp_gemm_desc, const void *, void *, int *, int *, bool, double)"
+0.6,4270433,3,1423477.7,1423233.0,1423008,1424192,628.8,"void ppd::k_gemm_err<float>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.5,3755264,12,312938.7,386528.0,159680,401088,112558.8,"void ppd::k_generate<float>(T1 *, ppd::GenSpec, ppd::GenKey)"
+0.1,792992,2,396496.0,396496.0,184160,608832,300288.5,"void ppd::k_norms<float>(const T1 *, double *, int, long, long, long, int)"
+0.1,729025,2,364512.5,364512.5,363457,365568,1492.7,"void ppd::k_negate<float>(T1 *, ppd::Geo)"
+0.1,683136,1,683136.0,683136.0,683136,683136,0.0,"void ppd::k_ref_combine<float>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+0.1,502016,2,251008.0,251008.0,247808,254208,4525.5,"void ppd::k_scan_values<float>(const T1 *, ppd::Geo, unsigned long long *)"
+0.0,217280,3,72426.7,72416.0,72384,72480,48.9,"void ppd::k_check_padding<float>(const T1 *, ppd::Geo, unsigned long long *)"
+

@@ -1,0 +1,12 @@
+case a21: gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 0.983 ms, max err 1.387e-09 at (0,8300,0)
+run 2: 0.982 ms, max err 1.387e-09 at (0,8300,0)
+run 3: 0.980 ms, max err 1.387e-09 at (0,8300,0)
+time: 0.983 0.982 0.980 ms, median 0.982 ms, limit 5.100 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a21 status=AC err=1.387e-09 at=(0,8300,0) time_ms=0.982 limit_ms=5.100 workspace_mib=32.0
+Collecting data...
+Generating '/tmp/nsys-report-7a48.qdstrm'
+[1/1] [0%                          ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [0%                          ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [=15%                        ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [=====29%                    ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [===========51%              ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [=================73%        ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [====================85%     ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [========================97% ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [========================98% ] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [========================100%] a21-v4_gemv_vec-nsys.nsys-rep[1/1] [========================100%] a21-v4_gemv_vec-nsys.nsys-rep
+Generated:
+	/home/pp26s108/hw4-stage4-4037b92/results/profiling/a21-v4_gemv_vec-nsys.nsys-rep

@@ -1,0 +1,21 @@
+srun: job 250380 queued and waiting for resources
+srun: job 250380 has been allocated resources
+Traceback (most recent call last):
+  File "/home/pp26s108/hw4-stage4-4037b92/experiment/scripts/run_stage4_repeats.py", line 122, in <module>
+    main()
+    ~~~~^^
+  File "/home/pp26s108/hw4-stage4-4037b92/experiment/scripts/run_stage4_repeats.py", line 97, in main
+    clocks = snapshot_clocks()
+  File "/home/pp26s108/hw4-stage4-4037b92/experiment/scripts/run_stage4_repeats.py", line 38, in snapshot_clocks
+    return subprocess.check_output(cmd, text=True, stderr=subprocess.STDOUT, timeout=5).strip().replace("\t", " ").replace("\n", " | ")
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['nvidia-smi', '--query-gpu=clocks.sm,clocks.mem,power.draw,temperature.gpu', '--format=csv,noheader']' returned non-zero exit status 18.
+srun: error: gpu4: task 0: Exited with exit code 1

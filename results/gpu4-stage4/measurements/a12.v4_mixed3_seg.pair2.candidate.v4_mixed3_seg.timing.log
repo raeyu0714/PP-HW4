@@ -1,0 +1,7 @@
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 13.953 ms, max err 2.695e-08 at (0,2569,4602)
+run 2: 13.971 ms, max err 2.695e-08 at (0,2569,4602)
+run 3: 13.995 ms, max err 2.695e-08 at (0,2569,4602)
+time: 13.953 13.971 13.995 ms, median 13.971 ms, limit 25.000 ms
+workspace: 352.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=2.695e-08 at=(0,2569,4602) time_ms=13.971 limit_ms=25.000 workspace_mib=352.0

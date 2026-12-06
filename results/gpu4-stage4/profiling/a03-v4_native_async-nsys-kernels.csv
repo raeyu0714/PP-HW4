@@ -1,0 +1,14 @@
+Generating SQLite file /home/pp26s108/hw4-stage4-4037b92/results/profiling/a03-v4_native_async-nsys.sqlite from /home/pp26s108/hw4-stage4-4037b92/results/profiling/a03-v4_native_async-nsys.nsys-rep
+Processing [/home/pp26s108/hw4-stage4-4037b92/results/profiling/a03-v4_native_async-nsys.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+94.2,290162091,1,290162091.0,290162091.0,290162091,290162091,0.0,"void ppd::k_ref_gemm<__half>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+3.8,11767651,4,2941912.8,2940000.5,2931905,2955745,10175.5,"void <unnamed>::v4_float::rectangular_tiles<(int)64, (int)64, (int)1, (bool)0, (bool)1, (bool)1, (int)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long, const int *, const int *)"
+0.8,2409825,3,803275.0,802656.0,802400,804769,1300.2,"void ppd::k_gemm_err<__half>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.6,1917376,12,159781.3,218048.0,39648,227936,88294.2,"void ppd::k_generate<__half>(T1 *, ppd::GenSpec, ppd::GenKey)"
+0.2,479904,2,239952.0,239952.0,108128,371776,186427.3,"void ppd::k_norms<__half>(const T1 *, double *, int, long, long, long, int)"
+0.2,472544,4,118136.0,121632.0,105664,123616,8378.9,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)"
+0.1,371744,1,371744.0,371744.0,371744,371744,0.0,"void ppd::k_ref_combine<__half>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+0.1,284256,2,142128.0,142128.0,141824,142432,429.9,"void ppd::k_scan_values<__half>(const T1 *, ppd::Geo, unsigned long long *)"
+0.1,185888,2,92944.0,92944.0,50080,135808,60618.9,"void ppd::k_negate<__half>(T1 *, ppd::Geo)"
+0.0,124128,3,41376.0,41376.0,41280,41472,96.0,"void ppd::k_check_padding<__half>(const T1 *, ppd::Geo, unsigned long long *)"
+

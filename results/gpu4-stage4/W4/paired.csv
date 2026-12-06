@@ -1,0 +1,16 @@
+case,candidate,baseline,pair,baseline_ms,candidate_ms,candidate_over_baseline,clock,marker
+a16,v4_adaptive_int,v3_int7,pair2,3.264,3.767,1.1541053921568627,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_adaptive_int.pair2.v3_int7.complete
+a16,v4_adaptive_int,v3_int7,pair3,3.16,3.724,1.178481012658228,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_adaptive_int.pair3.v3_int7.complete
+a16,v4_adaptive_int,v3_int7,pair4,3.155,3.729,1.181933438985737,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_adaptive_int.pair4.v3_int7.complete
+a16,v4_fused_int,v3_int7,pair2,3.382,3.606,1.0662329982259018,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_fused_int.pair2.v3_int7.complete
+a16,v4_fused_int,v3_int7,pair3,3.156,3.594,1.138783269961977,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_fused_int.pair3.v3_int7.complete
+a16,v4_fused_int,v3_int7,pair4,3.162,3.74,1.1827956989247312,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_fused_int.pair4.v3_int7.complete
+a16,v4_fused_int_stream,v3_int7,pair2,3.348,3.889,1.161589008363202,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_fused_int_stream.pair2.v3_int7.complete
+a16,v4_fused_int_stream,v3_int7,pair3,3.137,3.892,1.2406758049091489,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_fused_int_stream.pair3.v3_int7.complete
+a16,v4_fused_int_stream,v3_int7,pair4,3.178,3.89,1.224040276903713,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_fused_int_stream.pair4.v3_int7.complete
+a16,v4_int7,v3_int7,pair2,3.156,3.346,1.0602027883396705,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_int7.pair2.v3_int7.complete
+a16,v4_int7,v3_int7,pair3,3.156,3.157,1.000316856780735,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_int7.pair3.v3_int7.complete
+a16,v4_int7,v3_int7,pair4,3.342,3.134,0.9377618192698982,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_int7.pair4.v3_int7.complete
+a16,v4_int7_stream,v3_int7,pair2,3.202,3.248,1.0143660212367271,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_int7_stream.pair2.v3_int7.complete
+a16,v4_int7_stream,v3_int7,pair3,3.295,3.289,0.9981790591805767,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_int7_stream.pair3.v3_int7.complete
+a16,v4_int7_stream,v3_int7,pair4,3.185,3.267,1.02574568288854,UNAVAILABLE,results/gpu4-stage4/measurements/a16.v4_int7_stream.pair4.v3_int7.complete

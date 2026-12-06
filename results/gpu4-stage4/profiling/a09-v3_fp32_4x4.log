@@ -1,0 +1,13 @@
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 354439 (/home/pp26s108/hw4-stage4-4037b92/experiment/hw4a)
+==PROF== Profiling "simt_kernel": 0%.
+==WARNING== Launching the workload is taking more time than expected. If this continues to hang, terminate the profile and re-try by profiling the range of all related launches using '--replay-mode range'. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay for more details.
+...50%....100% - 22 passes
+run 1: 10996.341 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 59.790 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 59.742 ms, max err 2.781e-07 at (0,6464,5439)
+time: 10996.341 59.790 59.742 ms, median 59.790 ms, limit 59.000 ms
+workspace: 2646.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=TLE err=2.781e-07 at=(0,6464,5439) time_ms=59.790 limit_ms=59.000 workspace_mib=2646.0
+==PROF== Disconnected from process 354439
+==PROF== Report: /home/pp26s108/hw4-stage4-4037b92/results/profiling/a09-v3_fp32_4x4.ncu-repz

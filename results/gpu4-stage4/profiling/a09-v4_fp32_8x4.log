@@ -1,0 +1,11 @@
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 351834 (/home/pp26s108/hw4-stage4-4037b92/experiment/hw4a)
+==PROF== Profiling "simt_fp32": 0%....50%....100% - 21 passes
+run 1: 4409.159 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 27.387 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 27.661 ms, max err 2.781e-07 at (0,6464,5439)
+time: 4409.159 27.387 27.661 ms, median 27.661 ms, limit 59.000 ms
+workspace: 2646.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=27.661 limit_ms=59.000 workspace_mib=2646.0
+==PROF== Disconnected from process 351834
+==PROF== Report: /home/pp26s108/hw4-stage4-4037b92/results/profiling/a09-v4_fp32_8x4.ncu-repz

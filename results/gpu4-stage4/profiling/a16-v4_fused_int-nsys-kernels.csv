@@ -1,0 +1,14 @@
+Generating SQLite file /home/pp26s108/hw4-stage4-4037b92/results/profiling/a16-v4_fused_int-nsys.sqlite from /home/pp26s108/hw4-stage4-4037b92/results/profiling/a16-v4_fused_int-nsys.nsys-rep
+Processing [/home/pp26s108/hw4-stage4-4037b92/results/profiling/a16-v4_fused_int-nsys.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+38.5,9599172,1,9599172.0,9599172.0,9599172,9599172,0.0,"void ppd::k_ref_gemm<double>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+31.1,7741635,4,1935408.8,1933905.0,1912896,1960929,20489.9,"void <unnamed>::v4_int::compact_tiles<(int)8, (bool)0>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)"
+16.8,4189665,8,523708.1,523296.0,518944,527584,3503.9,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)"
+11.1,2765856,12,230488.0,317904.0,54624,320576,129756.8,"void ppd::k_generate<double>(T1 *, ppd::GenSpec, ppd::GenKey)"
+1.9,476608,3,158869.3,154112.0,146848,175648,14977.8,"void ppd::k_gemm_err<double>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.2,52352,2,26176.0,26176.0,12416,39936,19459.6,"void ppd::k_norms<double>(const T1 *, double *, int, long, long, long, int)"
+0.1,34048,2,17024.0,17024.0,16928,17120,135.8,"void ppd::k_scan_values<double>(const T1 *, ppd::Geo, unsigned long long *)"
+0.1,28576,2,14288.0,14288.0,14240,14336,67.9,"void ppd::k_negate<double>(T1 *, ppd::Geo)"
+0.1,21120,3,7040.0,6496.0,6496,8128,942.2,"void ppd::k_check_padding<double>(const T1 *, ppd::Geo, unsigned long long *)"
+0.1,15904,1,15904.0,15904.0,15904,15904,0.0,"void ppd::k_ref_combine<double>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+

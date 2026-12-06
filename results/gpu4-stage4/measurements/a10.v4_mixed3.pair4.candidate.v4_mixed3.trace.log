@@ -1,0 +1,11 @@
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_mixed3 split=1
+PP_GEMM path=v4_mixed3 split=1
+PP_GEMM path=v4_mixed3 split=1
+PP_GEMM path=v4_mixed3 split=1
+run 1: 18.084 ms, max err 9.410e-07 at (0,2903,2530)
+run 2: 18.234 ms, max err 9.410e-07 at (0,2903,2530)
+run 3: 18.224 ms, max err 9.410e-07 at (0,2903,2530)
+time: 18.084 18.234 18.224 ms, median 18.224 ms, limit 33.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=9.410e-07 at=(0,2903,2530) time_ms=18.224 limit_ms=33.000 workspace_mib=576.0

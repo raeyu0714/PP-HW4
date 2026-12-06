@@ -1,0 +1,12 @@
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 28.371 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 28.165 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 29.943 ms, max err 2.781e-07 at (0,6464,5439)
+time: 28.371 28.165 29.943 ms, median 28.371 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=28.371 limit_ms=59.000 workspace_mib=32.0
+Collecting data...
+Generating '/tmp/nsys-report-eb47.qdstrm'
+[1/1] [0%                          ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [0%                          ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [=15%                        ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [=====29%                    ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [==========49%               ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [================70%         ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [====================83%     ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [=======================95%  ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [=======================96%  ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [========================97% ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [========================98% ] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [========================100%] a09-v4_fp32_8x4-nsys.nsys-rep[1/1] [========================100%] a09-v4_fp32_8x4-nsys.nsys-rep
+Generated:
+	/home/pp26s108/hw4-stage4-4037b92/results/profiling/a09-v4_fp32_8x4-nsys.nsys-rep

@@ -1,0 +1,5 @@
+W2	a08	v3_scaled_async	trace labels=['v3_fallback_fp64'] target path missing/fallback
+W2	a08	v4_scaled	trace labels=['v4_fallback_fp64'] target path missing/fallback
+W2	a08	v3_scaled_async	trace labels=['v3_fallback_fp64'] target path missing/fallback
+W2	a08	v4_scaled	failed/unknown artifact retained; no retry
+W2	a08	v4_scaled_seg	trace labels=['v4_fallback_fp64'] target path missing/fallback

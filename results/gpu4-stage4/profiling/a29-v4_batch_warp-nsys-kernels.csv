@@ -1,0 +1,14 @@
+Generating SQLite file /home/pp26s108/hw4-stage4-4037b92/results/profiling/a29-v4_batch_warp-nsys.sqlite from /home/pp26s108/hw4-stage4-4037b92/results/profiling/a29-v4_batch_warp-nsys.nsys-rep
+Processing [/home/pp26s108/hw4-stage4-4037b92/results/profiling/a29-v4_batch_warp-nsys.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+52.8,5117313,8,639664.1,639088.5,637536,642816,1608.4,"void ppd::k_generate<__half>(T1 *, ppd::GenSpec, ppd::GenKey)"
+14.1,1371104,1,1371104.0,1371104.0,1371104,1371104,0.0,"void ppd::k_ref_gemm<__half>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+11.6,1126080,3,375360.0,375104.0,374944,376032,587.4,"void ppd::k_gemm_err<float>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+8.5,819553,4,204888.3,204832.5,156832,253056,54195.8,"void <unnamed>::v4_shape::batched_warp<__half>(pp_gemm_desc, const void *, const void *, void *)"
+7.7,750592,2,375296.0,375296.0,374592,376000,995.6,"void ppd::k_norms<__half>(const T1 *, double *, int, long, long, long, int)"
+1.7,165088,1,165088.0,165088.0,165088,165088,0.0,"void ppd::k_ref_combine<float>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+1.6,153632,4,38408.0,38432.0,37728,39040,608.5,"void ppd::k_generate<float>(T1 *, ppd::GenSpec, ppd::GenKey)"
+0.9,91552,3,30517.3,30560.0,30400,30592,102.9,"void ppd::k_check_padding<float>(const T1 *, ppd::Geo, unsigned long long *)"
+0.7,64352,2,32176.0,32176.0,31616,32736,792.0,"void ppd::k_scan_values<__half>(const T1 *, ppd::Geo, unsigned long long *)"
+0.4,35488,2,17744.0,17744.0,17728,17760,22.6,"void ppd::k_negate<__half>(T1 *, ppd::Geo)"
+

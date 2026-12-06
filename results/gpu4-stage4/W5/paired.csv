@@ -1,0 +1,4 @@
+case,candidate,baseline,pair,baseline_ms,candidate_ms,candidate_over_baseline,clock,marker
+a19,v4_int7_stream,v3_adaptive_int,pair2,22.884,22.737,0.9935762978500261,UNAVAILABLE,results/gpu4-stage4/measurements/a19.v4_int7_stream.pair2.v3_adaptive_int.complete
+a19,v4_int7_stream,v3_adaptive_int,pair3,22.924,22.252,0.9706857441982202,UNAVAILABLE,results/gpu4-stage4/measurements/a19.v4_int7_stream.pair3.v3_adaptive_int.complete
+a19,v4_int7_stream,v3_adaptive_int,pair4,22.895,22.341,0.9758025769818738,UNAVAILABLE,results/gpu4-stage4/measurements/a19.v4_int7_stream.pair4.v3_adaptive_int.complete

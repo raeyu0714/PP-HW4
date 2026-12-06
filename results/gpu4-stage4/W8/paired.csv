@@ -1,0 +1,4 @@
+case,candidate,baseline,pair,baseline_ms,candidate_ms,candidate_over_baseline,clock,marker
+a24,v4_longk256,auto3,pair2,2.824,2.82,0.9985835694050992,UNAVAILABLE,results/gpu4-stage4/measurements/a24.v4_longk256.pair2.auto3.complete
+a24,v4_longk256,auto3,pair3,2.82,2.818,0.999290780141844,UNAVAILABLE,results/gpu4-stage4/measurements/a24.v4_longk256.pair3.auto3.complete
+a24,v4_longk256,auto3,pair4,2.819,2.815,0.9985810571124513,UNAVAILABLE,results/gpu4-stage4/measurements/a24.v4_longk256.pair4.auto3.complete

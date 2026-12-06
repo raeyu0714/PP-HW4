@@ -1,0 +1,15 @@
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+run 1: 185.112 ms, max err 5.938e-17 at (0,6828,2500)
+run 2: 184.662 ms, max err 5.938e-17 at (0,6828,2500)
+run 3: 185.073 ms, max err 5.938e-17 at (0,6828,2500)
+time: 185.112 184.662 185.073 ms, median 185.073 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=5.938e-17 at=(0,6828,2500) time_ms=185.073 limit_ms=290.000 workspace_mib=1088.0

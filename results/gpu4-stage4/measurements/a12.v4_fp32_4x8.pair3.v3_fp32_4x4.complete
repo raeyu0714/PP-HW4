@@ -1,0 +1,1 @@
+baseline_ms=25.382	candidate_ms=13.944	ratio=0.549365692222835	clocks=UNAVAILABLE: CalledProcessError Failed to initialize NVML: Driver/library version mismatch | NVML library version: 595.112

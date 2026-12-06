@@ -1,0 +1,11 @@
+case a02: gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v3_ptx_swizzle split=1
+PP_GEMM path=v3_ptx_swizzle split=1
+PP_GEMM path=v3_ptx_swizzle split=1
+PP_GEMM path=v3_ptx_swizzle split=1
+run 1: 10.945 ms, max err 6.806e-07 at (0,7723,721)
+run 2: 10.950 ms, max err 6.806e-07 at (0,7723,721)
+run 3: 10.967 ms, max err 6.806e-07 at (0,7723,721)
+time: 10.945 10.950 10.967 ms, median 10.950 ms, limit 34.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a02 status=AC err=6.806e-07 at=(0,7723,721) time_ms=10.950 limit_ms=34.000 workspace_mib=32.0

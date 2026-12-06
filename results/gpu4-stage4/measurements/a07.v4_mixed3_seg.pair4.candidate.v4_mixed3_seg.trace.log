@@ -1,0 +1,11 @@
+case a07: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_mixed3_seg split=1
+PP_GEMM path=v4_mixed3_seg split=1
+PP_GEMM path=v4_mixed3_seg split=1
+PP_GEMM path=v4_mixed3_seg split=1
+run 1: 6.944 ms, max err 3.230e-08 at (0,253,1204)
+run 2: 20.794 ms, max err 3.230e-08 at (0,253,1204)
+run 3: 7.802 ms, max err 3.230e-08 at (0,253,1204)
+time: 6.944 20.794 7.802 ms, median 7.802 ms, limit 7.400 ms
+workspace: 192.0 MiB (limit 4096 MiB)
+RESULT case=a07 status=TLE err=3.230e-08 at=(0,253,1204) time_ms=7.802 limit_ms=7.400 workspace_mib=192.0

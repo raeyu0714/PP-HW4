@@ -1,0 +1,6 @@
+category,mode,case,paired_trials,attempted_trials,baseline_median_ms,candidate_median_ms,paired_ratio_median,speedup_percent,candidate_dispatch,status
+a8-batched,auto3,a29,3,3,0.194000,0.191000,0.984536,1.55,v2_native64,AC
+a8-batched,auto3,a30,3,3,0.193000,0.175000,0.897959,10.20,v2_native64,AC
+a8-batched,auto3,a31,3,3,0.135000,0.205000,1.518519,-51.85,v3_small_fp32,AC
+a8-batched,auto3,a32,3,3,0.363000,0.359000,0.988981,1.10,v2_native64,AC
+a8-batched,auto3,SUM_TESTED_CASE_MEDIANS_FULL_SCREENED_CASE_COVERAGE,12,12,0.885000,0.930000,1.050847,-5.08,case-level; see rows,"full category case coverage; cases=a29,a30,a31,a32"

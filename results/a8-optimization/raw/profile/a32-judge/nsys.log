@@ -1,0 +1,13 @@
+case a32: gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03
+run 1: 0.492 ms, max err 1.920e-04 at (50,132,264)
+run 2: 0.362 ms, max err 1.920e-04 at (50,132,264)
+run 3: 0.361 ms, max err 1.920e-04 at (50,132,264)
+time: 0.492 0.362 0.361 ms, median 0.362 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a32 status=AC err=1.920e-04 at=(50,132,264) time_ms=0.362 limit_ms=1.000 workspace_mib=32.0
+Collecting data...
+Generating '/tmp/nsys-report-3075.qdstrm'
+Press Ctrl-C to stop symbol files downloading
+[1/1] [0%                          ] nsys.nsys-rep[1/1] [0%                          ] nsys.nsys-rep[1/1] [5%                          ] nsys.nsys-rep[1/1] [==20%                       ] nsys.nsys-rep[1/1] [======34%                   ] nsys.nsys-rep[1/1] [============55%             ] nsys.nsys-rep[1/1] [==================75%       ] nsys.nsys-rep[1/1] [====================84%     ] nsys.nsys-rep[1/1] [=======================93%  ] nsys.nsys-rep[1/1] [=======================94%  ] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep
+Generated:
+	/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/profile/a32-judge/nsys.nsys-rep

@@ -1,0 +1,46 @@
+srun: job 254381 queued and waiting for resources
+srun: job 254381 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+run 1: 0.285 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.198 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.191 ms, max err 1.550e-07 at (419,31,3)
+time: 0.285 0.198 0.191 ms, median 0.198 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.198 limit_ms=1.000 workspace_mib=32.0
+TIMING mode=v4_batch_warp
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+run 1: 0.287 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.197 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.192 ms, max err 1.550e-07 at (419,31,3)
+time: 0.287 0.197 0.192 ms, median 0.197 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.197 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=judge
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+run 1: 0.288 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.206 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.194 ms, max err 1.550e-07 at (419,31,3)
+time: 0.288 0.206 0.194 ms, median 0.206 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.206 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=v4_batch_warp
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+run 1: 0.289 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.198 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.197 ms, max err 1.550e-07 at (419,31,3)
+time: 0.289 0.198 0.197 ms, median 0.198 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.198 limit_ms=1.000 workspace_mib=32.0

@@ -1,0 +1,46 @@
+srun: job 254391 queued and waiting for resources
+srun: job 254391 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+run 1: 0.137 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.136 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.133 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.137 0.136 0.133 ms, median 0.136 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.136 limit_ms=1.000 workspace_mib=32.0
+TIMING mode=auto3
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+run 1: 0.207 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.206 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.204 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.207 0.206 0.204 ms, median 0.206 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.206 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=judge
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+run 1: 0.141 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.141 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.138 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.141 0.141 0.138 ms, median 0.141 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.141 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=auto3
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v3_small_fp32 split=1
+PP_GEMM path=v3_small_fp32 split=1
+PP_GEMM path=v3_small_fp32 split=1
+PP_GEMM path=v3_small_fp32 split=1
+run 1: 0.213 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.212 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.214 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.213 0.212 0.214 ms, median 0.213 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.213 limit_ms=1.000 workspace_mib=32.0

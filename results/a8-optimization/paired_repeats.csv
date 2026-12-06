@@ -1,0 +1,13 @@
+category,case,mode,trial,baseline_status,baseline_ms,candidate_status,candidate_ms,ratio,baseline_error,candidate_error,baseline_dispatch,candidate_dispatch,baseline_trace_status,candidate_trace_status,log
+a8-batched,a29,auto3,1,AC,0.191,AC,0.19,0.9947643979057592,1.550e-07,1.550e-07,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a29-auto3/a29.auto3.1.log
+a8-batched,a29,auto3,2,AC,0.194,AC,0.191,0.9845360824742267,1.550e-07,1.550e-07,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a29-auto3/a29.auto3.2.log
+a8-batched,a29,auto3,3,AC,0.196,AC,0.191,0.9744897959183674,1.550e-07,1.550e-07,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a29-auto3/a29.auto3.3.log
+a8-batched,a30,auto3,1,AC,0.196,AC,0.176,0.8979591836734693,1.051e-07,1.051e-07,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a30-auto3/a30.auto3.1.log
+a8-batched,a30,auto3,2,AC,0.192,AC,0.175,0.9114583333333333,1.051e-07,1.051e-07,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a30-auto3/a30.auto3.2.log
+a8-batched,a30,auto3,3,AC,0.193,AC,0.171,0.8860103626943006,1.051e-07,1.051e-07,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a30-auto3/a30.auto3.3.log
+a8-batched,a31,auto3,1,AC,0.135,AC,0.204,1.5111111111111108,2.446e-07,2.446e-07,v4_batch_fp32,v3_small_fp32,AC,AC,results/a8-batched/repeats/a31-auto3/a31.auto3.1.log
+a8-batched,a31,auto3,2,AC,0.135,AC,0.205,1.5185185185185184,2.446e-07,2.446e-07,v4_batch_fp32,v3_small_fp32,AC,AC,results/a8-batched/repeats/a31-auto3/a31.auto3.2.log
+a8-batched,a31,auto3,3,AC,0.135,AC,0.206,1.5259259259259257,2.446e-07,2.446e-07,v4_batch_fp32,v3_small_fp32,AC,AC,results/a8-batched/repeats/a31-auto3/a31.auto3.3.log
+a8-batched,a32,auto3,1,AC,0.36,AC,0.357,0.9916666666666667,1.920e-04,1.920e-04,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a32-auto3/a32.auto3.1.log
+a8-batched,a32,auto3,2,AC,0.363,AC,0.359,0.9889807162534435,1.920e-04,1.920e-04,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a32-auto3/a32.auto3.2.log
+a8-batched,a32,auto3,3,AC,0.364,AC,0.359,0.9862637362637362,1.920e-04,1.920e-04,v4_batch_warp,v2_native64,AC,AC,results/a8-batched/repeats/a32-auto3/a32.auto3.3.log

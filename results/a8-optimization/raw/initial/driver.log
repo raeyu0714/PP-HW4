@@ -1,0 +1,47 @@
+srun: job 254283 queued and waiting for resources
+srun: job 254283 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+run 1: 0.286 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.191 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.196 ms, max err 1.550e-07 at (419,31,3)
+time: 0.286 0.191 0.196 ms, median 0.196 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.196 limit_ms=1.000 workspace_mib=32.0
+TIMING mode=auto3
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+run 1: 0.283 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.191 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.187 ms, max err 1.550e-07 at (419,31,3)
+time: 0.283 0.191 0.187 ms, median 0.191 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.191 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=judge
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+run 1: 0.292 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.200 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.196 ms, max err 1.550e-07 at (419,31,3)
+time: 0.292 0.200 0.196 ms, median 0.200 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.200 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=auto3
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+run 1: 0.285 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.195 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.191 ms, max err 1.550e-07 at (419,31,3)
+time: 0.285 0.195 0.191 ms, median 0.195 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.195 limit_ms=1.000 workspace_mib=32.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial. Check numerical status, dispatch and timing manually; this script does not select winners.

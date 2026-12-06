@@ -1,0 +1,9 @@
+branch,case,mode,valid,reason,baseline_status,baseline_ms,candidate_status,candidate_ms,ratio,max_error,limit_ms,workspace,baseline_path,candidate_path,log
+a8-batched,a29,auto3,1,valid,AC,0.196,AC,0.191,0.9744897959183674,1.550e-07,1.000,32.0,v4_batch_warp,v2_native64,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial/a29.auto3.1.log
+a8-batched,a29,v4_batch_warp,0,same dispatch as baseline,AC,0.198,AC,0.197,,1.550e-07,1.000,32.0,v4_batch_warp,v4_batch_warp,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial-extra/a29-v4_batch_warp/a29.v4_batch_warp.1.log
+a8-batched,a30,auto3,1,valid,AC,0.197,AC,0.173,0.8781725888324872,1.051e-07,1.000,32.0,v4_batch_warp,v2_native64,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial-extra/a30-auto3/a30.auto3.1.log
+a8-batched,a30,v4_batch_warp,0,same dispatch as baseline,AC,0.196,AC,0.199,,1.051e-07,1.000,32.0,v4_batch_warp,v4_batch_warp,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial-extra/a30-v4_batch_warp/a30.v4_batch_warp.1.log
+a8-batched,a31,v4_batch_fp32,0,same dispatch as baseline,AC,0.136,AC,0.137,,2.446e-07,1.000,32.0,v4_batch_fp32,v4_batch_fp32,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial-extra/a31-v4_batch_fp32/a31.v4_batch_fp32.1.log
+a8-batched,a31,auto3,1,valid,AC,0.136,AC,0.206,1.514705882352941,2.446e-07,1.000,32.0,v4_batch_fp32,v3_small_fp32,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial-extra/a31-auto3/a31.auto3.1.log
+a8-batched,a32,auto3,1,valid,AC,0.363,AC,0.358,0.9862258953168044,1.920e-04,1.000,32.0,v4_batch_warp,v2_native64,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial-extra/a32-auto3/a32.auto3.1.log
+a8-batched,a32,v4_batch_warp,0,same dispatch as baseline,AC,0.363,AC,0.362,,1.920e-04,1.000,32.0,v4_batch_warp,v4_batch_warp,/home/pp26s108/hw4-category-study-8d0333d/results/a8-batched/initial-extra/a32-v4_batch_warp/a32.v4_batch_warp.1.log

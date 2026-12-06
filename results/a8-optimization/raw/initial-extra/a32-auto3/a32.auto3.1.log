@@ -1,0 +1,46 @@
+srun: job 254392 queued and waiting for resources
+srun: job 254392 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a32: gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03
+run 1: 0.488 ms, max err 1.920e-04 at (50,132,264)
+run 2: 0.362 ms, max err 1.920e-04 at (50,132,264)
+run 3: 0.363 ms, max err 1.920e-04 at (50,132,264)
+time: 0.488 0.362 0.363 ms, median 0.363 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a32 status=AC err=1.920e-04 at=(50,132,264) time_ms=0.363 limit_ms=1.000 workspace_mib=32.0
+TIMING mode=auto3
+case a32: gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03
+run 1: 0.589 ms, max err 1.920e-04 at (50,132,264)
+run 2: 0.358 ms, max err 1.920e-04 at (50,132,264)
+run 3: 0.358 ms, max err 1.920e-04 at (50,132,264)
+time: 0.589 0.358 0.358 ms, median 0.358 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a32 status=AC err=1.920e-04 at=(50,132,264) time_ms=0.358 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=judge
+case a32: gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+run 1: 0.497 ms, max err 1.920e-04 at (50,132,264)
+run 2: 0.374 ms, max err 1.920e-04 at (50,132,264)
+run 3: 0.369 ms, max err 1.920e-04 at (50,132,264)
+time: 0.497 0.374 0.369 ms, median 0.374 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a32 status=AC err=1.920e-04 at=(50,132,264) time_ms=0.374 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=auto3
+case a32: gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+run 1: 0.595 ms, max err 1.920e-04 at (50,132,264)
+run 2: 0.361 ms, max err 1.920e-04 at (50,132,264)
+run 3: 0.362 ms, max err 1.920e-04 at (50,132,264)
+time: 0.595 0.361 0.362 ms, median 0.362 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a32 status=AC err=1.920e-04 at=(50,132,264) time_ms=0.362 limit_ms=1.000 workspace_mib=32.0

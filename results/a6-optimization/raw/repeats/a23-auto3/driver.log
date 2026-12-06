@@ -1,0 +1,139 @@
+srun: job 254642 queued and waiting for resources
+srun: job 254642 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.357 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.370 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.367 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.357 1.370 1.367 ms, median 1.367 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.367 limit_ms=2.700 workspace_mib=64.0
+TIMING mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 2.246 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.246 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.258 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.246 2.246 2.258 ms, median 2.246 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.246 limit_ms=2.700 workspace_mib=32.0
+TRACE mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+run 1: 1.355 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.386 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.379 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.355 1.386 1.379 ms, median 1.379 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.379 limit_ms=2.700 workspace_mib=64.0
+TRACE mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+run 1: 2.274 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.267 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.272 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.274 2.267 2.272 ms, median 2.272 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.272 limit_ms=2.700 workspace_mib=32.0
+srun: job 254645 queued and waiting for resources
+srun: job 254645 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 2.251 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.253 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.232 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.251 2.253 2.232 ms, median 2.251 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.251 limit_ms=2.700 workspace_mib=32.0
+TIMING mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.356 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.394 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.430 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.356 1.394 1.430 ms, median 1.394 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.394 limit_ms=2.700 workspace_mib=64.0
+TRACE mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+run 1: 9.756 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.378 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.399 ms, max err 1.047e-07 at (0,12100,8465)
+time: 9.756 1.378 1.399 ms, median 1.399 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.399 limit_ms=2.700 workspace_mib=64.0
+TRACE mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+run 1: 2.260 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.259 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.260 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.260 2.259 2.260 ms, median 2.260 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.260 limit_ms=2.700 workspace_mib=32.0
+srun: job 254653 queued and waiting for resources
+srun: job 254653 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 3.665 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 3.508 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 44.308 ms, max err 1.047e-07 at (0,12100,8465)
+time: 3.665 3.508 44.308 ms, median 3.665 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=TLE err=1.047e-07 at=(0,12100,8465) time_ms=3.665 limit_ms=2.700 workspace_mib=64.0
+TIMING mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 2.242 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.247 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.250 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.242 2.247 2.250 ms, median 2.247 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.247 limit_ms=2.700 workspace_mib=32.0
+TRACE mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+run 1: 1.360 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.401 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.370 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.360 1.401 1.370 ms, median 1.370 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.370 limit_ms=2.700 workspace_mib=64.0
+TRACE mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+run 1: 2.252 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.234 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.234 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.252 2.234 2.234 ms, median 2.234 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.234 limit_ms=2.700 workspace_mib=32.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/repeats/a23-auto3. Check numerical status, dispatch and timing manually; this script does not select winners.

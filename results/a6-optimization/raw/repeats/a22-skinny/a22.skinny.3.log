@@ -1,0 +1,46 @@
+srun: job 254632 queued and waiting for resources
+srun: job 254632 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 14.956 ms, max err 3.494e-16 at (0,9552,12)
+run 2: 14.941 ms, max err 3.494e-16 at (0,9552,12)
+run 3: 14.940 ms, max err 3.494e-16 at (0,9552,12)
+time: 14.956 14.941 14.940 ms, median 14.941 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=3.494e-16 at=(0,9552,12) time_ms=14.941 limit_ms=64.000 workspace_mib=32.0
+TIMING mode=skinny
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 36.277 ms, max err 7.495e-17 at (0,6,0)
+run 2: 36.276 ms, max err 7.495e-17 at (0,6,0)
+run 3: 36.278 ms, max err 7.495e-17 at (0,6,0)
+time: 36.277 36.276 36.278 ms, median 36.277 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=7.495e-17 at=(0,6,0) time_ms=36.277 limit_ms=64.000 workspace_mib=32.0
+TRACE mode=judge
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+run 1: 14.974 ms, max err 3.494e-16 at (0,9552,12)
+run 2: 14.949 ms, max err 3.494e-16 at (0,9552,12)
+run 3: 14.949 ms, max err 3.494e-16 at (0,9552,12)
+time: 14.974 14.949 14.949 ms, median 14.949 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=3.494e-16 at=(0,9552,12) time_ms=14.949 limit_ms=64.000 workspace_mib=32.0
+TRACE mode=skinny
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=skinny_cols_fp64 split=1
+PP_GEMM path=skinny_cols_fp64 split=1
+PP_GEMM path=skinny_cols_fp64 split=1
+PP_GEMM path=skinny_cols_fp64 split=1
+run 1: 36.285 ms, max err 7.495e-17 at (0,6,0)
+run 2: 36.285 ms, max err 7.495e-17 at (0,6,0)
+run 3: 36.284 ms, max err 7.495e-17 at (0,6,0)
+time: 36.285 36.285 36.284 ms, median 36.285 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=7.495e-17 at=(0,6,0) time_ms=36.285 limit_ms=64.000 workspace_mib=32.0

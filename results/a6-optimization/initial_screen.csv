@@ -1,0 +1,8 @@
+branch,case,mode,valid,reason,baseline_status,baseline_ms,candidate_status,candidate_ms,ratio,max_error,limit_ms,workspace,baseline_path,candidate_path,log
+a6-skinny,a21,v4_gemv_vec,0,same dispatch as baseline,AC,0.975,AC,0.976,,1.387e-09,5.100,32.0,v4_gemv_vec,v4_gemv_vec,/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial/a21.v4_gemv_vec.1.log
+a6-skinny,a22,reg,1,valid,AC,14.952,AC,14.963,1.0007356875334403,3.494e-16,64.000,32.0,v3_fallback_fp64,reg_fp64,/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial-extra/a22-reg/a22.reg.1.log
+a6-skinny,a22,skinny,1,valid,AC,14.950,AC,36.355,2.431772575250836,7.495e-17,64.000,32.0,v3_fallback_fp64,skinny_cols_fp64,/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial-extra/a22-skinny/a22.skinny.1.log
+a6-skinny,a23,auto3,1,valid,AC,1.465,AC,2.265,1.546075085324232,1.047e-07,2.700,32.0,v4_shortk,v2_native64,/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial-extra/a23-auto3/a23.auto3.1.log
+a6-skinny,a23,v4_shortk,0,same dispatch as baseline,AC,1.393,AC,1.399,,1.047e-07,2.700,64.0,v4_shortk,v4_shortk,/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial-extra/a23-v4_shortk/a23.v4_shortk.1.log
+a6-skinny,a24,v4_longk128,1,valid,AC,2.810,AC,3.242,1.1537366548042705,7.141e-09,18.000,32.0,v2_tiled_split_fp32,v4_longk_split,/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial-extra/a24-v4_longk128/a24.v4_longk128.1.log
+a6-skinny,a24,v4_longk256,1,valid,AC,2.823,AC,2.816,0.9975203684024088,4.663e-09,18.000,32.0,v2_tiled_split_fp32,v4_longk_split,/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial-extra/a24-v4_longk256/a24.v4_longk256.1.log

@@ -1,0 +1,14 @@
+case a21: gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 2059538 (/home/pp26s108/hw4-category-study-8d0333d/experiment/hw4a)
+==PROF== Profiling "k_generate" - 0 (1/4): 0%....50%....100% - 21 passes
+==PROF== Profiling "k_generate" - 1 (2/4): 0%....50%....100% - 21 passes
+==PROF== Profiling "k_generate" - 2 (3/4): 0%....50%....100% - 21 passes
+==PROF== Profiling "k_scan_values" - 3 (4/4): 0%....50%....100% - 21 passes
+run 1: 1.349 ms, max err 1.387e-09 at (0,8300,0)
+run 2: 1.346 ms, max err 1.387e-09 at (0,8300,0)
+run 3: 1.349 ms, max err 1.387e-09 at (0,8300,0)
+time: 1.349 1.346 1.349 ms, median 1.349 ms, limit 5.100 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a21 status=AC err=1.387e-09 at=(0,8300,0) time_ms=1.349 limit_ms=5.100 workspace_mib=32.0
+==PROF== Disconnected from process 2059538
+==PROF== Report: /home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/profile/a21-judge/ncu.ncu-repz

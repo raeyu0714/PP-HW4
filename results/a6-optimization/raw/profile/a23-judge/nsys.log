@@ -1,0 +1,13 @@
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.374 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.417 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.397 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.374 1.417 1.397 ms, median 1.397 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.397 limit_ms=2.700 workspace_mib=64.0
+Collecting data...
+Generating '/tmp/nsys-report-8b09.qdstrm'
+Press Ctrl-C to stop symbol files downloading
+[1/1] [0%                          ] nsys.nsys-rep[1/1] [0%                          ] nsys.nsys-rep[1/1] [6%                          ] nsys.nsys-rep[1/1] [==20%                       ] nsys.nsys-rep[1/1] [======34%                   ] nsys.nsys-rep[1/1] [===========53%              ] nsys.nsys-rep[1/1] [=================72%        ] nsys.nsys-rep[1/1] [===================82%      ] nsys.nsys-rep[1/1] [=======================93%  ] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep
+Generated:
+	/home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/profile/a23-judge/nsys.nsys-rep

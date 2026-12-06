@@ -1,0 +1,47 @@
+srun: job 254362 queued and waiting for resources
+srun: job 254362 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.359 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.495 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.465 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.359 1.495 1.465 ms, median 1.465 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.465 limit_ms=2.700 workspace_mib=64.0
+TIMING mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 2.265 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.267 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.248 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.265 2.267 2.248 ms, median 2.265 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.265 limit_ms=2.700 workspace_mib=32.0
+TRACE mode=judge
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+run 1: 1.395 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.394 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.381 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.395 1.394 1.381 ms, median 1.394 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.394 limit_ms=2.700 workspace_mib=64.0
+TRACE mode=auto3
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+PP_GEMM path=v2_native64 split=1
+run 1: 2.251 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 2.238 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 2.265 ms, max err 1.047e-07 at (0,12100,8465)
+time: 2.251 2.238 2.265 ms, median 2.251 ms, limit 2.700 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=2.251 limit_ms=2.700 workspace_mib=32.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a6-skinny/initial-extra/a23-auto3. Check numerical status, dispatch and timing manually; this script does not select winners.

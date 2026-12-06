@@ -1,0 +1,16 @@
+category,case,mode,trial,baseline_status,baseline_ms,candidate_status,candidate_ms,ratio,baseline_error,candidate_error,baseline_dispatch,candidate_dispatch,baseline_trace_status,candidate_trace_status,log
+a6-skinny,a22,reg,1,AC,14.952,AC,14.953,1.0000668806848583,3.494e-16,3.494e-16,v3_fallback_fp64,reg_fp64,AC,AC,results/a6-skinny/repeats/a22-reg/a22.reg.1.log
+a6-skinny,a22,reg,2,AC,14.947,AC,14.958,1.000735933632167,3.494e-16,3.494e-16,v3_fallback_fp64,reg_fp64,AC,AC,results/a6-skinny/repeats/a22-reg/a22.reg.2.log
+a6-skinny,a22,reg,3,AC,14.954,AC,14.948,0.999598769559984,3.494e-16,3.494e-16,v3_fallback_fp64,reg_fp64,AC,AC,results/a6-skinny/repeats/a22-reg/a22.reg.3.log
+a6-skinny,a22,skinny,1,AC,14.951,AC,36.281,2.4266604240519025,3.494e-16,7.495e-17,v3_fallback_fp64,skinny_cols_fp64,AC,AC,results/a6-skinny/repeats/a22-skinny/a22.skinny.1.log
+a6-skinny,a22,skinny,2,AC,14.947,AC,36.288,2.4277781494614303,3.494e-16,7.495e-17,v3_fallback_fp64,skinny_cols_fp64,AC,AC,results/a6-skinny/repeats/a22-skinny/a22.skinny.2.log
+a6-skinny,a22,skinny,3,AC,14.941,AC,36.277,2.428016866340941,3.494e-16,7.495e-17,v3_fallback_fp64,skinny_cols_fp64,AC,AC,results/a6-skinny/repeats/a22-skinny/a22.skinny.3.log
+a6-skinny,a23,auto3,1,AC,1.367,AC,2.246,1.6430138990490124,1.047e-07,1.047e-07,v4_shortk,v2_native64,AC,AC,results/a6-skinny/repeats/a23-auto3/a23.auto3.1.log
+a6-skinny,a23,auto3,2,AC,1.394,AC,2.251,1.614777618364419,1.047e-07,1.047e-07,v4_shortk,v2_native64,AC,AC,results/a6-skinny/repeats/a23-auto3/a23.auto3.2.log
+a6-skinny,a23,auto3,3,TLE,3.665,AC,2.247,0.6130968622100954,1.047e-07,1.047e-07,v4_shortk,v2_native64,AC,AC,results/a6-skinny/repeats/a23-auto3/a23.auto3.3.log
+a6-skinny,a24,v4_longk128,1,AC,2.82,AC,3.25,1.1524822695035462,4.663e-09,7.141e-09,v2_tiled_split_fp32,v4_longk_split,AC,AC,results/a6-skinny/repeats/a24-v4_longk128/a24.v4_longk128.1.log
+a6-skinny,a24,v4_longk128,2,AC,2.811,AC,3.245,1.1543934542867307,4.663e-09,7.141e-09,v2_tiled_split_fp32,v4_longk_split,AC,AC,results/a6-skinny/repeats/a24-v4_longk128/a24.v4_longk128.2.log
+a6-skinny,a24,v4_longk128,3,AC,2.817,AC,3.247,1.1526446574369895,4.663e-09,7.141e-09,v2_tiled_split_fp32,v4_longk_split,AC,AC,results/a6-skinny/repeats/a24-v4_longk128/a24.v4_longk128.3.log
+a6-skinny,a24,v4_longk256,1,AC,2.817,AC,2.81,0.9975150869719559,4.663e-09,4.663e-09,v2_tiled_split_fp32,v4_longk_split,AC,AC,results/a6-skinny/repeats/a24-v4_longk256/a24.v4_longk256.1.log
+a6-skinny,a24,v4_longk256,2,AC,2.809,AC,2.814,1.0017799928800284,4.663e-09,4.663e-09,v2_tiled_split_fp32,v4_longk_split,AC,AC,results/a6-skinny/repeats/a24-v4_longk256/a24.v4_longk256.2.log
+a6-skinny,a24,v4_longk256,3,AC,2.811,AC,2.809,0.9992885094272501,4.663e-09,4.663e-09,v2_tiled_split_fp32,v4_longk_split,AC,AC,results/a6-skinny/repeats/a24-v4_longk256/a24.v4_longk256.3.log

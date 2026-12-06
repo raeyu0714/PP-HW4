@@ -1,0 +1,13 @@
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 207.396 ms, max err 6.235e-17 at (0,958,6510)
+run 2: 188.137 ms, max err 6.235e-17 at (0,958,6510)
+run 3: 188.296 ms, max err 6.235e-17 at (0,958,6510)
+time: 207.396 188.137 188.296 ms, median 188.296 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=AC err=6.235e-17 at=(0,958,6510) time_ms=188.296 limit_ms=290.000 workspace_mib=1088.0
+Collecting data...
+Generating '/tmp/nsys-report-9c21.qdstrm'
+Press Ctrl-C to stop symbol files downloading
+[1/1] [0%                          ] nsys.nsys-rep[1/1] [0%                          ] nsys.nsys-rep[1/1] [12%                         ] nsys.nsys-rep[1/1] [===23%                      ] nsys.nsys-rep[1/1] [======34%                   ] nsys.nsys-rep[1/1] [==========49%               ] nsys.nsys-rep[1/1] [==============64%           ] nsys.nsys-rep[1/1] [=================74%        ] nsys.nsys-rep[1/1] [====================85%     ] nsys.nsys-rep[1/1] [=====================86%    ] nsys.nsys-rep[1/1] [=====================87%    ] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep
+Generated:
+	/home/pp26s108/hw4-category-study-8d0333d/results/a4-strict-fp64/profile/a14-judge/nsys.nsys-rep

@@ -1,0 +1,54 @@
+srun: job 254492 queued and waiting for resources
+srun: job 254492 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=v4_adaptive_int
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 11.951 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 4.143 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 4.155 ms, max err 9.487e-17 at (0,1978,23)
+time: 11.951 4.143 4.155 ms, median 4.155 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=4.155 limit_ms=7.700 workspace_mib=128.0
+TIMING mode=judge
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 3.965 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 3.981 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 3.960 ms, max err 9.487e-17 at (0,1978,23)
+time: 3.965 3.981 3.960 ms, median 3.965 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=3.965 limit_ms=7.700 workspace_mib=128.0
+TRACE mode=judge
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+run 1: 3.983 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 3.987 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 3.977 ms, max err 9.487e-17 at (0,1978,23)
+time: 3.983 3.987 3.977 ms, median 3.983 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=3.983 limit_ms=7.700 workspace_mib=128.0
+TRACE mode=v4_adaptive_int
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+run 1: 4.135 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 4.162 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 4.165 ms, max err 9.487e-17 at (0,1978,23)
+time: 4.135 4.162 4.165 ms, median 4.162 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=4.162 limit_ms=7.700 workspace_mib=128.0

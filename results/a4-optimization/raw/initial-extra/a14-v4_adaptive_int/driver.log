@@ -1,0 +1,55 @@
+srun: job 254341 queued and waiting for resources
+srun: job 254341 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 188.108 ms, max err 6.235e-17 at (0,958,6510)
+run 2: 188.052 ms, max err 6.235e-17 at (0,958,6510)
+run 3: 188.032 ms, max err 6.235e-17 at (0,958,6510)
+time: 188.108 188.052 188.032 ms, median 188.052 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=AC err=6.235e-17 at=(0,958,6510) time_ms=188.052 limit_ms=290.000 workspace_mib=1088.0
+TIMING mode=v4_adaptive_int
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 190.836 ms, max err 6.235e-17 at (0,958,6510)
+run 2: 190.722 ms, max err 6.235e-17 at (0,958,6510)
+run 3: 190.663 ms, max err 6.235e-17 at (0,958,6510)
+time: 190.836 190.722 190.663 ms, median 190.722 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=AC err=6.235e-17 at=(0,958,6510) time_ms=190.722 limit_ms=290.000 workspace_mib=1088.0
+TRACE mode=judge
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+run 1: 187.696 ms, max err 6.235e-17 at (0,958,6510)
+run 2: 188.023 ms, max err 6.235e-17 at (0,958,6510)
+run 3: 195.597 ms, max err 6.235e-17 at (0,958,6510)
+time: 187.696 188.023 195.597 ms, median 188.023 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=AC err=6.235e-17 at=(0,958,6510) time_ms=188.023 limit_ms=290.000 workspace_mib=1088.0
+TRACE mode=v4_adaptive_int
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_adaptive_int8 split=1
+run 1: 190.761 ms, max err 6.235e-17 at (0,958,6510)
+run 2: 190.650 ms, max err 6.235e-17 at (0,958,6510)
+run 3: 190.342 ms, max err 6.235e-17 at (0,958,6510)
+time: 190.761 190.650 190.342 ms, median 190.650 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=AC err=6.235e-17 at=(0,958,6510) time_ms=190.650 limit_ms=290.000 workspace_mib=1088.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a4-strict-fp64/initial-extra/a14-v4_adaptive_int. Check numerical status, dispatch and timing manually; this script does not select winners.

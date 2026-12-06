@@ -1,0 +1,2 @@
+category,initial_screen_rows,valid_paired_rows,unique_cases_tested,median_pair_ratio,tested_subset_sum_baseline_ms,tested_subset_sum_candidate_ms,interpretation
+a4-strict-fp64,7,6,4,1.031323,436.529000,448.832000,initial valid candidate-pair subset only; not category total

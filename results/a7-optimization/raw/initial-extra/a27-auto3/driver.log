@@ -1,0 +1,55 @@
+srun: job 254375 queued and waiting for resources
+srun: job 254375 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a27: gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12
+run 1: 2.078 ms, max err 1.654e-16 at (0,962,2370)
+run 2: 2.063 ms, max err 1.654e-16 at (0,962,2370)
+run 3: 2.068 ms, max err 1.654e-16 at (0,962,2370)
+time: 2.078 2.063 2.068 ms, median 2.068 ms, limit 7.200 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a27 status=AC err=1.654e-16 at=(0,962,2370) time_ms=2.068 limit_ms=7.200 workspace_mib=64.0
+TIMING mode=auto3
+case a27: gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12
+run 1: 2.130 ms, max err 1.654e-16 at (0,962,2370)
+run 2: 2.148 ms, max err 1.654e-16 at (0,962,2370)
+run 3: 2.155 ms, max err 1.654e-16 at (0,962,2370)
+time: 2.130 2.148 2.155 ms, median 2.148 ms, limit 7.200 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a27 status=AC err=1.654e-16 at=(0,962,2370) time_ms=2.148 limit_ms=7.200 workspace_mib=64.0
+TRACE mode=judge
+case a27: gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+run 1: 2.079 ms, max err 1.654e-16 at (0,962,2370)
+run 2: 2.084 ms, max err 1.654e-16 at (0,962,2370)
+run 3: 2.083 ms, max err 1.654e-16 at (0,962,2370)
+time: 2.079 2.084 2.083 ms, median 2.083 ms, limit 7.200 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a27 status=AC err=1.654e-16 at=(0,962,2370) time_ms=2.083 limit_ms=7.200 workspace_mib=64.0
+TRACE mode=auto3
+case a27: gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v3_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v3_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v3_adaptive_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v3_adaptive_int8 split=1
+run 1: 2.162 ms, max err 1.654e-16 at (0,962,2370)
+run 2: 2.164 ms, max err 1.654e-16 at (0,962,2370)
+run 3: 2.160 ms, max err 1.654e-16 at (0,962,2370)
+time: 2.162 2.164 2.160 ms, median 2.162 ms, limit 7.200 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a27 status=AC err=1.654e-16 at=(0,962,2370) time_ms=2.162 limit_ms=7.200 workspace_mib=64.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a7-irregular/initial-extra/a27-auto3. Check numerical status, dispatch and timing manually; this script does not select winners.

@@ -1,0 +1,13 @@
+case a26: gemm M=4097 N=4095 K=4099 op=NT fp16->fp32 lda=4104 ldb=4099 ldc=4095 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.532 ms, max err 5.789e-07 at (0,3197,1715)
+run 2: 1.495 ms, max err 5.789e-07 at (0,3197,1715)
+run 3: 1.486 ms, max err 5.789e-07 at (0,3197,1715)
+time: 1.532 1.495 1.486 ms, median 1.495 ms, limit 4.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a26 status=AC err=5.789e-07 at=(0,3197,1715) time_ms=1.495 limit_ms=4.000 workspace_mib=32.0
+Collecting data...
+Generating '/tmp/nsys-report-6de6.qdstrm'
+Press Ctrl-C to stop symbol files downloading
+[1/1] [0%                          ] nsys.nsys-rep[1/1] [0%                          ] nsys.nsys-rep[1/1] [14%                         ] nsys.nsys-rep[1/1] [====28%                     ] nsys.nsys-rep[1/1] [==========49%               ] nsys.nsys-rep[1/1] [================69%         ] nsys.nsys-rep[1/1] [==================78%       ] nsys.nsys-rep[1/1] [=====================87%    ] nsys.nsys-rep[1/1] [=======================93%  ] nsys.nsys-rep[1/1] [=======================94%  ] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep[1/1] [========================100%] nsys.nsys-rep
+Generated:
+	/home/pp26s108/hw4-category-study-8d0333d/results/a7-irregular/profile/a26-judge/nsys.nsys-rep

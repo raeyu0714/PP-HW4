@@ -1,0 +1,46 @@
+srun: job 254280 queued and waiting for resources
+srun: job 254280 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a25: gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05
+run 1: 0.008 ms, max err 9.901e-09 at (0,0,0)
+run 2: 0.007 ms, max err 9.901e-09 at (0,0,0)
+run 3: 0.007 ms, max err 9.901e-09 at (0,0,0)
+time: 0.008 0.007 0.007 ms, median 0.007 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a25 status=AC err=9.901e-09 at=(0,0,0) time_ms=0.007 limit_ms=1.000 workspace_mib=32.0
+TIMING mode=auto3
+case a25: gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05
+run 1: 0.009 ms, max err 9.901e-09 at (0,0,0)
+run 2: 0.008 ms, max err 9.901e-09 at (0,0,0)
+run 3: 0.008 ms, max err 9.901e-09 at (0,0,0)
+time: 0.009 0.008 0.008 ms, median 0.008 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a25 status=AC err=9.901e-09 at=(0,0,0) time_ms=0.008 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=judge
+case a25: gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+run 1: 0.011 ms, max err 9.901e-09 at (0,0,0)
+run 2: 0.010 ms, max err 9.901e-09 at (0,0,0)
+run 3: 0.010 ms, max err 9.901e-09 at (0,0,0)
+time: 0.011 0.010 0.010 ms, median 0.010 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a25 status=AC err=9.901e-09 at=(0,0,0) time_ms=0.010 limit_ms=1.000 workspace_mib=32.0
+TRACE mode=auto3
+case a25: gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05
+PP_GEMM path=skinny_dot_fp64 split=1
+PP_GEMM path=skinny_dot_fp64 split=1
+PP_GEMM path=skinny_dot_fp64 split=1
+PP_GEMM path=skinny_dot_fp64 split=1
+run 1: 0.011 ms, max err 9.901e-09 at (0,0,0)
+run 2: 0.011 ms, max err 9.901e-09 at (0,0,0)
+run 3: 0.011 ms, max err 9.901e-09 at (0,0,0)
+time: 0.011 0.011 0.011 ms, median 0.011 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a25 status=AC err=9.901e-09 at=(0,0,0) time_ms=0.011 limit_ms=1.000 workspace_mib=32.0

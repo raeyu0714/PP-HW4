@@ -1,0 +1,46 @@
+srun: job 254379 queued and waiting for resources
+srun: job 254379 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 0.654 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.601 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.582 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.654 0.601 0.582 ms, median 0.601 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.601 limit_ms=1.600 workspace_mib=96.0
+TIMING mode=v3_ptx_swizzle
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 0.674 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.637 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.643 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.674 0.637 0.643 ms, median 0.643 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.643 limit_ms=1.600 workspace_mib=96.0
+TRACE mode=judge
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+run 1: 0.672 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.602 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.597 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.672 0.602 0.597 ms, median 0.602 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.602 limit_ms=1.600 workspace_mib=96.0
+TRACE mode=v3_ptx_swizzle
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=v3_ptx_swizzle split=1
+PP_GEMM path=v3_ptx_swizzle split=1
+PP_GEMM path=v3_ptx_swizzle split=1
+PP_GEMM path=v3_ptx_swizzle split=1
+run 1: 0.692 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.648 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.657 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.692 0.648 0.657 ms, median 0.657 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.657 limit_ms=1.600 workspace_mib=96.0

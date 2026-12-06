@@ -1,0 +1,9 @@
+srun: job 245188 queued and waiting for resources
+srun: job 245188 has been allocated resources
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 260.779 ms, max err 3.685e-09 at (0,2344,2982)
+run 2: 260.779 ms, max err 3.685e-09 at (0,2344,2982)
+run 3: 260.748 ms, max err 3.685e-09 at (0,2344,2982)
+time: 260.779 260.779 260.748 ms, median 260.779 ms, limit 25.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=TLE err=3.685e-09 at=(0,2344,2982) time_ms=260.779 limit_ms=25.000 workspace_mib=32.0

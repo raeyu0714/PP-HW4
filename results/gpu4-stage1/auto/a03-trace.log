@@ -1,0 +1,13 @@
+srun: job 244899 queued and waiting for resources
+srun: job 244899 has been allocated resources
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=tensor_half split=1
+PP_GEMM path=tensor_half split=1
+PP_GEMM path=tensor_half split=1
+PP_GEMM path=tensor_half split=1
+run 1: 32.590 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 32.585 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 32.606 ms, max err 2.940e-05 at (0,4421,1737)
+time: 32.590 32.585 32.606 ms, median 32.590 ms, limit 12.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=TLE err=2.940e-05 at=(0,4421,1737) time_ms=32.590 limit_ms=12.000 workspace_mib=32.0

@@ -1,0 +1,9 @@
+srun: job 245136 queued and waiting for resources
+srun: job 245136 has been allocated resources
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 283.370 ms, max err 4.973e-16 at (0,7572,2044)
+run 2: 283.384 ms, max err 4.973e-16 at (0,7572,2044)
+run 3: 283.356 ms, max err 4.973e-16 at (0,7572,2044)
+time: 283.370 283.384 283.356 ms, median 283.370 ms, limit 130.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=TLE err=4.973e-16 at=(0,7572,2044) time_ms=283.370 limit_ms=130.000 workspace_mib=32.0

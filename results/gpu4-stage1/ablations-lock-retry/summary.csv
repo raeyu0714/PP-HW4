@@ -1,0 +1,2 @@
+case,category,mode,trial,M,N,K,typeAB,typeC,tol,time_limit_ms,opA,opB,batch,alpha,beta,status,accuracy,max_error,time_ms,useful_tflops,logical_gb_s,dispatch,split,dispatch_uncertainty,timeout,log_state,malformed,timing_log,trace_log,timing_exit,trace_exit
+a24,A6,skinny,1,128,128,1048576,fp32,fp32,1e-05,18,N,N,1,1,0,TLE,pass,1.642e-10,81.495,0.421617748,13.1763588,skinny_cols_fp64,1,none,false,finished,false,../results/ablations-lock-retry/a24.skinny.timing.1.log,../results/ablations-lock-retry/a24.skinny.trace.1.log,0,0

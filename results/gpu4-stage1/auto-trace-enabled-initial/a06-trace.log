@@ -1,0 +1,13 @@
+srun: job 244915 queued and waiting for resources
+srun: job 244915 has been allocated resources
+case a06: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=reg_fp32 split=1
+PP_GEMM path=reg_fp32 split=1
+PP_GEMM path=reg_fp32 split=1
+PP_GEMM path=reg_fp32 split=1
+run 1: 82.737 ms, max err 3.106e-07 at (0,4483,6166)
+run 2: 82.826 ms, max err 3.106e-07 at (0,4483,6166)
+run 3: 82.784 ms, max err 3.106e-07 at (0,4483,6166)
+time: 82.737 82.826 82.784 ms, median 82.784 ms, limit 55.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a06 status=TLE err=3.106e-07 at=(0,4483,6166) time_ms=82.784 limit_ms=55.000 workspace_mib=32.0

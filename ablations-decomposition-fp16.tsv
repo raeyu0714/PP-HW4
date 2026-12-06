@@ -1,0 +1,4 @@
+category	mode	case	path
+decomposition	half	a03	testcases/a03.case
+decomposition	mixed3	a03	testcases/a03.case
+decomposition	mixed4	a03	testcases/a03.case

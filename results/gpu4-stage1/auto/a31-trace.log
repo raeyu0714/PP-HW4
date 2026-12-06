@@ -1,0 +1,13 @@
+srun: job 245547 queued and waiting for resources
+srun: job 245547 has been allocated resources
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=reg_fp64 split=1
+PP_GEMM path=reg_fp64 split=1
+PP_GEMM path=reg_fp64 split=1
+PP_GEMM path=reg_fp64 split=1
+run 1: 1.512 ms, max err 2.589e-08 at (184,20,50)
+run 2: 1.509 ms, max err 2.589e-08 at (184,20,50)
+run 3: 1.509 ms, max err 2.589e-08 at (184,20,50)
+time: 1.512 1.509 1.509 ms, median 1.509 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=TLE err=2.589e-08 at=(184,20,50) time_ms=1.509 limit_ms=1.000 workspace_mib=32.0

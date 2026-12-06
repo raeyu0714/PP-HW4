@@ -207,6 +207,9 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
     else skinny_dot_kernel<<<dim3(divup(d.M*d.N,8),split,d.batch),256,0,st>>>(d,A,B,C,workspace,split);
     if(split>1) split_reduce_kernel<<<int(std::min<int64_t>(4096,(count+255)/256)),256,0,st>>>(d,workspace,C,split);
 }
+#include "gemm_v2.cuh"
+#include "gemm_int8.cuh"
+#include "gemm_dispatch_v2.cuh"
 } // namespace
 
 extern "C" int pp_gemm_init() {
@@ -226,6 +229,7 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="auto";
+    if(v2::dispatch(mode,d,A,B,C,st)) return cudaGetLastError()==cudaSuccess?0:1;
     bool automatic=same(mode,"auto");
     // Heuristic, deliberately conservative. Validate with public/independent cases.
     double ku=double(d.K)*0x1p-24, gamma=ku<1?ku/(1-ku):1;

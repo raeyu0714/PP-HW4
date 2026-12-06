@@ -41,7 +41,7 @@ void launch_simt_split(pp_gemm_desc d,const void* A,const void* B,void* C,cudaSt
 bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     bool auto2=same(mode,"auto2");
     bool recognized=auto2||same(mode,"v2_native32")||same(mode,"v2_native64")||
-        same(mode,"v2_scaled")||same(mode,"v2_mixed3")||same(mode,"v2_mixed4")||
+        same(mode,"v2_scaled32")||same(mode,"v2_mixed3_full")||same(mode,"v2_scaled")||same(mode,"v2_mixed3")||same(mode,"v2_mixed4")||
         same(mode,"v2_int6")||same(mode,"v2_int7")||same(mode,"v2_int8")||
         same(mode,"v2_fp32")||same(mode,"v2_split32")||same(mode,"v2_split64")||
         same(mode,"v2_splitmixed");
@@ -63,6 +63,12 @@ bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* 
             else launch_float<__nv_bfloat16,2,1,false,1>(d,A,B,C,nullptr,nullptr,st);
         }
         return true;
+    }
+    if(same(mode,"v2_scaled32")){
+        if(packed_float<1,1>(d,A,B,C,st,false))return true;
+    }
+    if(same(mode,"v2_mixed3_full")){
+        if(packed_float<3,1,1073741824>(d,A,B,C,st,false))return true;
     }
     if(same(mode,"v2_scaled")||(auto2&&large&&d.tol>=0.001&&!longk)){
         if(packed_float<1,2>(d,A,B,C,st,false))return true;

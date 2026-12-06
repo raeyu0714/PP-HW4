@@ -1,0 +1,10 @@
+2026-12-06T16:27:58+00:00
+gpu4
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun_09_02:43:40_PM_PDT_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+/usr/local/cuda-13.3/bin/nvcc -O3 -std=c++17 -arch=sm_120 -o hw4a driver_gemm.cu gemm.cu
+087cd57cce3f5b215ee7f36dbae9136dabad24b32f9db72841cde38ffc2ac141  gemm.cu
+1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475  gemm_device.cuh

@@ -1,0 +1,45 @@
+Looking for gemm.cu: [32mOK[0m
+Looking for gemm_device.cuh: [32mOK[0m
+Looking for Makefile: [32mOK[0m
+Looking for driver_gemm.cu: [32mOK[0m
+Looking for driver_common.cuh: [32mOK[0m
+Looking for pp_attn.h: [32mOK[0m
+Looking for pp_gemm.h: [32mOK[0m
+Running: /usr/bin/make -C /home/pp26s108/.judge/.judge-2223699604 hw4a
+make: Entering directory '/home/pp26s108/.judge/.judge-2223699604'
+/usr/local/cuda-13.3/bin/nvcc -O3 -std=c++17 -arch=sm_120 -o hw4a driver_gemm.cu gemm.cu
+make: Leaving directory '/home/pp26s108/.judge/.judge-2223699604'
+a02    7.96   [32maccepted[0m: 7.961 ms (limit 34 ms), max error 6.806e-07
+a01    1.43   [32maccepted[0m: 1.434 ms (limit 4 ms), max error 4.287e-07
+a03    3.91   [32maccepted[0m: 3.907 ms (limit 12 ms), max error 2.940e-05
+a05   14.44   [32maccepted[0m: 14.437 ms (limit 56 ms), max error 1.841e-05
+a04    0.47   [32maccepted[0m: 0.469 ms (limit 1 ms), max error 2.531e-04
+a07    2.84   [32maccepted[0m: 2.844 ms (limit 7.4 ms), max error 2.333e-05
+a08   19.60   [32maccepted[0m: 19.596 ms (limit 55 ms), max error 1.766e-05
+a06   14.48   [32maccepted[0m: 14.478 ms (limit 55 ms), max error 1.650e-05
+a09   26.82   [32maccepted[0m: 26.819 ms (limit 59 ms), max error 2.781e-07
+a10   13.44   [32maccepted[0m: 13.443 ms (limit 33 ms), max error 2.470e-07
+a11   40.03   [32maccepted[0m: 40.031 ms (limit 67 ms), max error 2.744e-07
+a12   10.89   [32maccepted[0m: 10.894 ms (limit 25 ms), max error 2.672e-07
+a13   24.14   [32maccepted[0m: 24.136 ms (limit 35 ms), max error 4.809e-16
+a14  185.10   [32maccepted[0m: 185.101 ms (limit 290 ms), max error 6.235e-17
+a15   23.68   [32maccepted[0m: 23.682 ms (limit 57 ms), max error 7.892e-14
+a16    3.64   [32maccepted[0m: 3.636 ms (limit 7.7 ms), max error 9.487e-17
+a17  185.18   [32maccepted[0m: 185.184 ms (limit 290 ms), max error 5.938e-17
+a19   24.21   [32maccepted[0m: 24.207 ms (limit 43 ms), max error 6.332e-15
+a18   24.10   [32maccepted[0m: 24.101 ms (limit 43 ms), max error 3.102e-15
+a20   97.04   [32maccepted[0m: 97.041 ms (limit 130 ms), max error 6.856e-16
+a22   14.99   [32maccepted[0m: 14.991 ms (limit 64 ms), max error 3.494e-16
+a23    1.55   [32maccepted[0m: 1.553 ms (limit 2.7 ms), max error 1.047e-07
+a24    2.81   [32maccepted[0m: 2.810 ms (limit 18 ms), max error 4.663e-09
+a21    1.16   [32maccepted[0m: 1.161 ms (limit 5.1 ms), max error 1.387e-09
+a25    0.01   [32maccepted[0m: 0.008 ms (limit 1 ms), max error 9.901e-09
+a26    1.50   [32maccepted[0m: 1.505 ms (limit 4 ms), max error 5.789e-07
+a27    2.18   [32maccepted[0m: 2.176 ms (limit 7.2 ms), max error 1.654e-16
+a28    0.65   [32maccepted[0m: 0.650 ms (limit 1.6 ms), max error 9.190e-05
+a29    0.20   [32maccepted[0m: 0.203 ms (limit 1 ms), max error 1.550e-07
+a30    0.17   [32maccepted[0m: 0.169 ms (limit 1 ms), max error 1.051e-07
+a31    0.13   [32maccepted[0m: 0.129 ms (limit 1 ms), max error 2.446e-07
+a32    0.31   [32maccepted[0m: 0.311 ms (limit 1 ms), max error 1.920e-04
+Removing temporary directory /home/pp26s108/.judge/.judge-2223699604
+Scoreboard: created {32 749.07}

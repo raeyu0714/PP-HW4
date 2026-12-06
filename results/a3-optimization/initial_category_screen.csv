@@ -1,0 +1,2 @@
+category,initial_screen_rows,valid_paired_rows,unique_cases_tested,median_pair_ratio,tested_subset_sum_baseline_ms,tested_subset_sum_candidate_ms,interpretation
+a3-fp32-accuracy,9,5,4,1.022344,138.248000,119.293000,initial valid candidate-pair subset only; not category total

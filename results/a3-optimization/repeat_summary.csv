@@ -1,0 +1,8 @@
+category,mode,case,paired_trials,attempted_trials,baseline_median_ms,candidate_median_ms,paired_ratio_median,speedup_percent,candidate_dispatch,status
+a3-fp32-accuracy,v4_mixed3,a09,3,3,28.855000,28.672000,0.993658,0.63,v4_mixed3,AC
+a3-fp32-accuracy,v4_mixed3,a10,3,3,13.986000,17.985000,1.285929,-28.59,v4_mixed3,AC
+a3-fp32-accuracy,v4_mixed3,a11,3,3,41.140000,30.678000,0.745698,25.43,v4_mixed3,AC
+a3-fp32-accuracy,v4_mixed3,a12,3,3,11.362000,13.170000,1.158863,-15.89,v4_mixed3,AC
+a3-fp32-accuracy,v4_mixed3,SUM_TESTED_CASE_MEDIANS_FULL_SCREENED_CASE_COVERAGE,12,12,95.343000,90.505000,0.949257,5.07,case-level; see rows,"full category case coverage; cases=a09,a10,a11,a12"
+a3-fp32-accuracy,v4_mixed3_seg,a11,3,3,41.392000,30.286000,0.733744,26.63,v4_mixed3_seg,AC
+a3-fp32-accuracy,v4_mixed3_seg,SUM_TESTED_CASE_MEDIANS_PARTIAL_SCREENED_CASE_COVERAGE,3,3,41.392000,30.286000,0.731687,26.83,case-level; see rows,PARTIAL: not full category total; cases=a11

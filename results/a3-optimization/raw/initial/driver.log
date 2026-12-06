@@ -1,0 +1,47 @@
+srun: job 254257 queued and waiting for resources
+srun: job 254257 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=judge
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 27.533 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 27.628 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 28.175 ms, max err 2.781e-07 at (0,6464,5439)
+time: 27.533 27.628 28.175 ms, median 27.628 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=27.628 limit_ms=59.000 workspace_mib=32.0
+TIMING mode=v4_fp32_8x4
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 27.551 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 27.628 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 28.614 ms, max err 2.781e-07 at (0,6464,5439)
+time: 27.551 27.628 28.614 ms, median 27.628 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=27.628 limit_ms=59.000 workspace_mib=32.0
+TRACE mode=judge
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+run 1: 27.626 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 27.606 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 28.156 ms, max err 2.781e-07 at (0,6464,5439)
+time: 27.626 27.606 28.156 ms, median 27.626 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=27.626 limit_ms=59.000 workspace_mib=32.0
+TRACE mode=v4_fp32_8x4
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+run 1: 27.533 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 27.620 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 28.162 ms, max err 2.781e-07 at (0,6464,5439)
+time: 27.533 27.620 28.162 ms, median 27.620 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=27.620 limit_ms=59.000 workspace_mib=32.0
+Raw logs: /home/pp26s108/hw4-category-study-8d0333d/results/a3-fp32-accuracy/initial. Check numerical status, dispatch and timing manually; this script does not select winners.

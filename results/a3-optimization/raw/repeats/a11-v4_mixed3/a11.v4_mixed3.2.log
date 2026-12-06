@@ -1,0 +1,46 @@
+srun: job 254479 queued and waiting for resources
+srun: job 254479 has been allocated resources
+gpu4
+Failed to initialize NVML: Driver/library version mismatch
+NVML library version: 595.112
+NVML unavailable
+TIMING mode=v4_mixed3
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 50.708 ms, max err 8.576e-07 at (0,3547,2619)
+run 2: 37.795 ms, max err 8.576e-07 at (0,3547,2619)
+run 3: 43.102 ms, max err 8.576e-07 at (0,3547,2619)
+time: 50.708 37.795 43.102 ms, median 43.102 ms, limit 67.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=8.576e-07 at=(0,3547,2619) time_ms=43.102 limit_ms=67.000 workspace_mib=576.0
+TIMING mode=judge
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 40.107 ms, max err 2.744e-07 at (0,4193,4659)
+run 2: 41.093 ms, max err 2.744e-07 at (0,4193,4659)
+run 3: 42.696 ms, max err 2.744e-07 at (0,4193,4659)
+time: 40.107 41.093 42.696 ms, median 41.093 ms, limit 67.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=2.744e-07 at=(0,4193,4659) time_ms=41.093 limit_ms=67.000 workspace_mib=32.0
+TRACE mode=judge
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+run 1: 40.151 ms, max err 2.744e-07 at (0,4193,4659)
+run 2: 41.234 ms, max err 2.744e-07 at (0,4193,4659)
+run 3: 43.038 ms, max err 2.744e-07 at (0,4193,4659)
+time: 40.151 41.234 43.038 ms, median 41.234 ms, limit 67.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=2.744e-07 at=(0,4193,4659) time_ms=41.234 limit_ms=67.000 workspace_mib=32.0
+TRACE mode=v4_mixed3
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_mixed3 split=1
+PP_GEMM path=v4_mixed3 split=1
+PP_GEMM path=v4_mixed3 split=1
+PP_GEMM path=v4_mixed3 split=1
+run 1: 46.090 ms, max err 8.576e-07 at (0,3547,2619)
+run 2: 46.889 ms, max err 8.576e-07 at (0,3547,2619)
+run 3: 36.500 ms, max err 8.576e-07 at (0,3547,2619)
+time: 46.090 46.889 36.500 ms, median 46.090 ms, limit 67.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=8.576e-07 at=(0,3547,2619) time_ms=46.090 limit_ms=67.000 workspace_mib=576.0

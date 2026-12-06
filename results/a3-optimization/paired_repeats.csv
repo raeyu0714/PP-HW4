@@ -1,0 +1,16 @@
+category,case,mode,trial,baseline_status,baseline_ms,candidate_status,candidate_ms,ratio,baseline_error,candidate_error,baseline_dispatch,candidate_dispatch,baseline_trace_status,candidate_trace_status,log
+a3-fp32-accuracy,a09,v4_mixed3,1,AC,28.855,AC,28.672,0.9936579448968983,2.781e-07,7.175e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a09-v4_mixed3/a09.v4_mixed3.1.log
+a3-fp32-accuracy,a09,v4_mixed3,2,AC,28.797,AC,28.148,0.9774629301663368,2.781e-07,7.175e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a09-v4_mixed3/a09.v4_mixed3.2.log
+a3-fp32-accuracy,a09,v4_mixed3,3,AC,28.978,AC,35.175,1.2138518876388984,2.781e-07,7.175e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a09-v4_mixed3/a09.v4_mixed3.3.log
+a3-fp32-accuracy,a10,v4_mixed3,1,AC,13.943,AC,17.465,1.252599870902962,2.470e-07,9.410e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a10-v4_mixed3/a10.v4_mixed3.1.log
+a3-fp32-accuracy,a10,v4_mixed3,2,AC,13.986,AC,17.985,1.2859287859287858,2.470e-07,9.410e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a10-v4_mixed3/a10.v4_mixed3.2.log
+a3-fp32-accuracy,a10,v4_mixed3,3,AC,13.995,AC,18.59,1.3283315469810648,2.470e-07,9.410e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a10-v4_mixed3/a10.v4_mixed3.3.log
+a3-fp32-accuracy,a11,v4_mixed3,1,AC,41.14,AC,30.678,0.7456976178901312,2.744e-07,8.576e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a11-v4_mixed3/a11.v4_mixed3.1.log
+a3-fp32-accuracy,a11,v4_mixed3,2,AC,41.093,AC,43.102,1.048889105200399,2.744e-07,8.576e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a11-v4_mixed3/a11.v4_mixed3.2.log
+a3-fp32-accuracy,a11,v4_mixed3,3,AC,41.443,AC,28.75,0.6937239099486041,2.744e-07,8.576e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a11-v4_mixed3/a11.v4_mixed3.3.log
+a3-fp32-accuracy,a11,v4_mixed3_seg,1,AC,41.276,AC,30.286,0.7337435798042445,2.744e-07,2.257e-08,v4_fp32_8x4,v4_mixed3_seg,AC,AC,results/a3-fp32-accuracy/repeats/a11-v4_mixed3_seg/a11.v4_mixed3_seg.1.log
+a3-fp32-accuracy,a11,v4_mixed3_seg,2,AC,41.392,AC,30.192,0.7294163123308851,2.744e-07,2.257e-08,v4_fp32_8x4,v4_mixed3_seg,AC,AC,results/a3-fp32-accuracy/repeats/a11-v4_mixed3_seg/a11.v4_mixed3_seg.2.log
+a3-fp32-accuracy,a11,v4_mixed3_seg,3,AC,41.446,AC,30.822,0.7436664575592338,2.744e-07,2.257e-08,v4_fp32_8x4,v4_mixed3_seg,AC,AC,results/a3-fp32-accuracy/repeats/a11-v4_mixed3_seg/a11.v4_mixed3_seg.3.log
+a3-fp32-accuracy,a12,v4_mixed3,1,AC,11.362,AC,13.167,1.1588628762541806,2.672e-07,5.944e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a12-v4_mixed3/a12.v4_mixed3.1.log
+a3-fp32-accuracy,a12,v4_mixed3,2,AC,11.372,AC,13.17,1.1581076327822724,2.672e-07,5.944e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a12-v4_mixed3/a12.v4_mixed3.2.log
+a3-fp32-accuracy,a12,v4_mixed3,3,AC,11.359,AC,13.713,1.2072365525134254,2.672e-07,5.944e-07,v4_fp32_8x4,v4_mixed3,AC,AC,results/a3-fp32-accuracy/repeats/a12-v4_mixed3/a12.v4_mixed3.3.log

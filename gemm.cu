@@ -210,6 +210,8 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_v2.cuh"
 #include "gemm_int8.cuh"
 #include "gemm_dispatch_v2.cuh"
+#include "gemm_ptx_v3.cuh"
+#include "gemm_dispatch_v3.cuh"
 } // namespace
 
 extern "C" int pp_gemm_init() {
@@ -229,6 +231,7 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="auto";
+    if(v3::dispatch(mode,d,A,B,C,st)) return cudaGetLastError()==cudaSuccess?0:1;
     if(v2::dispatch(mode,d,A,B,C,st)) return cudaGetLastError()==cudaSuccess?0:1;
     bool automatic=same(mode,"auto");
     // Heuristic, deliberately conservative. Validate with public/independent cases.

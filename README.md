@@ -4,3 +4,5 @@ Experimental learning/reference implementation, not a validated submission. Cour
 See EXPERIMENTS.md for build, ablation, timing, and profiling instructions. Copy only your own implementation into a separate copy of the course starter directory on GPU4. Do not overwrite the original baseline.
 
 Status: CUDA GEMM Stage 4 achieved 31/32 public AC, 32/32 numerical pass. The default `judge` policy is a new untested candidate that retains V4 except for moderate native GEMMs requiring both operands to be packed, which use V3. Explicit `auto`, `auto2`, `auto3`, `auto4` retain the historical policies. See JUDGE.md for verification and judge commands. FlashAttention and HIP remain separate milestones.
+
+Judge packaging: use `python3 scripts/package_hw4a.py --out /path/to/course-copy` to generate the two accepted student files. The checked-in `submission/hw4a/` snapshot can be verified using `--out submission/hw4a --check`. See JUDGE.md; do not copy the modular headers into the official submission.

@@ -1,0 +1,264 @@
+#include "gemm_device.cuh"
+#include <cstdlib>
+#include <cstring>
+#include <cmath>
+#include <cstdio>
+#include <algorithm>
+#include <cfloat>
+
+namespace {
+constexpr size_t WORKSPACE=32ull<<20;
+double* workspace=nullptr;
+int* bad_device=nullptr;
+bool trace=false;
+using namespace ppg;
+
+__global__ void naive_kernel(pp_gemm_desc d,const void* A,const void* B,void* C) {
+    int i=blockIdx.y*blockDim.y+threadIdx.y,j=blockIdx.x*blockDim.x+threadIdx.x,b=blockIdx.z;
+    if(i>=d.M||j>=d.N) return;
+    double s=0;
+    for(int k=0;k<d.K;k++) s=fma(load_as_double(A,d.typeAB,ai(d,b,i,k)),load_as_double(B,d.typeAB,bi(d,b,k,j)),s);
+    finish(d,C,b,i,j,s);
+}
+
+template<class T,int BM,int BN,int BK,int TM,int TN>
+__global__ void simt_kernel(pp_gemm_desc d,const void* A,const void* B,void* C) {
+    __shared__ T As[BM][BK],Bs[BK][BN];
+    int tx=threadIdx.x,ty=threadIdx.y,b=blockIdx.z;
+    int row=blockIdx.y*BM,col=blockIdx.x*BN;
+    T acc[TM][TN]={};
+    for(int k0=0;k0<d.K;k0+=BK) {
+        for(int r=ty;r<BM;r+=blockDim.y)
+            for(int c=tx;c<BK;c+=blockDim.x)
+                As[r][c]=(row+r<d.M&&k0+c<d.K)?T(load_as_double(A,d.typeAB,ai(d,b,row+r,k0+c))):T(0);
+        for(int r=ty;r<BK;r+=blockDim.y)
+            for(int c=tx;c<BN;c+=blockDim.x)
+                Bs[r][c]=(k0+r<d.K&&col+c<d.N)?T(load_as_double(B,d.typeAB,bi(d,b,k0+r,col+c))):T(0);
+        __syncthreads();
+        simt_tile<T,BM,BN,BK,TM,TN>(As,Bs,ty,tx,acc);
+        __syncthreads();
+    }
+    #pragma unroll
+    for(int r=0;r<TM;r++) {
+        #pragma unroll
+        for(int c=0;c<TN;c++) {
+            int i=row+ty*TM+r,j=col+tx*TN+c;
+            if(i<d.M&&j<d.N) finish(d,C,b,i,j,double(acc[r][c]));
+        }
+    }
+}
+
+// 4 warps, each owns a 16x16 output tile. All inputs are packed into
+// logical row-major shared tiles. MODE=1 native/reduced; MODE=3/4 residual terms.
+template<class T,int MODE>
+__global__ void tensor_kernel(pp_gemm_desc d,const void* A,const void* B,void* C) {
+    __shared__ __align__(32) T As[32][16],Bs[16][32];
+    __shared__ __align__(32) T Al[MODE==1?1:32][16],Bl[MODE==1?1:16][32];
+    __shared__ __align__(32) float out[32][32];
+    __shared__ __align__(32) float correction[MODE==1?1:32][32];
+    __shared__ __align__(32) float low[MODE==4?32:1][32];
+    int t=threadIdx.x,warp=t/32,wr=(warp/2)*16,wc=(warp%2)*16;
+    int row=blockIdx.y*32,col=blockIdx.x*32,b=blockIdx.z;
+    FragC main, cross, last;
+    clear(main);
+    if constexpr(MODE!=1) clear(cross);
+    if constexpr(MODE==4) clear(last);
+    for(int k0=0;k0<d.K;k0+=16) {
+        for(int x=t;x<512;x+=128) {
+            int r=x/16,c=x%16;
+            double v=(row+r<d.M&&k0+c<d.K)?load_as_double(A,d.typeAB,ai(d,b,row+r,k0+c)):0;
+            As[r][c]=quantize<T>(v);
+            if constexpr(MODE!=1) Al[r][c]=quantize<T>((v-dequantize(As[r][c]))*1024.0);
+            r=x/32;c=x%32;
+            v=(k0+r<d.K&&col+c<d.N)?load_as_double(B,d.typeAB,bi(d,b,k0+r,col+c)):0;
+            Bs[r][c]=quantize<T>(v);
+            if constexpr(MODE!=1) Bl[r][c]=quantize<T>((v-dequantize(Bs[r][c]))*1024.0);
+        }
+        __syncthreads();
+        warp_mma<T>(main,&As[wr][0],16,&Bs[0][wc],32);
+        if constexpr(MODE!=1) {
+            warp_mma<T>(cross,&As[wr][0],16,&Bl[0][wc],32);
+            warp_mma<T>(cross,&Al[wr][0],16,&Bs[0][wc],32);
+        }
+        if constexpr(MODE==4) warp_mma<T>(last,&Al[wr][0],16,&Bl[0][wc],32);
+        __syncthreads();
+    }
+    warp_store(&out[wr][wc],32,main);
+    if constexpr(MODE!=1) warp_store(&correction[wr][wc],32,cross);
+    if constexpr(MODE==4) warp_store(&low[wr][wc],32,last);
+    __syncthreads();
+    for(int x=t;x<1024;x+=128) {
+        int r=x/32,c=x%32;
+        if(row+r<d.M&&col+c<d.N) {
+            double v=out[r][c];
+            if constexpr(MODE!=1) v+=double(correction[r][c])/1024.0;
+            if constexpr(MODE==4) v+=double(low[r][c])/1048576.0;
+            finish(d,C,b,row+r,col+c,v);
+        }
+    }
+}
+
+// Scan logical input values only. Reject unsafe conversion and conservative
+// FP32 product range; flags are shared for A/B. No test-shape special cases.
+template<class T,int MODE>
+__global__ void range_kernel(pp_gemm_desc d,const void* A,const void* B,int* bad,double limit,double rel) {
+    int64_t na=int64_t(d.M)*d.K,nb=int64_t(d.K)*d.N,total=(na+nb)*d.batch;
+    bool fail=false;
+    for(int64_t x=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;x<total;x+=int64_t(gridDim.x)*blockDim.x) {
+        int b=x/(na+nb); int64_t e=x%(na+nb);
+        double v=e<na?load_as_double(A,d.typeAB,ai(d,b,e/d.K,e%d.K)):load_as_double(B,d.typeAB,bi(d,b,(e-na)/d.N,(e-na)%d.N));
+        double a=fabs(v);
+        if(!isfinite(v)||a>limit||(a!=0&&a<0x1p-60)) { fail=true; continue; }
+        T hi=quantize<T>(v);
+        double y=dequantize(hi);
+        if(!isfinite(y)) { fail=true; continue; }
+        if constexpr(MODE!=1) {
+            double lo=dequantize(quantize<T>((v-y)*1024.0));
+            if(!isfinite(lo)) { fail=true;continue; }
+            y+=lo/1024.0;
+        }
+        if(fabs(y-v)>rel*a) fail=true;
+    }
+    if(fail) atomicOr(bad,1);
+}
+
+template<class T,int MODE=1>
+bool range_ok(pp_gemm_desc d,const void* A,const void* B,cudaStream_t stream,double rel) {
+    if(!bad_device) return false;
+    int bad=1;
+    double limit=std::sqrt(double(FLT_MAX)/(8.0*std::max(1,d.K)));
+    if(cudaMemsetAsync(bad_device,0,sizeof(int),stream)!=cudaSuccess) return false;
+    int64_t n=(int64_t(d.M)*d.K+int64_t(d.K)*d.N)*d.batch;
+    int blocks=int(std::min<int64_t>(4096,(n+255)/256));
+    range_kernel<T,MODE><<<blocks,256,0,stream>>>(d,A,B,bad_device,limit,rel);
+    if(cudaGetLastError()!=cudaSuccess) return false;
+    if(cudaMemcpyAsync(&bad,bad_device,sizeof(int),cudaMemcpyDeviceToHost,stream)!=cudaSuccess) return false;
+    return cudaStreamSynchronize(stream)==cudaSuccess&&bad==0;
+}
+
+__device__ __forceinline__ void partial_or_finish(pp_gemm_desc d,void* C,double* partial,int split,int s,int b,int i,int j,double v) {
+    if(split==1) finish(d,C,b,i,j,v);
+    else partial[((int64_t(b)*split+s)*d.M+i)*d.N+j]=v;
+}
+// For contiguous B columns: lanes handle neighboring output columns,
+// 8 warps divide K; reduce across warps in shared memory.
+__global__ void skinny_cols_kernel(pp_gemm_desc d,const void* A,const void* B,void* C,double* partial,int split) {
+    __shared__ double sums[8][32];
+    int lane=threadIdx.x%32,w=threadIdx.x/32;
+    int i=blockIdx.y,j=blockIdx.x*32+lane,b=blockIdx.z/split,s=blockIdx.z%split;
+    int lo=int(int64_t(d.K)*s/split),hi=int(int64_t(d.K)*(s+1)/split);
+    double v=0;
+    if(j<d.N)
+        for(int k=lo+w;k<hi;k+=8)
+            v=fma(load_as_double(A,d.typeAB,ai(d,b,i,k)),load_as_double(B,d.typeAB,bi(d,b,k,j)),v);
+    sums[w][lane]=v;
+    __syncthreads();
+    if(w==0&&j<d.N) {
+        v=0;
+        for(int q=0;q<8;q++) v+=sums[q][lane];
+        partial_or_finish(d,C,partial,split,s,b,i,j,v);
+    }
+}
+// One warp per dot product; good for B transpose or small output.
+__global__ void skinny_dot_kernel(pp_gemm_desc d,const void* A,const void* B,void* C,double* partial,int split) {
+    int lane=threadIdx.x%32,w=threadIdx.x/32;
+    int64_t e=int64_t(blockIdx.x)*8+w;
+    int b=blockIdx.z,s=blockIdx.y;
+    if(e>=int64_t(d.M)*d.N) return; // whole warp returns
+    int i=e/d.N,j=e%d.N;
+    int lo=int(int64_t(d.K)*s/split),hi=int(int64_t(d.K)*(s+1)/split);
+    double v=0;
+    for(int k=lo+lane;k<hi;k+=32)
+        v=fma(load_as_double(A,d.typeAB,ai(d,b,i,k)),load_as_double(B,d.typeAB,bi(d,b,k,j)),v);
+    v=warp_sum(v);
+    if(lane==0) partial_or_finish(d,C,partial,split,s,b,i,j,v);
+}
+__global__ void split_reduce_kernel(pp_gemm_desc d,const double* partial,void* C,int split) {
+    int64_t count=int64_t(d.batch)*d.M*d.N;
+    for(int64_t e=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;e<count;e+=int64_t(gridDim.x)*blockDim.x) {
+        int b=e/(int64_t(d.M)*d.N),i=(e/d.N)%d.M,j=e%d.N;
+        double v=0;
+        for(int s=0;s<split;s++) v+=partial[((int64_t(b)*split+s)*d.M+i)*d.N+j];
+        finish(d,C,b,i,j,v);
+    }
+}
+int divup(int x,int y){return (x+y-1)/y;}
+bool same(const char* a,const char* b){return std::strcmp(a,b)==0;}
+void log_path(const char* s,int split=1) {if(trace) std::fprintf(stderr,"PP_GEMM path=%s split=%d\n",s,split);}
+template<class T,int BM,int BN,int BK,int TM,int TN>
+void launch_simt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st) {
+    simt_kernel<T,BM,BN,BK,TM,TN><<<dim3(divup(d.N,BN),divup(d.M,BM),d.batch),dim3(BN/TN,BM/TM),0,st>>>(d,A,B,C);
+}
+template<class T,int MODE=1>
+void launch_tensor(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st) {
+    tensor_kernel<T,MODE><<<dim3(divup(d.N,32),divup(d.M,32),d.batch),128,0,st>>>(d,A,B,C);
+}
+void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,bool enable_split) {
+    bool cols=d.opB==PP_OP_N&&d.N>=16;
+    int64_t count=int64_t(d.M)*d.N*d.batch;
+    int64_t blocks=cols?int64_t(divup(d.N,32))*d.M*d.batch:int64_t(divup(d.M*d.N,8))*d.batch;
+    int split=1;
+    if(enable_split&&workspace&&d.K>=512&&blocks<680) {
+        int64_t capacity=WORKSPACE/sizeof(double)/count;
+        split=int(std::max<int64_t>(1,std::min<int64_t>({64,(680+blocks-1)/blocks,int64_t(d.K/256),capacity,int64_t(65535/d.batch)})));
+    }
+    log_path(cols?"skinny_cols_fp64":"skinny_dot_fp64",split);
+    if(cols) skinny_cols_kernel<<<dim3(divup(d.N,32),d.M,d.batch*split),256,0,st>>>(d,A,B,C,workspace,split);
+    else skinny_dot_kernel<<<dim3(divup(d.M*d.N,8),split,d.batch),256,0,st>>>(d,A,B,C,workspace,split);
+    if(split>1) split_reduce_kernel<<<int(std::min<int64_t>(4096,(count+255)/256)),256,0,st>>>(d,workspace,C,split);
+}
+} // namespace
+
+extern "C" int pp_gemm_init() {
+    trace=std::getenv("PP_GEMM_TRACE")!=nullptr;
+    if(cudaMalloc(reinterpret_cast<void**>(&workspace),WORKSPACE)!=cudaSuccess) return 1;
+    if(cudaMalloc(reinterpret_cast<void**>(&bad_device),sizeof(int))!=cudaSuccess) {
+        cudaFree(workspace);workspace=nullptr;return 1;
+    }
+    return 0;
+}
+extern "C" void pp_gemm_finalize() {
+    if(workspace) cudaFree(workspace);
+    if(bad_device) cudaFree(bad_device);
+    workspace=nullptr;bad_device=nullptr;
+}
+extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
+    pp_gemm_desc d=*desc;
+    if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="auto";
+    bool automatic=same(mode,"auto");
+    // Heuristic, deliberately conservative. Validate with public/independent cases.
+    double ku=double(d.K)*0x1p-24, gamma=ku<1?ku/(1-ku):1;
+    bool loose=d.tol>=8*gamma+1e-6;
+    bool squareish=std::min(d.M,d.N)>=32&&d.K>=16;
+    bool sizable=double(d.M)*d.N*d.K*d.batch>=1e8;
+    bool skinny=std::min(d.M,d.N)<=8||(int64_t(divup(d.M,32))*divup(d.N,32)*d.batch<170&&d.K>=512);
+    if(same(mode,"naive")) {
+        log_path("naive_fp64");
+        naive_kernel<<<dim3(divup(d.N,16),divup(d.M,16),d.batch),dim3(16,16),0,st>>>(d,A,B,C);
+    } else if(same(mode,"tiled")) {
+        log_path("tiled_fp64");launch_simt<double,16,16,16,1,1>(d,A,B,C,st);
+    } else if(same(mode,"skinny")||same(mode,"split")||(automatic&&skinny)) {
+        launch_skinny(d,A,B,C,st,!same(mode,"skinny")&&!std::getenv("PP_GEMM_NO_SPLIT"));
+    } else if(same(mode,"mixed3")||same(mode,"mixed4")) {
+        // Experimental forced ablations; conversion checked, accuracy not guaranteed.
+        int m=same(mode,"mixed3")?3:4;
+        bool ok=m==3?range_ok<__half,3>(d,A,B,st,1e-6):range_ok<__half,4>(d,A,B,st,1e-6);
+        if(ok) {
+            if(m==3){log_path("mixed3_half");launch_tensor<__half,3>(d,A,B,C,st);}
+            else {log_path("mixed4_half");launch_tensor<__half,4>(d,A,B,C,st);}
+        } else {log_path("mixed_range_fallback_fp64");launch_simt<double,32,32,16,2,2>(d,A,B,C,st);}
+    } else if((same(mode,"half")||(automatic&&squareish&&loose&&(d.typeAB==PP_FP16||sizable))) &&
+              (d.typeAB==PP_FP16||range_ok<__half>(d,A,B,st,automatic?std::min(0.0005,d.tol/16):0.001))) {
+        log_path("tensor_half");launch_tensor<__half>(d,A,B,C,st);
+    } else if((same(mode,"bf16")||(automatic&&squareish&&loose&&(d.typeAB==PP_BF16||sizable))) &&
+              range_ok<__nv_bfloat16>(d,A,B,st,d.typeAB==PP_BF16?0:(automatic?std::min(0.004,d.tol/16):0.004))) {
+        log_path("tensor_bf16");launch_tensor<__nv_bfloat16>(d,A,B,C,st);
+    } else if((same(mode,"fp32")||(automatic&&loose&&sizable))&&
+              (d.typeAB==PP_FP16||range_ok<float>(d,A,B,st,1e-7))) {
+        log_path("reg_fp32");launch_simt<float,32,32,16,2,2>(d,A,B,C,st);
+    } else {
+        log_path("reg_fp64");launch_simt<double,32,32,16,2,2>(d,A,B,C,st);
+    }
+    return cudaGetLastError()==cudaSuccess?0:1;
+}

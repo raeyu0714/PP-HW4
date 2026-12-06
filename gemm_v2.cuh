@@ -111,7 +111,7 @@ struct Packed {
 template<class T> using BFrag=w::fragment<w::matrix_b,16,16,16,T,w::col_major>;
 // Four warps; W=1 -> 32x32 CTA, W=2 -> 64x64 CTA. Each warp loads
 // W A/B fragments and reuses them for W*W MMA operations.
-template<class T,int W,int P,bool PACK,int TERMS>
+template<class T,int W,int P,bool PACK,int TERMS,int SEG=256>
 __global__ void float_tiles(pp_gemm_desc d,const void* A,const void* B,void* C,
                             const int* ea,const int* eb,double* partial,int split) {
     constexpr int BM=32*W,BN=32*W,BK=32,LD=40;
@@ -180,7 +180,7 @@ __global__ void float_tiles(pp_gemm_desc d,const void* A,const void* B,void* C,
         __syncthreads();
         if constexpr(TERMS!=1){
             // Short FP32 chains; combine segments in per-lane double registers.
-            if(((k0-lo+BK)%256)==0||k0+BK>=hi){
+            if(((k0-lo+BK)%SEG)==0||k0+BK>=hi){
                 #pragma unroll
                 for(int i=0;i<W;i++)for(int j=0;j<W;j++){
                     #pragma unroll
@@ -219,10 +219,10 @@ __global__ void float_tiles(pp_gemm_desc d,const void* A,const void* B,void* C,
     }
 }
 
-template<class T,int W,int P,bool PACK,int TERMS>
+template<class T,int W,int P,bool PACK,int TERMS,int SEG=256>
 void launch_float(pp_gemm_desc d,const void* A,const void* B,void* C,const int* ea,const int* eb,
                   cudaStream_t st,int split=1) {
-    float_tiles<T,W,P,PACK,TERMS><<<dim3(divup(d.N,32*W),divup(d.M,32*W),d.batch*split),128,0,st>>>
+    float_tiles<T,W,P,PACK,TERMS,SEG><<<dim3(divup(d.N,32*W),divup(d.M,32*W),d.batch*split),128,0,st>>>
         (d,A,B,C,ea,eb,workspace,split);
     if(split>1){
         int64_t count=int64_t(d.batch)*d.M*d.N;
@@ -236,7 +236,7 @@ int split_count(pp_gemm_desc d,int tile,int segment){
     return int(std::max<int64_t>(1,std::min<int64_t>({512,(680+blocks-1)/blocks,
         int64_t(divup(d.K,segment)),int64_t(WORKSPACE/sizeof(double)/outputs),65535/d.batch})));
 }
-template<int TERMS,int W>
+template<int TERMS,int W,int SEG=256>
 bool packed_float(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,bool splitK) {
     Packed p(st);
     constexpr int P=TERMS==1?1:2;
@@ -244,8 +244,8 @@ bool packed_float(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_
     double budget=std::min(TERMS==1?0.0005:0.000001,d.tol/16.0);
     if(!p.prepare<P,false>(d,A,B,st,budget)) return false;
     int split=splitK?split_count(d,32*W,256):1;
-    log_path(TERMS==1?"v2_scaled_half":TERMS==3?"v2_mixed3":"v2_mixed4",split);
-    launch_float<__half,W,P,true,TERMS>(d,p.a.p,p.b.p,C,p.ea,p.eb,st,split);
+    log_path(TERMS==1?(W==1?"v2_scaled32":"v2_scaled_half"):TERMS==3?(SEG>256?"v2_mixed3_full":"v2_mixed3"):"v2_mixed4",split);
+    launch_float<__half,W,P,true,TERMS,SEG>(d,p.a.p,p.b.p,C,p.ea,p.eb,st,split);
     return true;
 }
 } // namespace v2

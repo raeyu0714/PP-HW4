@@ -1,0 +1,119 @@
+[
+  {
+    "mode": "r5_workspace",
+    "case": "crt-odd-workspace",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r5-2bce517/strict-results/independent/screen/r5_workspace/crt-odd-workspace/screen/pair1.log",
+    "case_sha256": "88ea692fa7b025d9caa257912a81170fe7fdf500d64d7a2daa85b16fa029aa9b",
+    "base": {
+      "case": "crt-odd-workspace",
+      "status": "AC",
+      "error": 1.853e-16,
+      "ms": 0.416,
+      "limit": 10000.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ],
+      "trace_status": "AC",
+      "trace_exit": 0
+    },
+    "new": {
+      "case": "crt-odd-workspace",
+      "status": "AC",
+      "error": 6.477e-15,
+      "ms": 0.103,
+      "limit": 10000.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r5_workspace"
+      ],
+      "trace_status": "AC",
+      "trace_exit": 0
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r5_digits2",
+    "case": "digits2-odd",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r5-2bce517/strict-results/independent/screen/r5_digits2/digits2-odd/screen/pair1.log",
+    "case_sha256": "01725638b1dbc769be480eec9f5150b5ba503918bac3d69089161dcbe194c223",
+    "base": {
+      "case": "digits2-odd",
+      "status": "AC",
+      "error": 5.822e-05,
+      "ms": 0.269,
+      "limit": 10000.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r2_pack_once_seg256"
+      ],
+      "trace_status": "AC",
+      "trace_exit": 0
+    },
+    "new": {
+      "case": "digits2-odd",
+      "status": "AC",
+      "error": 2.244e-05,
+      "ms": 0.297,
+      "limit": 10000.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r5_digits2"
+      ],
+      "trace_status": "AC",
+      "trace_exit": 0
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r5_native",
+    "case": "native-odd-tn",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r5-2bce517/strict-results/independent/screen/r5_native/native-odd-tn/screen/pair1.log",
+    "case_sha256": "9f35c671f1f961136b459c18bf4ef4d00d0b8014f0f28ec394c0eb09dd4c0b39",
+    "base": {
+      "case": "native-odd-tn",
+      "status": "AC",
+      "error": 1.537e-07,
+      "ms": 0.22,
+      "limit": 10000.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "v3_ptx_async"
+      ],
+      "trace_status": "AC",
+      "trace_exit": 0
+    },
+    "new": {
+      "case": "native-odd-tn",
+      "status": "AC",
+      "error": 1.537e-07,
+      "ms": 0.038,
+      "limit": 10000.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r5_native_direct"
+      ],
+      "trace_status": "AC",
+      "trace_exit": 0
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

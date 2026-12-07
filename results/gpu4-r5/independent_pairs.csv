@@ -1,0 +1,7 @@
+mode,case,candidate_side,valid_pair,status,error,ms,limit_ms,workspace_mib,trace_status,paths,case_sha256
+r5_workspace,crt-odd-workspace,base,True,AC,1.853e-16,0.416,10000.0,64.0,AC,r1_int_stream_p8,88ea692fa7b025d9caa257912a81170fe7fdf500d64d7a2daa85b16fa029aa9b
+r5_workspace,crt-odd-workspace,new,True,AC,6.477e-15,0.103,10000.0,64.0,AC,r5_workspace,88ea692fa7b025d9caa257912a81170fe7fdf500d64d7a2daa85b16fa029aa9b
+r5_digits2,digits2-odd,base,True,AC,5.822e-05,0.269,10000.0,64.0,AC,r2_pack_once_seg256,01725638b1dbc769be480eec9f5150b5ba503918bac3d69089161dcbe194c223
+r5_digits2,digits2-odd,new,True,AC,2.244e-05,0.297,10000.0,32.0,AC,r5_digits2,01725638b1dbc769be480eec9f5150b5ba503918bac3d69089161dcbe194c223
+r5_native,native-odd-tn,base,True,AC,1.537e-07,0.22,10000.0,64.0,AC,v3_ptx_async,9f35c671f1f961136b459c18bf4ef4d00d0b8014f0f28ec394c0eb09dd4c0b39
+r5_native,native-odd-tn,new,True,AC,1.537e-07,0.038,10000.0,32.0,AC,r5_native_direct,9f35c671f1f961136b459c18bf4ef4d00d0b8014f0f28ec394c0eb09dd4c0b39

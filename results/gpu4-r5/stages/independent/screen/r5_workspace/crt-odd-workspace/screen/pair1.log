@@ -1,0 +1,57 @@
+srun: job 274613 queued and waiting for resources
+srun: job 274613 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 195 MHz, 405 MHz, 46, 27.62 W
+@@RUN TIMING base
+case crt-odd-workspace: gemm M=513 N=521 K=517 op=NT fp64->fp64 lda=523 ldb=527 ldc=529 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 0.416 ms, max err 1.853e-16 at (0,287,468)
+run 2: 0.410 ms, max err 1.853e-16 at (0,287,468)
+run 3: 0.420 ms, max err 1.853e-16 at (0,287,468)
+time: 0.416 0.410 0.420 ms, median 0.416 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-odd-workspace status=AC err=1.853e-16 at=(0,287,468) time_ms=0.416 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case crt-odd-workspace: gemm M=513 N=521 K=517 op=NT fp64->fp64 lda=523 ldb=527 ldc=529 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 0.104 ms, max err 6.477e-15 at (0,139,96)
+run 2: 0.103 ms, max err 6.477e-15 at (0,139,96)
+run 3: 0.103 ms, max err 6.477e-15 at (0,139,96)
+time: 0.104 0.103 0.103 ms, median 0.103 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-odd-workspace status=AC err=6.477e-15 at=(0,139,96) time_ms=0.103 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case crt-odd-workspace: gemm M=513 N=521 K=517 op=NT fp64->fp64 lda=523 ldb=527 ldc=529 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 0.421 ms, max err 1.853e-16 at (0,287,468)
+run 2: 0.424 ms, max err 1.853e-16 at (0,287,468)
+run 3: 0.427 ms, max err 1.853e-16 at (0,287,468)
+time: 0.421 0.424 0.427 ms, median 0.424 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-odd-workspace status=AC err=1.853e-16 at=(0,287,468) time_ms=0.424 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case crt-odd-workspace: gemm M=513 N=521 K=517 op=NT fp64->fp64 lda=523 ldb=527 ldc=529 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=513 tile=128x64x64 eps=1.25e-13 arena=23305728 normlogs=0,0
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=513 tile=128x64x64 eps=1.25e-13 arena=23305728 normlogs=0,0
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=513 tile=128x64x64 eps=1.25e-13 arena=23305728 normlogs=0,0
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=513 tile=128x64x64 eps=1.25e-13 arena=23305728 normlogs=0,0
+run 1: 0.105 ms, max err 6.477e-15 at (0,139,96)
+run 2: 0.109 ms, max err 6.477e-15 at (0,139,96)
+run 3: 0.104 ms, max err 6.477e-15 at (0,139,96)
+time: 0.105 0.109 0.104 ms, median 0.105 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-odd-workspace status=AC err=6.477e-15 at=(0,139,96) time_ms=0.105 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

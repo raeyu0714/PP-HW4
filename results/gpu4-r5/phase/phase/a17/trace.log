@@ -1,0 +1,21 @@
+srun: job 274020 queued and waiting for resources
+srun: job 274020 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r5_phase split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+R5_PHASE stage=1421545 frag=1272687 mma=1234997 wait=877472 store=86939 samples=16
+PP_GEMM path=r5_phase split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+R5_PHASE stage=1428878 frag=1276155 mma=1240911 wait=856822 store=76058 samples=16
+PP_GEMM path=r5_phase split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+R5_PHASE stage=1426777 frag=1270046 mma=1226961 wait=860479 store=74276 samples=16
+PP_GEMM path=r5_phase split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+R5_PHASE stage=1431253 frag=1270812 mma=1228278 wait=863519 store=76835 samples=16
+run 1: 92.780 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 80.159 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 80.230 ms, max err 2.667e-15 at (0,4524,2921)
+time: 92.780 80.159 80.230 ms, median 80.230 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=2.667e-15 at=(0,4524,2921) time_ms=80.230 limit_ms=290.000 workspace_mib=2080.0

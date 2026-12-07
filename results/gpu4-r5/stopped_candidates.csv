@@ -1,0 +1,5 @@
+mode,case,trial,phase,reason,log
+r4_submit,a04,,profile-trace,candidate-TLE,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/trace/r4_submit/a04/trace.log
+r5_alloc_once,a20,1,,invalid-pair,/home/pp26s108/hw4-r5-2bce517/strict-results/screen/screen/r5_alloc_once/a20/screen/pair1.log
+r5_digits3,a08,1,,missing-candidate-result,/home/pp26s108/hw4-r5-2bce517/strict-results/screen/screen/r5_digits3/a08/screen/pair1.log
+r5_exact,a18,1,,missing-candidate-result,/home/pp26s108/hw4-r5-2bce517/strict-results/screen/screen/r5_exact/a18/screen/pair1.log

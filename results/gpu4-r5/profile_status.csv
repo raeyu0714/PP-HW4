@@ -1,0 +1,14 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit,reason,observed_paths
+a14,r4_submit,nsys,int8_engine,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a14/r4_submit/nsys/capture.nsys-rep,0,0,,,
+a14,r4_submit,ncu,int8_engine,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a14/r4_submit/ncu/capture.ncu-repz,,,0,,
+a14,r5_workspace,nsys,int8_engine,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a14/r5_workspace/nsys/capture.nsys-rep,0,0,,,
+a14,r5_workspace,ncu,int8_engine,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a14/r5_workspace/ncu/capture.ncu-repz,,,0,,
+a17,r5_smallwarp,nsys,r5::engine,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a17/r5_smallwarp/nsys/capture.nsys-rep,0,0,,,
+a17,r5_smallwarp,ncu,r5::engine,0,,,,,,
+a17,r5_group,nsys,r5::engine,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a17/r5_group/nsys/capture.nsys-rep,0,0,,,
+a17,r5_group,ncu,r5::engine,0,,,,,,
+a08,r5_digits2,nsys,compact_warp8,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a08/r5_digits2/nsys/capture.nsys-rep,0,0,,,
+a08,r5_digits2,ncu,compact_warp8,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a08/r5_digits2/ncu/capture.ncu-repz,,,0,,
+a04,r4_submit,trace_gate,ptx_tiles,0,,,,,candidate-TLE,v3_ptx_async
+a04,r5_native,nsys,native_direct,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a04/r5_native/nsys/capture.nsys-rep,0,0,,,
+a04,r5_native,ncu,native_direct,0,/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a04/r5_native/ncu/capture.ncu-repz,,,0,,

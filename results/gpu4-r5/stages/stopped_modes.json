@@ -1,0 +1,26 @@
+{
+  "r5_alloc_once": {
+    "case": "a20",
+    "trial": 1,
+    "reason": "invalid-pair",
+    "log": "/home/pp26s108/hw4-r5-2bce517/strict-results/screen/screen/r5_alloc_once/a20/screen/pair1.log"
+  },
+  "r5_exact": {
+    "case": "a18",
+    "trial": 1,
+    "reason": "missing-candidate-result",
+    "log": "/home/pp26s108/hw4-r5-2bce517/strict-results/screen/screen/r5_exact/a18/screen/pair1.log"
+  },
+  "r5_digits3": {
+    "case": "a08",
+    "trial": 1,
+    "reason": "missing-candidate-result",
+    "log": "/home/pp26s108/hw4-r5-2bce517/strict-results/screen/screen/r5_digits3/a08/screen/pair1.log"
+  },
+  "r4_submit": {
+    "case": "a04",
+    "phase": "profile-trace",
+    "reason": "candidate-TLE",
+    "log": "/home/pp26s108/hw4-r5-2bce517/strict-results/profile/trace/r4_submit/a04/trace.log"
+  }
+}

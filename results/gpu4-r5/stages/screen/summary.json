@@ -1,0 +1,320 @@
+[
+  {
+    "mode": "r5_alloc_once",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 80.182,
+      "new_ms": 94.084,
+      "ratio": 1.1733805592277569
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_alloc_once",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 101.143,
+      "new_ms": 116.765,
+      "ratio": 1.1544545841036948
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_alloc_once",
+    "case": "a20",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r5_workspace",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 194.976,
+      "new_ms": 67.639,
+      "ratio": 0.3469093632036763
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 106.226,
+      "new_ms": 61.869,
+      "ratio": 0.5866077984674185
+    }
+  },
+  {
+    "mode": "r5_workspace",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 103.666,
+      "new_ms": 61.882,
+      "ratio": 0.5969363147029885
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 123.383,
+      "new_ms": 67.69,
+      "ratio": 0.5492977152444016
+    }
+  },
+  {
+    "mode": "r5_workspace",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 45.172,
+      "new_ms": 34.987,
+      "ratio": 0.7745284689630746
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 51.522,
+      "new_ms": 35.006,
+      "ratio": 0.679437910019021
+    }
+  },
+  {
+    "mode": "r5_smallwarp",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 177.939,
+      "new_ms": 226.247,
+      "ratio": 1.2714862958654372
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_smallwarp",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 79.911,
+      "new_ms": 98.288,
+      "ratio": 1.229968339778003
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_smallwarp",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 75.594,
+      "new_ms": 73.582,
+      "ratio": 0.9733841310156891
+    },
+    "decision": "repeat_failed_or_no_gain",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 50.806,
+      "new_ms": 78.179,
+      "ratio": 1.3565677598473018
+    }
+  },
+  {
+    "mode": "r5_group",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 74.141,
+      "new_ms": 92.736,
+      "ratio": 1.250805896872176
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_group",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 72.994,
+      "new_ms": 89.385,
+      "ratio": 1.2245527029618875
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_group",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 44.554,
+      "new_ms": 53.044,
+      "ratio": 1.1905552812317637
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_exact",
+    "case": "a13",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 17.951,
+      "new_ms": 15.983,
+      "ratio": 0.8903682246114423
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 17.937,
+      "new_ms": 16.165,
+      "ratio": 0.9012097898199252
+    }
+  },
+  {
+    "mode": "r5_exact",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 73.021,
+      "new_ms": 103.209,
+      "ratio": 1.41341531888087
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_exact",
+    "case": "a15",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 23.942,
+      "new_ms": 41.397,
+      "ratio": 1.7290535460696683
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_exact",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 79.946,
+      "new_ms": 90.004,
+      "ratio": 1.1258099216971456
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_exact",
+    "case": "a18",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r5_digits2",
+    "case": "a05",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 14.135,
+      "new_ms": 30.707,
+      "ratio": 2.1724089140431553
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_digits2",
+    "case": "a06",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 14.268,
+      "new_ms": 42.468,
+      "ratio": 2.9764507989907485
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_digits2",
+    "case": "a07",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 2.601,
+      "new_ms": 4.76,
+      "ratio": 1.8300653594771241
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_digits2",
+    "case": "a08",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 15.608,
+      "new_ms": 28.694,
+      "ratio": 1.8384161968221424
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_digits3",
+    "case": "a08",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r5_native",
+    "case": "a01",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.998,
+      "new_ms": 2.624,
+      "ratio": 2.629258517034068
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_native",
+    "case": "a02",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 6.177,
+      "new_ms": 29.483,
+      "ratio": 4.7730289784685125
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_native",
+    "case": "a03",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 3.383,
+      "new_ms": 9.633,
+      "ratio": 2.84747265740467
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_native",
+    "case": "a04",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.438,
+      "new_ms": 0.447,
+      "ratio": 1.0205479452054795
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r5_native",
+    "case": "a26",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 1.487,
+      "new_ms": 3.048,
+      "ratio": 2.0497646267652994
+    },
+    "decision": "no_gain"
+  }
+]

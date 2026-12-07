@@ -1,0 +1,5 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+RUN /home/pp26s108/hw4-r5-2bce517/phase/phase/a17/trace.log
+R5 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

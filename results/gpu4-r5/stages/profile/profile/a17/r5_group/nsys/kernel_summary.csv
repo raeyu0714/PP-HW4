@@ -1,0 +1,25 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a17,PP_R1_CALL_1,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,15,3788672,56736,267840
+a17,PP_R1_CALL_1,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1882656,808160,1074496
+a17,PP_R1_CALL_1,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,2440192,1079008,1361184
+a17,PP_R1_CALL_1,memcpy,memcpy,1,960,960,960
+a17,PP_R1_CALL_1,memset,memset,1,608,608,608
+a17,PP_R1_CALL_1,"void <unnamed>::r5::engine<(int)64, (int)64, (int)64, (bool)1, (int)16, (bool)1, (bool)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *, unsigned long long *)",gemm,15,70195524,1175872,4940033
+a17,PP_R1_CALL_2,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,15,3794400,55488,268896
+a17,PP_R1_CALL_2,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1890176,814112,1076064
+a17,PP_R1_CALL_2,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,2460288,1085440,1374848
+a17,PP_R1_CALL_2,memcpy,memcpy,1,992,992,992
+a17,PP_R1_CALL_2,memset,memset,1,608,608,608
+a17,PP_R1_CALL_2,"void <unnamed>::r5::engine<(int)64, (int)64, (int)64, (bool)1, (int)16, (bool)1, (bool)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *, unsigned long long *)",gemm,15,71172132,1201760,5043424
+a17,PP_R1_CALL_3,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,15,3789120,55232,267776
+a17,PP_R1_CALL_3,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1883968,817888,1066080
+a17,PP_R1_CALL_3,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,2488224,1098816,1389408
+a17,PP_R1_CALL_3,memcpy,memcpy,1,960,960,960
+a17,PP_R1_CALL_3,memset,memset,1,608,608,608
+a17,PP_R1_CALL_3,"void <unnamed>::r5::engine<(int)64, (int)64, (int)64, (bool)1, (int)16, (bool)1, (bool)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *, unsigned long long *)",gemm,15,70639876,1189824,5018241
+a17,PP_R1_CALL_4,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,15,3789920,55648,267968
+a17,PP_R1_CALL_4,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1877376,807776,1069600
+a17,PP_R1_CALL_4,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,2474528,1102112,1372416
+a17,PP_R1_CALL_4,memcpy,memcpy,1,960,960,960
+a17,PP_R1_CALL_4,memset,memset,1,640,640,640
+a17,PP_R1_CALL_4,"void <unnamed>::r5::engine<(int)64, (int)64, (int)64, (bool)1, (int)16, (bool)1, (bool)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *, unsigned long long *)",gemm,15,70534404,1189792,4998016

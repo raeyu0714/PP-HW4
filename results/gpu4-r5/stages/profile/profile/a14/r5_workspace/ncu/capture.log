@@ -1,0 +1,21 @@
+srun: job 274657 queued and waiting for resources
+srun: job 274657 has been allocated resources
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+==PROF== Connected to process 3476669 (/home/pp26s108/hw4-r5-2bce517/build/hw4a)
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+==PROF== Profiling "int8_engine": 0%....50%....100% - 21 passes
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+PP_GEMM path=r5_workspace split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=512 tile=128x64x64 eps=1.25e-13 arena=2113929216 normlogs=0,0
+run 1: 68.953 ms, max err 2.760e-15 at (0,5413,450)
+run 2: 68.868 ms, max err 2.760e-15 at (0,5413,450)
+run 3: 68.566 ms, max err 2.760e-15 at (0,5413,450)
+time: 68.953 68.868 68.566 ms, median 68.868 ms, limit 290.000 ms
+workspace: 8404.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=WA err=2.760e-15 at=(0,5413,450) time_ms=68.868 limit_ms=290.000 workspace_mib=8404.0 reason="workspace exceeded"
+==PROF== Disconnected from process 3476669
+==PROF== Report: /home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a14/r5_workspace/ncu/capture.ncu-repz

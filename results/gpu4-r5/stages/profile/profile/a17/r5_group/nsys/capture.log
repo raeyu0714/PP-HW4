@@ -1,0 +1,22 @@
+srun: job 274665 queued and waiting for resources
+srun: job 274665 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r5_group split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=576 tile=64x64x64 eps=1.25e-13 arena=2143289344 normlogs=0,0
+PP_GEMM path=r5_group split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=576 tile=64x64x64 eps=1.25e-13 arena=2143289344 normlogs=0,0
+PP_GEMM path=r5_group split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=576 tile=64x64x64 eps=1.25e-13 arena=2143289344 normlogs=0,0
+PP_GEMM path=r5_group split=1
+PP_GEMM r5 q=46 moduli=14 slab_rows=576 tile=64x64x64 eps=1.25e-13 arena=2143289344 normlogs=0,0
+run 1: 90.976 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 91.416 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 92.006 ms, max err 2.667e-15 at (0,4524,2921)
+time: 90.976 91.416 92.006 ms, median 91.416 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=2.667e-15 at=(0,4524,2921) time_ms=91.416 limit_ms=290.000 workspace_mib=2080.0
+Collecting data...
+Generating '/home/pp26s108/hw4-r5-2bce517/strict-results/profile/tmp/nsys-report-22ed.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [=17%                        ] capture.nsys-rep[1/1] [=====31%                    ] capture.nsys-rep[1/1] [============55%             ] capture.nsys-rep[1/1] [==================78%       ] capture.nsys-rep[1/1] [=====================86%    ] capture.nsys-rep[1/1] [=======================93%  ] capture.nsys-rep[1/1] [=======================94%  ] capture.nsys-rep[1/1] [=======================95%  ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a17/r5_group/nsys/capture.nsys-rep

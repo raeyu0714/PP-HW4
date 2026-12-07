@@ -1,0 +1,4 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio
+r5_workspace,crt-odd-workspace,ordinary_ac,True,0.416,0.103,0.24759615384615385
+r5_digits2,digits2-odd,ordinary_ac,True,0.269,0.297,1.104089219330855
+r5_native,native-odd-tn,ordinary_ac,True,0.22,0.038,0.17272727272727273

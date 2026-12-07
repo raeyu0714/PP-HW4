@@ -1,0 +1,25 @@
+srun: job 274603 queued and waiting for resources
+srun: job 274603 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 47, 75.80 W
+@@RUN TIMING base
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+run 1: 15.497 ms, max err 1.767e-05 at (0,4875,4408)
+run 2: 15.501 ms, max err 1.767e-05 at (0,4875,4408)
+run 3: 15.531 ms, max err 1.767e-05 at (0,4875,4408)
+time: 15.497 15.501 15.531 ms, median 15.501 ms, limit 55.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=AC err=1.767e-05 at=(0,4875,4408) time_ms=15.501 limit_ms=55.000 workspace_mib=320.0
+@@EXIT 0
+@@RUN TIMING new
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+run 1: 85.797 ms, max err 7.774e-08 at (0,7832,2404)
+run 2: 55.009 ms, max err 7.774e-08 at (0,7832,2404)
+run 3: 47.810 ms, max err 7.774e-08 at (0,7832,2404)
+time: 85.797 55.009 47.810 ms, median 55.009 ms, limit 55.000 ms
+workspace: 448.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=TLE err=7.774e-08 at=(0,7832,2404) time_ms=55.009 limit_ms=55.000 workspace_mib=448.0
+@@EXIT 0
+@@PAIR_ABORT candidate_TIMING status_or_exit_failure
+srun: error: gpu4: task 0: Exited with exit code 1

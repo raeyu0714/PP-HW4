@@ -1,0 +1,21 @@
+srun: job 274675 queued and waiting for resources
+srun: job 274675 has been allocated resources
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+==PROF== Connected to process 3484247 (/home/pp26s108/hw4-r5-2bce517/build/hw4a)
+PP_GEMM r5 digits=2 bound=0.00050011998527480525 omitted=0.00025010436027480523
+PP_GEMM path=r5_digits2 split=1
+PP_GEMM r5 digits=2 bound=0.00049379897758473185 omitted=0.0002437833525847318
+PP_GEMM path=r5_digits2 split=1
+==PROF== Profiling "compact_warp8": 0%....50%....100% - 21 passes
+PP_GEMM r5 digits=2 bound=0.00049379897758473185 omitted=0.0002437833525847318
+PP_GEMM path=r5_digits2 split=1
+PP_GEMM r5 digits=2 bound=0.00049379897758473185 omitted=0.0002437833525847318
+PP_GEMM path=r5_digits2 split=1
+run 1: 4427.178 ms, max err 8.154e-06 at (0,4279,2673)
+run 2: 33.276 ms, max err 8.154e-06 at (0,4279,2673)
+run 3: 72.167 ms, max err 8.154e-06 at (0,4279,2673)
+time: 4427.178 33.276 72.167 ms, median 72.167 ms, limit 55.000 ms
+workspace: 3348.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=TLE err=8.154e-06 at=(0,4279,2673) time_ms=72.167 limit_ms=55.000 workspace_mib=3348.0
+==PROF== Disconnected from process 3484247
+==PROF== Report: /home/pp26s108/hw4-r5-2bce517/strict-results/profile/profile/a08/r5_digits2/ncu/capture.ncu-repz

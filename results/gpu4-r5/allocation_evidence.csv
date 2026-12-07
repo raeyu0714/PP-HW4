@@ -1,0 +1,2 @@
+evidence,observed,gap,interpretation
+srun job allocation records in individual screen/profile/phase traces,present for captured runs; screen log identifies gpu4 and often RTX 5090,"no retained Slurm scontrol/sacct allocation snapshots, GPU utilization/power time series, or exclusive-allocation proof; no allocation-level occupancy","device requested/allocated for sampled runs, but cannot quantify contention or compare allocation conditions beyond sparse nvidia-smi snapshots"

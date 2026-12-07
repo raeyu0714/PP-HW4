@@ -1,0 +1,9 @@
+branch,mode,case,phase,trial,valid,base_status,new_status,base_ms,new_ms,ratio,base_err,new_err,base_path,new_path,trace_ok,numeric_ok,log
+a6-skinny,r1,a22,screen,1,True,AC,AC,12.583,9.683,0.7695303186839386,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_64x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/screen/a22-r1/a22.pair1.log
+a6-skinny,r1,a22,repeat,1,True,AC,AC,12.585,9.679,0.7690901867302343,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_64x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/repeat/a22-r1/a22.pair1.log
+a6-skinny,r1,a22,repeat,2,True,AC,AC,12.581,9.591,0.7623400365630713,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_64x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/repeat/a22-r1/a22.pair2.log
+a6-skinny,r1,a22,repeat,3,True,AC,AC,12.601,9.692,0.7691453059281009,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_64x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/repeat/a22-r1/a22.pair3.log
+a6-skinny,r1_skinny32,a22,screen,1,True,AC,AC,12.609,6.316,0.5009120469505909,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_32x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/screen/a22-r1_skinny32/a22.pair1.log
+a6-skinny,r1_skinny32,a22,repeat,1,True,AC,AC,12.543,6.231,0.49677110739057645,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_32x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/repeat/a22-r1_skinny32/a22.pair1.log
+a6-skinny,r1_skinny32,a22,repeat,2,True,AC,AC,12.545,6.228,0.49645277002789956,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_32x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/repeat/a22-r1_skinny32/a22.pair2.log
+a6-skinny,r1_skinny32,a22,repeat,3,True,AC,AC,12.541,6.216,0.49565425404672675,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_32x16,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a6-skinny/repeat/a22-r1_skinny32/a22.pair3.log

@@ -1,0 +1,107 @@
+[
+  {
+    "case": "a22",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a22.pair1.log",
+    "base": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 12.543,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v3_fallback_fp64"
+      ]
+    },
+    "new": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 6.231,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_fp64_32x16"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a22",
+    "public": true,
+    "trial": 2,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a22.pair2.log",
+    "base": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 12.545,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v3_fallback_fp64"
+      ]
+    },
+    "new": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 6.228,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_fp64_32x16"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a22",
+    "public": true,
+    "trial": 3,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a22.pair3.log",
+    "base": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 12.541,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v3_fallback_fp64"
+      ]
+    },
+    "new": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 6.216,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_fp64_32x16"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

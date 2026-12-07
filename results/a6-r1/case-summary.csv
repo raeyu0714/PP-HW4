@@ -1,0 +1,3 @@
+mode,case,screen_base_status,screen_new_status,screen_ms_base,screen_ms_new,repeat_valid,repeat_expected,repeat_base_statuses,repeat_new_statuses,median_base_ms,median_new_ms,median_ratio_new_over_base,base_error,new_error,base_paths,new_paths,all_repeat_valid
+r1,a22,AC,AC,12.583,9.683,3,3,AC;AC;AC,AC;AC;AC,12.585,9.679,0.7690901867302343,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_64x16,True
+r1_skinny32,a22,AC,AC,12.609,6.316,3,3,AC;AC;AC,AC;AC;AC,12.543,6.228,0.49645277002789956,3.494e-16,3.494e-16,v3_fallback_fp64,r1_fp64_32x16,True

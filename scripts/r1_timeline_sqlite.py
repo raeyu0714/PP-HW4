@@ -105,6 +105,21 @@ def analyze(db,case,out):
                  gemm_count=sum(r["category"]=="gemm" for r in gs),
                  pack_count=sum(r["category"]=="packing" for r in gs),
                  **{k+"_sum_ns":v for k,v in sums.items()})
+        # CPU API sums are descriptive; overlapping API intervals use unions.
+        # Blocking API time can overlap linked device activities.
+        for key,tokens in {
+            "alloc_free":("malloc","free"),
+            "launch":("launch",),
+            "synchronize":("synchronize",),
+            "copy":("memcpy","memset"),
+        }.items():
+            matched=[r for r in cs if any(t in r["name"].lower() for t in tokens)]
+            row["cpu_"+key+"_count"]=len(matched)
+            row["cpu_"+key+"_sum_ns"]=sum(r["duration_ns"] for r in matched)
+        compute=union_len((r["start_ns"],r["end_ns"]) for r in gs if r["category"]=="gemm")
+        transfer=union_len((r["start_ns"],r["end_ns"]) for r in gs if r["category"] in ("memcpy","memset"))
+        both=union_len((r["start_ns"],r["end_ns"]) for r in gs if r["category"] in ("gemm","memcpy","memset"))
+        row["gpu_compute_transfer_overlap_ns"]=max(0,compute+transfer-both)
         rows.append(row)
         for n in sorted({r["name"] for r in gs}):
             rs=[r for r in gs if r["name"]==n]

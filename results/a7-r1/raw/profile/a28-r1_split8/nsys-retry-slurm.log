@@ -1,0 +1,5 @@
+srun: job 258202 queued and waiting for resources
+srun: job 258202 has been allocated resources
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+[2026-12-07T03:03:50.003] error: *** STEP 258202.0 ON gpu4 CANCELLED AT 2026-12-07T03:03:50 DUE TO TIME LIMIT ***
+srun: error: gpu4: task 0: Terminated

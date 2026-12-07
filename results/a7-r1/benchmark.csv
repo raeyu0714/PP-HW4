@@ -1,0 +1,6 @@
+branch,mode,case,phase,trial,valid,base_status,new_status,base_ms,new_ms,ratio,base_err,new_err,base_path,new_path,trace_ok,numeric_ok,log
+a7-irregular,r1,a28,screen,1,True,AC,AC,0.686,1.595,2.325072886297376,9.19e-05,9.19e-05,v3_ptx_async,r1_native_split,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a7-irregular/screen/a28-r1/a28.pair1.log
+a7-irregular,r1_split8,a28,screen,1,True,AC,AC,0.6,0.44,0.7333333333333334,9.19e-05,9.19e-05,v3_ptx_async,r1_native_split,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a7-irregular/screen/a28-r1_split8/a28.pair1.log
+a7-irregular,r1_split8,a28,repeat,1,True,TLE,AC,2.907,0.497,0.17096663226694186,9.19e-05,9.19e-05,v3_ptx_async,r1_native_split,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a7-irregular/repeat/a28-r1_split8/a28.pair1.log
+a7-irregular,r1_split8,a28,repeat,2,True,AC,AC,0.679,0.455,0.6701030927835051,9.19e-05,9.19e-05,v3_ptx_async,r1_native_split,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a7-irregular/repeat/a28-r1_split8/a28.pair2.log
+a7-irregular,r1_split8,a28,repeat,3,True,AC,TLE,0.592,2.073,3.5016891891891895,9.19e-05,9.19e-05,v3_ptx_async,r1_native_split,True,True,/var/lib/hermes-native/pp-hw4-r1-analysis/results/a7-irregular/repeat/a28-r1_split8/a28.pair3.log

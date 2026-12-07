@@ -1,0 +1,3 @@
+mode,case,screen_base_status,screen_new_status,screen_ms_base,screen_ms_new,repeat_valid,repeat_expected,repeat_base_statuses,repeat_new_statuses,median_base_ms,median_new_ms,median_ratio_new_over_base,base_error,new_error,base_paths,new_paths,all_repeat_valid
+r1,a28,AC,AC,0.686,1.595,0,3,,,,,,,,,,False
+r1_split8,a28,AC,AC,0.6,0.44,3,3,TLE;AC;AC,AC;AC;TLE,0.679,0.497,0.6701030927835051,9.19e-05,9.19e-05,v3_ptx_async,r1_native_split,True

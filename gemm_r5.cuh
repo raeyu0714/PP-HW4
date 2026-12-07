@@ -69,7 +69,7 @@ __global__ void engine(pp_gemm_desc d,const signed char* A,const signed char* B,
     __shared__ __align__(16) unsigned As[S][BM*BK/4],Bs[S][BN*BK/4];
     int w=threadIdx.x/32,lane=threadIdx.x%32,wr=(w/WN)*WM,wc=(w%WN)*32;
     int ty=blockIdx.y,tx=blockIdx.x;
-    if constexpr(GROUP){int m=divup(rows,BM),n=divup(d.N,BN),id=ty*n+tx;
+    if constexpr(GROUP){int m=(rows+BM-1)/BM,n=(d.N+BN-1)/BN,id=ty*n+tx;
         int first=(id/(8*n))*8,span=min(8,m-first),off=id-first*n;ty=first+off%span;tx=off/span;}
     int local=ty*BM,row=row0+local,col=tx*BN,mod=blockIdx.z;
     A+=int64_t(mod)*d.M*kp;B+=int64_t(mod)*d.N*kp;
@@ -169,7 +169,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     r4::pack<<<d.M,256,0,st>>>(d,A,a,ea,true,plan.n,q,kp);
     r4::pack<<<d.N,256,0,st>>>(d,B,b,eb,false,plan.n,q,kp);
     if(cudaGetLastError()!=cudaSuccess)return false;
-    const char* label=PHASE?"r5_phase":REUSE?"r5_workspace":EXACT?"r5_exact":GROUP?"r5_group":"r5_smallwarp";
+    const char* label=PHASE?"r5_phase":REUSE?"r5_workspace":EXACT?"r5_exact":OLD?"r5_alloc_once":GROUP?"r5_group":"r5_smallwarp";
     log_path(label);
     if(trace)std::fprintf(stderr,"PP_GEMM r5 q=%d moduli=%d slab_rows=%d tile=%dx%dx%d eps=%.17g arena=%zu normlogs=%d,%d\n",q,plan.n,rows,BM,BN,BK,eps,total,host[2],host[3]);
     for(int row=0;row<d.M;row+=rows){
@@ -185,5 +185,145 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
         std::fprintf(stderr,"R5_PHASE stage=%llu frag=%llu mma=%llu wait=%llu store=%llu samples=%llu\n",h[0],h[1],h[2],h[3],h[4],h[5]);
     }
     return true;
+}
+template<int P>
+__global__ void pack_digits(pp_gemm_desc d,const void* src,signed char* dst,int* exps,
+                          unsigned long long* maxima,int* bad,bool isA,double budget){
+    int nr=isA?d.M:d.N,r=blockIdx.x%nr,b=blockIdx.x/nr,t=threadIdx.x;
+    int lane=t%32,w=t/32;
+    int64_t plane=int64_t(nr)*d.batch*d.K,base=int64_t(blockIdx.x)*d.K;
+    __shared__ double tmp[P+2][4];
+    __shared__ int exponent;
+    double mx=0;bool fail=false;
+    for(int k=t;k<d.K;k+=128){
+        double v=v2::operand(d,src,isA,b,r,k);
+        if(!isfinite(v))fail=true;else mx=fmax(mx,fabs(v));
+    }
+    #pragma unroll
+    for(int off=16;off;off/=2)mx=fmax(mx,__shfl_down_sync(0xffffffff,mx,off));
+    if(lane==0)tmp[0][w]=mx;
+    __syncthreads();
+    if(t==0){
+        double m=fmax(fmax(tmp[0][0],tmp[0][1]),fmax(tmp[0][2],tmp[0][3]));
+        int e=0;if(m!=0)frexp(m,&e);exponent=e;exps[blockIdx.x]=e;
+    }
+    __syncthreads();
+    if(exponent<-450||exponent>450){if(t==0)atomicOr(bad,1);return;}
+    double q[P+2]={};
+    for(int k=t;k<d.K;k+=128){
+        double v=v2::operand(d,src,isA,b,r,k);
+        if(!isfinite(v))v=0;
+        double x=scalbn(v,-exponent),z=x*64,recon=0;
+        q[P]=fma(x,x,q[P]);
+        #pragma unroll
+        for(int i=0;i<P;i++){
+            int digit=max(-64,min(64,__double2int_rn(z)));
+            dst[int64_t(i)*plane+base+k]=static_cast<signed char>(digit);
+            recon+=ldexp(double(digit),-6-7*i);
+            z=(z-digit)*128;
+            q[i]=fma(double(digit),double(digit),q[i]);
+        }
+        double e=x-recon;q[P+1]=fma(e,e,q[P+1]);
+    }
+    #pragma unroll
+    for(int i=0;i<P+2;i++){double val=ppg::warp_sum(q[i]);if(lane==0)tmp[i][w]=val;}
+    __syncthreads();
+    if(t<P){
+        double norm=tmp[P][0]+tmp[P][1]+tmp[P][2]+tmp[P][3];
+        double n=tmp[t][0]+tmp[t][1]+tmp[t][2]+tmp[t][3];
+        if(norm>0){
+            double ratio=ldexp(sqrt(n/norm),-6-7*t);
+            atomicMax(maxima+t,static_cast<unsigned long long>(__double_as_longlong(ratio)));
+        }
+        if(t==0){
+            double err=tmp[P+1][0]+tmp[P+1][1]+tmp[P+1][2]+tmp[P+1][3];
+            if(!isfinite(norm)||!isfinite(err)||err>budget*budget*norm)fail=true;
+        }
+    }
+    if(fail)atomicOr(bad,1);
+}
+
+template<int P>
+bool digits(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||d.batch!=1||d.tol<1e-5||
+       !std::isfinite(d.tol)||d.tol>=0.1||std::min(d.M,d.N)<64||d.K<32||
+       2.0*d.M*d.N*d.K<2e8||int64_t(P)*4096*d.K>2147483647ll||
+       (d.typeC!=PP_FP64&&d.typeC!=PP_FP32)||!std::isfinite(d.alpha)||!std::isfinite(d.beta))return false;
+    size_t ra=d.M,rb=d.N;
+    if((ra+rb)*(size_t(P)*d.K+4)+2*P*8+4>v2::MAX_TEMP)return false;
+    v2::Packed p(st);v2::Temp stats(st);
+    if(!p.a.get(ra*d.K*P)||!p.b.get(rb*d.K*P)||!p.scales.get((ra+rb)*4)||!p.flag.get(4)||!stats.get(2*P*8))return false;
+    p.ea=static_cast<int*>(p.scales.p);p.eb=p.ea+ra;
+    int* flag=static_cast<int*>(p.flag.p);auto* norms=static_cast<unsigned long long*>(stats.p);
+    if(cudaMemsetAsync(flag,0,4,st)!=cudaSuccess||cudaMemsetAsync(norms,0,2*P*8,st)!=cudaSuccess)return false;
+    double eps=d.tol/8;
+    pack_digits<P><<<d.M,128,0,st>>>(d,A,static_cast<signed char*>(p.a.p),p.ea,norms,flag,true,eps);
+    pack_digits<P><<<d.N,128,0,st>>>(d,B,static_cast<signed char*>(p.b.p),p.eb,norms+P,flag,false,eps);
+    int bad=1;unsigned long long bits[2*P];double ratio[2*P];
+    if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&bad,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+       cudaMemcpyAsync(bits,norms,sizeof(bits),cudaMemcpyDeviceToHost,st)!=cudaSuccess||cudaStreamSynchronize(st)!=cudaSuccess||bad)return false;
+    std::memcpy(ratio,bits,sizeof(bits));double omitted=0;
+    for(int i=0;i<P;++i)for(int j=0;j<P;++j)if(i+j>=P)omitted+=ratio[i]*ratio[P+j];
+    double bound=2*eps+eps*eps+omitted;
+    if(trace)std::fprintf(stderr,"PP_GEMM r5 digits=%d bound=%.17g omitted=%.17g\n",P,bound,omitted);
+    if(!std::isfinite(bound)||bound>d.tol*0.75)return false;
+    log_path(P==2?"r5_digits2":"r5_digits3");
+    r1_a4::launch8<P,true>(d,p,C,st);
+    return true;
+}
+// Native 16-bit physical-layout staging; no full operand packing.
+template<int R>
+__device__ __forceinline__ void native_stage(unsigned* sm,const uint16_t* src,pp_gemm_desc d,int r0,int k0,bool isA){
+    bool cont=isA?d.opA==PP_OP_N:d.opB!=PP_OP_N;
+    int rows=isA?d.M:d.N;
+    for(int x=threadIdx.x;x<R*32;x+=blockDim.x){
+        int r=cont?x/32:x%R,k=cont?x%32:x/R;
+        uint16_t val=0;
+        if(r0+r<rows&&k0+k<d.K)val=src[isA?ppg::ai(d,0,r0+r,k0+k):ppg::bi(d,0,k0+k,r0+r)];
+        reinterpret_cast<uint16_t*>(v3::addr<true>(sm,r,k/2))[k&1]=val;
+    }
+}
+template<bool BF,int BM,int BN>
+__global__ void native_direct(pp_gemm_desc d,const uint16_t* A,const uint16_t* B,void* C){
+    __shared__ __align__(16) unsigned As[BM*16],Bs[BN*16];
+    int lane=threadIdx.x%32,w=threadIdx.x/32,wr=w/(BN/16)*16,wc=w%(BN/16)*16;
+    int row=blockIdx.y*BM,col=blockIdx.x*BN;
+    float acc[2][4]={};
+    for(int k=0;k<d.K;k+=32){
+        native_stage<BM>(As,A,d,row,k,true);native_stage<BN>(Bs,B,d,col,k,false);__syncthreads();
+        #pragma unroll
+        for(int kk=0;kk<2;kk++){
+            auto a=v3::load_a<true,true>(As,wr,kk*8,lane);
+            #pragma unroll
+            for(int n=0;n<2;n++)v3::mma_f<BF>(acc[n],a,v3::load_b<true,true>(Bs,wc+n*8,kk*8,lane));
+        }
+        __syncthreads();
+    }
+    #pragma unroll
+    for(int n=0;n<2;n++)for(int z=0;z<4;z++){
+        int i=row+wr+lane/4+(z>=2?8:0),j=col+wc+n*8+(lane%4)*2+(z&1);
+        if(i<d.M&&j<d.N)ppg::finish(d,C,0,i,j,acc[n][z]);
+    }
+}
+bool native(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if((d.typeAB!=PP_FP16&&d.typeAB!=PP_BF16)||d.batch!=1||d.tol<0.005||d.K<64||
+       std::min(d.M,d.N)<64||d.K>16384||2.0*d.M*d.N*d.K<2e8)return false;
+    log_path("r5_native_direct");
+    dim3 grid(divup(d.N,64),divup(d.M,32));
+    if(d.typeAB==PP_FP16)native_direct<false,32,64><<<grid,256,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),C);
+    else native_direct<true,32,64><<<grid,256,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),C);
+    return true;
+}
+bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if(same(mode,"r5_phase"))return crt<32,false,true,false,false,false>(d,A,B,C,st);
+    if(same(mode,"r5_alloc_once"))return crt<32,false,false,false,false,true>(d,A,B,C,st);
+    if(same(mode,"r5_workspace"))return crt<32,false,false,true,false,true>(d,A,B,C,st);
+    if(same(mode,"r5_smallwarp"))return crt<16,false,false,false,false,false>(d,A,B,C,st);
+    if(same(mode,"r5_group"))return crt<16,true,false,false,false,false>(d,A,B,C,st);
+    if(same(mode,"r5_exact"))return crt<32,false,false,false,true,true>(d,A,B,C,st);
+    if(same(mode,"r5_digits2"))return digits<2>(d,A,B,C,st);
+    if(same(mode,"r5_digits3"))return digits<3>(d,A,B,C,st);
+    if(same(mode,"r5_native"))return native(d,A,B,C,st);
+    return false;
 }
 } // namespace r5

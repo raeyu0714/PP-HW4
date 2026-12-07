@@ -1,0 +1,37 @@
+[
+  {
+    "case": "a08",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a08.pair1.log",
+    "base": {
+      "case": "a08",
+      "status": "AC",
+      "error": 1.766e-05,
+      "ms": 19.157,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled_budget"
+      ]
+    },
+    "new": {
+      "case": "a08",
+      "status": "AC",
+      "error": 1.767e-05,
+      "ms": 17.547,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_pack_seg256"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "case": "a05",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a05.pair1.log",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 24.793,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 13.675,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_pack_full"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

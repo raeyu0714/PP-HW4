@@ -1,0 +1,15 @@
+PAIR a14 1
+Traceback (most recent call last):
+  File "/home/pp26s108/hw4-r1-user-20261207/source/a4-strict-fp64/scripts/next_round.py", line 226, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/pp26s108/hw4-r1-user-20261207/source/a4-strict-fp64/scripts/next_round.py", line 169, in main
+    (out/"pairs.json").write_text(json.dumps(rows,indent=2)+"\n")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 810, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 122] Disk quota exceeded: '/home/pp26s108/hw4-r1-user-20261207/results/a4-strict-fp64/repeat/a14-r1_stream/pairs.json'

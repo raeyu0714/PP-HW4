@@ -1,0 +1,107 @@
+[
+  {
+    "case": "a13",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a13.pair1.log",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 24.0,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_fused_int7"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 16.559,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_warp8_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a13",
+    "public": true,
+    "trial": 2,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a13.pair2.log",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 24.045,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_fused_int7"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 16.459,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_warp8_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a13",
+    "public": true,
+    "trial": 3,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a13.pair3.log",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 24.115,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_fused_int7"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 17.599,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_warp8_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

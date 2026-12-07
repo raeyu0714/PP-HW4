@@ -1,0 +1,38 @@
+{
+  "category": "A4",
+  "baseline_sha": "8d0333d071a7dd0436aace40a19d5d1f18fb444c",
+  "candidate_sha": "85335b2c35bc42560e8f290dfba680d1b8ea56a0",
+  "baseline_binary": "/home/pp26s108/hw4-r1-user-20261207/build/baseline/hw4a",
+  "candidate_binary": "/home/pp26s108/hw4-r1-user-20261207/build/a4-strict-fp64/hw4a",
+  "binary_sha256": [
+    "9c8b475c583eac4b8c79417224e1356a5fb061bcbf3ef17ee74bdb0c2f7b0edc",
+    "c97ce3733d0cdb7fad1e5ed0a52ac08a552f6dc324e1f7a39e086bddb713ab5c"
+  ],
+  "baseline_mode": "judge",
+  "candidate_mode": "r1",
+  "case_sha256": {
+    "a13": "e7704ea8692857732e1598d7f75c6c88f603a1ad935d1c1a9b83dbc0d9750a9e"
+  },
+  "argv": [
+    "/home/pp26s108/hw4-r1-user-20261207/source/a4-strict-fp64/scripts/next_round.py",
+    "--baseline",
+    "/home/pp26s108/hw4-r1-user-20261207/build/baseline/hw4a",
+    "--candidate",
+    "/home/pp26s108/hw4-r1-user-20261207/build/a4-strict-fp64/hw4a",
+    "--baseline-sha",
+    "8d0333d071a7dd0436aace40a19d5d1f18fb444c",
+    "--candidate-sha",
+    "85335b2c35bc42560e8f290dfba680d1b8ea56a0",
+    "--candidate-mode",
+    "r1",
+    "--case-dir",
+    "/home/pp26s108/hw4-r1-user-20261207/build/baseline/testcases",
+    "--case",
+    "a13",
+    "--trials",
+    "3",
+    "--out",
+    "/home/pp26s108/hw4-r1-user-20261207/results/a4-strict-fp64/repeat/a13-r1",
+    "--slurm-arg=--nodelist=gpu4"
+  ]
+}

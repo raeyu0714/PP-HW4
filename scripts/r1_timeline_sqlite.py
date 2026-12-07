@@ -27,8 +27,8 @@ def write_csv(p,rows,fields):
 def classify(name):
     n=name.lower()
     if "pack" in n or "convert" in n or "range_kernel" in n or "digit_norm" in n:return "packing"
-    if "reduce" in n:return "reduction"
-    if any(k in n for k in ("native128","rectangular_tiles","compact_warp8","compact_tiles","ptx_tiles","simt_kernel","simt_fp32","batched_direct","gemv","tensor_kernel","float_tiles","skinny")):return "gemm"
+    if "reduce" in n or "crt_reconstruct" in n:return "reduction"
+    if any(k in n for k in ("native128","rectangular_tiles","compact_warp8","compact_tiles","ptx_tiles","simt_kernel","simt_fp32","batched_direct","gemv","tensor_kernel","float_tiles","skinny","compact_async8","residue_gemm64","native64x128","split_direct","batched_vector")):return "gemm"
     return "other_kernel"
 
 def analyze(db,case,out):

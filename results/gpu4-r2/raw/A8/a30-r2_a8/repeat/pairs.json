@@ -1,0 +1,107 @@
+[
+  {
+    "case": "a30",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a30.pair1.log",
+    "base": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.077,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_batch_direct"
+      ]
+    },
+    "new": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.073,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_batch_vector"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a30",
+    "public": true,
+    "trial": 2,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a30.pair2.log",
+    "base": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.079,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_batch_direct"
+      ]
+    },
+    "new": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.071,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_batch_vector"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a30",
+    "public": true,
+    "trial": 3,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a30.pair3.log",
+    "base": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.078,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_batch_direct"
+      ]
+    },
+    "new": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.075,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_batch_vector"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

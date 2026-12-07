@@ -1,0 +1,107 @@
+[
+  {
+    "case": "a13",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a13.pair1.log",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 16.434,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 15.166,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a13",
+    "public": true,
+    "trial": 2,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a13.pair2.log",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 16.513,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 15.123,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a13",
+    "public": true,
+    "trial": 3,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a13.pair3.log",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 16.409,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 15.154,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

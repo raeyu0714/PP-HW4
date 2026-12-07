@@ -1,0 +1,107 @@
+[
+  {
+    "case": "a19",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a19.pair1.log",
+    "base": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 17.683,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 15.47,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a19",
+    "public": true,
+    "trial": 2,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a19.pair2.log",
+    "base": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 16.349,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 14.899,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a19",
+    "public": true,
+    "trial": 3,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a19.pair3.log",
+    "base": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 16.444,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 15.067,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "case": "a10",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a10.pair1.log",
+    "base": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.341,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "new": {
+      "case": "a10",
+      "status": "AC",
+      "error": 1.598e-08,
+      "ms": 20.216,
+      "limit": 33.0,
+      "memory": 576.0,
+      "exit": 0,
+      "paths": [
+        "r2_mixed64"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

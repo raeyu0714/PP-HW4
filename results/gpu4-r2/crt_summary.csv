@@ -1,0 +1,9 @@
+K,qbits,supported,tests,moduli,product_bits,max_normalized_quant_error_sample,int8_dot_products,p8_triangular_products,limitation
+8192,40,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59",97,9.627328045824459e-15,15,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"
+8192,44,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59 53",103,7.571266416179421e-16,16,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"
+8192,48,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59 53 47 43",114,3.792267298762341e-17,18,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"
+8192,52,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59 53 47 43 41",119,8.671954625958205e-19,19,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"
+16384,40,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59",97,1.0462525306264991e-14,15,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"
+16384,44,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59 53 47",108,3.239429393935184e-16,17,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"
+16384,48,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59 53 47 43",114,2.332802425555338e-17,18,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"
+16384,52,true,3,"127 113 109 107 103 101 97 89 83 79 73 71 67 61 59 53 47 43 41 37",124,2.307777994126905e-18,20,36,"exact CPU reconstruction only; not full FP64 error guarantee or GPU cost"

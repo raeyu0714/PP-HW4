@@ -1,0 +1,5 @@
+category,case,mode,kind,capture_exit,report,export_exit
+A7,a28,r2_a7_wide,ncu,0,/home/pp26s108/hw4-r2-f414999/results/A7/a28-r2_a7_wide/ncu/capture.ncu-repz,0
+A8,a29,r2_a8,ncu,0,/home/pp26s108/hw4-r2-f414999/results/A8/a29-r2_a8/ncu/capture.ncu-repz,0
+A5,a19,r2_a5,ncu,0,/home/pp26s108/hw4-r2-f414999/results/A5/a19-r2_a5/ncu/capture.ncu-repz,0
+A4,a13,r2_a4,ncu,0,/home/pp26s108/hw4-r2-f414999/results/A4/a13-r2_a4/ncu/capture.ncu-repz,0

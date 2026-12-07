@@ -1,0 +1,42 @@
+{
+  "category": "R1-integration",
+  "baseline_sha": "8a8da77959d36420bafc36c6eb4bc2f61d580eb9",
+  "candidate_sha": "f414999fd3ce0e37bb5091dc7b79580e9b21b8cd",
+  "baseline_binary": "/home/pp26s108/hw4-r2-f414999/r1-build/hw4a",
+  "candidate_binary": "/home/pp26s108/hw4-r2-f414999/r2-build/hw4a",
+  "binary_sha256": [
+    "d05a831dc76c0843a8e2d01d141ca520a6c8b1bf44936d5369190a1588457996",
+    "5c7d1a89b3797218cfe49216606ae351dbc44d7b585fb21c4dbc6549bb761d60"
+  ],
+  "baseline_mode": "integration",
+  "candidate_mode": "r2_a7",
+  "case_sha256": {
+    "a28": "8fb47ab247d38ed9897252b0880c60247f1e2ecc808f9eebe6455177ba359790"
+  },
+  "argv": [
+    "/home/pp26s108/hw4-r2-f414999/runner/scripts/integration_bench.py",
+    "--baseline",
+    "/home/pp26s108/hw4-r2-f414999/r1-build/hw4a",
+    "--candidate",
+    "/home/pp26s108/hw4-r2-f414999/r2-build/hw4a",
+    "--baseline-sha",
+    "8a8da77959d36420bafc36c6eb4bc2f61d580eb9",
+    "--candidate-sha",
+    "f414999fd3ce0e37bb5091dc7b79580e9b21b8cd",
+    "--baseline-mode",
+    "integration",
+    "--candidate-mode",
+    "r2_a7",
+    "--case-dir",
+    "/home/pp26s108/hw4-r2-f414999/r2-build/testcases",
+    "--case",
+    "a28",
+    "--expected-path",
+    "^r2_direct_split$",
+    "--slurm-arg=--nodelist=gpu4",
+    "--trials",
+    "3",
+    "--out",
+    "/home/pp26s108/hw4-r2-f414999/results/A7/a28-r2_a7/repeat"
+  ]
+}

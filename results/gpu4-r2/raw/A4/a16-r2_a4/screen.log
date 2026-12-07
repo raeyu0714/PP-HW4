@@ -1,0 +1,50 @@
+PAIR a16 1
+{
+  "full_category": false,
+  "all_requested_ac": true,
+  "note": "Independent case medians, not official class ranking or new judge verdict",
+  "categories": {
+    "A1": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A2": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A3": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A4": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": [
+        "a16"
+      ]
+    },
+    "A5": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A6": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A7": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A8": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    }
+  }
+}

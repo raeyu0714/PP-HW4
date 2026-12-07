@@ -1,0 +1,37 @@
+[
+  {
+    "case": "a20",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a20.pair1.log",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 6.856e-16,
+      "ms": 64.836,
+      "limit": 130.0,
+      "memory": 832.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 6.856e-16,
+      "ms": 80.04,
+      "limit": 130.0,
+      "memory": 832.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

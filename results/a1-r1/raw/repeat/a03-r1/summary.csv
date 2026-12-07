@@ -1,0 +1,2 @@
+case,public,valid_trials,trials,all_ac,baseline_ms,candidate_ms,paired_ratio,base_penalty_ms,new_penalty_ms
+a03,True,3,3,False,3.775,3.423,0.9167113015532941,3.775,3.423

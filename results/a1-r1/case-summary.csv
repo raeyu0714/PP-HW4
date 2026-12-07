@@ -1,0 +1,7 @@
+mode,case,screen_base_status,screen_new_status,screen_ms_base,screen_ms_new,repeat_valid,repeat_expected,repeat_base_statuses,repeat_new_statuses,median_base_ms,median_new_ms,median_ratio_new_over_base,base_error,new_error,base_paths,new_paths,all_repeat_valid
+r1,a01,AC,AC,1.162,0.99,3,3,AC;AC;AC,AC;AC;AC,1.179,0.992,0.840542832909245,4.287e-07,4.287e-07,v4_native_group,r1_native128,True
+r1,a02,AC,AC,7.561,5.628,3,3,AC;AC;AC,AC;AC;AC,7.616,5.662,0.744478243618569,6.806e-07,6.806e-07,v4_native_group,r1_native128,True
+r1,a03,AC,AC,4.038,3.172,3,3,AC;AC;AC,AC;TLE;AC,3.775,3.423,0.9167113015532941,2.94e-05,2.94e-05,v4_native_group,r1_native128,True
+r1_async64,a01,AC,AC,1.168,1.102,3,3,AC;AC;AC,AC;AC;AC,1.195,1.131,0.9448621553884712,4.287e-07,4.287e-07,v4_native_group,r1_async64,True
+r1_async64,a02,AC,AC,7.83,7.184,3,3,AC;AC;AC,AC;AC;AC,7.85,7.191,0.9171017445562206,6.806e-07,6.806e-07,v4_native_group,r1_async64,True
+r1_async64,a03,AC,AC,3.779,3.597,3,3,AC;AC;AC,AC;AC;AC,3.781,3.596,0.9510711451996826,2.94e-05,2.94e-05,v4_native_group,r1_async64,True

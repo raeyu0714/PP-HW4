@@ -203,6 +203,17 @@ def main():
         write_csv(out/"timing.csv",timings);write_csv(out/"timing_summary.csv",summaries)
         write_csv(out/"phase_summary.csv",phases);write_csv(out/"ncu_summary.csv",metrics)
         (out/"status.json").write_text(json.dumps(states,indent=2)+"\n")
+    # Consolidate successful per-case Nsys exports, but preserve all attempts.
+    for filename in ("call_summary.csv","kernel_summary.csv"):
+        combined=[]
+        for c in a.cases:
+            choices=[]
+            for state in states:
+                if state["case"]==c and state["kind"]=="nsys" and state["ok"]:
+                    choices.append(out/c/("nsys-%d"%state["attempt"])/filename)
+            if choices and choices[-1].is_file():
+                with choices[-1].open(newline="") as f:combined.extend(csv.DictReader(f))
+        write_csv(out/filename,combined)
     # Retain each attempt; final status reflects successful capture/export, not diagnostic AC.
     final={}
     for s in states:final[(s["case"],s["kind"])]=s["ok"]

@@ -1,0 +1,131 @@
+{
+  "full_category": true,
+  "all_requested_ac": false,
+  "note": "Independent case medians, not official class ranking or new judge verdict",
+  "baseline_ms_sum": 623.265,
+  "candidate_ms_sum": 440.87600000000003,
+  "base_penalty_ms_sum": 617.538,
+  "new_penalty_ms_sum": 440.87600000000003,
+  "categories": {
+    "A1": {
+      "complete": true,
+      "all_ac": false,
+      "covered_cases": [
+        "a01",
+        "a02",
+        "a03",
+        "a04"
+      ],
+      "baseline_ms_sum": 23.123,
+      "candidate_ms_sum": 11.25,
+      "base_penalty_ms_sum": 17.396,
+      "new_penalty_ms_sum": 11.25,
+      "time_ratio": 0.48652856463261684
+    },
+    "A2": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a05",
+        "a06",
+        "a07",
+        "a08"
+      ],
+      "baseline_ms_sum": 48.981,
+      "candidate_ms_sum": 45.349,
+      "base_penalty_ms_sum": 48.981,
+      "new_penalty_ms_sum": 45.349,
+      "time_ratio": 0.9258487985137093
+    },
+    "A3": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a09",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "baseline_ms_sum": 81.25800000000001,
+      "candidate_ms_sum": 80.74,
+      "base_penalty_ms_sum": 81.25800000000001,
+      "new_penalty_ms_sum": 80.74,
+      "time_ratio": 0.9936252430529915
+    },
+    "A4": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a13",
+        "a14",
+        "a15",
+        "a16"
+      ],
+      "baseline_ms_sum": 199.736,
+      "candidate_ms_sum": 118.773,
+      "base_penalty_ms_sum": 199.736,
+      "new_penalty_ms_sum": 118.773,
+      "time_ratio": 0.5946499379180519
+    },
+    "A5": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a17",
+        "a18",
+        "a19",
+        "a20"
+      ],
+      "baseline_ms_sum": 252.47299999999998,
+      "candidate_ms_sum": 167.952,
+      "base_penalty_ms_sum": 252.47299999999998,
+      "new_penalty_ms_sum": 167.952,
+      "time_ratio": 0.6652275688885545
+    },
+    "A6": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a21",
+        "a22",
+        "a23",
+        "a24"
+      ],
+      "baseline_ms_sum": 12.715,
+      "candidate_ms_sum": 12.713,
+      "base_penalty_ms_sum": 12.715,
+      "new_penalty_ms_sum": 12.713,
+      "time_ratio": 0.999842705465985
+    },
+    "A7": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a25",
+        "a26",
+        "a27",
+        "a28"
+      ],
+      "baseline_ms_sum": 4.518,
+      "candidate_ms_sum": 3.669,
+      "base_penalty_ms_sum": 4.518,
+      "new_penalty_ms_sum": 3.669,
+      "time_ratio": 0.8120849933598938
+    },
+    "A8": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a29",
+        "a30",
+        "a31",
+        "a32"
+      ],
+      "baseline_ms_sum": 0.461,
+      "candidate_ms_sum": 0.43,
+      "base_penalty_ms_sum": 0.461,
+      "new_penalty_ms_sum": 0.43,
+      "time_ratio": 0.9327548806941431
+    }
+  }
+}

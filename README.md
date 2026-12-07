@@ -6,3 +6,6 @@ See EXPERIMENTS.md for build, ablation, timing, and profiling instructions. Copy
 Status: CUDA GEMM Stage 4 achieved 31/32 public AC, 32/32 numerical pass. The default `judge` policy is a new untested candidate that retains V4 except for moderate native GEMMs requiring both operands to be packed, which use V3. Explicit `auto`, `auto2`, `auto3`, `auto4` retain the historical policies. See JUDGE.md for verification and judge commands. FlashAttention and HIP remain separate milestones.
 
 Judge packaging: use `python3 scripts/package_hw4a.py --out /path/to/course-copy` to generate the two accepted student files. The checked-in `submission/hw4a/` snapshot can be verified using `--out submission/hw4a --check`. See JUDGE.md; do not copy the modular headers into the official submission.
+
+## R1 integration branch
+Default `integration` combines selected R1 candidates; explicit `judge` is the original 32/32 AC policy. `integration_safe` uses async64 for native GEMM and retains original INT8. See R1_INTEGRATION.md. Integration is not yet compiled or validated; no new judge result.

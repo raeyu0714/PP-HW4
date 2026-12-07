@@ -1,0 +1,15 @@
+kind=gemm
+M=4096
+N=16
+K=4096
+typeAB=fp64
+typeC=fp64
+tol=1e-12
+opA=T
+lda=4103
+ldc=19
+distA=normal(0,1)
+distB=normal(0,1)
+seed=70817656
+time_limit_ms=10000
+category=independent

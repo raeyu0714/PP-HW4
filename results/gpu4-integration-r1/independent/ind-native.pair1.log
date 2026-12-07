@@ -1,0 +1,49 @@
+srun: job 258851 queued and waiting for resources
+srun: job 258851 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 40, 75.91 W
+@@RUN TIMING base
+case ind-native: gemm M=1024 N=1056 K=1024 op=TN bf16->fp32 lda=1037 ldb=1069 ldc=1073 batch=1 alpha=0.5 beta=0.25 tol=0.01
+run 1: 0.217 ms, max err 2.161e-07 at (0,738,97)
+run 2: 0.243 ms, max err 2.161e-07 at (0,738,97)
+run 3: 0.218 ms, max err 2.161e-07 at (0,738,97)
+time: 0.217 0.243 0.218 ms, median 0.218 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=ind-native status=AC err=2.161e-07 at=(0,738,97) time_ms=0.218 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case ind-native: gemm M=1024 N=1056 K=1024 op=TN bf16->fp32 lda=1037 ldb=1069 ldc=1073 batch=1 alpha=0.5 beta=0.25 tol=0.01
+run 1: 0.217 ms, max err 2.161e-07 at (0,738,97)
+run 2: 0.236 ms, max err 2.161e-07 at (0,738,97)
+run 3: 0.220 ms, max err 2.161e-07 at (0,738,97)
+time: 0.217 0.236 0.220 ms, median 0.220 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=ind-native status=AC err=2.161e-07 at=(0,738,97) time_ms=0.220 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case ind-native: gemm M=1024 N=1056 K=1024 op=TN bf16->fp32 lda=1037 ldb=1069 ldc=1073 batch=1 alpha=0.5 beta=0.25 tol=0.01
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+run 1: 0.250 ms, max err 2.161e-07 at (0,738,97)
+run 2: 0.235 ms, max err 2.161e-07 at (0,738,97)
+run 3: 0.236 ms, max err 2.161e-07 at (0,738,97)
+time: 0.250 0.235 0.236 ms, median 0.236 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=ind-native status=AC err=2.161e-07 at=(0,738,97) time_ms=0.236 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case ind-native: gemm M=1024 N=1056 K=1024 op=TN bf16->fp32 lda=1037 ldb=1069 ldc=1073 batch=1 alpha=0.5 beta=0.25 tol=0.01
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+run 1: 0.236 ms, max err 2.161e-07 at (0,738,97)
+run 2: 0.249 ms, max err 2.161e-07 at (0,738,97)
+run 3: 0.246 ms, max err 2.161e-07 at (0,738,97)
+time: 0.236 0.249 0.246 ms, median 0.246 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=ind-native status=AC err=2.161e-07 at=(0,738,97) time_ms=0.246 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

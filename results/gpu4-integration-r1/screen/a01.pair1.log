@@ -1,0 +1,49 @@
+srun: job 258577 queued and waiting for resources
+srun: job 258577 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2490 MHz, 14001 MHz, 42, 80.22 W
+@@RUN TIMING base
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.162 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 2.735 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 2.051 ms, max err 4.287e-07 at (0,1179,798)
+time: 1.162 2.735 2.051 ms, median 2.051 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=2.051 limit_ms=4.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 0.995 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 1.028 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 0.997 ms, max err 4.287e-07 at (0,1179,798)
+time: 0.995 1.028 0.997 ms, median 0.997 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=0.997 limit_ms=4.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+run 1: 6.385 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 3.137 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 3.439 ms, max err 4.287e-07 at (0,1179,798)
+time: 6.385 3.137 3.439 ms, median 3.439 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=3.439 limit_ms=4.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case a01: gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=r1_native128 split=1
+PP_GEMM path=r1_native128 split=1
+PP_GEMM path=r1_native128 split=1
+PP_GEMM path=r1_native128 split=1
+run 1: 1.011 ms, max err 4.287e-07 at (0,1179,798)
+run 2: 1.022 ms, max err 4.287e-07 at (0,1179,798)
+run 3: 1.007 ms, max err 4.287e-07 at (0,1179,798)
+time: 1.011 1.022 1.007 ms, median 1.011 ms, limit 4.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a01 status=AC err=4.287e-07 at=(0,1179,798) time_ms=1.011 limit_ms=4.000 workspace_mib=64.0
+@@EXIT 0

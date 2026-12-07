@@ -1,0 +1,9 @@
+case,public,valid_trials,trials,all_ac,baseline_ms,candidate_ms,paired_ratio,base_penalty_ms,new_penalty_ms
+a01,True,1,1,True,1.154,0.991,0.8587521663778164,1.154,0.991
+ind-batch,False,1,1,True,0.028,0.018,0.6428571428571428,0.028,0.018
+ind-fp32,False,1,1,True,0.122,0.137,1.1229508196721312,0.122,0.137
+ind-mixed64,False,1,1,True,0.183,0.401,2.191256830601093,0.183,0.401
+ind-native,False,1,1,True,0.218,0.22,1.0091743119266054,0.218,0.22
+ind-skinny,False,1,1,True,1.092,1.02,0.934065934065934,1.092,1.02
+ind-strict,False,1,1,True,0.756,0.71,0.9391534391534391,0.756,0.71
+ind-wide,False,1,1,True,0.775,0.736,0.9496774193548386,0.775,0.736

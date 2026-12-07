@@ -1,0 +1,57 @@
+srun: job 258722 queued and waiting for resources
+srun: job 258722 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 450 MHz, 810 MHz, 46, 30.97 W
+@@RUN TIMING base
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 3.567 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 3.563 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 3.602 ms, max err 9.487e-17 at (0,1978,23)
+time: 3.567 3.563 3.602 ms, median 3.567 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=3.567 limit_ms=7.700 workspace_mib=128.0
+@@EXIT 0
+@@RUN TIMING new
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 3.080 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 3.082 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 3.075 ms, max err 9.487e-17 at (0,1978,23)
+time: 3.080 3.082 3.075 ms, median 3.080 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=3.080 limit_ms=7.700 workspace_mib=128.0
+@@EXIT 0
+@@RUN TRACE base
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=v4_fused_int8 split=1
+run 1: 3.544 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 3.524 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 3.574 ms, max err 9.487e-17 at (0,1978,23)
+time: 3.544 3.524 3.574 ms, median 3.544 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=3.544 limit_ms=7.700 workspace_mib=128.0
+@@EXIT 0
+@@RUN TRACE new
+case a16: gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 3.081 ms, max err 9.487e-17 at (0,1978,23)
+run 2: 3.065 ms, max err 9.487e-17 at (0,1978,23)
+run 3: 3.083 ms, max err 9.487e-17 at (0,1978,23)
+time: 3.081 3.065 3.083 ms, median 3.081 ms, limit 7.700 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a16 status=AC err=9.487e-17 at=(0,1978,23) time_ms=3.081 limit_ms=7.700 workspace_mib=128.0
+@@EXIT 0

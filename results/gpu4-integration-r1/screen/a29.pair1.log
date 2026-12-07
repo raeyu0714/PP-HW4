@@ -1,0 +1,49 @@
+srun: job 258609 queued and waiting for resources
+srun: job 258609 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 47, 77.80 W
+@@RUN TIMING base
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+run 1: 0.260 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.171 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.168 ms, max err 1.550e-07 at (419,31,3)
+time: 0.260 0.171 0.168 ms, median 0.171 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.171 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+run 1: 0.114 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.102 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.099 ms, max err 1.550e-07 at (419,31,3)
+time: 0.114 0.102 0.099 ms, median 0.102 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.102 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+PP_GEMM path=v4_batch_warp split=1
+run 1: 0.262 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.174 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.186 ms, max err 1.550e-07 at (419,31,3)
+time: 0.262 0.174 0.186 ms, median 0.186 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.186 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a29: gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01
+PP_GEMM path=r1_batch_direct split=1
+PP_GEMM path=r1_batch_direct split=1
+PP_GEMM path=r1_batch_direct split=1
+PP_GEMM path=r1_batch_direct split=1
+run 1: 0.125 ms, max err 1.550e-07 at (419,31,3)
+run 2: 0.103 ms, max err 1.550e-07 at (419,31,3)
+run 3: 0.111 ms, max err 1.550e-07 at (419,31,3)
+time: 0.125 0.103 0.111 ms, median 0.111 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a29 status=AC err=1.550e-07 at=(419,31,3) time_ms=0.111 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0

@@ -1,0 +1,12 @@
+kind=gemm
+M=1024
+N=1024
+K=1024
+typeAB=fp64
+typeC=fp64
+tol=1e-12
+distA=outer(normal(0,1),30)
+distB=inner(normal(0,1),10)
+seed=70817655
+time_limit_ms=10000
+category=independent

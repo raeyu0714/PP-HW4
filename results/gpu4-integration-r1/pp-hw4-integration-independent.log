@@ -1,0 +1,58 @@
+created 7 new independent inputs with official driver oracle
+PAIR a01 1
+PAIR ind-batch 1
+PAIR ind-fp32 1
+PAIR ind-mixed64 1
+PAIR ind-native 1
+PAIR ind-skinny 1
+PAIR ind-strict 1
+PAIR ind-wide 1
+{
+  "full_category": false,
+  "all_requested_ac": true,
+  "note": "Independent case medians, not official class ranking or new judge verdict",
+  "categories": {
+    "A1": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": [
+        "a01"
+      ]
+    },
+    "A2": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A3": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A4": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A5": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A6": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A7": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    },
+    "A8": {
+      "complete": false,
+      "all_ac": false,
+      "covered_cases": []
+    }
+  }
+}

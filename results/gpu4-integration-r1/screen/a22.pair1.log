@@ -1,0 +1,49 @@
+srun: job 258601 queued and waiting for resources
+srun: job 258601 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 50, 115.45 W
+@@RUN TIMING base
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 12.514 ms, max err 3.494e-16 at (0,9552,12)
+run 2: 12.517 ms, max err 3.494e-16 at (0,9552,12)
+run 3: 12.512 ms, max err 3.494e-16 at (0,9552,12)
+time: 12.514 12.517 12.512 ms, median 12.514 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=3.494e-16 at=(0,9552,12) time_ms=12.514 limit_ms=64.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 6.258 ms, max err 3.494e-16 at (0,9552,12)
+run 2: 6.299 ms, max err 3.494e-16 at (0,9552,12)
+run 3: 6.234 ms, max err 3.494e-16 at (0,9552,12)
+time: 6.258 6.299 6.234 ms, median 6.258 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=3.494e-16 at=(0,9552,12) time_ms=6.258 limit_ms=64.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+run 1: 12.527 ms, max err 3.494e-16 at (0,9552,12)
+run 2: 12.533 ms, max err 3.494e-16 at (0,9552,12)
+run 3: 12.519 ms, max err 3.494e-16 at (0,9552,12)
+time: 12.527 12.533 12.519 ms, median 12.527 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=3.494e-16 at=(0,9552,12) time_ms=12.527 limit_ms=64.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r1_fp64_32x16 split=1
+PP_GEMM path=r1_fp64_32x16 split=1
+PP_GEMM path=r1_fp64_32x16 split=1
+PP_GEMM path=r1_fp64_32x16 split=1
+run 1: 6.263 ms, max err 3.494e-16 at (0,9552,12)
+run 2: 6.159 ms, max err 3.494e-16 at (0,9552,12)
+run 3: 6.165 ms, max err 3.494e-16 at (0,9552,12)
+time: 6.263 6.159 6.165 ms, median 6.165 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=AC err=3.494e-16 at=(0,9552,12) time_ms=6.165 limit_ms=64.000 workspace_mib=32.0
+@@EXIT 0

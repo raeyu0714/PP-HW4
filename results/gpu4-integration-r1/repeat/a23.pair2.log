@@ -1,0 +1,49 @@
+srun: job 258799 queued and waiting for resources
+srun: job 258799 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 43, 94.29 W
+@@RUN TIMING new
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.291 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.799 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.801 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.291 1.799 1.801 ms, median 1.799 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.799 limit_ms=2.700 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING base
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 1.528 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.795 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.705 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.528 1.795 1.705 ms, median 1.705 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.705 limit_ms=2.700 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+run 1: 1.175 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.179 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.177 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.175 1.179 1.177 ms, median 1.177 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.177 limit_ms=2.700 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case a23: gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+PP_GEMM path=v4_shortk split=1
+run 1: 1.168 ms, max err 1.047e-07 at (0,12100,8465)
+run 2: 1.181 ms, max err 1.047e-07 at (0,12100,8465)
+run 3: 1.178 ms, max err 1.047e-07 at (0,12100,8465)
+time: 1.168 1.181 1.178 ms, median 1.178 ms, limit 2.700 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=a23 status=AC err=1.047e-07 at=(0,12100,8465) time_ms=1.178 limit_ms=2.700 workspace_mib=64.0
+@@EXIT 0

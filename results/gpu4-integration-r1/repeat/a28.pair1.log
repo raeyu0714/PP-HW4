@@ -1,0 +1,49 @@
+srun: job 258823 queued and waiting for resources
+srun: job 258823 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 1042 MHz, 810 MHz, 42, 62.99 W
+@@RUN TIMING base
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 0.658 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.608 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.580 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.658 0.608 0.580 ms, median 0.608 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.608 limit_ms=1.600 workspace_mib=96.0
+@@EXIT 0
+@@RUN TIMING new
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 0.644 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.597 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.579 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.644 0.597 0.579 ms, median 0.597 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.597 limit_ms=1.600 workspace_mib=96.0
+@@EXIT 0
+@@RUN TRACE base
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+run 1: 0.676 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.596 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.602 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.676 0.596 0.602 ms, median 0.602 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.602 limit_ms=1.600 workspace_mib=96.0
+@@EXIT 0
+@@RUN TRACE new
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+PP_GEMM path=v3_ptx_async split=1
+run 1: 0.663 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.592 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.598 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.663 0.592 0.598 ms, median 0.598 ms, limit 1.600 ms
+workspace: 96.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.598 limit_ms=1.600 workspace_mib=96.0
+@@EXIT 0

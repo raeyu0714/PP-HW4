@@ -1,0 +1,227 @@
+PAIR a01 1
+PAIR a01 2
+PAIR a01 3
+PAIR a02 1
+PAIR a02 2
+PAIR a02 3
+PAIR a03 1
+PAIR a03 2
+PAIR a03 3
+PAIR a04 1
+PAIR a04 2
+PAIR a04 3
+PAIR a05 1
+PAIR a05 2
+PAIR a05 3
+PAIR a06 1
+PAIR a06 2
+PAIR a06 3
+PAIR a07 1
+PAIR a07 2
+PAIR a07 3
+PAIR a08 1
+PAIR a08 2
+PAIR a08 3
+PAIR a09 1
+PAIR a09 2
+PAIR a09 3
+PAIR a10 1
+PAIR a10 2
+PAIR a10 3
+PAIR a11 1
+PAIR a11 2
+PAIR a11 3
+PAIR a12 1
+PAIR a12 2
+PAIR a12 3
+PAIR a13 1
+PAIR a13 2
+PAIR a13 3
+PAIR a14 1
+PAIR a14 2
+PAIR a14 3
+PAIR a15 1
+PAIR a15 2
+PAIR a15 3
+PAIR a16 1
+PAIR a16 2
+PAIR a16 3
+PAIR a17 1
+PAIR a17 2
+PAIR a17 3
+PAIR a18 1
+PAIR a18 2
+PAIR a18 3
+PAIR a19 1
+PAIR a19 2
+PAIR a19 3
+PAIR a20 1
+PAIR a20 2
+PAIR a20 3
+PAIR a21 1
+PAIR a21 2
+PAIR a21 3
+PAIR a22 1
+PAIR a22 2
+PAIR a22 3
+PAIR a23 1
+PAIR a23 2
+PAIR a23 3
+PAIR a24 1
+PAIR a24 2
+PAIR a24 3
+PAIR a25 1
+PAIR a25 2
+PAIR a25 3
+PAIR a26 1
+PAIR a26 2
+PAIR a26 3
+PAIR a27 1
+PAIR a27 2
+PAIR a27 3
+PAIR a28 1
+PAIR a28 2
+PAIR a28 3
+PAIR a29 1
+PAIR a29 2
+PAIR a29 3
+PAIR a30 1
+PAIR a30 2
+PAIR a30 3
+PAIR a31 1
+PAIR a31 2
+PAIR a31 3
+PAIR a32 1
+PAIR a32 2
+PAIR a32 3
+{
+  "full_category": true,
+  "all_requested_ac": false,
+  "note": "Independent case medians, not official class ranking or new judge verdict",
+  "baseline_ms_sum": 737.584,
+  "candidate_ms_sum": 593.292,
+  "base_penalty_ms_sum": 737.584,
+  "new_penalty_ms_sum": 593.292,
+  "categories": {
+    "A1": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a01",
+        "a02",
+        "a03",
+        "a04"
+      ],
+      "baseline_ms_sum": 13.17,
+      "candidate_ms_sum": 10.438,
+      "base_penalty_ms_sum": 13.17,
+      "new_penalty_ms_sum": 10.438,
+      "time_ratio": 0.7925588458618071
+    },
+    "A2": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a05",
+        "a06",
+        "a07",
+        "a08"
+      ],
+      "baseline_ms_sum": 48.911,
+      "candidate_ms_sum": 47.227,
+      "base_penalty_ms_sum": 48.911,
+      "new_penalty_ms_sum": 47.227,
+      "time_ratio": 0.9655701171515609
+    },
+    "A3": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a09",
+        "a10",
+        "a11",
+        "a12"
+      ],
+      "baseline_ms_sum": 94.551,
+      "candidate_ms_sum": 78.555,
+      "base_penalty_ms_sum": 94.551,
+      "new_penalty_ms_sum": 78.555,
+      "time_ratio": 0.8308214614335121
+    },
+    "A4": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a13",
+        "a14",
+        "a15",
+        "a16"
+      ],
+      "baseline_ms_sum": 235.334,
+      "candidate_ms_sum": 198.852,
+      "base_penalty_ms_sum": 235.334,
+      "new_penalty_ms_sum": 198.852,
+      "time_ratio": 0.8449777762669227
+    },
+    "A5": {
+      "complete": true,
+      "all_ac": false,
+      "covered_cases": [
+        "a17",
+        "a18",
+        "a19",
+        "a20"
+      ],
+      "baseline_ms_sum": 323.851,
+      "candidate_ms_sum": 243.132,
+      "base_penalty_ms_sum": 323.851,
+      "new_penalty_ms_sum": 243.132,
+      "time_ratio": 0.7507526609459289
+    },
+    "A6": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a21",
+        "a22",
+        "a23",
+        "a24"
+      ],
+      "baseline_ms_sum": 17.297,
+      "candidate_ms_sum": 10.975,
+      "base_penalty_ms_sum": 17.297,
+      "new_penalty_ms_sum": 10.975,
+      "time_ratio": 0.6345030930219113
+    },
+    "A7": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a25",
+        "a26",
+        "a27",
+        "a28"
+      ],
+      "baseline_ms_sum": 3.716,
+      "candidate_ms_sum": 3.658,
+      "base_penalty_ms_sum": 3.716,
+      "new_penalty_ms_sum": 3.658,
+      "time_ratio": 0.9843918191603874
+    },
+    "A8": {
+      "complete": true,
+      "all_ac": true,
+      "covered_cases": [
+        "a29",
+        "a30",
+        "a31",
+        "a32"
+      ],
+      "baseline_ms_sum": 0.754,
+      "candidate_ms_sum": 0.455,
+      "base_penalty_ms_sum": 0.754,
+      "new_penalty_ms_sum": 0.455,
+      "time_ratio": 0.603448275862069
+    }
+  }
+}

@@ -1,0 +1,49 @@
+srun: job 258836 queued and waiting for resources
+srun: job 258836 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 510 MHz, 7001 MHz, 39, 60.54 W
+@@RUN TIMING base
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+run 1: 0.137 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.119 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.117 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.137 0.119 0.117 ms, median 0.119 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.119 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+run 1: 0.137 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.118 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.117 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.137 0.118 0.117 ms, median 0.118 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.118 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+run 1: 0.140 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.122 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.123 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.140 0.122 0.123 ms, median 0.123 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.123 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a31: gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+PP_GEMM path=v4_batch_fp32 split=1
+run 1: 0.139 ms, max err 2.446e-07 at (2670,47,23)
+run 2: 0.125 ms, max err 2.446e-07 at (2670,47,23)
+run 3: 0.125 ms, max err 2.446e-07 at (2670,47,23)
+time: 0.139 0.125 0.125 ms, median 0.125 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a31 status=AC err=2.446e-07 at=(2670,47,23) time_ms=0.125 limit_ms=1.000 workspace_mib=32.0
+@@EXIT 0

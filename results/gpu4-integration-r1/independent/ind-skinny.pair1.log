@@ -1,0 +1,49 @@
+srun: job 258852 queued and waiting for resources
+srun: job 258852 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 810 MHz, 39, 71.07 W
+@@RUN TIMING base
+case ind-skinny: gemm M=4096 N=16 K=4096 op=TN fp64->fp64 lda=4103 ldb=16 ldc=19 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 1.109 ms, max err 3.656e-16 at (0,1796,14)
+run 2: 1.092 ms, max err 3.656e-16 at (0,1796,14)
+run 3: 1.041 ms, max err 3.656e-16 at (0,1796,14)
+time: 1.109 1.092 1.041 ms, median 1.092 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=ind-skinny status=AC err=3.656e-16 at=(0,1796,14) time_ms=1.092 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case ind-skinny: gemm M=4096 N=16 K=4096 op=TN fp64->fp64 lda=4103 ldb=16 ldc=19 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 1.094 ms, max err 3.656e-16 at (0,1796,14)
+run 2: 1.020 ms, max err 3.656e-16 at (0,1796,14)
+run 3: 0.927 ms, max err 3.656e-16 at (0,1796,14)
+time: 1.094 1.020 0.927 ms, median 1.020 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=ind-skinny status=AC err=3.656e-16 at=(0,1796,14) time_ms=1.020 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case ind-skinny: gemm M=4096 N=16 K=4096 op=TN fp64->fp64 lda=4103 ldb=16 ldc=19 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_GEMM path=v3_fallback_fp64 split=1
+run 1: 1.114 ms, max err 3.656e-16 at (0,1796,14)
+run 2: 1.095 ms, max err 3.656e-16 at (0,1796,14)
+run 3: 1.046 ms, max err 3.656e-16 at (0,1796,14)
+time: 1.114 1.095 1.046 ms, median 1.095 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=ind-skinny status=AC err=3.656e-16 at=(0,1796,14) time_ms=1.095 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case ind-skinny: gemm M=4096 N=16 K=4096 op=TN fp64->fp64 lda=4103 ldb=16 ldc=19 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r1_fp64_32x16 split=1
+PP_GEMM path=r1_fp64_32x16 split=1
+PP_GEMM path=r1_fp64_32x16 split=1
+PP_GEMM path=r1_fp64_32x16 split=1
+run 1: 1.086 ms, max err 3.656e-16 at (0,1796,14)
+run 2: 1.020 ms, max err 3.656e-16 at (0,1796,14)
+run 3: 0.926 ms, max err 3.656e-16 at (0,1796,14)
+time: 1.086 1.020 0.926 ms, median 1.020 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=ind-skinny status=AC err=3.656e-16 at=(0,1796,14) time_ms=1.020 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0

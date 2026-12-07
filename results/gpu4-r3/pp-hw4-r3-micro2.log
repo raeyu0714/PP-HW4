@@ -1,0 +1,11 @@
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/build0.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/run0.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/build1.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/run1.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/build2.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/run2.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/build3.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/run3.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/build4.log
+RUN /home/pp26s108/hw4-r3-261a1df/micro/micro/run4.log
+R3 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

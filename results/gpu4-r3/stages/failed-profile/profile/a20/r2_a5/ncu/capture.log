@@ -1,0 +1,23 @@
+srun: job 261742 queued and waiting for resources
+srun: job 261742 has been allocated resources
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+==PROF== Connected to process 2821937 (/home/pp26s108/hw4-r3-261a1df/r3-build/hw4a)
+PP_GEMM adaptive digits=7
+PP_GEMM path=r2_int_async_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r2_int_async_stream_p7 split=1
+==PROF== Profiling "compact_async8": 0%.
+==WARNING== Launching the workload is taking more time than expected. If this continues to hang, terminate the profile and re-try by profiling the range of all related launches using '--replay-mode range'. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay for more details.
+...50%....100% - 22 passes
+PP_GEMM adaptive digits=7
+PP_GEMM path=r2_int_async_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r2_int_async_stream_p7 split=1
+run 1: 6101.668 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 70.529 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 76.318 ms, max err 6.856e-16 at (0,659,2956)
+time: 6101.668 70.529 76.318 ms, median 76.318 ms, limit 130.000 ms
+workspace: 4244.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=WA err=6.856e-16 at=(0,659,2956) time_ms=76.318 limit_ms=130.000 workspace_mib=4244.0 reason="workspace exceeded"
+==PROF== Disconnected from process 2821937
+==PROF== Report: /home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a20/r2_a5/ncu/capture.ncu-repz

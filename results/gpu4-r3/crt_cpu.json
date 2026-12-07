@@ -1,0 +1,277 @@
+{
+  "exact_centered_crt_tests": 1680,
+  "constant_tables": "pass",
+  "rows": [
+    {
+      "k": 8192,
+      "tol": 0.01,
+      "q": 11,
+      "moduli": 5,
+      "product_bits": 40,
+      "max_int32_dot": 128000000,
+      "operand_relative_errors": [
+        0.007796989268447975,
+        0.0005151685242703185,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 8192,
+      "tol": 0.001,
+      "q": 14,
+      "moduli": 6,
+      "product_bits": 48,
+      "max_int32_dot": 128000000,
+      "operand_relative_errors": [
+        0.0009746528221400136,
+        6.297278442836675e-05,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "k": 8192,
+      "tol": 1e-05,
+      "q": 21,
+      "moduli": 8,
+      "product_bits": 63,
+      "max_int32_dot": 128000000,
+      "operand_relative_errors": [
+        7.614478789428891e-06,
+        4.5702281549832213e-07,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 8192,
+      "tol": 1e-11,
+      "q": 41,
+      "moduli": 13,
+      "product_bits": 101,
+      "max_int32_dot": 128000000,
+      "operand_relative_errors": [
+        7.2617328545090056e-12,
+        0.0,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 8192,
+      "tol": 1e-12,
+      "q": 44,
+      "moduli": 14,
+      "product_bits": 109,
+      "max_int32_dot": 128000000,
+      "operand_relative_errors": [
+        9.077166068136257e-13,
+        0.0,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 16384,
+      "tol": 0.01,
+      "q": 11,
+      "moduli": 5,
+      "product_bits": 40,
+      "max_int32_dot": 256000000,
+      "operand_relative_errors": [
+        0.007796989268447975,
+        0.000496825711215448,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 16384,
+      "tol": 0.001,
+      "q": 14,
+      "moduli": 6,
+      "product_bits": 48,
+      "max_int32_dot": 256000000,
+      "operand_relative_errors": [
+        0.0009746528221400136,
+        6.219364169628318e-05,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 16384,
+      "tol": 1e-05,
+      "q": 21,
+      "moduli": 8,
+      "product_bits": 63,
+      "max_int32_dot": 256000000,
+      "operand_relative_errors": [
+        7.614478789428891e-06,
+        4.801726750526476e-07,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 16384,
+      "tol": 1e-11,
+      "q": 41,
+      "moduli": 13,
+      "product_bits": 101,
+      "max_int32_dot": 256000000,
+      "operand_relative_errors": [
+        7.2617328545090056e-12,
+        0.0,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 16384,
+      "tol": 1e-12,
+      "q": 44,
+      "moduli": 14,
+      "product_bits": 109,
+      "max_int32_dot": 256000000,
+      "operand_relative_errors": [
+        9.077166068136257e-13,
+        0.0,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 65536,
+      "tol": 0.01,
+      "q": 11,
+      "moduli": 5,
+      "product_bits": 40,
+      "max_int32_dot": 1024000000,
+      "operand_relative_errors": [
+        0.007796989268447975,
+        0.00046216513104989517,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 65536,
+      "tol": 0.001,
+      "q": 14,
+      "moduli": 6,
+      "product_bits": 48,
+      "max_int32_dot": 1024000000,
+      "operand_relative_errors": [
+        0.0009746528221400136,
+        6.0155174846658544e-05,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 65536,
+      "tol": 1e-05,
+      "q": 21,
+      "moduli": 8,
+      "product_bits": 63,
+      "max_int32_dot": 1024000000,
+      "operand_relative_errors": [
+        7.614478789428891e-06,
+        4.595232294109853e-07,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 65536,
+      "tol": 1e-11,
+      "q": 41,
+      "moduli": 13,
+      "product_bits": 101,
+      "max_int32_dot": 1024000000,
+      "operand_relative_errors": [
+        7.2617328545090056e-12,
+        0.0,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "k": 65536,
+      "tol": 1e-12,
+      "q": 44,
+      "moduli": 14,
+      "product_bits": 109,
+      "max_int32_dot": 1024000000,
+      "operand_relative_errors": [
+        9.077166068136257e-13,
+        0.0,
+        0.0
+      ],
+      "guard_accept": [
+        false,
+        true,
+        true
+      ]
+    }
+  ],
+  "limitation": "CPU exact arithmetic only; GPU floating point, end-to-end tolerance, arbitrary exponents and performance not established"
+}

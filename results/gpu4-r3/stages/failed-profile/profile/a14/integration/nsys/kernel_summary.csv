@@ -1,0 +1,17 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a14,PP_R1_CALL_1,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,2,15080632,7507900,7572732
+a14,PP_R1_CALL_1,memcpy,memcpy,2,2080,896,1184
+a14,PP_R1_CALL_1,memset,memset,2,992,384,608
+a14,PP_R1_CALL_1,"void <unnamed>::r1_a4::compact_warp8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,1,127099609,127099609,127099609
+a14,PP_R1_CALL_2,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,2,15099672,7525916,7573756
+a14,PP_R1_CALL_2,memcpy,memcpy,2,2080,896,1184
+a14,PP_R1_CALL_2,memset,memset,2,992,384,608
+a14,PP_R1_CALL_2,"void <unnamed>::r1_a4::compact_warp8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,1,127351673,127351673,127351673
+a14,PP_R1_CALL_3,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,2,15072759,7496988,7575771
+a14,PP_R1_CALL_3,memcpy,memcpy,2,2080,896,1184
+a14,PP_R1_CALL_3,memset,memset,2,1056,416,640
+a14,PP_R1_CALL_3,"void <unnamed>::r1_a4::compact_warp8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,1,127348441,127348441,127348441
+a14,PP_R1_CALL_4,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,2,15082552,7505500,7577052
+a14,PP_R1_CALL_4,memcpy,memcpy,2,2048,896,1152
+a14,PP_R1_CALL_4,memset,memset,2,1120,384,736
+a14,PP_R1_CALL_4,"void <unnamed>::r1_a4::compact_warp8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,1,127382492,127382492,127382492

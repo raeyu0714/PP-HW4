@@ -1,0 +1,11 @@
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/trace/r3_int8/a05/trace.log
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/trace/r3_crt/a09/trace.log
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/profile/a09/r3_crt/nsys/capture.log
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/profile/a09/r3_crt/nsys/stats.csv
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/profile/a09/r3_crt/nsys/analysis.log
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/profile/a09/r3_crt/ncu/capture.log
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/profile/a09/r3_crt/ncu/metrics.csv
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/trace/r3_crt/a14/trace.log
+RUN /home/pp26s108/hw4-r3-261a1df/crt-profile/trace/r3_crt/a17/trace.log
+R3 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

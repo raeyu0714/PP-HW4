@@ -1,0 +1,17 @@
+srun: job 261668 queued and waiting for resources
+srun: job 261668 has been allocated resources
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+==PROF== Connected to process 2807437 (/home/pp26s108/hw4-r3-261a1df/r3-build/hw4a)
+PP_GEMM path=r1_pack_seg256 split=1
+PP_GEMM path=r1_pack_seg256 split=1
+==PROF== Profiling "rectangular_tiles": 0%....50%....100% - 21 passes
+PP_GEMM path=r1_pack_seg256 split=1
+PP_GEMM path=r1_pack_seg256 split=1
+run 1: 3928.862 ms, max err 1.767e-05 at (0,4875,4408)
+run 2: 20.228 ms, max err 1.767e-05 at (0,4875,4408)
+run 3: 19.773 ms, max err 1.767e-05 at (0,4875,4408)
+time: 3928.862 20.228 19.773 ms, median 20.228 ms, limit 55.000 ms
+workspace: 3220.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=AC err=1.767e-05 at=(0,4875,4408) time_ms=20.228 limit_ms=55.000 workspace_mib=3220.0
+==PROF== Disconnected from process 2807437
+==PROF== Report: /home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a08/integration/ncu/capture.ncu-repz

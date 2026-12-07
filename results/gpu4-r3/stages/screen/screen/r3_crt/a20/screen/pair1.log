@@ -1,0 +1,57 @@
+srun: job 261481 queued and waiting for resources
+srun: job 261481 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 195 MHz, 405 MHz, 43, 26.20 W
+@@RUN TIMING base
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 115.920 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 74.719 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 67.960 ms, max err 6.856e-16 at (0,659,2956)
+time: 115.920 74.719 67.960 ms, median 74.719 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=74.719 limit_ms=130.000 workspace_mib=832.0
+@@EXIT 0
+@@RUN TIMING new
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 65.351 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 65.449 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 65.440 ms, max err 6.856e-16 at (0,659,2956)
+time: 65.351 65.449 65.440 ms, median 65.440 ms, limit 130.000 ms
+workspace: 1632.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=65.440 limit_ms=130.000 workspace_mib=1632.0
+@@EXIT 0
+@@RUN TRACE base
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+run 1: 57.568 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 77.877 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 69.626 ms, max err 6.856e-16 at (0,659,2956)
+time: 57.568 77.877 69.626 ms, median 69.626 ms, limit 130.000 ms
+workspace: 832.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=69.626 limit_ms=130.000 workspace_mib=832.0
+@@EXIT 0
+@@RUN TRACE new
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+run 1: 65.296 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 74.571 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 93.480 ms, max err 6.856e-16 at (0,659,2956)
+time: 65.296 74.571 93.480 ms, median 74.571 ms, limit 130.000 ms
+workspace: 1632.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=6.856e-16 at=(0,659,2956) time_ms=74.571 limit_ms=130.000 workspace_mib=1632.0
+@@EXIT 0

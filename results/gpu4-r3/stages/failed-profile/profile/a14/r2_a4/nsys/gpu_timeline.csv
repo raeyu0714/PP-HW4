@@ -1,0 +1,29 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a14,PP_R1_CALL_1,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,394,1599660479,1607163771,7503292,
+a14,PP_R1_CALL_1,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,396,1607164027,1614738295,7574268,
+a14,PP_R1_CALL_1,"void <unnamed>::r2_int::compact_async8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,417,1614818391,1834718181,219899790,
+a14,PP_R1_CALL_2,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,613,1854237660,1861739865,7502205,
+a14,PP_R1_CALL_2,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,615,1861740441,1869311894,7571453,
+a14,PP_R1_CALL_2,"void <unnamed>::r2_int::compact_async8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,636,1869363766,2090819038,221455272,
+a14,PP_R1_CALL_3,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,898,2111328342,2118821427,7493085,
+a14,PP_R1_CALL_3,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,900,2118821683,2126379536,7557853,
+a14,PP_R1_CALL_3,"void <unnamed>::r2_int::compact_async8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,921,2126483888,2350761304,224277416,
+a14,PP_R1_CALL_4,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,1181,2372058288,2379553709,7495421,
+a14,PP_R1_CALL_4,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,1183,2379553965,2387112810,7558845,
+a14,PP_R1_CALL_4,"void <unnamed>::r2_int::compact_async8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,1204,2387172138,2612928593,225756455,
+a14,PP_R1_CALL_1,memcpy,memcpy,398,1614743863,1614745079,1216,4
+a14,PP_R1_CALL_1,memcpy,memcpy,414,1614764951,1614765815,864,128
+a14,PP_R1_CALL_2,memcpy,memcpy,617,1869312630,1869313846,1216,4
+a14,PP_R1_CALL_2,memcpy,memcpy,633,1869328950,1869329814,864,128
+a14,PP_R1_CALL_3,memcpy,memcpy,902,2126384208,2126385456,1248,4
+a14,PP_R1_CALL_3,memcpy,memcpy,918,2126423120,2126423984,864,128
+a14,PP_R1_CALL_4,memcpy,memcpy,1185,2387114986,2387116234,1248,4
+a14,PP_R1_CALL_4,memcpy,memcpy,1201,2387136106,2387137066,960,128
+a14,PP_R1_CALL_1,memset,memset,385,1597628832,1597629440,608,128
+a14,PP_R1_CALL_1,memset,memset,392,1599603071,1599603455,384,4
+a14,PP_R1_CALL_2,memset,memset,605,1852360668,1852361308,640,128
+a14,PP_R1_CALL_2,memset,memset,611,1854208956,1854209372,416,4
+a14,PP_R1_CALL_3,memset,memset,890,2109483607,2109484215,608,128
+a14,PP_R1_CALL_3,memset,memset,896,2111308630,2111309014,384,4
+a14,PP_R1_CALL_4,memset,memset,1172,2369878545,2369879153,608,128
+a14,PP_R1_CALL_4,memset,memset,1179,2372041136,2372041520,384,4

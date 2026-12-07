@@ -1,0 +1,49 @@
+srun: job 261609 queued and waiting for resources
+srun: job 261609 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 412 MHz, 810 MHz, 39, 63.68 W
+@@RUN TIMING base
+case crt-fp32: gemm M=513 N=521 K=517 op=NN fp32->fp32 lda=517 ldb=521 ldc=521 batch=1 alpha=0.5 beta=-0.25 tol=1e-05
+run 1: 0.073 ms, max err 2.009e-07 at (0,396,205)
+run 2: 0.073 ms, max err 2.009e-07 at (0,396,205)
+run 3: 0.073 ms, max err 2.009e-07 at (0,396,205)
+time: 0.073 0.073 0.073 ms, median 0.073 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=crt-fp32 status=AC err=2.009e-07 at=(0,396,205) time_ms=0.073 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case crt-fp32: gemm M=513 N=521 K=517 op=NN fp32->fp32 lda=517 ldb=521 ldc=521 batch=1 alpha=0.5 beta=-0.25 tol=1e-05
+run 1: 0.313 ms, max err 2.009e-07 at (0,396,205)
+run 2: 0.321 ms, max err 2.009e-07 at (0,396,205)
+run 3: 0.304 ms, max err 2.009e-07 at (0,396,205)
+time: 0.313 0.321 0.304 ms, median 0.313 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-fp32 status=AC err=2.009e-07 at=(0,396,205) time_ms=0.313 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case crt-fp32: gemm M=513 N=521 K=517 op=NN fp32->fp32 lda=517 ldb=521 ldc=521 batch=1 alpha=0.5 beta=-0.25 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 0.077 ms, max err 2.009e-07 at (0,396,205)
+run 2: 0.080 ms, max err 2.009e-07 at (0,396,205)
+run 3: 0.078 ms, max err 2.009e-07 at (0,396,205)
+time: 0.077 0.080 0.078 ms, median 0.078 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=crt-fp32 status=AC err=2.009e-07 at=(0,396,205) time_ms=0.078 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case crt-fp32: gemm M=513 N=521 K=517 op=NN fp32->fp32 lda=517 ldb=521 ldc=521 batch=1 alpha=0.5 beta=-0.25 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 0.540 ms, max err 2.009e-07 at (0,396,205)
+run 2: 0.486 ms, max err 2.009e-07 at (0,396,205)
+run 3: 0.516 ms, max err 2.009e-07 at (0,396,205)
+time: 0.540 0.486 0.516 ms, median 0.516 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-fp32 status=AC err=2.009e-07 at=(0,396,205) time_ms=0.516 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

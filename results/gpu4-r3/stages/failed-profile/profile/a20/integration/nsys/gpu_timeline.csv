@@ -1,0 +1,29 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a20,PP_R1_CALL_1,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,394,1144865450,1152388212,7522762,
+a20,PP_R1_CALL_1,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,396,1152388468,1156235608,3847140,
+a20,PP_R1_CALL_1,"void <unnamed>::r1_a4::compact_warp8<(int)7, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,413,1156321049,1199048526,42727477,
+a20,PP_R1_CALL_2,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,474,1203718708,1211274557,7555849,
+a20,PP_R1_CALL_2,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,476,1211275101,1215118434,3843333,
+a20,PP_R1_CALL_2,"void <unnamed>::r1_a4::compact_warp8<(int)7, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,494,1215167618,1257915768,42748150,
+a20,PP_R1_CALL_3,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,578,1266624451,1274188108,7563657,
+a20,PP_R1_CALL_3,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,580,1274188364,1278036209,3847845,
+a20,PP_R1_CALL_3,"void <unnamed>::r1_a4::compact_warp8<(int)7, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,597,1278084593,1320897095,42812502,
+a20,PP_R1_CALL_4,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,686,1346984168,1354501457,7517289,
+a20,PP_R1_CALL_4,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)",packing,688,1354501713,1358342358,3840645,
+a20,PP_R1_CALL_4,"void <unnamed>::r1_a4::compact_warp8<(int)7, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)",gemm,705,1358396022,1401115595,42719573,
+a20,PP_R1_CALL_1,memcpy,memcpy,398,1156236920,1156238072,1152,4
+a20,PP_R1_CALL_1,memcpy,memcpy,410,1156253688,1156254584,896,128
+a20,PP_R1_CALL_2,memcpy,memcpy,478,1215120578,1215121698,1120,4
+a20,PP_R1_CALL_2,memcpy,memcpy,491,1215136770,1215137666,896,128
+a20,PP_R1_CALL_3,memcpy,memcpy,582,1278038737,1278039857,1120,4
+a20,PP_R1_CALL_3,memcpy,memcpy,594,1278052561,1278053425,864,128
+a20,PP_R1_CALL_4,memcpy,memcpy,690,1358347062,1358348150,1088,4
+a20,PP_R1_CALL_4,memcpy,memcpy,702,1358362582,1358363478,896,128
+a20,PP_R1_CALL_1,memset,memset,385,1143343016,1143343624,608,128
+a20,PP_R1_CALL_1,memset,memset,391,1144792970,1144793354,384,4
+a20,PP_R1_CALL_2,memset,memset,466,1202338962,1202339570,608,128
+a20,PP_R1_CALL_2,memset,memset,472,1203694996,1203695412,416,4
+a20,PP_R1_CALL_3,memset,memset,569,1265218209,1265218849,640,128
+a20,PP_R1_CALL_3,memset,memset,576,1266608035,1266608451,416,4
+a20,PP_R1_CALL_4,memset,memset,673,1327781872,1327782480,608,128
+a20,PP_R1_CALL_4,memset,memset,684,1346965640,1346966024,384,4

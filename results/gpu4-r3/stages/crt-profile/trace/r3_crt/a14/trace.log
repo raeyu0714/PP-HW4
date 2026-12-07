@@ -1,0 +1,17 @@
+srun: job 261776 queued and waiting for resources
+srun: job 261776 has been allocated resources
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 158.782 ms, max err 6.235e-17 at (0,958,6510)
+run 2: 158.770 ms, max err 6.235e-17 at (0,958,6510)
+run 3: 159.137 ms, max err 6.235e-17 at (0,958,6510)
+time: 158.782 158.770 159.137 ms, median 158.782 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=AC err=6.235e-17 at=(0,958,6510) time_ms=158.782 limit_ms=290.000 workspace_mib=2080.0

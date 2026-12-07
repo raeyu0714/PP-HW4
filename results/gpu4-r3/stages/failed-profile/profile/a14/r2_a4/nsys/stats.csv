@@ -1,0 +1,40 @@
+Generating SQLite file /home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/r2_a4/nsys/capture.sqlite from /home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/r2_a4/nsys/capture.nsys-rep
+Processing [/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/r2_a4/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+55.2,891388933,4,222847233.3,222866344.0,219899790,225756455,2654177.3,"void <unnamed>::r2_int::compact_async8<(int)8, (bool)1>(pp_gemm_desc, const signed char *, const signed char *, void *, const int *, const int *)"
+37.7,608445509,1,608445509.0,608445509.0,608445509,608445509,0.0,"void ppd::k_ref_gemm<double>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+3.7,60256422,8,7532052.8,7530572.5,7493085,7574268,36442.6,"<unnamed>::v4_int::pack_norm(pp_gemm_desc, const void *, signed char *, int *, unsigned long long *, int *, bool, double)"
+2.8,44477421,12,3706451.8,4988509.5,1122527,5005023,1905880.3,"void ppd::k_generate<double>(T1 *, ppd::GenSpec, ppd::GenKey)"
+0.4,6645183,3,2215061.0,2214464.0,2213248,2217471,2173.9,"void ppd::k_gemm_err<double>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.1,1434143,2,717071.5,717071.5,716927,717216,204.4,"void ppd::k_negate<double>(T1 *, ppd::Geo)"
+0.1,985055,2,492527.5,492527.5,320032,665023,243945.5,"void ppd::k_norms<double>(const T1 *, double *, int, long, long, long, int)"
+0.0,684223,2,342111.5,342111.5,340992,343231,1583.2,"void ppd::k_scan_values<double>(const T1 *, ppd::Geo, unsigned long long *)"
+0.0,683328,1,683328.0,683328.0,683328,683328,0.0,"void ppd::k_ref_combine<double>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+0.0,215135,3,71711.7,71712.0,71679,71744,32.5,"void ppd::k_check_padding<double>(const T1 *, ppd::Geo, unsigned long long *)"
+
+Processing [/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/r2_a4/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+88.8,1555411471,10,155541147.1,118698126.5,4490,610155699,195227991.1,cudaDeviceSynchronize
+3.4,60331198,8,7541399.8,7539416.0,12300,15074772,8044204.9,cudaMemcpyAsync
+3.2,56206900,910,61765.8,13415.0,12140,12798376,467060.7,cudaMemGetInfo
+1.8,32289138,2,16144569.0,16144569.0,915256,31373882,21537501.0,cuLibraryLoadData
+1.7,29787673,11,2707970.3,88271.0,9950,22522502,6643709.8,cudaMemcpy
+0.9,15600376,20,780018.8,184416.0,790,7300130,1602327.4,cudaMallocAsync
+0.1,1347299,14,96235.6,101740.5,1760,332062,84089.3,cudaMalloc
+0.0,571543,38,15040.6,6955.0,3320,62031,16001.9,cudaLaunchKernel
+0.0,201491,1,201491.0,201491.0,201491,201491,0.0,cudaStreamCreateWithFlags
+0.0,176962,3,58987.3,19411.0,8060,149491,78583.7,cudaFree
+0.0,119141,8,14892.6,13275.0,5280,28880,9302.5,cudaMemsetAsync
+0.0,57460,197,291.7,270.0,140,1000,97.0,cuLibraryGetKernel
+0.0,42050,20,2102.5,1110.0,810,7180,2130.8,cudaFreeAsync
+0.0,33410,38,879.2,325.0,90,4320,1061.3,cuKernelGetName
+0.0,26420,2,13210.0,13210.0,9010,17410,5939.7,cudaMemset
+0.0,21750,4,5437.5,5195.0,4140,7220,1518.6,cudaStreamSynchronize
+0.0,3860,1,3860.0,3860.0,3860,3860,0.0,cuModuleGetLoadingMode
+
+Processing [/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/r2_a4/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+80.0,21376,16,1336.0,1040.0,512,3008,818.1,[CUDA memcpy Device-to-Host]
+17.1,4576,10,457.6,400.0,256,640,144.7,[CUDA memset]
+2.9,768,3,256.0,256.0,256,256,0.0,[CUDA memcpy Host-to-Device]
+

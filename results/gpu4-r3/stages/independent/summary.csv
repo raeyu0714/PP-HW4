@@ -1,0 +1,7 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio
+r3_crt,crt-odd-nt,failed_or_guard_fallback,False,,,
+r3_crt_safe,crt-wide-tn,failed_or_guard_fallback,False,,,
+r3_crt,crt-fp32,failed_or_guard_fallback,False,,,
+r3_int8,int8-nt,failed_or_guard_fallback,False,,,
+r3_keep,keep-split,ordinary_ac,True,0.306,0.028,0.09150326797385622
+r3_keep,keep-batch,ordinary_ac,True,0.015,0.017,1.1333333333333335

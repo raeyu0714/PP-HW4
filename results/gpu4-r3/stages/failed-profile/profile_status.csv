@@ -1,0 +1,17 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a08,integration,nsys,rectangular_tiles,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a08/integration/nsys/capture.nsys-rep,0,0,
+a08,r2_a2,nsys,rectangular_tiles,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a08/r2_a2/nsys/capture.nsys-rep,0,0,
+a08,integration,ncu,rectangular_tiles,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a08/integration/ncu/capture.ncu-repz,,,0
+a08,r2_a2,ncu,rectangular_tiles,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a08/r2_a2/ncu/capture.ncu-repz,,,0
+a14,integration,nsys,compact_warp8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/integration/nsys/capture.nsys-rep,0,0,
+a14,r2_a4,nsys,compact_async8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/r2_a4/nsys/capture.nsys-rep,0,0,
+a14,integration,ncu,compact_warp8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/integration/ncu/capture.ncu-repz,,,0
+a14,r2_a4,ncu,compact_async8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a14/r2_a4/ncu/capture.ncu-repz,,,0
+a17,integration,nsys,compact_warp8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a17/integration/nsys/capture.nsys-rep,0,0,
+a17,r2_a5,nsys,compact_async8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a17/r2_a5/nsys/capture.nsys-rep,0,0,
+a17,integration,ncu,compact_warp8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a17/integration/ncu/capture.ncu-repz,,,0
+a17,r2_a5,ncu,compact_async8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a17/r2_a5/ncu/capture.ncu-repz,,,0
+a20,integration,nsys,compact_warp8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a20/integration/nsys/capture.nsys-rep,0,0,
+a20,r2_a5,nsys,compact_async8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a20/r2_a5/nsys/capture.nsys-rep,0,0,
+a20,integration,ncu,compact_warp8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a20/integration/ncu/capture.ncu-repz,,,0
+a20,r2_a5,ncu,compact_async8,0,/home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a20/r2_a5/ncu/capture.ncu-repz,,,0

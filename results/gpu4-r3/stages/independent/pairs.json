@@ -1,0 +1,162 @@
+[
+  {
+    "mode": "r3_crt",
+    "case": "crt-odd-nt",
+    "trial": 1,
+    "valid": false,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r3-261a1df/independent/screen/r3_crt/crt-odd-nt/screen/pair1.log",
+    "case_sha256": "59b66d42f678b0980902b89912836933533ce827e0add5402e1370c5071a0f71",
+    "base": {
+      "case": "crt-odd-nt",
+      "status": "AC",
+      "error": 3.935e-15,
+      "ms": 0.412,
+      "limit": 10000.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "crt-odd-nt",
+      "status": "AC",
+      "error": 3.935e-15,
+      "ms": 0.47,
+      "limit": 10000.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "expected_path": false,
+    "guard_fallback": true
+  },
+  {
+    "mode": "r3_crt_safe",
+    "case": "crt-wide-tn",
+    "trial": 1,
+    "valid": false,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r3-261a1df/independent/screen/r3_crt_safe/crt-wide-tn/screen/pair1.log",
+    "case_sha256": "a4aef4bbf512a5d086f0e599727da569212fb3fb8a25a85a7d56c4a055f92c19",
+    "reason": "missing or duplicate result/exit: ('TIMING', 'base')"
+  },
+  {
+    "mode": "r3_crt",
+    "case": "crt-fp32",
+    "trial": 1,
+    "valid": false,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r3-261a1df/independent/screen/r3_crt/crt-fp32/screen/pair1.log",
+    "case_sha256": "321eecbc56d667e262282b2e90252364d39865eaa8d1f7b5d60585ade80e1632",
+    "base": {
+      "case": "crt-fp32",
+      "status": "AC",
+      "error": 2.009e-07,
+      "ms": 0.073,
+      "limit": 10000.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "new": {
+      "case": "crt-fp32",
+      "status": "AC",
+      "error": 2.009e-07,
+      "ms": 0.313,
+      "limit": 10000.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "expected_path": false,
+    "guard_fallback": true
+  },
+  {
+    "mode": "r3_int8",
+    "case": "int8-nt",
+    "trial": 1,
+    "valid": false,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r3-261a1df/independent/screen/r3_int8/int8-nt/screen/pair1.log",
+    "case_sha256": "bfa0e3bb1ecd759e47bc975fde0adc205c21181e381aa84b5d4e6fc1ce1400a4",
+    "reason": "missing or duplicate result/exit: ('TIMING', 'base')"
+  },
+  {
+    "mode": "r3_keep",
+    "case": "keep-split",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r3-261a1df/independent/screen/r3_keep/keep-split/screen/pair1.log",
+    "case_sha256": "9777e966fa42e7a9ee137eef82161178d2b49073172798a6e4f87d977471363a",
+    "base": {
+      "case": "keep-split",
+      "status": "AC",
+      "error": 0.0001242,
+      "ms": 0.306,
+      "limit": 10000.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v3_ptx_async"
+      ]
+    },
+    "new": {
+      "case": "keep-split",
+      "status": "AC",
+      "error": 0.000124,
+      "ms": 0.028,
+      "limit": 10000.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_direct_split"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r3_keep",
+    "case": "keep-batch",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r3-261a1df/independent/screen/r3_keep/keep-batch/screen/pair1.log",
+    "case_sha256": "3e671533fe5f7ebbaf8c43b410ca37b85c563c36566fd290410f9a5119132a56",
+    "base": {
+      "case": "keep-batch",
+      "status": "AC",
+      "error": 1.404e-07,
+      "ms": 0.015,
+      "limit": 10000.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_batch_direct"
+      ]
+    },
+    "new": {
+      "case": "keep-batch",
+      "status": "AC",
+      "error": 1.404e-07,
+      "ms": 0.017,
+      "limit": 10000.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_batch_vector"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

@@ -1,0 +1,6 @@
+srun: job 261449 queued and waiting for resources
+srun: job 261449 has been allocated resources
+device=NVIDIA GeForce RTX 5090,sm=120,sms=170
+kind=2,chains=1,blocks=1360,iters=2048,min_ms=0.190752,median_ms=0.192416,max_ms=0.193120,tera_ops=948.6535,check=AC
+kind=2,chains=4,blocks=1360,iters=2048,min_ms=0.729152,median_ms=0.729984,max_ms=0.730336,tera_ops=1000.2198,check=AC
+kind=2,chains=8,blocks=1360,iters=2048,min_ms=1.449088,median_ms=1.450560,max_ms=1.453312,tera_ops=1006.7070,check=AC

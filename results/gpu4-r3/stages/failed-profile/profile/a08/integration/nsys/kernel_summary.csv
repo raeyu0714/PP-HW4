@@ -1,0 +1,17 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a08,PP_R1_CALL_1,memcpy,memcpy,2,1536,544,992
+a08,PP_R1_CALL_1,memset,memset,2,928,288,640
+a08,PP_R1_CALL_1,"void <unnamed>::r1_a2::pack_fast<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,4,5231268,1180225,1437281
+a08,PP_R1_CALL_1,"void <unnamed>::v4_float::rectangular_tiles<(int)64, (int)32, (int)1, (bool)0, (bool)1, (bool)1, (int)256>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long, const int *, const int *)",gemm,1,10717415,10717415,10717415
+a08,PP_R1_CALL_2,memcpy,memcpy,2,1536,576,960
+a08,PP_R1_CALL_2,memset,memset,2,832,256,576
+a08,PP_R1_CALL_2,"void <unnamed>::r1_a2::pack_fast<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,4,5229443,1177729,1436353
+a08,PP_R1_CALL_2,"void <unnamed>::v4_float::rectangular_tiles<(int)64, (int)32, (int)1, (bool)0, (bool)1, (bool)1, (int)256>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long, const int *, const int *)",gemm,1,10717191,10717191,10717191
+a08,PP_R1_CALL_3,memcpy,memcpy,2,1568,544,1024
+a08,PP_R1_CALL_3,memset,memset,2,896,288,608
+a08,PP_R1_CALL_3,"void <unnamed>::r1_a2::pack_fast<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,4,5236323,1179297,1441281
+a08,PP_R1_CALL_3,"void <unnamed>::v4_float::rectangular_tiles<(int)64, (int)32, (int)1, (bool)0, (bool)1, (bool)1, (int)256>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long, const int *, const int *)",gemm,1,10723975,10723975,10723975
+a08,PP_R1_CALL_4,memcpy,memcpy,2,1632,544,1088
+a08,PP_R1_CALL_4,memset,memset,2,864,256,608
+a08,PP_R1_CALL_4,"void <unnamed>::r1_a2::pack_fast<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,4,5233284,1180513,1437729
+a08,PP_R1_CALL_4,"void <unnamed>::v4_float::rectangular_tiles<(int)64, (int)32, (int)1, (bool)0, (bool)1, (bool)1, (int)256>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long, const int *, const int *)",gemm,1,10749671,10749671,10749671

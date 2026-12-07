@@ -1,0 +1,3 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a09,r3_crt,nsys,residue_gemm64,0,/home/pp26s108/hw4-r3-261a1df/crt-profile/profile/a09/r3_crt/nsys/capture.nsys-rep,0,0,
+a09,r3_crt,ncu,residue_gemm64,0,/home/pp26s108/hw4-r3-261a1df/crt-profile/profile/a09/r3_crt/ncu/capture.ncu-repz,,,0

@@ -1,0 +1,21 @@
+srun: job 261736 queued and waiting for resources
+srun: job 261736 has been allocated resources
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+==PROF== Connected to process 2821191 (/home/pp26s108/hw4-r3-261a1df/r3-build/hw4a)
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+==PROF== Profiling "compact_warp8": 0%....50%....100% - 22 passes
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+PP_GEMM adaptive digits=7
+PP_GEMM path=r1_int_stream_p7 split=1
+run 1: 5144.167 ms, max err 6.856e-16 at (0,659,2956)
+run 2: 60.556 ms, max err 6.856e-16 at (0,659,2956)
+run 3: 113.157 ms, max err 6.856e-16 at (0,659,2956)
+time: 5144.167 60.556 113.157 ms, median 113.157 ms, limit 130.000 ms
+workspace: 4244.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=WA err=6.856e-16 at=(0,659,2956) time_ms=113.157 limit_ms=130.000 workspace_mib=4244.0 reason="workspace exceeded"
+==PROF== Disconnected from process 2821191
+==PROF== Report: /home/pp26s108/hw4-r3-261a1df/failed-profile/profile/a20/integration/ncu/capture.ncu-repz

@@ -1,0 +1,21 @@
+srun: job 261604 queued and waiting for resources
+srun: job 261604 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 390 MHz, 810 MHz, 42, 36.08 W
+@@RUN TIMING base
+RESULT case=crt-wide-tn status=IE reason="invalid case: beta == 0 requires distC=none"
+invalid case: beta == 0 requires distC=none
+@@EXIT 3
+@@RUN TIMING new
+RESULT case=crt-wide-tn status=IE reason="invalid case: beta == 0 requires distC=none"
+invalid case: beta == 0 requires distC=none
+@@EXIT 3
+@@RUN TRACE base
+RESULT case=crt-wide-tn status=IE reason="invalid case: beta == 0 requires distC=none"
+invalid case: beta == 0 requires distC=none
+@@EXIT 3
+@@RUN TRACE new
+RESULT case=crt-wide-tn status=IE reason="invalid case: beta == 0 requires distC=none"
+invalid case: beta == 0 requires distC=none
+@@EXIT 3

@@ -1,0 +1,15 @@
+kind=gemm
+distA=uniform(-1,1)
+distB=normal(0,1)
+distC=uniform(-1,1)
+M=513
+N=521
+K=517
+typeAB=fp32
+typeC=fp32
+tol=1e-5
+alpha=0.5
+beta=-0.25
+seed=127203
+time_limit_ms=10000
+category=independent

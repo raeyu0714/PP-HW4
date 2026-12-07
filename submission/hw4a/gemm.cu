@@ -3246,6 +3246,35 @@ bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* 
 }
 }
 // END INLINE gemm_r4.cuh
+
+// Integrated R4 candidate: generic work, shape, type and tolerance routing.
+// Kernels unchanged; combined policy requires full regression.
+bool r4_submit_dispatch(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    const bool low=d.typeAB==PP_FP16||d.typeAB==PP_BF16;
+    const int small=std::min(d.M,d.N),big=std::max(d.M,d.N);
+    const double work=2.0*d.M*d.N*d.K*d.batch;
+    const int64_t tiles32=int64_t(divup(d.M,32))*divup(d.N,32)*d.batch;
+    // Amortize analysis and CRT reconstruction on high-work strict FP64.
+    if(d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&
+       d.tol>=1e-13&&d.tol<1e-5&&small>=2048&&d.K>=4096&&work>=3e11&&
+       std::isfinite(d.alpha)&&std::isfinite(d.beta)){
+        if(r4::dispatch("r4_crt",d,A,B,C,st))return true;
+    }
+    // Same tolerance and shape eligibility as the R1 packing policy.
+    if(!low&&d.batch==1&&d.tol>=0.001&&d.tol<0.005&&small>=64&&
+       work>=2e8&&!(d.K>=8192&&tiles32<170)){
+        if(r2_a2::dispatch(d,A,B,C,st))return true;
+    }
+    // Underfilled long-K native workload: avoid global packing.
+    if(low&&d.batch==1&&d.tol>=0.005&&d.K>=512&&tiles32<170){
+        if(r2_a7::dispatch("r1_split8",d,A,B,C,st))return true;
+    }
+    if(low&&d.batch>1&&d.tol>=0.005&&big<=512&&d.K<=256){
+        if(r2_a8::dispatch("r1",d,A,B,C,st))return true;
+    }
+    // No FP8, medium-precision CRT or blanket digit-async promotion.
+    return false;
+}
 } // namespace
 
 extern "C" int pp_gemm_init() {
@@ -3264,7 +3293,12 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="integration";
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
+    // Default R4 policy; explicit integration remains the frozen R1 baseline.
+    if(same(mode,"r4_submit")){
+        if(r4_submit_dispatch(d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        mode="integration";
+    }
     if(std::strncmp(mode,"r4_",3)==0){
         if(r4::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         mode="integration";
@@ -3279,7 +3313,7 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
         if(r2_integration::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         mode="integration";
     }
-    // R1 integration is the default on this experimental branch only.
+    // Frozen R1 is the explicit baseline and fallback.
     // Explicit judge continues to mean the frozen 32/32 baseline policy.
     if(same(mode,"integration")||same(mode,"integration_safe")||std::strncmp(mode,"r1_",3)==0){
         if(r1_integration::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;

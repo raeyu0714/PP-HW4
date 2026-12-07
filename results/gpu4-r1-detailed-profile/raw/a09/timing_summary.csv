@@ -1,0 +1,2 @@
+case,requested,observed,all_ac,min_ms,median_ms,max_ms,judge_ms,paths
+a09,3,3,True,25.897,25.952,25.962,27.329,r1_simt128

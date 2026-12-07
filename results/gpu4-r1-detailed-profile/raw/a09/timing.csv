@@ -1,0 +1,4 @@
+case,trial,exit,driver_case,status,error,ms,limit_ms,workspace_mib,paths,slurm_exit
+a09,1,0,a09,AC,2.781e-07,25.897,59.0,32.0,r1_simt128,0
+a09,2,0,a09,AC,2.781e-07,25.962,59.0,32.0,r1_simt128,0
+a09,3,0,a09,AC,2.781e-07,25.952,59.0,32.0,r1_simt128,0

@@ -1,0 +1,18 @@
+[
+  {
+    "case": "a32",
+    "kind": "ncu",
+    "attempt": 1,
+    "exit": 0,
+    "ok": false,
+    "diagnostic_verdict": {
+      "driver_case": "a32",
+      "status": "AC",
+      "error": 0.000192,
+      "ms": 0.24,
+      "limit_ms": 1.0,
+      "workspace_mib": 468.0
+    },
+    "report": "/home/pp26s108/hw4-profile-aba0f1a/results/a32-retry/a32/ncu-1/capture.ncu-rep"
+  }
+]

@@ -1,0 +1,13 @@
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+==PROF== Connected to process 1359587 (/home/pp26s108/hw4-profile-aba0f1a/build-git/hw4a_release)
+==PROF== Profiling "rectangular_tiles": 0%.
+==WARNING== Launching the workload is taking more time than expected. If this continues to hang, terminate the profile and re-try by profiling the range of all related launches using '--replay-mode range'. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay for more details.
+...50%....100% - 21 passes
+run 1: 5416.110 ms, max err 1.767e-05 at (0,4875,4408)
+run 2: 60.629 ms, max err 1.767e-05 at (0,4875,4408)
+run 3: 19.489 ms, max err 1.767e-05 at (0,4875,4408)
+time: 5416.110 60.629 19.489 ms, median 60.629 ms, limit 55.000 ms
+workspace: 3350.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=TLE err=1.767e-05 at=(0,4875,4408) time_ms=60.629 limit_ms=55.000 workspace_mib=3350.0
+==PROF== Disconnected from process 1359587
+==PROF== Report: /home/pp26s108/hw4-profile-aba0f1a/results/a08-retry/a08/ncu-1/capture.ncu-repz

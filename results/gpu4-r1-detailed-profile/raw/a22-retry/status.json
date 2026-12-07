@@ -1,0 +1,18 @@
+[
+  {
+    "case": "a22",
+    "kind": "ncu",
+    "attempt": 1,
+    "exit": 0,
+    "ok": false,
+    "diagnostic_verdict": {
+      "driver_case": "a22",
+      "status": "WA",
+      "error": 3.494e-16,
+      "ms": 6.493,
+      "limit_ms": 64.0,
+      "workspace_mib": 4194.0
+    },
+    "report": "/home/pp26s108/hw4-profile-aba0f1a/results/a22-retry/a22/ncu-1/capture.ncu-rep"
+  }
+]

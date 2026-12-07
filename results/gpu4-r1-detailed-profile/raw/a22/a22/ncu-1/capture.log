@@ -1,0 +1,13 @@
+srun: job 259443 queued and waiting for resources
+srun: job 259443 has been allocated resources
+case a22: gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12
+==PROF== Connected to process 1352378 (/home/pp26s108/hw4-profile-aba0f1a/build-git/hw4a_release)
+==PROF== Profiling "simt_kernel": 0%....50%....100% - 21 passes
+run 1: 2201.692 ms, max err 3.494e-16 at (0,9552,12)
+run 2: 6.290 ms, max err 3.494e-16 at (0,9552,12)
+run 3: 6.411 ms, max err 3.494e-16 at (0,9552,12)
+time: 2201.692 6.290 6.411 ms, median 6.411 ms, limit 64.000 ms
+workspace: 4322.0 MiB (limit 4096 MiB)
+RESULT case=a22 status=WA err=3.494e-16 at=(0,9552,12) time_ms=6.411 limit_ms=64.000 workspace_mib=4322.0 reason="workspace exceeded"
+==PROF== Disconnected from process 1352378
+==PROF== Report: /home/pp26s108/hw4-profile-aba0f1a/results/a22/a22/ncu-1/capture.ncu-repz

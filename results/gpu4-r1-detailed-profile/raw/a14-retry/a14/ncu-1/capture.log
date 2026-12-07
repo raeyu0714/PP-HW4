@@ -1,0 +1,15 @@
+srun: job 259496 queued and waiting for resources
+srun: job 259496 has been allocated resources
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+==PROF== Connected to process 1361235 (/home/pp26s108/hw4-profile-aba0f1a/build-git/hw4a_release)
+==PROF== Profiling "compact_warp8": 0%.
+==WARNING== Launching the workload is taking more time than expected. If this continues to hang, terminate the profile and re-try by profiling the range of all related launches using '--replay-mode range'. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay for more details.
+...50%....100% - 23 passes
+run 1: 14320.023 ms, max err 6.235e-17 at (0,958,6510)
+run 2: 150.895 ms, max err 6.235e-17 at (0,958,6510)
+run 3: 150.634 ms, max err 6.235e-17 at (0,958,6510)
+time: 14320.023 150.895 150.634 ms, median 150.895 ms, limit 290.000 ms
+workspace: 6420.1 MiB (limit 4096 MiB)
+RESULT case=a14 status=WA err=6.235e-17 at=(0,958,6510) time_ms=150.895 limit_ms=290.000 workspace_mib=6420.1 reason="workspace exceeded"
+==PROF== Disconnected from process 1361235
+==PROF== Report: /home/pp26s108/hw4-profile-aba0f1a/results/a14-retry/a14/ncu-1/capture.ncu-repz

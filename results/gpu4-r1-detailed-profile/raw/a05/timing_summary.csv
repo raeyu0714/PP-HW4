@@ -1,0 +1,2 @@
+case,requested,observed,all_ac,min_ms,median_ms,max_ms,judge_ms,paths
+a05,3,3,True,13.503,13.508,13.533,13.449,v4_scaled

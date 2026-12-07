@@ -1,0 +1,5 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a02,PP_R1_CALL_1,"void <unnamed>::r1_a1::native128<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,359,1420230982,1426102488,5871506,
+a02,PP_R1_CALL_2,"void <unnamed>::r1_a1::native128<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,370,1426129208,1432000907,5871699,
+a02,PP_R1_CALL_3,"void <unnamed>::r1_a1::native128<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,413,1444143855,1449987746,5843891,
+a02,PP_R1_CALL_4,"void <unnamed>::r1_a1::native128<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,455,1462093446,1467941913,5848467,

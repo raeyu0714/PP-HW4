@@ -1,0 +1,6 @@
+RUN /home/pp26s108/hw4-profile-aba0f1a/results/a14/a14/timing.log
+RUN /home/pp26s108/hw4-profile-aba0f1a/results/a14/a14/nsys-1/capture.log
+RUN /home/pp26s108/hw4-profile-aba0f1a/results/a14/a14/nsys-1/stats.csv
+RUN /home/pp26s108/hw4-profile-aba0f1a/results/a14/a14/nsys-1/analysis.log
+RUN /home/pp26s108/hw4-profile-aba0f1a/results/a14/a14/ncu-1/capture.log
+RUN /home/pp26s108/hw4-profile-aba0f1a/results/a14/a14/phase-1/capture.log

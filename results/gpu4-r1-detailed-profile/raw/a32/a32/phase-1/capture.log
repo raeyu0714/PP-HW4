@@ -1,0 +1,21 @@
+srun: job 259462 queued and waiting for resources
+srun: job 259462 has been allocated resources
+case a32: gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03
+PP_R1_PHASE kernel=batched_direct cta=0,0,0 iterations=8 stage=0 sync=0 frag=35389 mma=395 merge=0 recon=0 output=23784 simt=0
+PP_R1_PHASE kernel=batched_direct cta=8192,0,0 iterations=8 stage=0 sync=0 frag=33924 mma=373 merge=0 recon=0 output=9645 simt=0
+PP_R1_PHASE kernel=batched_direct cta=16383,0,0 iterations=8 stage=0 sync=0 frag=24519 mma=327 merge=0 recon=0 output=6759 simt=0
+PP_R1_PHASE kernel=batched_direct cta=0,0,0 iterations=8 stage=0 sync=0 frag=32359 mma=393 merge=0 recon=0 output=12026 simt=0
+PP_R1_PHASE kernel=batched_direct cta=8192,0,0 iterations=8 stage=0 sync=0 frag=37430 mma=337 merge=0 recon=0 output=7657 simt=0
+PP_R1_PHASE kernel=batched_direct cta=16383,0,0 iterations=8 stage=0 sync=0 frag=23142 mma=298 merge=0 recon=0 output=6930 simt=0
+run 1: 0.298 ms, max err 1.920e-04 at (50,132,264)
+PP_R1_PHASE kernel=batched_direct cta=0,0,0 iterations=8 stage=0 sync=0 frag=24688 mma=334 merge=0 recon=0 output=13786 simt=0
+PP_R1_PHASE kernel=batched_direct cta=8192,0,0 iterations=8 stage=0 sync=0 frag=22279 mma=374 merge=0 recon=0 output=14087 simt=0
+PP_R1_PHASE kernel=batched_direct cta=16383,0,0 iterations=8 stage=0 sync=0 frag=17963 mma=315 merge=0 recon=0 output=9690 simt=0
+run 2: 0.229 ms, max err 1.920e-04 at (50,132,264)
+PP_R1_PHASE kernel=batched_direct cta=0,0,0 iterations=8 stage=0 sync=0 frag=24822 mma=351 merge=0 recon=0 output=13594 simt=0
+PP_R1_PHASE kernel=batched_direct cta=8192,0,0 iterations=8 stage=0 sync=0 frag=21182 mma=361 merge=0 recon=0 output=12894 simt=0
+PP_R1_PHASE kernel=batched_direct cta=16383,0,0 iterations=8 stage=0 sync=0 frag=17071 mma=439 merge=0 recon=0 output=7988 simt=0
+run 3: 0.231 ms, max err 1.920e-04 at (50,132,264)
+time: 0.298 0.229 0.231 ms, median 0.231 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a32 status=AC err=1.920e-04 at=(50,132,264) time_ms=0.231 limit_ms=1.000 workspace_mib=32.0

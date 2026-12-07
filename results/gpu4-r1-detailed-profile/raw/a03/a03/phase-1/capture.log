@@ -1,0 +1,21 @@
+srun: job 259394 queued and waiting for resources
+srun: job 259394 has been allocated resources
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+PP_R1_PHASE kernel=native128 cta=0,0,0 iterations=192 stage=226633 sync=12851 frag=38054 mma=194211 merge=0 recon=0 output=16887 simt=0
+PP_R1_PHASE kernel=native128 cta=0,24,0 iterations=192 stage=237068 sync=10850 frag=39922 mma=229179 merge=0 recon=0 output=13652 simt=0
+PP_R1_PHASE kernel=native128 cta=95,47,0 iterations=192 stage=228267 sync=9883 frag=37061 mma=212223 merge=0 recon=0 output=13545 simt=0
+PP_R1_PHASE kernel=native128 cta=0,0,0 iterations=192 stage=226992 sync=13529 frag=38316 mma=193880 merge=0 recon=0 output=26111 simt=0
+PP_R1_PHASE kernel=native128 cta=0,24,0 iterations=192 stage=233216 sync=11305 frag=40113 mma=229542 merge=0 recon=0 output=13919 simt=0
+PP_R1_PHASE kernel=native128 cta=95,47,0 iterations=192 stage=223080 sync=9512 frag=36465 mma=211144 merge=0 recon=0 output=13480 simt=0
+run 1: 3.550 ms, max err 2.940e-05 at (0,4421,1737)
+PP_R1_PHASE kernel=native128 cta=0,0,0 iterations=192 stage=225570 sync=12202 frag=37823 mma=195664 merge=0 recon=0 output=26589 simt=0
+PP_R1_PHASE kernel=native128 cta=0,24,0 iterations=192 stage=238639 sync=10425 frag=39811 mma=225733 merge=0 recon=0 output=13940 simt=0
+PP_R1_PHASE kernel=native128 cta=95,47,0 iterations=192 stage=226813 sync=9485 frag=37402 mma=210259 merge=0 recon=0 output=13540 simt=0
+run 2: 3.576 ms, max err 2.940e-05 at (0,4421,1737)
+PP_R1_PHASE kernel=native128 cta=0,0,0 iterations=192 stage=227447 sync=11521 frag=37858 mma=194768 merge=0 recon=0 output=27047 simt=0
+PP_R1_PHASE kernel=native128 cta=0,24,0 iterations=192 stage=240869 sync=10540 frag=39876 mma=225655 merge=0 recon=0 output=13679 simt=0
+PP_R1_PHASE kernel=native128 cta=95,47,0 iterations=192 stage=222873 sync=9306 frag=36210 mma=221256 merge=0 recon=0 output=13529 simt=0
+run 3: 3.563 ms, max err 2.940e-05 at (0,4421,1737)
+time: 3.550 3.576 3.563 ms, median 3.563 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=3.563 limit_ms=12.000 workspace_mib=128.0

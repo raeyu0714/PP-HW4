@@ -1,0 +1,4 @@
+case,trial,exit,driver_case,status,error,ms,limit_ms,workspace_mib,paths,slurm_exit
+a20,1,0,a20,AC,6.856e-16,58.409,130.0,832.0,r1_int_stream_p7,0
+a20,2,0,a20,AC,6.856e-16,58.447,130.0,832.0,r1_int_stream_p7,0
+a20,3,0,a20,AC,6.856e-16,58.428,130.0,832.0,r1_int_stream_p7,0

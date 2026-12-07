@@ -1,0 +1,13 @@
+srun: job 259477 queued and waiting for resources
+srun: job 259477 has been allocated resources
+case a02: gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+==PROF== Connected to process 1358352 (/home/pp26s108/hw4-profile-aba0f1a/build-git/hw4a_release)
+==PROF== Profiling "native128": 0%....50%....100% - 21 passes
+run 1: 3546.852 ms, max err 6.806e-07 at (0,7723,721)
+run 2: 6.021 ms, max err 6.806e-07 at (0,7723,721)
+run 3: 6.003 ms, max err 6.806e-07 at (0,7723,721)
+time: 3546.852 6.021 6.003 ms, median 6.021 ms, limit 34.000 ms
+workspace: 2262.0 MiB (limit 4096 MiB)
+RESULT case=a02 status=AC err=6.806e-07 at=(0,7723,721) time_ms=6.021 limit_ms=34.000 workspace_mib=2262.0
+==PROF== Disconnected from process 1358352
+==PROF== Report: /home/pp26s108/hw4-profile-aba0f1a/results/a02-retry/a02/ncu-1/capture.ncu-repz

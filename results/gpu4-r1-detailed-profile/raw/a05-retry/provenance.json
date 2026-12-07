@@ -1,0 +1,87 @@
+{
+  "build": {
+    "repo_sha": "aba0f1ae1ba169de133842dda67be88fce4074ce",
+    "frozen": {
+      "gemm.cu": "7ae4a2cde720ddaac8102c6c7eb64969d56402963a872cf4c178ec9a0ded1467",
+      "gemm_device.cuh": "1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475"
+    },
+    "course_hashes": {
+      "driver_gemm.cu": "5757bbf20e171c16ead021fd7222344bdce5892a508c367d17b7896e67553d8d",
+      "driver_common.cuh": "1dd72e46d532ee1b93da1c0b36c763c3ae775cba7ce70d9b9679d2afe8b5dbe4",
+      "pp_gemm.h": "c7443c4c3c12bc77b53bc03605718e5fd4a68bfbd9b2b1a69ae75b05f709000e",
+      "pp_attn.h": "b500810c8c66a059363be4ac2a8bcb81fd0fc002e9e49f38c27590eb1b7f4ab3"
+    },
+    "builds": {
+      "release": {
+        "source_sha256": "7ae4a2cde720ddaac8102c6c7eb64969d56402963a872cf4c178ec9a0ded1467",
+        "command": [
+          "nvcc",
+          "-O3",
+          "-std=c++17",
+          "-arch=sm_120",
+          "-o",
+          "hw4a_release",
+          "driver_gemm.cu",
+          "gemm_release.cu"
+        ],
+        "exit": 0,
+        "binary_sha256": "6cc84b5033dcd11003482cf8a038aceb065302e9e4e88d057aa3afe1f50bf485"
+      },
+      "timeline": {
+        "source_sha256": "24c52679632915b8a45002bd6d22312ec16b3ce8f6fdd150466cc7b2c27fd536",
+        "command": [
+          "nvcc",
+          "-O3",
+          "-std=c++17",
+          "-arch=sm_120",
+          "-o",
+          "hw4a_timeline",
+          "driver_gemm.cu",
+          "gemm_timeline.cu",
+          "-ldl"
+        ],
+        "exit": 0,
+        "binary_sha256": "1bdbed9070db0dc67854288735fe1f70e92c52f4d8805726bbd8978590ee6fd2"
+      },
+      "phase": {
+        "source_sha256": "9edb00b38e747b8b6abcc3a915030e0382d6f1974b6570796dd40d17a356c705",
+        "command": [
+          "nvcc",
+          "-O3",
+          "-std=c++17",
+          "-arch=sm_120",
+          "-o",
+          "hw4a_phase",
+          "driver_gemm.cu",
+          "gemm_phase.cu",
+          "-lineinfo"
+        ],
+        "exit": 0,
+        "binary_sha256": "cb56ad2c238d2bb5227fceee8ffafa8338ab2ecc5cfdae7f5e6f5ce1be744221"
+      }
+    }
+  },
+  "binaries": {
+    "release": true,
+    "timeline": true,
+    "phase": true
+  },
+  "case_hashes": {
+    "a05": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e"
+  },
+  "argv": [
+    "/home/pp26s108/hw4-profile-aba0f1a/repo/scripts/profile_r1.py",
+    "--build",
+    "/home/pp26s108/hw4-profile-aba0f1a/build-git",
+    "--case-dir",
+    "/home/pp26s108/hw4-integration-r1-8a8da77/build/testcases",
+    "--out",
+    "/home/pp26s108/hw4-profile-aba0f1a/results/a05-retry",
+    "--cases",
+    "a05",
+    "--only",
+    "ncu",
+    "--retries",
+    "0"
+  ]
+}

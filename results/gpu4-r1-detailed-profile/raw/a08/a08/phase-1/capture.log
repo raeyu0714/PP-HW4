@@ -1,0 +1,21 @@
+srun: job 259402 queued and waiting for resources
+srun: job 259402 has been allocated resources
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+PP_R1_PHASE kernel=rectangular_tiles cta=0,0,0 iterations=256 stage=224040 sync=104625 frag=42751 mma=62574 merge=86535 recon=0 output=12284 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=0,64,0 iterations=256 stage=251132 sync=65605 frag=48382 mma=68890 merge=90243 recon=0 output=13677 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=255,127,0 iterations=256 stage=223247 sync=49598 frag=41386 mma=61665 merge=108446 recon=0 output=9392 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=0,0,0 iterations=256 stage=225736 sync=83815 frag=43638 mma=61874 merge=114531 recon=0 output=16714 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=0,64,0 iterations=256 stage=246075 sync=79714 frag=47778 mma=69793 merge=85504 recon=0 output=14267 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=255,127,0 iterations=256 stage=212433 sync=85892 frag=38587 mma=59173 merge=87289 recon=0 output=9296 simt=0
+run 1: 19.762 ms, max err 1.767e-05 at (0,4875,4408)
+PP_R1_PHASE kernel=rectangular_tiles cta=0,0,0 iterations=256 stage=224874 sync=101594 frag=42469 mma=63069 merge=91865 recon=0 output=15575 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=0,64,0 iterations=256 stage=242987 sync=81736 frag=46072 mma=65247 merge=86540 recon=0 output=14508 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=255,127,0 iterations=256 stage=215607 sync=94921 frag=39742 mma=59878 merge=85816 recon=0 output=8774 simt=0
+run 2: 19.771 ms, max err 1.767e-05 at (0,4875,4408)
+PP_R1_PHASE kernel=rectangular_tiles cta=0,0,0 iterations=256 stage=224821 sync=102030 frag=43223 mma=63260 merge=101206 recon=0 output=16011 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=0,64,0 iterations=256 stage=240390 sync=79617 frag=45879 mma=64596 merge=92951 recon=0 output=14404 simt=0
+PP_R1_PHASE kernel=rectangular_tiles cta=255,127,0 iterations=256 stage=208208 sync=100391 frag=39200 mma=60328 merge=83663 recon=0 output=8796 simt=0
+run 3: 19.792 ms, max err 1.767e-05 at (0,4875,4408)
+time: 19.762 19.771 19.792 ms, median 19.771 ms, limit 55.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=AC err=1.767e-05 at=(0,4875,4408) time_ms=19.771 limit_ms=55.000 workspace_mib=320.0

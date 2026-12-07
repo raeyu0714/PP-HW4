@@ -1,0 +1,21 @@
+srun: job 259408 queued and waiting for resources
+srun: job 259408 has been allocated resources
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_R1_PHASE kernel=simt_fp32 cta=0,0,0 iterations=512 stage=1926959 sync=23481 frag=0 mma=0 merge=0 recon=0 output=23973 simt=1127873
+PP_R1_PHASE kernel=simt_fp32 cta=0,32,0 iterations=512 stage=1839010 sync=41752 frag=0 mma=0 merge=0 recon=0 output=14764 simt=1186330
+PP_R1_PHASE kernel=simt_fp32 cta=127,63,0 iterations=512 stage=1800198 sync=22072 frag=0 mma=0 merge=0 recon=0 output=13517 simt=1087150
+PP_R1_PHASE kernel=simt_fp32 cta=0,0,0 iterations=512 stage=1917539 sync=30769 frag=0 mma=0 merge=0 recon=0 output=22995 simt=1124976
+PP_R1_PHASE kernel=simt_fp32 cta=0,32,0 iterations=512 stage=1853604 sync=35482 frag=0 mma=0 merge=0 recon=0 output=17199 simt=1134284
+PP_R1_PHASE kernel=simt_fp32 cta=127,63,0 iterations=512 stage=1745012 sync=23054 frag=0 mma=0 merge=0 recon=0 output=13372 simt=1082956
+run 1: 28.275 ms, max err 2.781e-07 at (0,6464,5439)
+PP_R1_PHASE kernel=simt_fp32 cta=0,0,0 iterations=512 stage=1928494 sync=22845 frag=0 mma=0 merge=0 recon=0 output=24013 simt=1119933
+PP_R1_PHASE kernel=simt_fp32 cta=0,32,0 iterations=512 stage=1812774 sync=43360 frag=0 mma=0 merge=0 recon=0 output=15908 simt=1137220
+PP_R1_PHASE kernel=simt_fp32 cta=127,63,0 iterations=512 stage=1652602 sync=23719 frag=0 mma=0 merge=0 recon=0 output=13318 simt=1103700
+run 2: 28.310 ms, max err 2.781e-07 at (0,6464,5439)
+PP_R1_PHASE kernel=simt_fp32 cta=0,0,0 iterations=512 stage=1924701 sync=22458 frag=0 mma=0 merge=0 recon=0 output=23178 simt=1121131
+PP_R1_PHASE kernel=simt_fp32 cta=0,32,0 iterations=512 stage=1857043 sync=30657 frag=0 mma=0 merge=0 recon=0 output=17356 simt=1117957
+PP_R1_PHASE kernel=simt_fp32 cta=127,63,0 iterations=512 stage=1438895 sync=22419 frag=0 mma=0 merge=0 recon=0 output=13460 simt=1201502
+run 3: 28.754 ms, max err 2.781e-07 at (0,6464,5439)
+time: 28.275 28.310 28.754 ms, median 28.310 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=28.310 limit_ms=59.000 workspace_mib=32.0

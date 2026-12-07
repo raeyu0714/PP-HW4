@@ -1,0 +1,14 @@
+srun: job 259420 queued and waiting for resources
+srun: job 259420 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 149.444 ms, max err 5.938e-17 at (0,6828,2500)
+run 2: 149.418 ms, max err 5.938e-17 at (0,6828,2500)
+run 3: 149.055 ms, max err 5.938e-17 at (0,6828,2500)
+time: 149.444 149.418 149.055 ms, median 149.418 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=5.938e-17 at=(0,6828,2500) time_ms=149.418 limit_ms=290.000 workspace_mib=1088.0
+Collecting data...
+Generating '/home/pp26s108/hw4-profile-aba0f1a/results/a17/tmp/nsys-report-918a.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [==21%                       ] capture.nsys-rep[1/1] [=======38%                  ] capture.nsys-rep[1/1] [==============63%           ] capture.nsys-rep[1/1] [=====================87%    ] capture.nsys-rep[1/1] [======================90%   ] capture.nsys-rep[1/1] [=======================93%  ] capture.nsys-rep[1/1] [=======================94%  ] capture.nsys-rep[1/1] [=======================95%  ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-profile-aba0f1a/results/a17/a17/nsys-1/capture.nsys-rep

@@ -1,0 +1,21 @@
+srun: job 259416 queued and waiting for resources
+srun: job 259416 has been allocated resources
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_R1_PHASE kernel=compact_warp8 cta=0,0,0 iterations=256 stage=2071347 sync=5789 frag=499680 mma=303636 merge=0 recon=36839 output=4808 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=0,128,0 iterations=256 stage=2260028 sync=5764 frag=198369 mma=309471 merge=0 recon=37277 output=4465 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=255,255,0 iterations=256 stage=2040211 sync=6186 frag=339928 mma=326030 merge=0 recon=31759 output=2835 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=0,0,0 iterations=256 stage=2084588 sync=5761 frag=492966 mma=303094 merge=0 recon=36269 output=4702 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=0,128,0 iterations=256 stage=2142605 sync=5906 frag=248719 mma=309926 merge=0 recon=37122 output=4636 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=255,255,0 iterations=256 stage=2062808 sync=6302 frag=329536 mma=323117 merge=0 recon=33907 output=2779 simt=0
+run 1: 209.247 ms, max err 6.235e-17 at (0,958,6510)
+PP_R1_PHASE kernel=compact_warp8 cta=0,0,0 iterations=256 stage=2094305 sync=5744 frag=503856 mma=304754 merge=0 recon=36844 output=4943 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=0,128,0 iterations=256 stage=2125919 sync=5925 frag=307906 mma=311784 merge=0 recon=33248 output=4311 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=255,255,0 iterations=256 stage=2132335 sync=6313 frag=326223 mma=316630 merge=0 recon=37268 output=2696 simt=0
+run 2: 209.289 ms, max err 6.235e-17 at (0,958,6510)
+PP_R1_PHASE kernel=compact_warp8 cta=0,0,0 iterations=256 stage=2127192 sync=5772 frag=451152 mma=304531 merge=0 recon=36829 output=4872 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=0,128,0 iterations=256 stage=2106870 sync=5877 frag=325787 mma=315098 merge=0 recon=33949 output=4264 simt=0
+PP_R1_PHASE kernel=compact_warp8 cta=255,255,0 iterations=256 stage=2082638 sync=6166 frag=311023 mma=307383 merge=0 recon=44922 output=2625 simt=0
+run 3: 209.224 ms, max err 6.235e-17 at (0,958,6510)
+time: 209.247 209.289 209.224 ms, median 209.247 ms, limit 290.000 ms
+workspace: 1088.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=AC err=6.235e-17 at=(0,958,6510) time_ms=209.247 limit_ms=290.000 workspace_mib=1088.0

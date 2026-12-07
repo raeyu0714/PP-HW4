@@ -1,0 +1,5 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a22,PP_R1_CALL_1,"void <unnamed>::simt_kernel<double, (int)32, (int)16, (int)16, (int)2, (int)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,358,772333927,778492161,6158234,
+a22,PP_R1_CALL_2,"void <unnamed>::simt_kernel<double, (int)32, (int)16, (int)16, (int)2, (int)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,368,778518465,785067931,6549466,
+a22,PP_R1_CALL_3,"void <unnamed>::simt_kernel<double, (int)32, (int)16, (int)16, (int)2, (int)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,420,807976869,814108927,6132058,
+a22,PP_R1_CALL_4,"void <unnamed>::simt_kernel<double, (int)32, (int)16, (int)16, (int)2, (int)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,470,834138220,840278630,6140410,

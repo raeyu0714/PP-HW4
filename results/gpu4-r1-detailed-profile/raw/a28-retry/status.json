@@ -1,0 +1,18 @@
+[
+  {
+    "case": "a28",
+    "kind": "ncu",
+    "attempt": 1,
+    "exit": 0,
+    "ok": false,
+    "diagnostic_verdict": {
+      "driver_case": "a28",
+      "status": "AC",
+      "error": 9.19e-05,
+      "ms": 1.454,
+      "limit_ms": 1.6,
+      "workspace_mib": 282.0
+    },
+    "report": "/home/pp26s108/hw4-profile-aba0f1a/results/a28-retry/a28/ncu-1/capture.ncu-rep"
+  }
+]

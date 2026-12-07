@@ -1,0 +1,5 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a32,PP_R1_CALL_1,"void <unnamed>::r1_a8::batched_direct<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,211584,211584,211584
+a32,PP_R1_CALL_2,"void <unnamed>::r1_a8::batched_direct<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,205792,205792,205792
+a32,PP_R1_CALL_3,"void <unnamed>::r1_a8::batched_direct<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,154464,154464,154464
+a32,PP_R1_CALL_4,"void <unnamed>::r1_a8::batched_direct<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,153888,153888,153888

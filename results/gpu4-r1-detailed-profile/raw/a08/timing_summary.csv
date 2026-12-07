@@ -1,0 +1,2 @@
+case,requested,observed,all_ac,min_ms,median_ms,max_ms,judge_ms,paths
+a08,3,3,True,17.497,17.516,17.517,17.147,r1_pack_seg256

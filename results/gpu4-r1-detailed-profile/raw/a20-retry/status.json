@@ -1,0 +1,18 @@
+[
+  {
+    "case": "a20",
+    "kind": "ncu",
+    "attempt": 1,
+    "exit": 0,
+    "ok": false,
+    "diagnostic_verdict": {
+      "driver_case": "a20",
+      "status": "WA",
+      "error": 6.856e-16,
+      "ms": 60.114,
+      "limit_ms": 130.0,
+      "workspace_mib": 4372.0
+    },
+    "report": "/home/pp26s108/hw4-profile-aba0f1a/results/a20-retry/a20/ncu-1/capture.ncu-rep"
+  }
+]

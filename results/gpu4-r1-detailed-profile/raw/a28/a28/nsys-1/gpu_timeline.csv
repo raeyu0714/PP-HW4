@@ -1,0 +1,9 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a28,PP_R1_CALL_1,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,364,729827431,729859911,32480,
+a28,PP_R1_CALL_1,"void <unnamed>::v3::ptx_tiles<(int)1, (bool)0, (bool)1, (bool)1, (bool)1, (bool)1, (bool)1>(pp_gemm_desc, const void *, const void *, void *, long, long, long, long, const int *, const int *)",gemm,367,729860167,730090471,230304,
+a28,PP_R1_CALL_2,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,375,730487302,730524390,37088,
+a28,PP_R1_CALL_2,"void <unnamed>::v3::ptx_tiles<(int)1, (bool)0, (bool)1, (bool)1, (bool)1, (bool)1, (bool)1>(pp_gemm_desc, const void *, const void *, void *, long, long, long, long, const int *, const int *)",gemm,378,730524646,730768070,243424,
+a28,PP_R1_CALL_3,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,406,731419814,731447398,27584,
+a28,PP_R1_CALL_3,"void <unnamed>::v3::ptx_tiles<(int)1, (bool)0, (bool)1, (bool)1, (bool)1, (bool)1, (bool)1>(pp_gemm_desc, const void *, const void *, void *, long, long, long, long, const int *, const int *)",gemm,409,731447622,731634661,187039,
+a28,PP_R1_CALL_4,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,437,732232133,732259813,27680,
+a28,PP_R1_CALL_4,"void <unnamed>::v3::ptx_tiles<(int)1, (bool)0, (bool)1, (bool)1, (bool)1, (bool)1, (bool)1>(pp_gemm_desc, const void *, const void *, void *, long, long, long, long, const int *, const int *)",gemm,440,732260069,732446501,186432,

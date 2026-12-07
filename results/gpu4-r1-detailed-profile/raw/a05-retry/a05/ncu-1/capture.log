@@ -1,0 +1,11 @@
+case a05: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+==PROF== Connected to process 1359198 (/home/pp26s108/hw4-profile-aba0f1a/build-git/hw4a_release)
+==PROF== Profiling "rectangular_tiles": 0%....50%....100% - 21 passes
+run 1: 4932.095 ms, max err 1.841e-05 at (0,4455,8019)
+run 2: 14.711 ms, max err 1.841e-05 at (0,4455,8019)
+run 3: 14.588 ms, max err 1.841e-05 at (0,4455,8019)
+time: 4932.095 14.711 14.588 ms, median 14.711 ms, limit 56.000 ms
+workspace: 3350.0 MiB (limit 4096 MiB)
+RESULT case=a05 status=AC err=1.841e-05 at=(0,4455,8019) time_ms=14.711 limit_ms=56.000 workspace_mib=3350.0
+==PROF== Disconnected from process 1359198
+==PROF== Report: /home/pp26s108/hw4-profile-aba0f1a/results/a05-retry/a05/ncu-1/capture.ncu-repz

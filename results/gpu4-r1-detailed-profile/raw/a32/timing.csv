@@ -1,0 +1,4 @@
+case,trial,exit,driver_case,status,error,ms,limit_ms,workspace_mib,paths,slurm_exit
+a32,1,0,a32,AC,0.000192,0.162,1.0,32.0,r1_batch_direct,0
+a32,2,0,a32,AC,0.000192,0.162,1.0,32.0,r1_batch_direct,0
+a32,3,0,a32,AC,0.000192,0.162,1.0,32.0,r1_batch_direct,0

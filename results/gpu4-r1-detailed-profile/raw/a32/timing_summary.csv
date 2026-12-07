@@ -1,0 +1,2 @@
+case,requested,observed,all_ac,min_ms,median_ms,max_ms,judge_ms,paths
+a32,3,3,True,0.162,0.162,0.162,0.173,r1_batch_direct

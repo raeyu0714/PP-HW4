@@ -1,0 +1,56 @@
+[
+  {
+    "case": "a17",
+    "kind": "timing",
+    "ok": true,
+    "exit": 0
+  },
+  {
+    "case": "a17",
+    "kind": "nsys",
+    "attempt": 1,
+    "exit": 0,
+    "ok": true,
+    "diagnostic_verdict": {
+      "driver_case": "a17",
+      "status": "AC",
+      "error": 5.938e-17,
+      "ms": 149.418,
+      "limit_ms": 290.0,
+      "workspace_mib": 1088.0
+    },
+    "report": "/home/pp26s108/hw4-profile-aba0f1a/results/a17/a17/nsys-1/capture.nsys-rep"
+  },
+  {
+    "case": "a17",
+    "kind": "ncu",
+    "attempt": 1,
+    "exit": 0,
+    "ok": false,
+    "diagnostic_verdict": {
+      "driver_case": "a17",
+      "status": "WA",
+      "error": 5.938e-17,
+      "ms": 150.949,
+      "limit_ms": 290.0,
+      "workspace_mib": 6420.0
+    },
+    "report": "/home/pp26s108/hw4-profile-aba0f1a/results/a17/a17/ncu-1/capture.ncu-rep"
+  },
+  {
+    "case": "a17",
+    "kind": "phase",
+    "attempt": 1,
+    "exit": 0,
+    "ok": true,
+    "diagnostic_verdict": {
+      "driver_case": "a17",
+      "status": "AC",
+      "error": 5.938e-17,
+      "ms": 209.399,
+      "limit_ms": 290.0,
+      "workspace_mib": 1088.0
+    },
+    "report": ""
+  }
+]

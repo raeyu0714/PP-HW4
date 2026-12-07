@@ -1,0 +1,4 @@
+case,trial,exit,driver_case,status,error,ms,limit_ms,workspace_mib,paths,slurm_exit
+a28,1,0,a28,AC,9.19e-05,0.585,1.6,96.0,v3_ptx_async,0
+a28,2,0,a28,AC,9.19e-05,0.586,1.6,96.0,v3_ptx_async,0
+a28,3,0,a28,AC,9.19e-05,0.585,1.6,96.0,v3_ptx_async,0

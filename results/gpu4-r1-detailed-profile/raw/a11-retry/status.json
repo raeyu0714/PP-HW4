@@ -1,0 +1,18 @@
+[
+  {
+    "case": "a11",
+    "kind": "ncu",
+    "attempt": 1,
+    "exit": 0,
+    "ok": false,
+    "diagnostic_verdict": {
+      "driver_case": "a11",
+      "status": "WA",
+      "error": 2.257e-08,
+      "ms": 30.254,
+      "limit_ms": 67.0,
+      "workspace_mib": 5398.0
+    },
+    "report": "/home/pp26s108/hw4-profile-aba0f1a/results/a11-retry/a11/ncu-1/capture.ncu-rep"
+  }
+]

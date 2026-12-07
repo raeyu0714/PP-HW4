@@ -217,6 +217,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_w689_shape.cuh"
 #include "gemm_dispatch_v4.cuh"
 #include "gemm_r1_integration.cuh"
+#include "gemm_r2.cuh"
 } // namespace
 
 extern "C" int pp_gemm_init() {
@@ -236,6 +237,11 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="integration";
+    // R2 forced experiments: unhandled guards fall back to the frozen R1 policy.
+    if(std::strncmp(mode,"r2_",3)==0){
+        if(r2_integration::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        mode="integration";
+    }
     // R1 integration is the default on this experimental branch only.
     // Explicit judge continues to mean the frozen 32/32 baseline policy.
     if(same(mode,"integration")||same(mode,"integration_safe")||std::strncmp(mode,"r1_",3)==0){

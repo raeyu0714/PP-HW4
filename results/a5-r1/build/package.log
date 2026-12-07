@@ -1,0 +1,3 @@
+3a464d433620873e043c0a07d390b2c1f293fe5d6d4db842725ac01cd3ed3d93 /home/pp26s108/hw4-r1-user-20261207/build/a5-wide-range-fp64/gemm.cu
+1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475 /home/pp26s108/hw4-r1-user-20261207/build/a5-wide-range-fp64/gemm_device.cuh
+HW4-a two-file package OK (source packaging only; compile/test on GPU4).

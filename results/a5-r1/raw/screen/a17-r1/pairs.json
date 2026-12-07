@@ -1,0 +1,37 @@
+[
+  {
+    "case": "a17",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a17.pair1.log",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 5.938e-17,
+      "ms": 183.676,
+      "limit": 290.0,
+      "memory": 1088.0,
+      "exit": 0,
+      "paths": [
+        "v4_fused_int8"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.287e-15,
+      "ms": 195.915,
+      "limit": 290.0,
+      "memory": 1088.0,
+      "exit": 0,
+      "paths": [
+        "r1_mask_p8"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

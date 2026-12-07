@@ -1,0 +1,6 @@
+mode,case,screen_base_status,screen_new_status,screen_ms_base,screen_ms_new,repeat_valid,repeat_expected,repeat_base_statuses,repeat_new_statuses,median_base_ms,median_new_ms,median_ratio_new_over_base,base_error,new_error,base_paths,new_paths,all_repeat_valid
+r1,a11,AC,AC,44.714,29.536,3,3,AC;AC;AC,AC;AC;AC,45.316,29.593,0.653036455115191,2.744e-07,2.257e-08,v4_fp32_8x4,r1_mixed3_seg,True
+r1_preconvert,a11,AC,AC,44.829,34.396,3,3,AC;AC;AC,AC;AC;AC,45.094,34.146,0.7587180855795749,2.744e-07,2.744e-07,v4_fp32_8x4,r1_preconvert32,True
+r1_simt128,a09,AC,AC,28.366,26.292,3,3,AC;AC;AC,AC;AC;AC,28.388,26.356,0.927293182856942,2.781e-07,2.781e-07,v4_fp32_8x4,r1_simt128,True
+r1_simt128,a10,AC,AC,13.853,13.633,3,3,AC;AC;AC,AC;AC;AC,13.857,13.649,0.9849895359745977,2.47e-07,2.47e-07,v4_fp32_8x4,r1_simt128,True
+r1_simt128,a12,AC,AC,11.526,11.207,3,3,AC;AC;AC,AC;AC;AC,11.516,11.109,0.9643440391943385,2.672e-07,2.672e-07,v4_fp32_8x4,r1_simt128,True

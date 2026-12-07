@@ -1,0 +1,107 @@
+[
+  {
+    "case": "a10",
+    "public": true,
+    "trial": 1,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a10.pair1.log",
+    "base": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.854,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_fp32_8x4"
+      ]
+    },
+    "new": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.675,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a10",
+    "public": true,
+    "trial": 2,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a10.pair2.log",
+    "base": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.893,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_fp32_8x4"
+      ]
+    },
+    "new": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.619,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  },
+  {
+    "case": "a10",
+    "public": true,
+    "trial": 3,
+    "slurm_exit": 0,
+    "valid": true,
+    "log": "a10.pair3.log",
+    "base": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.857,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_fp32_8x4"
+      ]
+    },
+    "new": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.649,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "numeric_ok": true,
+    "trace_ok": true,
+    "expected_path_ok": true
+  }
+]

@@ -1,0 +1,49 @@
+srun: job 257938 queued and waiting for resources
+srun: job 257938 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 195 MHz, 810 MHz, 50, 30.54 W
+@@RUN TIMING new
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 11.032 ms, max err 2.672e-07 at (0,2602,698)
+run 2: 11.109 ms, max err 2.672e-07 at (0,2602,698)
+run 3: 11.348 ms, max err 2.672e-07 at (0,2602,698)
+time: 11.032 11.109 11.348 ms, median 11.109 ms, limit 25.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=2.672e-07 at=(0,2602,698) time_ms=11.109 limit_ms=25.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING base
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 11.507 ms, max err 2.672e-07 at (0,2602,698)
+run 2: 11.837 ms, max err 2.672e-07 at (0,2602,698)
+run 3: 11.797 ms, max err 2.672e-07 at (0,2602,698)
+time: 11.507 11.837 11.797 ms, median 11.797 ms, limit 25.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=2.672e-07 at=(0,2602,698) time_ms=11.797 limit_ms=25.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+run 1: 11.508 ms, max err 2.672e-07 at (0,2602,698)
+run 2: 11.615 ms, max err 2.672e-07 at (0,2602,698)
+run 3: 11.847 ms, max err 2.672e-07 at (0,2602,698)
+time: 11.508 11.615 11.847 ms, median 11.615 ms, limit 25.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=2.672e-07 at=(0,2602,698) time_ms=11.615 limit_ms=25.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 11.072 ms, max err 2.672e-07 at (0,2602,698)
+run 2: 11.130 ms, max err 2.672e-07 at (0,2602,698)
+run 3: 11.137 ms, max err 2.672e-07 at (0,2602,698)
+time: 11.072 11.130 11.137 ms, median 11.130 ms, limit 25.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=2.672e-07 at=(0,2602,698) time_ms=11.130 limit_ms=25.000 workspace_mib=32.0
+@@EXIT 0

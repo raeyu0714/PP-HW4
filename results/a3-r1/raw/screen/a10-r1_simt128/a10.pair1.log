@@ -1,0 +1,49 @@
+srun: job 257931 queued and waiting for resources
+srun: job 257931 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2902 MHz, 14001 MHz, 53, 113.58 W
+@@RUN TIMING base
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 13.853 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 14.103 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.796 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.853 14.103 13.796 ms, median 13.853 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.853 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 13.633 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 13.735 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.609 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.633 13.735 13.609 ms, median 13.633 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.633 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+run 1: 13.875 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 14.084 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.891 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.875 14.084 13.891 ms, median 13.891 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.891 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 13.658 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 13.648 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.638 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.658 13.648 13.638 ms, median 13.648 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.648 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0

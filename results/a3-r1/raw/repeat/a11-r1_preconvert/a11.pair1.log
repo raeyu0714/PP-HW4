@@ -1,0 +1,49 @@
+srun: job 257924 queued and waiting for resources
+srun: job 257924 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2902 MHz, 14001 MHz, 49, 184.90 W
+@@RUN TIMING base
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 41.561 ms, max err 2.744e-07 at (0,4193,4659)
+run 2: 45.231 ms, max err 2.744e-07 at (0,4193,4659)
+run 3: 46.019 ms, max err 2.744e-07 at (0,4193,4659)
+time: 41.561 45.231 46.019 ms, median 45.231 ms, limit 67.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=2.744e-07 at=(0,4193,4659) time_ms=45.231 limit_ms=67.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 34.067 ms, max err 2.744e-07 at (0,4193,4659)
+run 2: 34.146 ms, max err 2.744e-07 at (0,4193,4659)
+run 3: 34.504 ms, max err 2.744e-07 at (0,4193,4659)
+time: 34.067 34.146 34.504 ms, median 34.146 ms, limit 67.000 ms
+workspace: 544.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=2.744e-07 at=(0,4193,4659) time_ms=34.146 limit_ms=67.000 workspace_mib=544.0
+@@EXIT 0
+@@RUN TRACE base
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+PP_GEMM path=v4_fp32_8x4 split=1
+run 1: 42.239 ms, max err 2.744e-07 at (0,4193,4659)
+run 2: 44.972 ms, max err 2.744e-07 at (0,4193,4659)
+run 3: 46.253 ms, max err 2.744e-07 at (0,4193,4659)
+time: 42.239 44.972 46.253 ms, median 44.972 ms, limit 67.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=2.744e-07 at=(0,4193,4659) time_ms=44.972 limit_ms=67.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r1_preconvert32 split=1
+PP_GEMM path=r1_preconvert32 split=1
+PP_GEMM path=r1_preconvert32 split=1
+PP_GEMM path=r1_preconvert32 split=1
+run 1: 34.124 ms, max err 2.744e-07 at (0,4193,4659)
+run 2: 34.262 ms, max err 2.744e-07 at (0,4193,4659)
+run 3: 33.833 ms, max err 2.744e-07 at (0,4193,4659)
+time: 34.124 34.262 33.833 ms, median 34.124 ms, limit 67.000 ms
+workspace: 544.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=2.744e-07 at=(0,4193,4659) time_ms=34.124 limit_ms=67.000 workspace_mib=544.0
+@@EXIT 0

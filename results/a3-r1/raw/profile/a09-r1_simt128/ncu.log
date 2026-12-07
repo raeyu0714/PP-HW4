@@ -1,0 +1,11 @@
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 404585 (/home/pp26s108/hw4-r1-user-20261207/build/a3-fp32-accuracy/hw4a)
+==PROF== Profiling "simt_fp32": 0%....50%....100% - 21 passes
+run 1: 25.007 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 25.535 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 25.432 ms, max err 2.781e-07 at (0,6464,5439)
+time: 25.007 25.535 25.432 ms, median 25.432 ms, limit 59.000 ms
+workspace: 2644.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=25.432 limit_ms=59.000 workspace_mib=2644.0
+==PROF== Disconnected from process 404585
+==PROF== Report: /home/pp26s108/hw4-r1-user-20261207/results/a3-fp32-accuracy/profile/a09-r1_simt128/ncu.ncu-repz

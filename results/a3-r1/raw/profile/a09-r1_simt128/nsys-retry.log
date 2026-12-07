@@ -1,0 +1,13 @@
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 26.478 ms, max err 2.781e-07 at (0,6464,5439)
+run 2: 26.587 ms, max err 2.781e-07 at (0,6464,5439)
+run 3: 27.663 ms, max err 2.781e-07 at (0,6464,5439)
+time: 26.478 26.587 27.663 ms, median 26.587 ms, limit 59.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=2.781e-07 at=(0,6464,5439) time_ms=26.587 limit_ms=59.000 workspace_mib=32.0
+Collecting data...
+Generating '/home/pp26s108/hw4-r1-user-20261207/nsys-tmp/nsys-report-3086.qdstrm'
+Press Ctrl-C to stop symbol files downloading
+[1/1] [0%                          ] nsys-retry.nsys-rep[1/1] [0%                          ] nsys-retry.nsys-rep[1/1] [=15%                        ] nsys-retry.nsys-rep[1/1] [=====31%                    ] nsys-retry.nsys-rep[1/1] [============54%             ] nsys-retry.nsys-rep[1/1] [==================77%       ] nsys-retry.nsys-rep[1/1] [===================80%      ] nsys-retry.nsys-rep[1/1] [====================83%     ] nsys-retry.nsys-rep[1/1] [====================84%     ] nsys-retry.nsys-rep[1/1] [======================91%   ] nsys-retry.nsys-rep[1/1] [======================92%   ] nsys-retry.nsys-rep[1/1] [========================100%] nsys-retry.nsys-rep[1/1] [========================100%] nsys-retry.nsys-rep
+Generated:
+	/home/pp26s108/hw4-r1-user-20261207/results/a3-fp32-accuracy/profile/a09-r1_simt128/nsys-retry.nsys-rep

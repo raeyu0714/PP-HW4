@@ -1,0 +1,3 @@
+8b7b89ee1488ef12e11f4ccc17a9447406c537f35de29ca30ec1727bb821b30a /home/pp26s108/hw4-r1-user-20261207/build/a3-fp32-accuracy/gemm.cu
+1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475 /home/pp26s108/hw4-r1-user-20261207/build/a3-fp32-accuracy/gemm_device.cuh
+HW4-a two-file package OK (source packaging only; compile/test on GPU4).

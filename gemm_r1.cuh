@@ -10,7 +10,7 @@ __global__ void compact_mask(pp_gemm_desc d,const signed char* A,const signed ch
     int acc[P][2][4]={};
     for(int k0=0;k0<d.K;k0+=32){
         v4_int::stage<P,true>(As,A,d.M,d.K,row,k0,b,pa);
-        stage<P,true>(Bs,B,d.N,d.K,col,k0,b,pb);
+        v4_int::stage<P,true>(Bs,B,d.N,d.K,col,k0,b,pb);
         __syncthreads();
             v3::ARegs af[P];v3::BRegs bf[P][2];
             #pragma unroll

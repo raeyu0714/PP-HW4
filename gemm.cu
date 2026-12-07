@@ -218,6 +218,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_dispatch_v4.cuh"
 #include "gemm_r1_integration.cuh"
 #include "gemm_r2.cuh"
+#include "gemm_r3.cuh"
 } // namespace
 
 extern "C" int pp_gemm_init() {
@@ -237,6 +238,11 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="integration";
+    // R3 research modes only. Rejected guards use frozen integration.
+    if(std::strncmp(mode,"r3_",3)==0){
+        if(r3::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        mode="integration";
+    }
     // R2 forced experiments: unhandled guards fall back to the frozen R1 policy.
     if(std::strncmp(mode,"r2_",3)==0){
         if(r2_integration::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;

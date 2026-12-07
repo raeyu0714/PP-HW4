@@ -88,11 +88,11 @@ def main():
     if base and new:meta.update(baseline_sha256=sha256(base),candidate_sha256=sha256(new))
     (out/"provenance.json").write_text(json.dumps(meta,indent=2)+"\n")
     rows=[];summaries=[];profiles=[]
-    def pair(mode,c,f,pattern,n,dest):
+    def pair(mode,c,f,pattern,n,dest,trial_offset=0):
         rr=[];dest.mkdir(parents=True,exist_ok=False)
         for i in range(1,n+1):
             log=dest/("pair%d.log"%i)
-            rc=run(slurm+["bash","-c",PAIR,"_",str(base),str(new),"r4_submit",mode,str(f),str(i)],log)
+            rc=run(slurm+["bash","-c",PAIR,"_",str(base),str(new),"r4_submit",mode,str(f),str(i+trial_offset)],log)
             row=dict(mode=mode,case=c,trial=i,valid=False,exit=rc,log=str(log),case_sha256=sha256(f))
             try:
                 b,x,num,tr=parse_pair(log.read_text(errors="replace"))
@@ -197,14 +197,14 @@ struct R3Range {
                 write_csv(d/"cycles.csv",[dict(zip(("stage","frag","mma","wait","store","samples"),map(int,x))) for x in phases])
                 (d/"status.json").write_text(json.dumps(dict(exit=rc,paths=sorted(set(PATH_RE.findall(content))),rows=len(phases)),indent=2))
         elif stage=="stability":
-            # 5 separate ordinary/trace pairs; keep each observation even if TLE.
+            # Independent alternating ordinary/trace pairs; keep each observation even if TLE.
             # Use one pair invocation per output directory so pair's fail-fast
             # does not discard later samples after a transient timeout.
             rr=[]
             for c,mode,pat in (("a04","r5_native","^r5_native_direct$"),("a14","r5_workspace","^r5_workspace$"),("a14","r5_alloc_once","^r5_alloc_once$")):
                 if not selected(c,mode):continue
                 for i in range(a.repeat):
-                    z=pair(mode,c,cases/(c+".case"),pat,1,out/"stability"/c/mode/str(i+1))
+                    z=pair(mode,c,cases/(c+".case"),pat,1,out/"stability"/c/mode/str(i+1),trial_offset=i)
                     rr.append(dict(case=c,mode=mode,repeat=i+1,**z));write_csv(out/"stability.csv",rr)
         elif stage=="profile":
             for c,mode,kernel in PROFILE:

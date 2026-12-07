@@ -221,6 +221,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_r2.cuh"
 #include "gemm_r3.cuh"
 #include "gemm_r4.cuh"
+#include "gemm_r5.cuh"
 
 // Integrated R4 candidate: generic work, shape, type and tolerance routing.
 // Kernels unchanged; combined policy requires full regression.
@@ -261,6 +262,7 @@ extern "C" int pp_gemm_init() {
     return 0;
 }
 extern "C" void pp_gemm_finalize() {
+    r5::release();
     if(workspace) cudaFree(workspace);
     if(bad_device) cudaFree(bad_device);
     workspace=nullptr;bad_device=nullptr;
@@ -269,6 +271,14 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
+    // R5 modes are opt-in. Retained workspace must not coexist with
+    // fallback or a different backend's temporary buffers.
+    if(!same(mode,"r5_workspace")&&!r5::release())return 1;
+    if(std::strncmp(mode,"r5_",3)==0){
+        if(r5::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(!r5::release())return 1;
+        mode="r4_submit";
+    }
     // Default R4 policy; explicit integration remains the frozen R1 baseline.
     if(same(mode,"r4_submit")){
         if(r4_submit_dispatch(d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;

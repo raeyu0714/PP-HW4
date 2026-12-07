@@ -1,0 +1,49 @@
+srun: job 272280 queued and waiting for resources
+srun: job 272280 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 47, 60.65 W
+@@RUN TIMING base
+case a24: gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 2.810 ms, max err 4.663e-09 at (0,10,58)
+run 2: 2.813 ms, max err 4.663e-09 at (0,10,58)
+run 3: 2.817 ms, max err 4.663e-09 at (0,10,58)
+time: 2.810 2.813 2.817 ms, median 2.813 ms, limit 18.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a24 status=AC err=4.663e-09 at=(0,10,58) time_ms=2.813 limit_ms=18.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a24: gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 2.822 ms, max err 4.663e-09 at (0,10,58)
+run 2: 2.818 ms, max err 4.663e-09 at (0,10,58)
+run 3: 2.814 ms, max err 4.663e-09 at (0,10,58)
+time: 2.822 2.818 2.814 ms, median 2.818 ms, limit 18.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a24 status=AC err=4.663e-09 at=(0,10,58) time_ms=2.818 limit_ms=18.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a24: gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v2_tiled_split_fp32 split=256
+PP_GEMM path=v2_tiled_split_fp32 split=256
+PP_GEMM path=v2_tiled_split_fp32 split=256
+PP_GEMM path=v2_tiled_split_fp32 split=256
+run 1: 2.815 ms, max err 4.663e-09 at (0,10,58)
+run 2: 2.816 ms, max err 4.663e-09 at (0,10,58)
+run 3: 2.821 ms, max err 4.663e-09 at (0,10,58)
+time: 2.815 2.816 2.821 ms, median 2.816 ms, limit 18.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a24 status=AC err=4.663e-09 at=(0,10,58) time_ms=2.816 limit_ms=18.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a24: gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v2_tiled_split_fp32 split=256
+PP_GEMM path=v2_tiled_split_fp32 split=256
+PP_GEMM path=v2_tiled_split_fp32 split=256
+PP_GEMM path=v2_tiled_split_fp32 split=256
+run 1: 2.812 ms, max err 4.663e-09 at (0,10,58)
+run 2: 2.830 ms, max err 4.663e-09 at (0,10,58)
+run 3: 2.819 ms, max err 4.663e-09 at (0,10,58)
+time: 2.812 2.830 2.819 ms, median 2.819 ms, limit 18.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a24 status=AC err=4.663e-09 at=(0,10,58) time_ms=2.819 limit_ms=18.000 workspace_mib=32.0
+@@EXIT 0

@@ -1,0 +1,529 @@
+[
+  {
+    "mode": "r4_adaptive_old",
+    "case": "a09",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 25.117,
+      "new_ms": 55.246,
+      "ratio": 2.1995461241390295
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r4_adaptive_old",
+    "case": "a13",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 17.961,
+      "new_ms": 18.364,
+      "ratio": 1.022437503479762
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r4_adaptive_old",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 149.629,
+      "new_ms": 136.249,
+      "ratio": 0.9105788316435985
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 148.946,
+      "new_ms": 109.827,
+      "ratio": 0.7410078738032426
+    }
+  },
+  {
+    "mode": "r4_adaptive_old",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 148.22,
+      "new_ms": 93.685,
+      "ratio": 0.6320671974092565
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.511,
+      "new_ms": 101.323,
+      "ratio": 0.664366036398945
+    }
+  },
+  {
+    "mode": "r4_adaptive_old",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 62.998,
+      "new_ms": 54.537,
+      "ratio": 0.8656941490206038
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 63.036,
+      "new_ms": 54.565,
+      "ratio": 0.8659698983394921
+    }
+  },
+  {
+    "mode": "r4_crt",
+    "case": "a09",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 26.327,
+      "new_ms": 48.212,
+      "ratio": 1.831275876476621
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r4_crt",
+    "case": "a11",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 30.339,
+      "new_ms": 48.389,
+      "ratio": 1.5949438017073736
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r4_crt",
+    "case": "a13",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r4_crt",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 152.486,
+      "new_ms": 79.943,
+      "ratio": 0.5242645226447018
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.356,
+      "new_ms": 79.938,
+      "ratio": 0.5247781794281958
+    }
+  },
+  {
+    "mode": "r4_crt",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 156.979,
+      "new_ms": 80.106,
+      "ratio": 0.5102975557240139
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 155.543,
+      "new_ms": 80.934,
+      "ratio": 0.5203319982255711
+    }
+  },
+  {
+    "mode": "r4_crt",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 62.921,
+      "new_ms": 44.5,
+      "ratio": 0.707236057913892
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 62.976,
+      "new_ms": 44.657,
+      "ratio": 0.7091114075203252
+    }
+  },
+  {
+    "mode": "r4_crt_sync",
+    "case": "a09",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 26.283,
+      "new_ms": 53.571,
+      "ratio": 2.038237644104554
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r4_crt_sync",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 152.624,
+      "new_ms": 98.04,
+      "ratio": 0.6423629311248559
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.62,
+      "new_ms": 98.493,
+      "ratio": 0.6444044030926485
+    }
+  },
+  {
+    "mode": "r4_crt_sync",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 152.493,
+      "new_ms": 98.535,
+      "ratio": 0.6461608073813224
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.461,
+      "new_ms": 97.839,
+      "ratio": 0.6418365740376288
+    }
+  },
+  {
+    "mode": "r4_crt_bk128",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 152.685,
+      "new_ms": 79.345,
+      "ratio": 0.5196646690899565
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.586,
+      "new_ms": 79.684,
+      "ratio": 0.5222235329584627
+    }
+  },
+  {
+    "mode": "r4_crt_bk128",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 152.48,
+      "new_ms": 79.568,
+      "ratio": 0.5218258132214061
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.53,
+      "new_ms": 79.338,
+      "ratio": 0.5199895102602766
+    }
+  },
+  {
+    "mode": "r4_crt_bk128",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 62.987,
+      "new_ms": 43.881,
+      "ratio": 0.6966675663232096
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 63.096,
+      "new_ms": 44.136,
+      "ratio": 0.6995055154050971
+    }
+  },
+  {
+    "mode": "r4_crt_safe",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 159.249,
+      "new_ms": 85.333,
+      "ratio": 0.535846378941155
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.983,
+      "new_ms": 85.418,
+      "ratio": 0.5593301216475033
+    }
+  },
+  {
+    "mode": "r4_crt_safe",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 169.129,
+      "new_ms": 99.359,
+      "ratio": 0.5874746495278752
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 152.493,
+      "new_ms": 85.602,
+      "ratio": 0.5577949369563092
+    }
+  },
+  {
+    "mode": "r4_crt_safe",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 63.069,
+      "new_ms": 45.238,
+      "ratio": 0.7172779019803707
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 62.994,
+      "new_ms": 46.81,
+      "ratio": 0.7167195935217531
+    }
+  },
+  {
+    "mode": "r4_fp8",
+    "case": "a05",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r4_fp8",
+    "case": "a06",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r4_fp8",
+    "case": "a07",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r4_fp8",
+    "case": "a08",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r3_crt_safe",
+    "case": "a14",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 152.409,
+      "new_ms": 115.21,
+      "ratio": 0.7559264872809348
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 168.294,
+      "new_ms": 132.112,
+      "ratio": 0.7850071897988044
+    }
+  },
+  {
+    "mode": "r3_crt_safe",
+    "case": "a17",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 157.408,
+      "new_ms": 117.737,
+      "ratio": 0.7479734193941858
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 153.4,
+      "new_ms": 117.771,
+      "ratio": 0.7712119128538593
+    }
+  },
+  {
+    "mode": "r3_crt_safe",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 66.373,
+      "new_ms": 119.874,
+      "ratio": 1.8060657194943726
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r2_a2",
+    "case": "a08",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 19.049,
+      "new_ms": 15.588,
+      "ratio": 0.8183106724762454
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 18.64,
+      "new_ms": 15.648,
+      "ratio": 0.8384999731370547
+    }
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a13",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 18.013,
+      "new_ms": 16.773,
+      "ratio": 0.9311608282906788
+    },
+    "decision": "repeat_failed_or_no_gain",
+    "repeat": {
+      "all_ac": false
+    }
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a15",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 32.284,
+      "new_ms": 24.664,
+      "ratio": 0.7639697683062818
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 26.27,
+      "new_ms": 24.184,
+      "ratio": 0.9213932242101256
+    }
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a16",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a18",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 17.908,
+      "new_ms": 16.407,
+      "ratio": 0.9161827116372571
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 38.003,
+      "new_ms": 16.317,
+      "ratio": 0.904490022172949
+    }
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a19",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 17.061,
+      "new_ms": 21.398,
+      "ratio": 1.254205497919231
+    },
+    "decision": "no_gain"
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a28",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.847,
+      "new_ms": 0.068,
+      "ratio": 0.08028335301062575
+    },
+    "decision": "repeat_failed_or_no_gain",
+    "repeat": {
+      "all_ac": false
+    }
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a29",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.116,
+      "new_ms": 0.096,
+      "ratio": 0.8275862068965517
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 0.097,
+      "new_ms": 0.086,
+      "ratio": 0.865979381443299
+    }
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a30",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.092,
+      "new_ms": 0.081,
+      "ratio": 0.8804347826086957
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 0.079,
+      "new_ms": 0.072,
+      "ratio": 0.8987341772151898
+    }
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a32",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.165,
+      "new_ms": 0.155,
+      "ratio": 0.9393939393939393
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 0.162,
+      "new_ms": 0.151,
+      "ratio": 0.9320987654320987
+    }
+  }
+]

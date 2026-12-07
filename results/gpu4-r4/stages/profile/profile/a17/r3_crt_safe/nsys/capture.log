@@ -1,0 +1,22 @@
+srun: job 272037 queued and waiting for resources
+srun: job 272037 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+run 1: 122.803 ms, max err 9.286e-17 at (0,1424,3277)
+run 2: 126.044 ms, max err 9.286e-17 at (0,1424,3277)
+run 3: 106.152 ms, max err 9.286e-17 at (0,1424,3277)
+time: 122.803 126.044 106.152 ms, median 122.803 ms, limit 290.000 ms
+workspace: 2368.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=9.286e-17 at=(0,1424,3277) time_ms=122.803 limit_ms=290.000 workspace_mib=2368.0
+Collecting data...
+Generating '/home/pp26s108/hw4-r4-188b0d4/profile/tmp/nsys-report-1fe5.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [==19%                       ] capture.nsys-rep[1/1] [======35%                   ] capture.nsys-rep[1/1] [==============61%           ] capture.nsys-rep[1/1] [=====================86%    ] capture.nsys-rep[1/1] [======================90%   ] capture.nsys-rep[1/1] [=======================93%  ] capture.nsys-rep[1/1] [=======================94%  ] capture.nsys-rep[1/1] [=======================95%  ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-r4-188b0d4/profile/profile/a17/r3_crt_safe/nsys/capture.nsys-rep

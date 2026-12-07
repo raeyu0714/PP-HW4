@@ -1,0 +1,8 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio
+r4_crt,crt-odd-nt,ordinary_ac,True,0.403,0.288,0.7146401985111661
+r4_crt,crt-wide-tn,ordinary_ac,True,0.427,0.305,0.7142857142857143
+r4_crt,crt-fp32,ordinary_ac,True,0.074,0.279,3.7702702702702706
+r4_fp8,fp8-nt,failed_or_guard_fallback,False,,,
+r4_fp8,fp8-loose,failed_or_guard_fallback,False,,,
+r4_keep,keep-split,ordinary_ac,True,0.296,0.029,0.09797297297297299
+r4_keep,keep-batch,ordinary_ac,True,0.015,0.017,1.1333333333333335

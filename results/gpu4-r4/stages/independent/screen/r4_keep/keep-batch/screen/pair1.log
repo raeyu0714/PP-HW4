@@ -1,0 +1,49 @@
+srun: job 271980 queued and waiting for resources
+srun: job 271980 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 435 MHz, 810 MHz, 43, 55.78 W
+@@RUN TIMING base
+case keep-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+run 1: 0.015 ms, max err 1.685e-07 at (0,105,80)
+run 2: 0.015 ms, max err 1.685e-07 at (0,105,80)
+run 3: 0.015 ms, max err 1.685e-07 at (0,105,80)
+time: 0.015 0.015 0.015 ms, median 0.015 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=keep-batch status=AC err=1.685e-07 at=(0,105,80) time_ms=0.015 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case keep-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+run 1: 0.017 ms, max err 1.685e-07 at (0,105,80)
+run 2: 0.017 ms, max err 1.685e-07 at (0,105,80)
+run 3: 0.016 ms, max err 1.685e-07 at (0,105,80)
+time: 0.017 0.017 0.016 ms, median 0.017 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=keep-batch status=AC err=1.685e-07 at=(0,105,80) time_ms=0.017 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case keep-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+PP_GEMM path=r1_batch_direct split=1
+PP_GEMM path=r1_batch_direct split=1
+PP_GEMM path=r1_batch_direct split=1
+PP_GEMM path=r1_batch_direct split=1
+run 1: 0.017 ms, max err 1.685e-07 at (0,105,80)
+run 2: 0.016 ms, max err 1.685e-07 at (0,105,80)
+run 3: 0.016 ms, max err 1.685e-07 at (0,105,80)
+time: 0.017 0.016 0.016 ms, median 0.016 ms, limit 10000.000 ms
+workspace: 0.0 MiB (limit 4096 MiB)
+RESULT case=keep-batch status=AC err=1.685e-07 at=(0,105,80) time_ms=0.016 limit_ms=10000.000 workspace_mib=0.0
+@@EXIT 0
+@@RUN TRACE new
+case keep-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+run 1: 0.020 ms, max err 1.685e-07 at (0,105,80)
+run 2: 0.020 ms, max err 1.685e-07 at (0,105,80)
+run 3: 0.020 ms, max err 1.685e-07 at (0,105,80)
+time: 0.020 0.020 0.020 ms, median 0.020 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=keep-batch status=AC err=1.685e-07 at=(0,105,80) time_ms=0.020 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0

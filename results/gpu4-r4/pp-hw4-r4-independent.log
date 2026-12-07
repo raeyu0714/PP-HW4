@@ -1,0 +1,8 @@
+RUN /home/pp26s108/hw4-r4-188b0d4/independent/screen/r4_crt/crt-odd-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r4-188b0d4/independent/screen/r4_crt/crt-wide-tn/screen/pair1.log
+RUN /home/pp26s108/hw4-r4-188b0d4/independent/screen/r4_crt/crt-fp32/screen/pair1.log
+RUN /home/pp26s108/hw4-r4-188b0d4/independent/screen/r4_fp8/fp8-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r4-188b0d4/independent/screen/r4_fp8/fp8-loose/screen/pair1.log
+RUN /home/pp26s108/hw4-r4-188b0d4/independent/screen/r4_keep/keep-split/screen/pair1.log
+RUN /home/pp26s108/hw4-r4-188b0d4/independent/screen/r4_keep/keep-batch/screen/pair1.log
+R4 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

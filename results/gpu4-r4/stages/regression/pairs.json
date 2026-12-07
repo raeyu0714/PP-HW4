@@ -1,0 +1,1122 @@
+[
+  {
+    "mode": "r4_keep",
+    "case": "a01",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a01/pair1.log",
+    "case_sha256": "c6c7c6791bfe575b5f87d10d495c1d82a6ae5f89934d160243fddc5320c4fe17",
+    "base": {
+      "case": "a01",
+      "status": "AC",
+      "error": 4.287e-07,
+      "ms": 1.833,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r1_native128"
+      ]
+    },
+    "new": {
+      "case": "a01",
+      "status": "TLE",
+      "error": 4.287e-07,
+      "ms": 8.496,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r1_native128"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a02",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a02/pair1.log",
+    "case_sha256": "59ffc8536457ea19cace72c10408440ef2276afc15a38e0e0bc63125aaa5ce4c",
+    "base": {
+      "case": "a02",
+      "status": "AC",
+      "error": 6.806e-07,
+      "ms": 5.853,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_native128"
+      ]
+    },
+    "new": {
+      "case": "a02",
+      "status": "AC",
+      "error": 6.806e-07,
+      "ms": 5.802,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_native128"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a03",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a03/pair1.log",
+    "case_sha256": "1320c75d09db423d06ec68a4b06f19a6c773b617cc9d1490930cba10838f843c",
+    "base": {
+      "case": "a03",
+      "status": "AC",
+      "error": 2.94e-05,
+      "ms": 9.329,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_native128"
+      ]
+    },
+    "new": {
+      "case": "a03",
+      "status": "AC",
+      "error": 2.94e-05,
+      "ms": 3.708,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_native128"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a04",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a04/pair1.log",
+    "case_sha256": "0b3eaf36b921221a68f157b56166d54269b1dd6ecf55af9942172f5060d01afe",
+    "base": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.458,
+      "limit": 1.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "v3_ptx_async"
+      ]
+    },
+    "new": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.423,
+      "limit": 1.0,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "v3_ptx_async"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a05/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 14.351,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 14.219,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a06",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a06/pair1.log",
+    "case_sha256": "b5cdbe2e5c3a9f503683ff7e3043445d7f4c2d0723ce4f15f8d2a19248f1cd3c",
+    "base": {
+      "case": "a06",
+      "status": "AC",
+      "error": 1.65e-05,
+      "ms": 32.602,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled"
+      ]
+    },
+    "new": {
+      "case": "a06",
+      "status": "AC",
+      "error": 1.65e-05,
+      "ms": 13.564,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a07",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a07/pair1.log",
+    "case_sha256": "39b37f4c53abe30d8bda186aab6cb8dd890a94b30cfe843f5498774b9d7f3c93",
+    "base": {
+      "case": "a07",
+      "status": "AC",
+      "error": 2.333e-05,
+      "ms": 3.534,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled"
+      ]
+    },
+    "new": {
+      "case": "a07",
+      "status": "AC",
+      "error": 2.333e-05,
+      "ms": 7.263,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "v4_scaled"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a08",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a08/pair1.log",
+    "case_sha256": "4c5da517674b305b451eaf11a68f21be2172c250d9e2d3de5579e94389c3bbad",
+    "base": {
+      "case": "a08",
+      "status": "AC",
+      "error": 1.767e-05,
+      "ms": 17.855,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_pack_seg256"
+      ]
+    },
+    "new": {
+      "case": "a08",
+      "status": "AC",
+      "error": 1.767e-05,
+      "ms": 18.062,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_pack_seg256"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a09",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a09/pair1.log",
+    "case_sha256": "454a8cbc00fc60c25705c9346ced7dd5ff3eff0a820ea91d635fd9c9297e45b3",
+    "base": {
+      "case": "a09",
+      "status": "AC",
+      "error": 2.781e-07,
+      "ms": 26.306,
+      "limit": 59.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "new": {
+      "case": "a09",
+      "status": "AC",
+      "error": 2.781e-07,
+      "ms": 26.364,
+      "limit": 59.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a10",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a10/pair1.log",
+    "case_sha256": "893b78371f898623e7b7f0c7c20e39da85c52a1074f13f457c159700d7c861a9",
+    "base": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.464,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "new": {
+      "case": "a10",
+      "status": "AC",
+      "error": 2.47e-07,
+      "ms": 13.482,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a11",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a11/pair1.log",
+    "case_sha256": "efa169edf2c85fd2e5951b5c5faba43c679bceab0c697fac2524b2f89f169d23",
+    "base": {
+      "case": "a11",
+      "status": "AC",
+      "error": 2.257e-08,
+      "ms": 30.212,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0,
+      "paths": [
+        "r1_mixed3_seg"
+      ]
+    },
+    "new": {
+      "case": "a11",
+      "status": "AC",
+      "error": 2.257e-08,
+      "ms": 30.072,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0,
+      "paths": [
+        "r1_mixed3_seg"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a12",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a12/pair1.log",
+    "case_sha256": "88b455ada729a433622e1e4875ff83ca6b897cf6099e9d9e0d38ed0679fdc992",
+    "base": {
+      "case": "a12",
+      "status": "AC",
+      "error": 2.672e-07,
+      "ms": 10.791,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "new": {
+      "case": "a12",
+      "status": "AC",
+      "error": 2.672e-07,
+      "ms": 10.855,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a13",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a13/pair1.log",
+    "case_sha256": "e7704ea8692857732e1598d7f75c6c88f603a1ad935d1c1a9b83dbc0d9750a9e",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 17.903,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 4.809e-16,
+      "ms": 16.02,
+      "limit": 35.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a14/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 6.235e-17,
+      "ms": 152.684,
+      "limit": 290.0,
+      "memory": 1088.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 6.235e-17,
+      "ms": 152.456,
+      "limit": 290.0,
+      "memory": 1088.1,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a15",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a15/pair1.log",
+    "case_sha256": "ffbcf977ee84811141f99b1e1a7890f6f8df56265f7cc3000d6da3757b58d74e",
+    "base": {
+      "case": "a15",
+      "status": "AC",
+      "error": 7.892e-14,
+      "ms": 31.917,
+      "limit": 57.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "v4_fused_int6"
+      ]
+    },
+    "new": {
+      "case": "a15",
+      "status": "AC",
+      "error": 7.892e-14,
+      "ms": 24.016,
+      "limit": 57.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p6"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a16",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a16/pair1.log",
+    "case_sha256": "1e76f0d6313716047dd54a3eb2b898092d10a7db3e4ed2bd7f68f65e622949d1",
+    "base": {
+      "case": "a16",
+      "status": "AC",
+      "error": 9.487e-17,
+      "ms": 6.106,
+      "limit": 7.7,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a16",
+      "status": "AC",
+      "error": 9.487e-17,
+      "ms": 3.237,
+      "limit": 7.7,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p8"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a17/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 5.938e-17,
+      "ms": 152.624,
+      "limit": 290.0,
+      "memory": 1088.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 5.938e-17,
+      "ms": 169.913,
+      "limit": 290.0,
+      "memory": 1088.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a18",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a18/pair1.log",
+    "case_sha256": "e3183381a150e1acd8adcf1e4a599a4e33d661f97b6cb97976db8b5f54bc3569",
+    "base": {
+      "case": "a18",
+      "status": "AC",
+      "error": 3.102e-15,
+      "ms": 18.343,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a18",
+      "status": "AC",
+      "error": 3.102e-15,
+      "ms": 16.463,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a19",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a19/pair1.log",
+    "case_sha256": "db0a8cf4daafa3b7f7f03c017263fbd11a95f219c4f2a521718726c13429ea18",
+    "base": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 16.221,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a19",
+      "status": "AC",
+      "error": 6.332e-15,
+      "ms": 14.858,
+      "limit": 43.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p7"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a20/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 6.856e-16,
+      "ms": 58.091,
+      "limit": 130.0,
+      "memory": 832.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 6.856e-16,
+      "ms": 58.724,
+      "limit": 130.0,
+      "memory": 832.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p7"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a21",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a21/pair1.log",
+    "case_sha256": "32b1d81b56f70f9638dd95e64832d4102c4353600577245234a30f58e21a1ebc",
+    "base": {
+      "case": "a21",
+      "status": "AC",
+      "error": 1.387e-09,
+      "ms": 0.966,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_gemv_vec"
+      ]
+    },
+    "new": {
+      "case": "a21",
+      "status": "AC",
+      "error": 1.387e-09,
+      "ms": 0.97,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_gemv_vec"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a22",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a22/pair1.log",
+    "case_sha256": "3270bb2d3138f507689b2d3b618128bba0efcb6ec4f6466a34270e286003c90d",
+    "base": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 6.254,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_fp64_32x16"
+      ]
+    },
+    "new": {
+      "case": "a22",
+      "status": "AC",
+      "error": 3.494e-16,
+      "ms": 6.244,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_fp64_32x16"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a23",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a23/pair1.log",
+    "case_sha256": "58bf377e57c0bc84224461b69d5974becdb4f007daf2d62022137ab0e6120980",
+    "base": {
+      "case": "a23",
+      "status": "AC",
+      "error": 1.047e-07,
+      "ms": 1.196,
+      "limit": 2.7,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "v4_shortk"
+      ]
+    },
+    "new": {
+      "case": "a23",
+      "status": "AC",
+      "error": 1.047e-07,
+      "ms": 1.187,
+      "limit": 2.7,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "v4_shortk"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a24",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a24/pair1.log",
+    "case_sha256": "1938a5fa83962a4758506311b52fcc4f3dda06510e471779df2f7cd062568864",
+    "base": {
+      "case": "a24",
+      "status": "AC",
+      "error": 4.663e-09,
+      "ms": 2.813,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v2_tiled_split_fp32"
+      ]
+    },
+    "new": {
+      "case": "a24",
+      "status": "AC",
+      "error": 4.663e-09,
+      "ms": 2.818,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v2_tiled_split_fp32"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a25",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a25/pair1.log",
+    "case_sha256": "3286ebf22a220150c23a3d8511c445b450f57c304f0ddbe46701fdc9f584f21e",
+    "base": {
+      "case": "a25",
+      "status": "AC",
+      "error": 9.901e-09,
+      "ms": 0.008,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_gemv_vec"
+      ]
+    },
+    "new": {
+      "case": "a25",
+      "status": "AC",
+      "error": 9.901e-09,
+      "ms": 0.009,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_gemv_vec"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a26",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a26/pair1.log",
+    "case_sha256": "1e73323ad1a79635e40e28b3934e54dab747ef41b183b67cdd571a33476b2f07",
+    "base": {
+      "case": "a26",
+      "status": "AC",
+      "error": 5.789e-07,
+      "ms": 1.494,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_native_group"
+      ]
+    },
+    "new": {
+      "case": "a26",
+      "status": "AC",
+      "error": 5.789e-07,
+      "ms": 1.502,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_native_group"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a27",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a27/pair1.log",
+    "case_sha256": "230fd990af972a70dc3cad5b7991171269d7ed20542a66d66d987688047c6cc1",
+    "base": {
+      "case": "a27",
+      "status": "AC",
+      "error": 1.654e-16,
+      "ms": 2.02,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a27",
+      "status": "AC",
+      "error": 1.654e-16,
+      "ms": 2.041,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r2_int_async_stream_p8"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a28",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a28/pair1.log",
+    "case_sha256": "8fb47ab247d38ed9897252b0880c60247f1e2ecc808f9eebe6455177ba359790",
+    "base": {
+      "case": "a28",
+      "status": "AC",
+      "error": 9.19e-05,
+      "ms": 0.641,
+      "limit": 1.6,
+      "memory": 96.0,
+      "exit": 0,
+      "paths": [
+        "v3_ptx_async"
+      ]
+    },
+    "new": {
+      "case": "a28",
+      "status": "AC",
+      "error": 9.19e-05,
+      "ms": 0.068,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_direct_split"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a29",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a29/pair1.log",
+    "case_sha256": "58a459001eea4390d726301dff83bde84af0b414e45e4e96120832fa98977841",
+    "base": {
+      "case": "a29",
+      "status": "AC",
+      "error": 1.55e-07,
+      "ms": 0.118,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_batch_direct"
+      ]
+    },
+    "new": {
+      "case": "a29",
+      "status": "AC",
+      "error": 1.55e-07,
+      "ms": 0.095,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_batch_vector"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a30",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a30/pair1.log",
+    "case_sha256": "1a9e61f28f0f9cf56afd7696bfd9802243301adfde70e52892235e7dcdedb235",
+    "base": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.092,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_batch_direct"
+      ]
+    },
+    "new": {
+      "case": "a30",
+      "status": "AC",
+      "error": 1.051e-07,
+      "ms": 0.079,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_batch_vector"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a31",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a31/pair1.log",
+    "case_sha256": "05a08f5bdfa8d20d4165ed92eca495a2fe26d6211683db99ae1878c9f196cd42",
+    "base": {
+      "case": "a31",
+      "status": "AC",
+      "error": 2.446e-07,
+      "ms": 0.137,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_batch_fp32"
+      ]
+    },
+    "new": {
+      "case": "a31",
+      "status": "AC",
+      "error": 2.446e-07,
+      "ms": 0.138,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_batch_fp32"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r4_keep",
+    "case": "a32",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r4-188b0d4/regression/regression/a32/pair1.log",
+    "case_sha256": "45f5bd2dda886577d3cb3104a47c0e512ad50c311c4edb88ee74841c542a76a6",
+    "base": {
+      "case": "a32",
+      "status": "AC",
+      "error": 0.000192,
+      "ms": 0.19,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_batch_direct"
+      ]
+    },
+    "new": {
+      "case": "a32",
+      "status": "AC",
+      "error": 0.000192,
+      "ms": 0.173,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r2_batch_vector"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

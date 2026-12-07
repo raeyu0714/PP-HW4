@@ -1,0 +1,21 @@
+srun: job 272043 queued and waiting for resources
+srun: job 272043 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+==PROF== Connected to process 2763860 (/home/pp26s108/hw4-r4-188b0d4/r4-build/hw4a)
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+==PROF== Profiling "residue_gemm64": 0%....50%....100% - 21 passes
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+PP_GEMM path=r3_crt_async split=1
+PP_GEMM r3 q=51 moduli=16 slab_rows=512 scratch=268435456
+run 1: 121.558 ms, max err 9.286e-17 at (0,1424,3277)
+run 2: 139.930 ms, max err 9.286e-17 at (0,1424,3277)
+run 3: 125.324 ms, max err 9.286e-17 at (0,1424,3277)
+time: 121.558 139.930 125.324 ms, median 125.324 ms, limit 290.000 ms
+workspace: 8980.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=WA err=9.286e-17 at=(0,1424,3277) time_ms=125.324 limit_ms=290.000 workspace_mib=8980.0 reason="workspace exceeded"
+==PROF== Disconnected from process 2763860
+==PROF== Report: /home/pp26s108/hw4-r4-188b0d4/profile/profile/a17/r3_crt_safe/ncu/capture.ncu-repz

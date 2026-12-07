@@ -1,0 +1,4 @@
+RUN /home/pp26s108/hw4-r4-188b0d4/packing/packing/a08/pair1.log
+RUN /home/pp26s108/hw4-r4-188b0d4/packing/packing/a08/pair2.log
+RUN /home/pp26s108/hw4-r4-188b0d4/packing/packing/a08/pair3.log
+R4 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

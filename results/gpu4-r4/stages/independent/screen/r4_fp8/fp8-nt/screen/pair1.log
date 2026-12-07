@@ -1,0 +1,49 @@
+srun: job 271970 queued and waiting for resources
+srun: job 271970 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 232 MHz, 405 MHz, 42, 24.45 W
+@@RUN TIMING base
+case fp8-nt: gemm M=513 N=521 K=517 op=NT fp32->fp32 lda=517 ldb=527 ldc=521 batch=1 alpha=0.25 beta=0 tol=0.01
+run 1: 0.268 ms, max err 5.820e-05 at (0,425,291)
+run 2: 0.254 ms, max err 5.820e-05 at (0,425,291)
+run 3: 0.265 ms, max err 5.820e-05 at (0,425,291)
+time: 0.268 0.254 0.265 ms, median 0.265 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=fp8-nt status=AC err=5.820e-05 at=(0,425,291) time_ms=0.265 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case fp8-nt: gemm M=513 N=521 K=517 op=NT fp32->fp32 lda=517 ldb=527 ldc=521 batch=1 alpha=0.25 beta=0 tol=0.01
+run 1: 0.316 ms, max err 5.820e-05 at (0,425,291)
+run 2: 0.320 ms, max err 5.820e-05 at (0,425,291)
+run 3: 0.288 ms, max err 5.820e-05 at (0,425,291)
+time: 0.316 0.320 0.288 ms, median 0.316 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=fp8-nt status=AC err=5.820e-05 at=(0,425,291) time_ms=0.316 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case fp8-nt: gemm M=513 N=521 K=517 op=NT fp32->fp32 lda=517 ldb=527 ldc=521 batch=1 alpha=0.25 beta=0 tol=0.01
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+run 1: 0.270 ms, max err 5.820e-05 at (0,425,291)
+run 2: 0.267 ms, max err 5.820e-05 at (0,425,291)
+run 3: 0.265 ms, max err 5.820e-05 at (0,425,291)
+time: 0.270 0.267 0.265 ms, median 0.267 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=fp8-nt status=AC err=5.820e-05 at=(0,425,291) time_ms=0.267 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case fp8-nt: gemm M=513 N=521 K=517 op=NT fp32->fp32 lda=517 ldb=527 ldc=521 batch=1 alpha=0.25 beta=0 tol=0.01
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+run 1: 0.314 ms, max err 5.820e-05 at (0,425,291)
+run 2: 0.309 ms, max err 5.820e-05 at (0,425,291)
+run 3: 0.305 ms, max err 5.820e-05 at (0,425,291)
+time: 0.314 0.309 0.305 ms, median 0.309 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=fp8-nt status=AC err=5.820e-05 at=(0,425,291) time_ms=0.309 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0

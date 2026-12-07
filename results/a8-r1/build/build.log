@@ -1,0 +1,1 @@
+/usr/local/cuda-13.3/bin/nvcc -O3 -std=c++17 -arch=sm_120 -o hw4a driver_gemm.cu gemm.cu

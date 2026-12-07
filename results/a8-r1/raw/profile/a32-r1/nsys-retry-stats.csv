@@ -1,0 +1,28 @@
+Generating SQLite file /home/pp26s108/hw4-r1-user-20261207/results/a8-batched/profile/a32-r1/nsys-retry.sqlite from /home/pp26s108/hw4-r1-user-20261207/results/a8-batched/profile/a32-r1/nsys-retry.nsys-rep
+Processing [/home/pp26s108/hw4-r1-user-20261207/results/a8-batched/profile/a32-r1/nsys-retry.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+45.6,2694242,1,2694242.0,2694242.0,2694242,2694242,0.0,"void ppd::k_ref_gemm<__half>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+20.5,1207872,3,402624.0,402464.0,401728,403680,985.8,"void ppd::k_gemm_err<__half>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+12.3,728160,4,182040.0,179824.0,154016,214496,32109.0,"void <unnamed>::r1::batched_direct<(bool)0>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)"
+10.5,618368,12,51530.7,27632.0,26912,100384,35059.8,"void ppd::k_generate<__half>(T1 *, ppd::GenSpec, ppd::GenKey)"
+3.4,199936,2,99968.0,99968.0,99456,100480,724.1,"void ppd::k_norms<__half>(const T1 *, double *, int, long, long, long, int)"
+3.2,188160,1,188160.0,188160.0,188160,188160,0.0,"void ppd::k_ref_combine<__half>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+1.6,94081,3,31360.3,16640.0,16289,61152,25800.9,"void ppd::k_scan_values<__half>(const T1 *, ppd::Geo, unsigned long long *)"
+1.5,90144,3,30048.0,30016.0,30016,30112,55.4,"void ppd::k_check_padding<__half>(const T1 *, ppd::Geo, unsigned long long *)"
+1.4,84640,4,21160.0,21168.0,9568,32736,13366.8,"void ppd::k_negate<__half>(T1 *, ppd::Geo)"
+
+Processing [/home/pp26s108/hw4-r1-user-20261207/results/a8-batched/profile/a32-r1/nsys-retry.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+48.8,7550979,2,3775489.5,3775489.5,1102117,6448862,3780719.6,cuLibraryLoadData
+27.1,4186357,10,418635.7,169761.5,1690,3079110,938847.5,cudaDeviceSynchronize
+11.3,1742662,13,134050.9,34480.0,4170,425693,173902.8,cudaMemcpy
+6.4,996467,15,66431.1,73900.0,1930,144671,44419.2,cudaMalloc
+3.1,473484,5,94696.8,20360.0,13090,392983,166873.4,cudaMemGetInfo
+1.1,173402,33,5254.6,3580.0,2830,30090,5195.0,cudaLaunchKernel
+0.9,140791,3,46930.3,14850.0,3740,122201,65422.6,cudaFree
+0.8,130231,1,130231.0,130231.0,130231,130231,0.0,cudaStreamCreateWithFlags
+0.3,40641,154,263.9,250.0,130,760,94.2,cuLibraryGetKernel
+0.1,22690,3,7563.3,2340.0,1890,18460,9439.5,cudaMemset
+0.0,7210,33,218.5,150.0,100,1480,245.4,cuKernelGetName
+0.0,2030,1,2030.0,2030.0,2030,2030,0.0,cuModuleGetLoadingMode
+

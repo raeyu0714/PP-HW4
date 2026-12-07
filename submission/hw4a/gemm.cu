@@ -1825,6 +1825,23 @@ bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* 
 }
 } // namespace v4
 // END INLINE gemm_dispatch_v4.cuh
+// BEGIN INLINE gemm_r1.cuh
+// R1 research candidate: narrower FP64 tiles, retain A reuse across all output columns.
+// V1 shared-memory primitive, different CTA and register tiles only.
+namespace r1 {
+bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if(!same(mode,"r1")&&!same(mode,"r1_skinny64")&&!same(mode,"r1_skinny32"))return false;
+    if(d.typeAB!=PP_FP64||d.tol>=1e-5||d.K<64||d.N<2||d.N>32||d.M<64)return false;
+    if(d.N<=16){
+        if(same(mode,"r1_skinny32")){log_path("r1_fp64_32x16");launch_simt<double,32,16,16,2,2>(d,A,B,C,st);}
+        else{log_path("r1_fp64_64x16");launch_simt<double,64,16,16,4,2>(d,A,B,C,st);}
+    }else{
+        log_path("r1_fp64_64x32");launch_simt<double,64,32,16,4,2>(d,A,B,C,st);
+    }
+    return true;
+}
+}
+// END INLINE gemm_r1.cuh
 } // namespace
 
 extern "C" int pp_gemm_init() {
@@ -1844,6 +1861,11 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="judge";
+    // Opt-in R1 only. If rejected, preserve the verified judge dispatcher.
+    if(std::strncmp(mode,"r1",2)==0){
+        if(r1::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        mode="judge";
+    }
     // Judge candidate: keep historical auto/auto2/auto3/auto4 modes intact.
     // For moderate native GEMM requiring both logical operands to be packed,
     // prefer the existing small-tile V3 path instead of grouped V4.

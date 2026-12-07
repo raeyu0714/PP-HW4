@@ -84,7 +84,7 @@ def main():
             try:
                 b,x,num,tr=parse_pair(log.read_text(errors="replace"))
                 matched=not pattern or all(re.fullmatch(pattern,v) for v in x["paths"])
-                row.update(base=b,new=x,expected_path=matched,valid=rc==0 and num and tr and matched and b["ms"]>0 and x["ms"]>0)
+                row.update(base=b,new=x,expected_path=matched,valid=rc==0 and num and tr and matched and b["case"]==c and x["case"]==c and b["ms"]>0 and x["ms"]>0)
                 row["guard_fallback"]=not matched
             except ValueError as e:row["reason"]=str(e)
             rr.append(row);rows.append(row)

@@ -34,3 +34,7 @@ Each total is the sum of four separate per-case medians of three trials, not a s
 ## Files
 
 `screen/`, `repeat/`, `safe-a18/` and `independent/` contain original pair logs, JSON and summaries. `trials.csv` preserves per-trial status, error, workspace and actual dispatch. `independent-cases/` and `extra.py` reproduce additional inputs. `build.log` and `build.sha256` document the compiled artifact. No official judge log exists.
+
+## Formal judge
+
+Explicitly requested after this report: formal hw4a-judge compiled the unchanged 8a8da77 package and accepted 32/32, exit 0. Output: `Scoreboard: updated {32 749.07} --> {32 593.36}`. Source and binary hashes were checked before submission. The scoreboard output does not label tuple fields; see `judge-r1.log` and `judge-cases.csv`. Earlier gate limitations and authorship uncertainty remain as documented above.

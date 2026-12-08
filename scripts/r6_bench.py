@@ -6,12 +6,21 @@ import argparse,csv,hashlib,json,os,re,statistics,subprocess,sys
 from pathlib import Path
 from integration_bench import PAIR,parse_pair,sha256,RESULT,PATH as PATH_RE
 
+STABILITY_PAIR = r"""
+if command -v nvidia-smi >/dev/null; then
+    nvidia-smi --query-gpu=timestamp,index,name,clocks.gr,clocks.mem,power.draw,temperature.gpu,utilization.gpu,memory.used --format=csv -l 1 > "$7" 2>&1 &
+    MON=$!
+    trap 'kill "$MON" 2>/dev/null || true; wait "$MON" 2>/dev/null || true' EXIT
+fi
+""" + PAIR
+
 ROOT=Path(__file__).resolve().parents[1]
 BASE_SHA="9e38a3f9c10d7cec86ed51270f4df2f379af5607"
 EXPERIMENTS=[
  ("r6_native","a01 a02 a03 a04 a23 a26","^r6_native64$"),
  ("r6_digits2","a05 a06 a07 a08","^r6_digits2$"),
  ("r6_digits3","a09 a10 a11 a12","^r6_digits3$"),
+ ("r6_fp32","a09 a10 a12","^r6_fp32_64x128$"),
  ("r6_addr","a13 a14 a15 a16 a17 a18 a19 a20","^r6_addr$"),
  ("r6_x4","a14 a17 a20","^r6_x4$"),
  ("r6_pipe3","a14 a17 a20","^r6_pipe3$"),
@@ -31,6 +40,7 @@ PROFILE=[
  ("a17","r6_slab512","pipeline"),
  ("a08","r6_digits2","pipeline"),
  ("a09","r6_digits3","pipeline"),
+ ("a09","r6_fp32","simt_fp32"),
  ("a04","r6_native","native64"),
  ("a21","r6_skinny","gemv_ilp"),
  ("a22","r6_skinny","simt_kernel"),
@@ -81,7 +91,7 @@ def main():
     a=p.parse_args()
     if a.self_test:
         assert summarize([])=={"all_ac":False}
-        assert len(EXPERIMENTS)==13 and len(PROFILE)==12
+        assert len(EXPERIMENTS)==14 and len(PROFILE)==13
         print("R6 runner plan self-test OK");return 0
     if not a.out:p.error("--out required")
     stages=["stability","screen","independent","regression","profile"] if a.stage=="all" else [a.stage]
@@ -102,7 +112,8 @@ def main():
         rr=[];dest.mkdir(parents=True,exist_ok=False)
         for i in range(1,n+1):
             log=dest/("pair%d.log"%i)
-            rc=run(slurm+["bash","-c",PAIR,"_",str(base),str(new),"r4_submit",mode,str(f),str(i+trial_offset)],log)
+            pair_script=STABILITY_PAIR if a.stage=="stability" else PAIR
+            rc=run(slurm+["bash","-c",pair_script,"_",str(base),str(new),"r4_submit",mode,str(f),str(i+trial_offset),str(log.with_suffix(".gpu.csv"))],log)
             row=dict(mode=mode,case=c,trial=i,valid=False,exit=rc,log=str(log),case_sha256=sha256(f))
             try:
                 b,x,num,tr=parse_pair(log.read_text(errors="replace"))

@@ -293,6 +293,10 @@ bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* 
         }
         return false;
     }
+    if(same(mode,"r6_fp32")){
+        if(d.typeAB!=PP_FP32||d.batch!=1||d.tol<1e-5||d.tol>=.001||std::min(d.M,d.N)<64||d.K<64)return false;
+        return v4_shape::fp32<64,128,4,8>(d,A,B,C,st,"r6_fp32_64x128");
+    }
     if(same(mode,"r6_longk"))return v4_shape::longk(d,A,B,C,st,256);
     if(same(mode,"r6_split")){
         if(!low||d.tol<.005||d.K<512||d.batch!=1||!workspace)return false;

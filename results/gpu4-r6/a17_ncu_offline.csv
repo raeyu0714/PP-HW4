@@ -1,0 +1,6 @@
+mode,kernel,launch__registers_per_thread,sass__inst_executed_register_spilling,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_eligible.avg.per_cycle_active,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active,launch__shared_mem_per_block_allocated,smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio,gpu__dram_throughput.avg.pct_of_peak_sustained_elapsed
+r5_workspace,"void <unnamed>::int8_engine<128, 64, 64, 1>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *)",127,0,33.151276,0.271025,31.969798,25.600000,7.394515,20.914069
+r6_addr,"void <unnamed>::pipeline<2, 0, 0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *)",72,0,49.534414,0.085477,31.889312,25.600000,46.117898,23.244473
+r6_x4,"void <unnamed>::pipeline<2, 1, 0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *)",64,0,65.513822,0.106477,31.902098,25.600000,39.629988,21.745606
+r6_pipe3,"void <unnamed>::pipeline<3, 1, 0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *)",64,0,33.027766,0.121822,32.379550,37.888000,3.823545,19.966406
+r6_slab512,"void <unnamed>::pipeline<2, 1, 0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *)",64,0,66.106204,0.106763,31.901469,25.600000,40.775321,11.651887

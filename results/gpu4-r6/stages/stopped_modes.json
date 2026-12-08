@@ -1,0 +1,47 @@
+{
+  "r6_digits3": {
+    "case": "a10",
+    "reason": "fallback/path-guard",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/screen/screen/r6_digits3/a10/screen/pair1.log"
+  },
+  "r6_digits2": {
+    "case": "digits2-aligned",
+    "reason": "fallback/path-guard",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/independent/screen/r6_digits2/digits2-aligned/screen/pair1.log"
+  },
+  "r5_workspace": {
+    "case": "a17",
+    "reason": "capture-WA",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a17/r5_workspace/ncu/capture.log"
+  },
+  "r6_addr": {
+    "case": "a17",
+    "reason": "capture-WA",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a17/r6_addr/ncu/capture.log"
+  },
+  "r6_x4": {
+    "case": "a17",
+    "reason": "capture-WA",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a17/r6_x4/ncu/capture.log"
+  },
+  "r6_pipe3": {
+    "case": "a17",
+    "reason": "capture-WA",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a17/r6_pipe3/ncu/capture.log"
+  },
+  "r6_slab512": {
+    "case": "a17",
+    "reason": "capture-WA",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a17/r6_slab512/ncu/capture.log"
+  },
+  "r6_native": {
+    "case": "a04",
+    "reason": "capture-TLE",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a04/r6_native/ncu/capture.log"
+  },
+  "r6_skinny": {
+    "case": "a22",
+    "reason": "capture-WA",
+    "log": "/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a22/r6_skinny/ncu/capture.log"
+  }
+}

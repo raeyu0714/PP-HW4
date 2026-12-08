@@ -1,0 +1,51 @@
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2407 MHz, 14001 MHz, 45, 59.53 W
+@@RUN TIMING base
+case a06: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 14.057 ms, max err 1.650e-05 at (0,1902,2354)
+run 2: 14.059 ms, max err 1.650e-05 at (0,1902,2354)
+run 3: 14.060 ms, max err 1.650e-05 at (0,1902,2354)
+time: 14.057 14.059 14.060 ms, median 14.059 ms, limit 55.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a06 status=AC err=1.650e-05 at=(0,1902,2354) time_ms=14.059 limit_ms=55.000 workspace_mib=320.0
+@@EXIT 0
+@@RUN TIMING new
+case a06: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 24.431 ms, max err 7.171e-06 at (0,7445,3160)
+run 2: 24.479 ms, max err 7.171e-06 at (0,7445,3160)
+run 3: 24.475 ms, max err 7.171e-06 at (0,7445,3160)
+time: 24.431 24.479 24.475 ms, median 24.475 ms, limit 55.000 ms
+workspace: 544.0 MiB (limit 4096 MiB)
+RESULT case=a06 status=AC err=7.171e-06 at=(0,7445,3160) time_ms=24.475 limit_ms=55.000 workspace_mib=544.0
+@@EXIT 0
+@@RUN TRACE base
+case a06: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+run 1: 14.046 ms, max err 1.650e-05 at (0,1902,2354)
+run 2: 14.071 ms, max err 1.650e-05 at (0,1902,2354)
+run 3: 14.063 ms, max err 1.650e-05 at (0,1902,2354)
+time: 14.046 14.071 14.063 ms, median 14.063 ms, limit 55.000 ms
+workspace: 320.0 MiB (limit 4096 MiB)
+RESULT case=a06 status=AC err=1.650e-05 at=(0,1902,2354) time_ms=14.063 limit_ms=55.000 workspace_mib=320.0
+@@EXIT 0
+@@RUN TRACE new
+case a06: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=r6_digits2 split=1
+PP_GEMM r6 digits=2 terms=3 bound=0.0025721162332526422
+PP_GEMM path=r6_digits2 split=1
+PP_GEMM r6 digits=2 terms=3 bound=0.0025722540685175132
+PP_GEMM path=r6_digits2 split=1
+PP_GEMM r6 digits=2 terms=3 bound=0.0025722540685175132
+PP_GEMM path=r6_digits2 split=1
+PP_GEMM r6 digits=2 terms=3 bound=0.0025722540685175132
+run 1: 24.453 ms, max err 7.171e-06 at (0,7445,3160)
+run 2: 24.545 ms, max err 7.171e-06 at (0,7445,3160)
+run 3: 25.113 ms, max err 7.171e-06 at (0,7445,3160)
+time: 24.453 24.545 25.113 ms, median 24.545 ms, limit 55.000 ms
+workspace: 544.0 MiB (limit 4096 MiB)
+RESULT case=a06 status=AC err=7.171e-06 at=(0,7445,3160) time_ms=24.545 limit_ms=55.000 workspace_mib=544.0
+@@EXIT 0

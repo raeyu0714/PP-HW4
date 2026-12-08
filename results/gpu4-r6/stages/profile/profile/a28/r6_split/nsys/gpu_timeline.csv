@@ -1,0 +1,9 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a28,PP_R1_CALL_1,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,425,754540189,754589373,49184,
+a28,PP_R1_CALL_1,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,427,754589661,754594397,4736,
+a28,PP_R1_CALL_2,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,432,754612605,754662364,49759,
+a28,PP_R1_CALL_2,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,434,754662652,754667036,4384,
+a28,PP_R1_CALL_3,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,459,755148348,755197788,49440,
+a28,PP_R1_CALL_3,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,461,755198076,755202492,4416,
+a28,PP_R1_CALL_4,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,486,755402332,755451804,49472,
+a28,PP_R1_CALL_4,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,488,755452092,755456508,4416,

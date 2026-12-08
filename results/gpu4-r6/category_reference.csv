@@ -1,0 +1,9 @@
+category,cases,r4_prior_total_ms,r6_keep_observed_total_ms_includes_TLE,r6_AC_count,r6_TLE_cases,interpretation
+A1,a01 a02 a03 a04,11.25,11.028,4,,separate runs; no paired significance; TLE totals not accepted
+A2,a05 a06 a07 a08,45.349,55.712,4,,separate runs; no paired significance; TLE totals not accepted
+A3,a09 a10 a11 a12,80.74,81.982,4,,separate runs; no paired significance; TLE totals not accepted
+A4,a13 a14 a15 a16,118.773,139.566,2,a13 a16,separate runs; no paired significance; TLE totals not accepted
+A5,a17 a18 a19 a20,167.952,134.034,4,,separate runs; no paired significance; TLE totals not accepted
+A6,a21 a22 a23 a24,12.713,13.689,4,,separate runs; no paired significance; TLE totals not accepted
+A7,a25 a26 a27 a28,3.669,3.46,4,,separate runs; no paired significance; TLE totals not accepted
+A8,a29 a30 a31 a32,0.43,0.447,4,,separate runs; no paired significance; TLE totals not accepted

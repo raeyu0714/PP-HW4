@@ -1,0 +1,9 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio
+r6_addr,crt-aligned-nt,ordinary_ac,True,0.45,0.118,0.2622222222222222
+r6_x4,crt-aligned-x4,ordinary_ac,True,0.468,0.119,0.25427350427350426
+r6_pipe3,crt-aligned-pipe3,ordinary_ac,True,0.522,0.137,0.2624521072796935
+r6_digits2,digits2-aligned,failed_or_guard_fallback,False,,,
+r6_native,native-odd-tn,ordinary_ac,True,0.212,0.047,0.22169811320754718
+r6_skinny,skinny-odd,ordinary_ac,True,0.125,0.212,1.696
+r6_split,split-odd,ordinary_ac,True,0.034,0.033,0.9705882352941176
+r6_batch,batch-odd,ordinary_ac,True,0.02,0.024,1.2

@@ -1,0 +1,7 @@
+/home/pp26s108/hw4-r6-27eead2/strict-results/profile/nvtx-build/gemm_nvtx.cu(3614): warning #177-D: variable "j" was declared but never referenced
+      if constexpr(P>0){int i=0,j=0;for(int a=0;a<P;a++)for(int b=0;b<P-a;b++){if(i++==term){ap=a;bp=b;}}}
+                                ^
+          detected during instantiation of "__nv_bool <unnamed>::r6::crt<S,X4,REUSE,SLAB_MIB>(pp_gemm_desc, const void *, const void *, void *, cudaStream_t, const char *) [with S=2, X4=false, REUSE=true, SLAB_MIB=256]" at line 3860
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+

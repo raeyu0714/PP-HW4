@@ -1,0 +1,24 @@
+source,mode,records,ac,failed,timed,confirmed,coverage_note
+screen,r6_native,6,6,0,6,3,exploratory subset; not full candidate x 32 matrix
+screen,r6_digits2,4,4,0,4,0,exploratory subset; not full candidate x 32 matrix
+screen,r6_digits3,2,1,1,1,0,exploratory subset; not full candidate x 32 matrix
+screen,r6_fp32,3,3,0,3,0,exploratory subset; not full candidate x 32 matrix
+screen,r6_addr,8,8,0,8,7,exploratory subset; not full candidate x 32 matrix
+screen,r6_x4,3,3,0,3,3,exploratory subset; not full candidate x 32 matrix
+screen,r6_pipe3,3,3,0,3,3,exploratory subset; not full candidate x 32 matrix
+screen,r6_slab512,3,3,0,3,3,exploratory subset; not full candidate x 32 matrix
+screen,r6_skinny,2,2,0,2,0,exploratory subset; not full candidate x 32 matrix
+screen,r6_longk,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+screen,r6_split,1,1,0,1,1,exploratory subset; not full candidate x 32 matrix
+screen,r6_batch,4,4,0,4,1,exploratory subset; not full candidate x 32 matrix
+screen,r5_workspace,3,3,0,3,3,exploratory subset; not full candidate x 32 matrix
+screen,r5_native,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_addr,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_x4,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_pipe3,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_digits2,1,0,1,0,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_native,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_skinny,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_split,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+independent,r6_batch,1,1,0,1,0,exploratory subset; not full candidate x 32 matrix
+regression,r6 candidate vs recorded oracle,32,30,2,32,,"32/32 cases run; TLE a13,a16"

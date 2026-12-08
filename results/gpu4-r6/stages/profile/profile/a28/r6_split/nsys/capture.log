@@ -1,0 +1,18 @@
+srun: job 290306 queued and waiting for resources
+srun: job 290306 has been allocated resources
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=r6_split32 split=21
+PP_GEMM path=r6_split32 split=21
+PP_GEMM path=r6_split32 split=21
+PP_GEMM path=r6_split32 split=21
+run 1: 0.066 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.070 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.067 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.066 0.070 0.067 ms, median 0.067 ms, limit 1.600 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.067 limit_ms=1.600 workspace_mib=32.0
+Collecting data...
+Generating '/home/pp26s108/hw4-r6-27eead2/strict-results/profile/tmp/nsys-report-5300.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [=16%                        ] capture.nsys-rep[1/1] [=====30%                    ] capture.nsys-rep[1/1] [============55%             ] capture.nsys-rep[1/1] [===================80%      ] capture.nsys-rep[1/1] [=====================89%    ] capture.nsys-rep[1/1] [========================98% ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-r6-27eead2/strict-results/profile/profile/a28/r6_split/nsys/capture.nsys-rep

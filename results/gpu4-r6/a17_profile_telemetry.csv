@@ -1,0 +1,21 @@
+case,mode,call,host_ms,packing_ms,gemm_ms,reduction_ms,other_kernel_ms,gpu_active_union_ms,gpu_gap_ms,cpu_alloc_free_ms,gemm_launches,packing_launches,logical_tops_14moduli,moduli,logical_work,source
+a17,r5_workspace,PP_R1_CALL_1,14.426108,2.438975,53.985341,3.845758,1.882847,62.154617,3.944061,12.158673,16,2,285.135974,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r5_workspace,PP_R1_CALL_2,2.240165,2.459166,54.095838,3.870621,1.914687,62.341912,0.076064,0.02421,16,2,284.553551,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r5_workspace,PP_R1_CALL_3,2.187615,2.490431,55.174558,3.85894,1.917311,63.44188,0.0456,0.02156,16,2,278.990233,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r5_workspace,PP_R1_CALL_4,2.181405,2.462047,54.468767,3.87366,1.912607,62.717689,0.041088,0.02107,16,2,282.605310,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_addr,PP_R1_CALL_1,14.189577,2.584899,58.99968,4.18544,2.209059,67.980742,3.930691,11.611679,16,2,260.902479,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_addr,PP_R1_CALL_2,2.509177,2.570755,58.99392,4.19424,2.19213,67.952837,0.064288,0.01995,16,2,260.927953,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_addr,PP_R1_CALL_3,2.454867,2.573027,59.028016,4.192496,2.187266,67.981445,0.049088,0.01827,16,2,260.777235,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_addr,PP_R1_CALL_4,2.570577,2.570018,59.01472,4.19312,2.192963,67.971493,0.054016,0.01877,16,2,260.835988,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_x4,PP_R1_CALL_1,16.291481,2.448863,53.433734,3.825886,1.885855,61.595906,6.636413,14.033865,16,2,288.079489,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_x4,PP_R1_CALL_2,2.169465,2.458302,53.261125,3.843967,1.908095,61.473057,0.05584,0.01447,16,2,289.013099,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_x4,PP_R1_CALL_3,2.183635,2.50835,53.96183,3.82707,1.914207,62.212065,0.04512,0.01837,16,2,285.260207,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_x4,PP_R1_CALL_4,2.207245,2.467359,53.897383,3.834013,1.909535,62.10893,0.051104,0.025131,16,2,285.601303,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_pipe3,PP_R1_CALL_1,45.764412,2.580579,57.571866,4.17962,2.223779,66.55754,32.680288,43.142545,16,2,267.373005,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_pipe3,PP_R1_CALL_2,2.466787,2.562146,57.567962,4.179908,2.187011,66.498883,0.055904,0.01482,16,2,267.391137,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_pipe3,PP_R1_CALL_3,2.465846,2.572323,57.549529,4.181797,2.19165,66.496003,0.052672,0.01755,16,2,267.476781,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_pipe3,PP_R1_CALL_4,2.589827,2.573891,57.564379,4.180163,2.198306,66.517443,0.0544,0.0221,16,2,267.407780,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_slab512,PP_R1_CALL_1,14.65227,2.593347,57.90095,4.075396,2.213026,66.784383,4.39722,12.153012,8,2,265.853372,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_slab512,PP_R1_CALL_2,2.399467,2.577538,57.899062,4.072645,2.190754,66.741663,0.055872,0.018921,8,2,265.862041,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_slab512,PP_R1_CALL_3,2.409736,2.574466,57.886583,4.07498,2.190754,66.727455,0.051072,0.02165,8,2,265.919355,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14
+a17,r6_slab512,PP_R1_CALL_4,2.479177,2.554307,57.910838,4.079012,2.189794,66.734655,0.04992,0.02115,8,2,265.807979,14,2*M*N*K*actual_moduli,profile/.../nsys/call_summary.csv; capture log q=46 moduli=14

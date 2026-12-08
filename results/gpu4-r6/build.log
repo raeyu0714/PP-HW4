@@ -1,0 +1,8 @@
+/usr/local/cuda-13.3/bin/nvcc -O3 -std=c++17 -arch=sm_120 -o hw4a driver_gemm.cu gemm.cu
+gemm.cu(3607): warning #177-D: variable "j" was declared but never referenced
+      if constexpr(P>0){int i=0,j=0;for(int a=0;a<P;a++)for(int b=0;b<P-a;b++){if(i++==term){ap=a;bp=b;}}}
+                                ^
+          detected during instantiation of "__nv_bool <unnamed>::r6::crt<S,X4,REUSE,SLAB_MIB>(pp_gemm_desc, const void *, const void *, void *, cudaStream_t, const char *) [with S=2, X4=false, REUSE=true, SLAB_MIB=256]" at line 3853
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+

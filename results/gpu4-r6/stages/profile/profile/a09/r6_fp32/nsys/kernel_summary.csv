@@ -1,0 +1,5 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a09,PP_R1_CALL_1,"void <unnamed>::v4_shape::simt_fp32<(int)64, (int)128, (int)4, (int)8, (bool)0, (bool)0, (pp_dtype_t)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,1,30431723,30431723,30431723
+a09,PP_R1_CALL_2,"void <unnamed>::v4_shape::simt_fp32<(int)64, (int)128, (int)4, (int)8, (bool)0, (bool)0, (pp_dtype_t)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,1,30611499,30611499,30611499
+a09,PP_R1_CALL_3,"void <unnamed>::v4_shape::simt_fp32<(int)64, (int)128, (int)4, (int)8, (bool)0, (bool)0, (pp_dtype_t)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,1,31049835,31049835,31049835
+a09,PP_R1_CALL_4,"void <unnamed>::v4_shape::simt_fp32<(int)64, (int)128, (int)4, (int)8, (bool)0, (bool)0, (pp_dtype_t)2>(pp_gemm_desc, const void *, const void *, void *)",gemm,1,32992719,32992719,32992719

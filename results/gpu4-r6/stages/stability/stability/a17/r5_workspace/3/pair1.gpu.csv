@@ -1,0 +1,6 @@
+timestamp, index, name, clocks.current.graphics [MHz], clocks.current.memory [MHz], power.draw [W], temperature.gpu, utilization.gpu [%], memory.used [MiB]
+2026/12/08 11:02:04.656, 0, NVIDIA GeForce RTX 5090, 2625 MHz, 7001 MHz, 94.54 W, 44, 0 %, 4 MiB
+2026/12/08 11:02:05.663, 0, NVIDIA GeForce RTX 5090, 2872 MHz, 13801 MHz, 204.69 W, 55, 100 %, 6702 MiB
+2026/12/08 11:02:06.664, 0, NVIDIA GeForce RTX 5090, 2887 MHz, 13801 MHz, 411.05 W, 55, 100 %, 4624 MiB
+2026/12/08 11:02:07.664, 0, NVIDIA GeForce RTX 5090, 2857 MHz, 13801 MHz, 427.76 W, 49, 1 %, 4622 MiB
+2026/12/08 11:02:08.664, 0, NVIDIA GeForce RTX 5090, 2827 MHz, 13801 MHz, 438.20 W, 58, 91 %, 4624 MiB

@@ -1,0 +1,9 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a28,PP_R1_CALL_1,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,1,4736,4736,4736
+a28,PP_R1_CALL_1,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,1,49184,49184,49184
+a28,PP_R1_CALL_2,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,1,4384,4384,4384
+a28,PP_R1_CALL_2,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,1,49759,49759,49759
+a28,PP_R1_CALL_3,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,1,4416,4416,4416
+a28,PP_R1_CALL_3,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,1,49440,49440,49440
+a28,PP_R1_CALL_4,"<unnamed>::split_reduce_kernel(pp_gemm_desc, const double *, void *, int)",reduction,1,4416,4416,4416
+a28,PP_R1_CALL_4,"void <unnamed>::r2_a7::split_direct<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, double *, int)",gemm,1,49472,49472,49472

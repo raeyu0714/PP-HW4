@@ -1,0 +1,26 @@
+{
+  "baseline_sha": "9e38a3f9c10d7cec86ed51270f4df2f379af5607",
+  "candidate_sha": "27eead2440a2a3e3005d70912c8023b7440de91b",
+  "argv": [
+    "/home/pp26s108/hw4-r6-27eead2/strict-runner/scripts/r6_bench.py",
+    "--stage",
+    "screen",
+    "--baseline",
+    "/home/pp26s108/hw4-r4-submit-9e38a3f/build/hw4a",
+    "--candidate",
+    "/home/pp26s108/hw4-r6-27eead2/build/hw4a",
+    "--candidate-sha",
+    "27eead2440a2a3e3005d70912c8023b7440de91b",
+    "--case-dir",
+    "/home/pp26s108/hw4-r6-27eead2/build/testcases",
+    "--out",
+    "/home/pp26s108/hw4-r6-27eead2/strict-results/screen",
+    "--stop-state",
+    "/home/pp26s108/hw4-r6-27eead2/strict-results/stopped_modes.json",
+    "--repeat",
+    "5"
+  ],
+  "stage": "screen",
+  "baseline_sha256": "e59d3818bf90b48ee63c17aae41dfa6134b0c2cd82a70900d5a800669283c101",
+  "candidate_sha256": "7e80cf775b3d34465e2afea146b7a4fc43fbc26794e4527beb52215ae8df24fb"
+}

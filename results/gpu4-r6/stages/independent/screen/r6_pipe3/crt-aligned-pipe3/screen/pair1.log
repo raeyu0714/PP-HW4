@@ -1,0 +1,57 @@
+srun: job 290152 queued and waiting for resources
+srun: job 290152 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 45, 75.69 W
+@@RUN TIMING base
+case crt-aligned-pipe3: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 0.522 ms, max err 2.840e-16 at (0,320,452)
+run 2: 0.522 ms, max err 2.840e-16 at (0,320,452)
+run 3: 0.518 ms, max err 2.840e-16 at (0,320,452)
+time: 0.522 0.522 0.518 ms, median 0.522 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-aligned-pipe3 status=AC err=2.840e-16 at=(0,320,452) time_ms=0.522 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case crt-aligned-pipe3: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 0.135 ms, max err 3.440e-15 at (0,208,298)
+run 2: 0.137 ms, max err 3.440e-15 at (0,208,298)
+run 3: 0.137 ms, max err 3.440e-15 at (0,208,298)
+time: 0.135 0.137 0.137 ms, median 0.137 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-aligned-pipe3 status=AC err=3.440e-15 at=(0,208,298) time_ms=0.137 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case crt-aligned-pipe3: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 0.532 ms, max err 2.840e-16 at (0,320,452)
+run 2: 0.540 ms, max err 2.840e-16 at (0,320,452)
+run 3: 0.528 ms, max err 2.840e-16 at (0,320,452)
+time: 0.532 0.540 0.528 ms, median 0.532 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-aligned-pipe3 status=AC err=2.840e-16 at=(0,320,452) time_ms=0.532 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case crt-aligned-pipe3: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM path=r6_pipe3 split=1
+PP_GEMM r6 q=48 moduli=14 slab_rows=640 stages=3 x4=1 scratch=20643840
+PP_GEMM path=r6_pipe3 split=1
+PP_GEMM r6 q=48 moduli=14 slab_rows=640 stages=3 x4=1 scratch=20643840
+PP_GEMM path=r6_pipe3 split=1
+PP_GEMM r6 q=48 moduli=14 slab_rows=640 stages=3 x4=1 scratch=20643840
+PP_GEMM path=r6_pipe3 split=1
+PP_GEMM r6 q=48 moduli=14 slab_rows=640 stages=3 x4=1 scratch=20643840
+run 1: 0.136 ms, max err 3.440e-15 at (0,208,298)
+run 2: 0.138 ms, max err 3.440e-15 at (0,208,298)
+run 3: 0.134 ms, max err 3.440e-15 at (0,208,298)
+time: 0.136 0.138 0.134 ms, median 0.136 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-aligned-pipe3 status=AC err=3.440e-15 at=(0,208,298) time_ms=0.136 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

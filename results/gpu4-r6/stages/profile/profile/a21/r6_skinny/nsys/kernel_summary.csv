@@ -1,0 +1,5 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a21,PP_R1_CALL_1,"<unnamed>::r6::gemv_ilp(pp_gemm_desc, const float *, const float *, void *)",gemm,1,1191776,1191776,1191776
+a21,PP_R1_CALL_2,"<unnamed>::r6::gemv_ilp(pp_gemm_desc, const float *, const float *, void *)",gemm,1,1191681,1191681,1191681
+a21,PP_R1_CALL_3,"<unnamed>::r6::gemv_ilp(pp_gemm_desc, const float *, const float *, void *)",gemm,1,1191520,1191520,1191520
+a21,PP_R1_CALL_4,"<unnamed>::r6::gemv_ilp(pp_gemm_desc, const float *, const float *, void *)",gemm,1,1192065,1192065,1192065

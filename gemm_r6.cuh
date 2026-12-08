@@ -169,4 +169,153 @@ bool digits(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     }
     return true;
 }
+
+// Vector native shared staging, preserve raw 16-bit values.
+template<int R>
+__device__ __forceinline__ void native_stage(unsigned* sm,const uint16_t* src,pp_gemm_desc d,int r0,int k0,bool isA){
+    bool cont=isA?d.opA==PP_OP_N:d.opB!=PP_OP_N;
+    int nr=isA?d.M:d.N;
+    if(cont){
+        for(int x=threadIdx.x;x<R*4;x+=blockDim.x){
+            int r=x/4,k=(x&3)*8;unsigned* dst=v3::addr<true>(sm,r,k/2);
+            int64_t off=isA?ppg::ai(d,0,r0+r,k0+k):ppg::bi(d,0,k0+k,r0+r);
+            if(r0+r<nr&&k0+k+8<=d.K&&((reinterpret_cast<uintptr_t>(src+off)&15)==0)){
+                *reinterpret_cast<uint4*>(dst)=*reinterpret_cast<const uint4*>(src+off);
+            }else{
+                auto* q=reinterpret_cast<uint16_t*>(dst);
+                #pragma unroll
+                for(int z=0;z<8;z++)q[z]=(r0+r<nr&&k0+k+z<d.K)?src[off+z]:0;
+            }
+        }
+    }else{
+        for(int x=threadIdx.x;x<R*32;x+=blockDim.x){
+            int r=x%R,k=x/R;
+            uint16_t val=0;
+            if(r0+r<nr&&k0+k<d.K)val=src[isA?ppg::ai(d,0,r0+r,k0+k):ppg::bi(d,0,k0+k,r0+r)];
+            reinterpret_cast<uint16_t*>(v3::addr<true>(sm,r,k/2))[k&1]=val;
+        }
+    }
+}
+template<bool BF>
+__global__ void native64(pp_gemm_desc d,const uint16_t* A,const uint16_t* B,void* C){
+    __shared__ __align__(16) unsigned As[64*16],Bs[64*16];
+    int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*16,wc=w%2*32;
+    int row=blockIdx.y*64,col=blockIdx.x*64;
+    float acc[4][4]={};
+    for(int k=0;k<d.K;k+=32){
+        native_stage<64>(As,A,d,row,k,true);native_stage<64>(Bs,B,d,col,k,false);__syncthreads();
+        #pragma unroll
+        for(int kk=0;kk<2;kk++){
+            auto a=v3::load_a<true,true>(As,wr,kk*8,lane);
+            #pragma unroll
+            for(int n=0;n<4;n++)v3::mma_f<BF>(acc[n],a,v3::load_b<true,true>(Bs,wc+n*8,kk*8,lane));
+        }
+        __syncthreads();
+    }
+    #pragma unroll
+    for(int n=0;n<4;n++)for(int z=0;z<4;z++){
+        int i=row+wr+lane/4+(z>=2?8:0),j=col+wc+n*8+(lane%4)*2+(z&1);
+        if(i<d.M&&j<d.N)ppg::finish(d,C,0,i,j,acc[n][z]);
+    }
+}
+__global__ void gemv_ilp(pp_gemm_desc d,const float* A,const float* B,void* C){
+    int lane=threadIdx.x&31,i=blockIdx.x*8+threadIdx.x/32;
+    if(i>=d.M)return;
+    const float* a=A+int64_t(i)*d.lda;
+    double acc[4]={};
+    for(int k=lane*4;k<d.K;k+=128){
+        if(k+4<=d.K&&((reinterpret_cast<uintptr_t>(a+k)|reinterpret_cast<uintptr_t>(B+k))&15)==0){
+            float4 x=*reinterpret_cast<const float4*>(a+k),y=*reinterpret_cast<const float4*>(B+k);
+            acc[0]=fma(double(x.x),double(y.x),acc[0]);acc[1]=fma(double(x.y),double(y.y),acc[1]);
+            acc[2]=fma(double(x.z),double(y.z),acc[2]);acc[3]=fma(double(x.w),double(y.w),acc[3]);
+        }else for(int j=0;j<4&&k+j<d.K;j++)acc[j]=fma(double(a[k+j]),double(B[k+j]),acc[j]);
+    }
+    double s=ppg::warp_sum((acc[0]+acc[1])+(acc[2]+acc[3]));
+    if(lane==0)ppg::finish(d,C,0,i,0,s);
+}
+template<bool BF>
+__global__ void batch32(pp_gemm_desc d,const uint16_t* A,const uint16_t* B,void* C){
+    int lane=threadIdx.x%32,w=threadIdx.x/32;
+    int nt=(d.N+31)/32,mt=(d.M+15)/16;
+    int64_t tile=int64_t(blockIdx.x)*4+w,total=int64_t(nt)*mt*d.batch;
+    if(tile>=total)return;
+    int b=tile/(int64_t(nt)*mt),r=int(tile/nt%mt)*16,c=int(tile%nt)*32;
+    int row=r+lane/4,kk=(lane%4)*2;
+    float acc[4][4]={};
+    for(int k=0;k<d.K;k+=16){
+        v3::ARegs a;
+        #pragma unroll
+        for(int z=0;z<4;z++){
+            int i=row+(z&1)*8,q=k+kk+(z>>1)*8;
+            a.x[z]=r2_a8::pair_bits(A,ppg::ai(d,b,i,q),ppg::ai(d,b,i,q+1),i<d.M&&q<d.K,i<d.M&&q+1<d.K);
+        }
+        #pragma unroll
+        for(int n=0;n<4;n++){
+            int j=c+8*n+lane/4;
+            v3::BRegs z;
+            #pragma unroll
+            for(int h=0;h<2;h++){
+                int q=k+kk+8*h;
+                z.x[h]=r2_a8::pair_bits(B,ppg::bi(d,b,q,j),ppg::bi(d,b,q+1,j),j<d.N&&q<d.K,j<d.N&&q+1<d.K);
+            }
+            v3::mma_f<BF>(acc[n],a,z);
+        }
+    }
+    #pragma unroll
+    for(int n=0;n<4;n++)for(int z=0;z<4;z++){
+        int i=r+lane/4+(z>=2?8:0),j=c+8*n+(lane%4)*2+(z&1);
+        if(i<d.M&&j<d.N)ppg::finish(d,C,b,i,j,acc[n][z]);
+    }
+}
+
+bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    const bool low=d.typeAB==PP_FP16||d.typeAB==PP_BF16;
+    if(same(mode,"r6_addr"))return crt<2,false,true,256>(d,A,B,C,st,"r6_addr");
+    if(same(mode,"r6_x4"))return crt<2,true,true,256>(d,A,B,C,st,"r6_x4");
+    if(same(mode,"r6_pipe3"))return crt<3,true,true,256>(d,A,B,C,st,"r6_pipe3");
+    if(same(mode,"r6_slab512"))return crt<2,true,true,512>(d,A,B,C,st,"r6_slab512");
+    if(same(mode,"r6_digits2"))return digits<2>(d,A,B,C,st);
+    if(same(mode,"r6_digits3"))return digits<3>(d,A,B,C,st);
+    if(same(mode,"r6_native")){
+        if(!low||d.batch!=1||d.tol<.005||d.K<32||std::min(d.M,d.N)<64)return false;
+        log_path("r6_native64");dim3 grid(divup(d.N,64),divup(d.M,64));
+        if(d.typeAB==PP_FP16)native64<false><<<grid,256,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),C);
+        else native64<true><<<grid,256,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),C);
+        return true;
+    }
+    if(same(mode,"r6_skinny")){
+        if(d.batch!=1||d.K<64||d.tol<1e-13)return false;
+        if(d.typeAB==PP_FP32&&d.N==1&&d.opA==PP_OP_N&&(d.opB!=PP_OP_N||d.ldb==1)){
+            log_path("r6_gemv_ilp");gemv_ilp<<<divup(d.M,8),256,0,st>>>(d,static_cast<const float*>(A),static_cast<const float*>(B),C);return true;
+        }
+        if(d.typeAB==PP_FP64&&d.N>=2&&d.N<=16){
+            log_path("r6_skinny_bk32");launch_simt<double,64,16,32,4,2>(d,A,B,C,st);return true;
+        }
+        return false;
+    }
+    if(same(mode,"r6_longk"))return v4_shape::longk(d,A,B,C,st,256);
+    if(same(mode,"r6_split")){
+        if(!low||d.tol<.005||d.K<512||d.batch!=1||!workspace)return false;
+        int64_t blocks=int64_t(divup(d.M,32))*divup(d.N,32),count=int64_t(d.M)*d.N;
+        if(blocks<=0||blocks>=170||count<=0)return false;
+        int split=int(std::min<int64_t>({32,(1360+blocks-1)/blocks,int64_t(WORKSPACE/sizeof(double)/size_t(count)),int64_t(divup(d.K,32))}));
+        if(split<2)return false;
+        log_path("r6_split32",split);dim3 grid(divup(d.N,32),divup(d.M,32),split);
+        if(d.typeAB==PP_FP16)r2_a7::split_direct<false><<<grid,128,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),workspace,split);
+        else r2_a7::split_direct<true><<<grid,128,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),workspace,split);
+        split_reduce_kernel<<<int(std::min<int64_t>(4096,(count+255)/256)),256,0,st>>>(d,workspace,C,split);return true;
+    }
+    if(same(mode,"r6_batch")){
+        if(d.batch<=1)return false;
+        if(d.typeAB==PP_FP32&&d.tol>=1e-5)return v4_shape::fp32<32,64,2,4>(d,A,B,C,st,"r6_batch_fp32");
+        if(!low||d.tol<.005)return false;
+        int64_t tiles=int64_t(divup(d.M,16))*divup(d.N,32)*d.batch;
+        if((tiles+3)/4>2147483647ll)return false;
+        log_path("r6_batch32");
+        if(d.typeAB==PP_FP16)batch32<false><<<unsigned((tiles+3)/4),128,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),C);
+        else batch32<true><<<unsigned((tiles+3)/4),128,0,st>>>(d,static_cast<const uint16_t*>(A),static_cast<const uint16_t*>(B),C);
+        return true;
+    }
+    return false;
+}
 } // namespace r6

@@ -28,8 +28,8 @@ def classify(name):
     n=name.lower()
     if "r4::analyze" in n or "analyze_exact" in n:return "other_kernel"
     if "pack" in n or "convert" in n or "range_kernel" in n or "digit_norm" in n:return "packing"
-    if "reduce" in n or "crt_reconstruct" in n:return "reduction"
-    if any(k in n for k in ("native128","rectangular_tiles","compact_warp8","compact_tiles","ptx_tiles","simt_kernel","simt_fp32","batched_direct","gemv","tensor_kernel","float_tiles","skinny","compact_async8","residue_gemm64","int8_engine","fp8_engine","r5::engine","native_direct","native64x128","split_direct","batched_vector")):return "gemm"
+    if "reduce" in n or "crt_reconstruct" in n or "digit_finish" in n:return "reduction"
+    if any(k in n for k in ("native128","rectangular_tiles","compact_warp8","compact_tiles","ptx_tiles","simt_kernel","simt_fp32","batched_direct","gemv","tensor_kernel","float_tiles","skinny","compact_async8","residue_gemm64","int8_engine","fp8_engine","pipeline","native64","gemv_ilp","batch32","r5::engine","native_direct","native64x128","split_direct","batched_vector")):return "gemm"
     return "other_kernel"
 
 def analyze(db,case,out):

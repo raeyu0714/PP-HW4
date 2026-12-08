@@ -222,6 +222,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_r3.cuh"
 #include "gemm_r4.cuh"
 #include "gemm_r5.cuh"
+#include "gemm_r6.cuh"
 
 // Integrated R4 candidate: generic work, shape, type and tolerance routing.
 // Kernels unchanged; combined policy requires full regression.
@@ -273,7 +274,24 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
-    if(!same(mode,"r5_workspace")&&!r5::release())return 1;
+    const bool r6_arena=same(mode,"r6_addr")||same(mode,"r6_x4")||same(mode,"r6_pipe3")||same(mode,"r6_slab512")||same(mode,"r6_keep");
+    if(!same(mode,"r5_workspace")&&!r6_arena&&!r5::release())return 1;
+    if(same(mode,"r6_keep")){
+        bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&d.tol>=1e-13&&d.tol<1e-5&&
+            std::min(d.M,d.N)>=2048&&d.K>=4096&&2.0*d.M*d.N*d.K>=3e11;
+        if(strict&&r5::dispatch("r5_workspace",d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(!r5::release())return 1;
+        bool low=d.typeAB==PP_FP16||d.typeAB==PP_BF16;
+        if(low&&d.batch==1&&d.opA!=PP_OP_N&&d.opB==PP_OP_N&&
+           2.0*d.M*d.N*d.K<32e9&&r5::dispatch("r5_native",d,A,B,C,st))
+            return cudaGetLastError()==cudaSuccess?0:1;
+        mode="r4_submit";
+    }
+    if(std::strncmp(mode,"r6_",3)==0){
+        if(r6::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(!r5::release())return 1;
+        mode="r4_submit";
+    }
     if(std::strncmp(mode,"r5_",3)==0){
         if(r5::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         if(!r5::release())return 1;

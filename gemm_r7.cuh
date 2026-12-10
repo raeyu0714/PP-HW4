@@ -203,4 +203,88 @@ bool fp8_residual(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_
     }
     return true;
 }
+template<int SEG>
+__global__ void mixed128(pp_gemm_desc d,const uint16_t* A,const uint16_t* B,void* C,
+    int64_t lda,int64_t ldb,int64_t sa,int64_t sb,const int* ea,const int* eb){
+    constexpr int BM=128,BN=32,P=2,S=2,J=2,DEG=2;constexpr bool ASYNC=true,BF=false;
+    __shared__ __align__(16) unsigned As[S][P*BM*16],Bs[S][P*BN*16];
+    int lane=threadIdx.x%32,w=threadIdx.x/32,wr=w/2*32,wc=w%2*16;
+    int b=blockIdx.z,row,col;v4_float::coords<BM,BN,true>(d,row,col);
+    int64_t pa=int64_t(d.batch)*d.M*d.K,pb=int64_t(d.batch)*d.N*d.K;
+    float acc[2][DEG][J][4]={};
+    double sum[2][J][4]={};
+    if constexpr(ASYNC){
+        v4_float::stage<BM,P,true>(As[0],A,d.M,d.K,row,0,b,lda,sa,pa);
+        v4_float::stage<BN,P,true>(Bs[0],B,d.N,d.K,col,0,b,ldb,sb,pb);
+        v3::commit_copy();v3::wait_copy();__syncthreads();
+    }
+    for(int k0=0;k0<d.K;k0+=32){
+        int buf=ASYNC?(k0/32)&1:0;
+        if constexpr(ASYNC){
+            if(k0+32<d.K){
+                v4_float::stage<BM,P,true>(As[buf^1],A,d.M,d.K,row,k0+32,b,lda,sa,pa);
+                v4_float::stage<BN,P,true>(Bs[buf^1],B,d.N,d.K,col,k0+32,b,ldb,sb,pb);
+                v3::commit_copy();
+            }
+        }else{
+            v4_float::stage<BM,P,false>(As[0],A,d.M,d.K,row,k0,b,lda,sa,pa);
+            v4_float::stage<BN,P,false>(Bs[0],B,d.N,d.K,col,k0,b,ldb,sb,pb);
+            __syncthreads();
+        }
+        #pragma unroll
+        for(int kk=0;kk<2;kk++){
+            auto a00=v3::load_a<true,true>(As[buf],wr,kk*8,lane),a10=v3::load_a<true,true>(As[buf],wr+16,kk*8,lane);
+            auto a01=v3::load_a<true,true>(As[buf]+BM*16,wr,kk*8,lane),a11=v3::load_a<true,true>(As[buf]+BM*16,wr+16,kk*8,lane);
+            #pragma unroll
+            for(int j=0;j<J;j++){
+                auto b0=v3::load_b<true,true>(Bs[buf],wc+8*j,kk*8,lane);
+                auto b1=v3::load_b<true,true>(Bs[buf]+BN*16,wc+8*j,kk*8,lane);
+                v3::mma_f<false>(acc[0][0][j],a00,b0);v3::mma_f<false>(acc[1][0][j],a10,b0);
+                v3::mma_f<false>(acc[0][1][j],a00,b1);v3::mma_f<false>(acc[1][1][j],a10,b1);
+                v3::mma_f<false>(acc[0][1][j],a01,b0);v3::mma_f<false>(acc[1][1][j],a11,b0);
+            }
+        }
+        if((k0+32)%SEG==0||k0+32>=d.K){
+            #pragma unroll
+            for(int m=0;m<2;m++)for(int j=0;j<J;j++)for(int z=0;z<4;z++){
+                sum[m][j][z]+=double(acc[m][0][j][z])+double(acc[m][1][j][z])*0x1p-10;
+                acc[m][0][j][z]=0;acc[m][1][j][z]=0;
+            }
+        }
+        if constexpr(ASYNC){if(k0+32<d.K)v3::wait_copy();}
+        __syncthreads();
+    }
+    #pragma unroll
+    for(int m=0;m<2;m++)for(int j=0;j<J;j++)for(int z=0;z<4;z++){
+        int i=row+wr+16*m+lane/4+(z>=2?8:0),c=col+wc+j*8+(lane%4)*2+(z&1);
+        if(i<d.M&&c<d.N)ppg::finish(d,C,b,i,c,scalbn(sum[m][j][z],ea[int64_t(b)*d.M+i]+eb[int64_t(b)*d.N+c]));
+    }
+}
+template<int SEG>
+bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
+    constexpr int P=2;
+    if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.tol<1e-5||d.tol>=.005||!std::isfinite(d.tol)||std::min(d.M,d.N)<64||d.K<64||2.0*d.M*d.N*d.K<2e8)return false;
+    double budget=std::min(0.000001,d.tol/16);
+    v2::Packed p(st);size_t ra=size_t(d.M)*d.batch,rb=size_t(d.N)*d.batch;
+    if(ra>2147483647ull||rb>2147483647ull||ra+rb>v2::MAX_TEMP/(size_t(d.K)*P*2+sizeof(int)))return false;
+    if(!p.a.get(ra*d.K*P*2)||!p.b.get(rb*d.K*P*2)||!p.scales.get((ra+rb)*sizeof(int))||!p.flag.get(sizeof(int)))return false;
+    p.ea=static_cast<int*>(p.scales.p);p.eb=p.ea+ra;int* bad=static_cast<int*>(p.flag.p);int host=1;
+    if(cudaMemsetAsync(bad,0,sizeof(int),st)!=cudaSuccess)return false;
+    r1_a2::pack_fast<P><<<unsigned(ra),256,0,st>>>(d,A,static_cast<__half*>(p.a.p),p.ea,bad,true,budget);
+    r1_a2::pack_fast<P><<<unsigned(rb),256,0,st>>>(d,B,static_cast<__half*>(p.b.p),p.eb,bad,false,budget);
+    if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,bad,sizeof(int),cudaMemcpyDeviceToHost,st)!=cudaSuccess||cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
+    log_path(label);mixed128<SEG><<<dim3(divup(d.N,32),divup(d.M,128),d.batch),256,0,st>>>(d,static_cast<const uint16_t*>(p.a.p),static_cast<const uint16_t*>(p.b.p),C,d.K,d.K,int64_t(d.M)*d.K,int64_t(d.N)*d.K,p.ea,p.eb);
+    return true;
+}
+
+bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if(same(mode,"r7_prefetch"))return crt<false,true>(d,A,B,C,st,"r7_prefetch");
+    if(same(mode,"r7_producer"))return crt<true,false>(d,A,B,C,st,"r7_producer");
+    if(same(mode,"r7_producer_prefetch"))return crt<true,true>(d,A,B,C,st,"r7_producer_prefetch");
+    if(same(mode,"r7_fp8_3"))return fp8_residual<3>(d,A,B,C,st);
+    if(same(mode,"r7_fp8_4"))return fp8_residual<4>(d,A,B,C,st);
+    if(same(mode,"r7_mixed64"))return mixed<64>(d,A,B,C,st,"r7_mixed64");
+    if(same(mode,"r7_mixed128"))return mixed<128>(d,A,B,C,st,"r7_mixed128");
+    return false;
+}
 } // namespace r7

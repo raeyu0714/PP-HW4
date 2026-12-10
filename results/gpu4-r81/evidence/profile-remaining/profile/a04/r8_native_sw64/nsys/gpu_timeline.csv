@@ -1,0 +1,13 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a04,PP_R1_CALL_1,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,453,888054032,888072272,18240,
+a04,PP_R1_CALL_1,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,456,888072528,888086704,14176,
+a04,PP_R1_CALL_1,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,463,888100752,888219344,118592,
+a04,PP_R1_CALL_2,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,471,888472976,888483536,10560,
+a04,PP_R1_CALL_2,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,474,888484080,888495472,11392,
+a04,PP_R1_CALL_2,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,481,888495984,888614864,118880,
+a04,PP_R1_CALL_3,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,510,889670702,889677390,6688,
+a04,PP_R1_CALL_3,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,513,889677614,889683630,6016,
+a04,PP_R1_CALL_3,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,520,889689422,889806414,116992,
+a04,PP_R1_CALL_4,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,549,890831117,890837837,6720,
+a04,PP_R1_CALL_4,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,552,890838093,890844109,6016,
+a04,PP_R1_CALL_4,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,559,890849165,890967341,118176,

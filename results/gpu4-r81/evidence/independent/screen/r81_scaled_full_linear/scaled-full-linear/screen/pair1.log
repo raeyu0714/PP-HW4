@@ -1,0 +1,49 @@
+srun: job 331726 queued and waiting for resources
+srun: job 331726 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2100 MHz, 7001 MHz, 44, 85.53 W
+@@RUN TIMING base
+case scaled-full-linear: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0.25 tol=0.01
+run 1: 0.283 ms, max err 5.537e-05 at (0,6,101)
+run 2: 0.267 ms, max err 5.537e-05 at (0,6,101)
+run 3: 0.268 ms, max err 5.537e-05 at (0,6,101)
+time: 0.283 0.267 0.268 ms, median 0.268 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=scaled-full-linear status=AC err=5.537e-05 at=(0,6,101) time_ms=0.268 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case scaled-full-linear: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0.25 tol=0.01
+run 1: 0.281 ms, max err 5.537e-05 at (0,6,101)
+run 2: 0.276 ms, max err 5.537e-05 at (0,6,101)
+run 3: 0.281 ms, max err 5.537e-05 at (0,6,101)
+time: 0.281 0.276 0.281 ms, median 0.281 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=scaled-full-linear status=AC err=5.537e-05 at=(0,6,101) time_ms=0.281 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case scaled-full-linear: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0.25 tol=0.01
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+run 1: 41.860 ms, max err 5.537e-05 at (0,6,101)
+run 2: 2.576 ms, max err 5.537e-05 at (0,6,101)
+run 3: 2.620 ms, max err 5.537e-05 at (0,6,101)
+time: 41.860 2.576 2.620 ms, median 2.620 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=scaled-full-linear status=AC err=5.537e-05 at=(0,6,101) time_ms=2.620 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case scaled-full-linear: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0.25 tol=0.01
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+run 1: 0.312 ms, max err 5.537e-05 at (0,6,101)
+run 2: 0.290 ms, max err 5.537e-05 at (0,6,101)
+run 3: 0.309 ms, max err 5.537e-05 at (0,6,101)
+time: 0.312 0.290 0.309 ms, median 0.309 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=scaled-full-linear status=AC err=5.537e-05 at=(0,6,101) time_ms=0.309 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

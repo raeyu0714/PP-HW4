@@ -1,0 +1,25 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a09,PP_R1_CALL_1,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,8,2615650,326081,328769
+a09,PP_R1_CALL_1,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1890114,869377,1020737
+a09,PP_R1_CALL_1,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,1701186,770529,930657
+a09,PP_R1_CALL_1,memcpy,memcpy,1,928,928,928
+a09,PP_R1_CALL_1,memset,memset,1,608,608,608
+a09,PP_R1_CALL_1,"void <unnamed>::r8::tma_tiles<(int)0, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,8,20468663,2554467,2564163
+a09,PP_R1_CALL_2,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,8,2616132,326273,327968
+a09,PP_R1_CALL_2,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1899619,874625,1024994
+a09,PP_R1_CALL_2,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,1686785,761344,925441
+a09,PP_R1_CALL_2,memcpy,memcpy,1,992,992,992
+a09,PP_R1_CALL_2,memset,memset,1,608,608,608
+a09,PP_R1_CALL_2,"void <unnamed>::r8::tma_tiles<(int)0, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,8,20518902,2562018,2572227
+a09,PP_R1_CALL_3,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,8,2618212,326016,328416
+a09,PP_R1_CALL_3,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1899298,873089,1026209
+a09,PP_R1_CALL_3,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,1683650,762081,921569
+a09,PP_R1_CALL_3,memcpy,memcpy,1,320,320,320
+a09,PP_R1_CALL_3,memset,memset,1,256,256,256
+a09,PP_R1_CALL_3,"void <unnamed>::r8::tma_tiles<(int)0, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,8,20522550,2561794,2571651
+a09,PP_R1_CALL_4,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,8,2632387,326336,331104
+a09,PP_R1_CALL_4,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,2,1876962,875041,1001921
+a09,PP_R1_CALL_4,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,2,1684706,762337,922369
+a09,PP_R1_CALL_4,memcpy,memcpy,1,320,320,320
+a09,PP_R1_CALL_4,memset,memset,1,288,288,288
+a09,PP_R1_CALL_4,"void <unnamed>::r8::tma_tiles<(int)0, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,8,20874871,2564835,2636067

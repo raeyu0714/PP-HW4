@@ -1,0 +1,53 @@
+srun: job 331723 queued and waiting for resources
+srun: job 331723 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 787 MHz, 7001 MHz, 42, 52.85 W
+@@RUN TIMING base
+case medium-linear-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.293 ms, max err 9.822e-08 at (0,264,172)
+run 2: 0.324 ms, max err 9.822e-08 at (0,264,172)
+run 3: 0.335 ms, max err 9.822e-08 at (0,264,172)
+time: 0.293 0.324 0.335 ms, median 0.324 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=medium-linear-wide status=AC err=9.822e-08 at=(0,264,172) time_ms=0.324 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case medium-linear-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.097 ms, max err 5.805e-08 at (0,638,56)
+run 2: 0.097 ms, max err 5.805e-08 at (0,638,56)
+run 3: 0.095 ms, max err 5.805e-08 at (0,638,56)
+time: 0.097 0.097 0.095 ms, median 0.097 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=medium-linear-wide status=AC err=5.805e-08 at=(0,638,56) time_ms=0.097 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case medium-linear-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+run 1: 0.294 ms, max err 9.822e-08 at (0,264,172)
+run 2: 0.314 ms, max err 9.822e-08 at (0,264,172)
+run 3: 0.290 ms, max err 9.822e-08 at (0,264,172)
+time: 0.294 0.314 0.290 ms, median 0.294 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=medium-linear-wide status=AC err=9.822e-08 at=(0,264,172) time_ms=0.294 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case medium-linear-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r81_medium_linear split=1
+PP_GEMM r8 q=25 moduli=8 slab_rows=640 swizzle=0 stages=2
+PP_GEMM path=r81_medium_linear split=1
+PP_GEMM r8 q=24 moduli=8 slab_rows=640 swizzle=0 stages=2
+PP_GEMM path=r81_medium_linear split=1
+PP_GEMM r8 q=24 moduli=8 slab_rows=640 swizzle=0 stages=2
+PP_GEMM path=r81_medium_linear split=1
+PP_GEMM r8 q=24 moduli=8 slab_rows=640 swizzle=0 stages=2
+run 1: 0.091 ms, max err 5.805e-08 at (0,638,56)
+run 2: 0.102 ms, max err 5.805e-08 at (0,638,56)
+run 3: 0.090 ms, max err 5.805e-08 at (0,638,56)
+time: 0.091 0.102 0.090 ms, median 0.091 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=medium-linear-wide status=AC err=5.805e-08 at=(0,638,56) time_ms=0.091 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

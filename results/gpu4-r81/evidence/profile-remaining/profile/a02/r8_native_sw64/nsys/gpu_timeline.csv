@@ -1,0 +1,5 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a02,PP_R1_CALL_1,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,451,1480117841,1486033398,5915557,
+a02,PP_R1_CALL_2,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,466,1486081142,1492192636,6111494,
+a02,PP_R1_CALL_3,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,513,1504424455,1510417612,5993157,
+a02,PP_R1_CALL_4,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,560,1522608824,1528647773,6038949,

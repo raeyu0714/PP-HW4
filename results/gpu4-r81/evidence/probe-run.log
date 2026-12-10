@@ -1,0 +1,8 @@
+srun: job 331699 queued and waiting for resources
+srun: job 331699 has been allocated resources
+device=NVIDIA GeForce RTX 5090 cc=12.0
+LAYOUT sw=0 offset=0 corrected_errors=0 old_errors=0 bytes=65536 status=PASS
+LAYOUT sw=1 offset=0 corrected_errors=0 old_errors=49152 bytes=65536 status=PASS
+LAYOUT sw=1 offset=128 corrected_errors=0 old_errors=49152 bytes=65536 status=PASS
+LAYOUT sw=1 offset=256 corrected_errors=0 old_errors=49152 bytes=65536 status=PASS
+LAYOUT sw=1 offset=384 corrected_errors=0 old_errors=49152 bytes=65536 status=PASS

@@ -1,0 +1,57 @@
+srun: job 331747 queued and waiting for resources
+srun: job 331747 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 330 MHz, 810 MHz, 43, 40.43 W
+@@RUN TIMING base
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+run 1: 1.917 ms, max err 1.721e-16 at (0,564,82)
+run 2: 1.507 ms, max err 1.721e-16 at (0,564,82)
+run 3: 1.758 ms, max err 1.721e-16 at (0,564,82)
+time: 1.917 1.507 1.758 ms, median 1.758 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=AC err=1.721e-16 at=(0,564,82) time_ms=1.758 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+run 1: 0.110 ms, max err 6.402e-15 at (0,518,392)
+run 2: 0.109 ms, max err 6.402e-15 at (0,518,392)
+run 3: 0.111 ms, max err 6.402e-15 at (0,518,392)
+time: 0.110 0.109 0.111 ms, median 0.110 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=AC err=6.402e-15 at=(0,518,392) time_ms=0.110 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 0.514 ms, max err 1.721e-16 at (0,564,82)
+run 2: 0.613 ms, max err 1.721e-16 at (0,564,82)
+run 3: 0.566 ms, max err 1.721e-16 at (0,564,82)
+time: 0.514 0.613 0.566 ms, median 0.566 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=AC err=1.721e-16 at=(0,564,82) time_ms=0.566 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+run 1: 0.118 ms, max err 6.402e-15 at (0,518,392)
+run 2: 0.113 ms, max err 6.402e-15 at (0,518,392)
+run 3: 0.112 ms, max err 6.402e-15 at (0,518,392)
+time: 0.118 0.113 0.112 ms, median 0.113 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=AC err=6.402e-15 at=(0,518,392) time_ms=0.113 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

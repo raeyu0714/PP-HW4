@@ -1,0 +1,5 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a04,PP_R1_CALL_1,"void <unnamed>::r6::native64<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,395808,395808,395808
+a04,PP_R1_CALL_2,"void <unnamed>::r6::native64<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,370977,370977,370977
+a04,PP_R1_CALL_3,"void <unnamed>::r6::native64<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,290625,290625,290625
+a04,PP_R1_CALL_4,"void <unnamed>::r6::native64<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *)",gemm,1,291105,291105,291105

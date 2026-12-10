@@ -1,0 +1,49 @@
+srun: job 332536 queued and waiting for resources
+srun: job 332536 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 1635 MHz, 7001 MHz, 59, 83.73 W
+@@RUN TIMING base
+case a07: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 2.419 ms, max err 2.333e-05 at (0,1668,1363)
+run 2: 2.409 ms, max err 2.333e-05 at (0,1668,1363)
+run 3: 2.404 ms, max err 2.333e-05 at (0,1668,1363)
+time: 2.419 2.409 2.404 ms, median 2.409 ms, limit 7.400 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a07 status=AC err=2.333e-05 at=(0,1668,1363) time_ms=2.409 limit_ms=7.400 workspace_mib=128.0
+@@EXIT 0
+@@RUN TIMING new
+case a07: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+run 1: 15.199 ms, max err 2.334e-05 at (0,1668,1363)
+run 2: 3.527 ms, max err 2.334e-05 at (0,1668,1363)
+run 3: 4.741 ms, max err 2.334e-05 at (0,1668,1363)
+time: 15.199 3.527 4.741 ms, median 4.741 ms, limit 7.400 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a07 status=AC err=2.334e-05 at=(0,1668,1363) time_ms=4.741 limit_ms=7.400 workspace_mib=128.0
+@@EXIT 0
+@@RUN TRACE base
+case a07: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+PP_GEMM path=v4_scaled split=1
+run 1: 2.880 ms, max err 2.333e-05 at (0,1668,1363)
+run 2: 2.814 ms, max err 2.333e-05 at (0,1668,1363)
+run 3: 2.707 ms, max err 2.333e-05 at (0,1668,1363)
+time: 2.880 2.814 2.707 ms, median 2.814 ms, limit 7.400 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a07 status=AC err=2.333e-05 at=(0,1668,1363) time_ms=2.814 limit_ms=7.400 workspace_mib=128.0
+@@EXIT 0
+@@RUN TRACE new
+case a07: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+run 1: 2.457 ms, max err 2.334e-05 at (0,1668,1363)
+run 2: 2.470 ms, max err 2.334e-05 at (0,1668,1363)
+run 3: 2.490 ms, max err 2.334e-05 at (0,1668,1363)
+time: 2.457 2.470 2.490 ms, median 2.470 ms, limit 7.400 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a07 status=AC err=2.334e-05 at=(0,1668,1363) time_ms=2.470 limit_ms=7.400 workspace_mib=128.0
+@@EXIT 0

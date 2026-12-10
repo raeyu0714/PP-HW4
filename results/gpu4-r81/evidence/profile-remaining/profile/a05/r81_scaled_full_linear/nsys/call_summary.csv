@@ -1,0 +1,5 @@
+case,call,ordinal,host_start_ns,host_end_ns,host_ns,api_union_ns,host_non_cuda_api_ns,gpu_span_ns,gpu_active_union_ns,gpu_gap_ns,enqueue_to_last_gpu_end_ns,kernel_count,gemm_count,pack_count,packing_sum_ns,gemm_sum_ns,reduction_sum_ns,other_kernel_sum_ns,memcpy_sum_ns,memset_sum_ns,cpu_alloc_free_count,cpu_alloc_free_sum_ns,cpu_launch_count,cpu_launch_sum_ns,cpu_synchronize_count,cpu_synchronize_sum_ns,cpu_copy_count,cpu_copy_sum_ns,gpu_compute_transfer_overlap_ns
+a05,PP_R1_CALL_1,1,1555905889,1568653657,12747768,12691677,56091,9174333,9023581,150752,19124874,3,1,2,2628671,6393118,0,0,1184,608,8,9919218,3,90281,1,5850,2,2656088,0
+a05,PP_R1_CALL_2,2,1576178298,1579464681,3286383,3266893,19490,9067837,9020221,47616,9668238,3,1,2,2626719,6391646,0,0,1184,672,8,588564,3,32471,1,2680,2,2638298,0
+a05,PP_R1_CALL_3,3,1590638118,1597092822,6454704,6437624,17080,9046077,9003549,42528,12817692,3,1,2,2629439,6372222,0,0,1248,640,8,3763085,3,24890,1,3010,2,2642759,0
+a05,PP_R1_CALL_4,4,1607392013,1610676295,3284282,3262182,22100,9097981,9055069,42912,9695472,3,1,2,2633631,6419646,0,0,1184,608,8,582034,3,31370,1,2200,2,2642898,0

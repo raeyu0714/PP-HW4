@@ -1,0 +1,9 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a04,PP_R1_CALL_1,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,118592,118592,118592
+a04,PP_R1_CALL_1,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,2,32416,14176,18240
+a04,PP_R1_CALL_2,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,118880,118880,118880
+a04,PP_R1_CALL_2,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,2,21952,10560,11392
+a04,PP_R1_CALL_3,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,116992,116992,116992
+a04,PP_R1_CALL_3,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,2,12704,6016,6688
+a04,PP_R1_CALL_4,"void <unnamed>::r8::tma_tiles<(int)2, (bool)1, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,118176,118176,118176
+a04,PP_R1_CALL_4,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,2,12736,6016,6720

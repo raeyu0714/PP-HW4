@@ -1,0 +1,21 @@
+srun: job 331974 queued and waiting for resources
+srun: job 331974 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+==PROF== Connected to process 676237 (/home/pp26s108/hw4-r81-366098b/build/hw4a)
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+==PROF== Profiling "tma_tiles": 0%....50%....100% - 21 passes
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+run 1: 45.585 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 45.287 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 45.388 ms, max err 2.667e-15 at (0,4524,2921)
+time: 45.585 45.287 45.388 ms, median 45.388 ms, limit 290.000 ms
+workspace: 8276.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=WA err=2.667e-15 at=(0,4524,2921) time_ms=45.388 limit_ms=290.000 workspace_mib=8276.0 reason="workspace exceeded"
+==PROF== Disconnected from process 676237
+==PROF== Report: /home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r8_tma_linear/ncu/capture.ncu-repz

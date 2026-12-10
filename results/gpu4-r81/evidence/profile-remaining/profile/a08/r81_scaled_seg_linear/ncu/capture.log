@@ -1,0 +1,17 @@
+srun: job 332850 queued and waiting for resources
+srun: job 332850 has been allocated resources
+case a08: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001
+==PROF== Connected to process 911775 (/home/pp26s108/hw4-r81-366098b/build/hw4a)
+PP_GEMM path=r81_scaled_seg_linear split=1
+PP_GEMM path=r81_scaled_seg_linear split=1
+==PROF== Profiling "tma_tiles": 0%....50%....100% - 21 passes
+PP_GEMM path=r81_scaled_seg_linear split=1
+PP_GEMM path=r81_scaled_seg_linear split=1
+run 1: 3057.849 ms, max err 1.767e-05 at (0,4875,4408)
+run 2: 13.071 ms, max err 1.767e-05 at (0,4875,4408)
+run 3: 27.216 ms, max err 1.767e-05 at (0,4875,4408)
+time: 3057.849 13.071 27.216 ms, median 27.216 ms, limit 55.000 ms
+workspace: 3222.0 MiB (limit 4096 MiB)
+RESULT case=a08 status=AC err=1.767e-05 at=(0,4875,4408) time_ms=27.216 limit_ms=55.000 workspace_mib=3222.0
+==PROF== Disconnected from process 911775
+==PROF== Report: /home/pp26s108/hw4-r81-366098b/profile-remaining/profile/a08/r81_scaled_seg_linear/ncu/capture.ncu-repz

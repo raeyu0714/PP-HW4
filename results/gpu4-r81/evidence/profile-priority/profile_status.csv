@@ -1,0 +1,9 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a17,r81_sync_linear,nsys,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r81_sync_linear/nsys/capture.nsys-rep,0,0,
+a17,r81_sync_linear,ncu,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r81_sync_linear/ncu/capture.ncu-repz,,,0
+a17,r8_tma_linear,nsys,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r8_tma_linear/nsys/capture.nsys-rep,0,0,
+a17,r8_tma_linear,ncu,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r8_tma_linear/ncu/capture.ncu-repz,,,0
+a17,r8_tma_sync,nsys,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r8_tma_sync/nsys/capture.nsys-rep,0,0,
+a17,r8_tma_sync,ncu,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r8_tma_sync/ncu/capture.ncu-repz,,,0
+a17,r8_tma_sw64,nsys,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r8_tma_sw64/nsys/capture.nsys-rep,0,0,
+a17,r8_tma_sw64,ncu,tma_tiles,0,/home/pp26s108/hw4-r81-366098b/profile-priority/profile/a17/r8_tma_sw64/ncu/capture.ncu-repz,,,0

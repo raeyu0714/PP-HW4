@@ -1,0 +1,5 @@
+case,call,ordinal,host_start_ns,host_end_ns,host_ns,api_union_ns,host_non_cuda_api_ns,gpu_span_ns,gpu_active_union_ns,gpu_gap_ns,enqueue_to_last_gpu_end_ns,kernel_count,gemm_count,pack_count,packing_sum_ns,gemm_sum_ns,reduction_sum_ns,other_kernel_sum_ns,memcpy_sum_ns,memset_sum_ns,cpu_alloc_free_count,cpu_alloc_free_sum_ns,cpu_launch_count,cpu_launch_sum_ns,cpu_synchronize_count,cpu_synchronize_sum_ns,cpu_copy_count,cpu_copy_sum_ns,gpu_compute_transfer_overlap_ns
+a02,PP_R1_CALL_1,1,1479726009,1480129411,403402,106300,297102,5915557,5915557,0,6307389,1,1,0,0,5915557,0,0,0,0,0,0,1,91380,0,0,0,0,0
+a02,PP_R1_CALL_2,2,1486048492,1486083162,34670,21680,12990,6111494,6111494,0,6144144,1,1,0,0,6111494,0,0,0,0,0,0,1,18340,0,0,0,0,0
+a02,PP_R1_CALL_3,3,1504385618,1504429389,43771,30441,13330,5993157,5993157,0,6031994,1,1,0,0,5993157,0,0,0,0,0,0,1,25801,0,0,0,0,0
+a02,PP_R1_CALL_4,4,1522551843,1522611344,59501,31700,27801,6038949,6038949,0,6095930,1,1,0,0,6038949,0,0,0,0,0,0,1,26560,0,0,0,0,0

@@ -1,0 +1,49 @@
+srun: job 331754 queued and waiting for resources
+srun: job 331754 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 48, 67.30 W
+@@RUN TIMING base
+case native-linear-nt: gemm M=640 N=576 K=576 op=NT fp16->fp32 lda=584 ldb=592 ldc=589 batch=1 alpha=0.25 beta=0 tol=0.01
+run 1: 0.026 ms, max err 2.000e-07 at (0,397,87)
+run 2: 0.023 ms, max err 2.000e-07 at (0,397,87)
+run 3: 0.023 ms, max err 2.000e-07 at (0,397,87)
+time: 0.026 0.023 0.023 ms, median 0.023 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-linear-nt status=AC err=2.000e-07 at=(0,397,87) time_ms=0.023 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case native-linear-nt: gemm M=640 N=576 K=576 op=NT fp16->fp32 lda=584 ldb=592 ldc=589 batch=1 alpha=0.25 beta=0 tol=0.01
+run 1: 0.024 ms, max err 2.000e-07 at (0,397,87)
+run 2: 0.024 ms, max err 2.000e-07 at (0,397,87)
+run 3: 0.023 ms, max err 2.000e-07 at (0,397,87)
+time: 0.024 0.024 0.023 ms, median 0.024 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-linear-nt status=AC err=2.000e-07 at=(0,397,87) time_ms=0.024 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case native-linear-nt: gemm M=640 N=576 K=576 op=NT fp16->fp32 lda=584 ldb=592 ldc=589 batch=1 alpha=0.25 beta=0 tol=0.01
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+PP_GEMM path=v4_native_group split=1
+run 1: 0.026 ms, max err 2.000e-07 at (0,397,87)
+run 2: 0.026 ms, max err 2.000e-07 at (0,397,87)
+run 3: 0.027 ms, max err 2.000e-07 at (0,397,87)
+time: 0.026 0.026 0.027 ms, median 0.026 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-linear-nt status=AC err=2.000e-07 at=(0,397,87) time_ms=0.026 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case native-linear-nt: gemm M=640 N=576 K=576 op=NT fp16->fp32 lda=584 ldb=592 ldc=589 batch=1 alpha=0.25 beta=0 tol=0.01
+PP_GEMM path=r8_native_linear split=1
+PP_GEMM path=r8_native_linear split=1
+PP_GEMM path=r8_native_linear split=1
+PP_GEMM path=r8_native_linear split=1
+run 1: 0.026 ms, max err 2.000e-07 at (0,397,87)
+run 2: 0.027 ms, max err 2.000e-07 at (0,397,87)
+run 3: 0.026 ms, max err 2.000e-07 at (0,397,87)
+time: 0.026 0.027 0.026 ms, median 0.026 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-linear-nt status=AC err=2.000e-07 at=(0,397,87) time_ms=0.026 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0

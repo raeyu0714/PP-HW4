@@ -1,0 +1,16 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r81_sync_linear/sync-linear-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r81_medium_linear/medium-linear-wide/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r81_scaled_full_linear/scaled-full-linear/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r81_scaled_seg_linear/scaled-seg-linear/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_scaled_full/scaled-full-sw64/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_tma_linear/crt-linear-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_tma_sync/crt-sync-tn/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_tma_sw64/crt-sw64-wide/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_native_linear/native-linear-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_native_sw64/native-sw64-tn/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_scaled_seg256/scaled-single/screen/pair1.log
+RUN /home/pp26s108/hw4-r81-366098b/independent/screen/r8_crt_medium/crt-medium-wide/screen/pair1.log
+R8.1 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

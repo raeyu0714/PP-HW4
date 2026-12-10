@@ -1,0 +1,13 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio
+r81_sync_linear,sync-linear-nt,ordinary_ac,True,0.47,0.112,0.23829787234042554
+r81_medium_linear,medium-linear-wide,ordinary_ac,True,0.324,0.097,0.2993827160493827
+r81_scaled_full_linear,scaled-full-linear,ordinary_ac,True,0.268,0.281,1.0485074626865671
+r81_scaled_seg_linear,scaled-seg-linear,ordinary_ac,True,0.251,0.269,1.0717131474103587
+r8_scaled_full,scaled-full-sw64,ordinary_ac,True,0.252,0.302,1.1984126984126984
+r8_tma_linear,crt-linear-nt,ordinary_ac,True,0.472,0.113,0.23940677966101698
+r8_tma_sync,crt-sync-tn,ordinary_ac,True,1.758,0.11,0.06257110352673492
+r8_tma_sw64,crt-sw64-wide,ordinary_ac,True,0.477,0.11,0.23060796645702308
+r8_native_linear,native-linear-nt,ordinary_ac,True,0.023,0.024,1.0434782608695652
+r8_native_sw64,native-sw64-tn,ordinary_ac,True,0.042,0.211,5.023809523809524
+r8_scaled_seg256,scaled-single,ordinary_ac,True,0.256,0.262,1.0234375
+r8_crt_medium,crt-medium-wide,ordinary_ac,True,1.654,0.093,0.0562273276904474

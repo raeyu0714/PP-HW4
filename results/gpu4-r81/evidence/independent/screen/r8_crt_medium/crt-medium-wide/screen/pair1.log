@@ -1,0 +1,53 @@
+srun: job 331775 queued and waiting for resources
+srun: job 331775 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 727 MHz, 14001 MHz, 48, 72.32 W
+@@RUN TIMING base
+case crt-medium-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 9.937 ms, max err 1.011e-07 at (0,175,528)
+run 2: 0.729 ms, max err 1.011e-07 at (0,175,528)
+run 3: 1.654 ms, max err 1.011e-07 at (0,175,528)
+time: 9.937 0.729 1.654 ms, median 1.654 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-medium-wide status=AC err=1.011e-07 at=(0,175,528) time_ms=1.654 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case crt-medium-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.093 ms, max err 3.112e-08 at (0,615,251)
+run 2: 0.103 ms, max err 3.112e-08 at (0,615,251)
+run 3: 0.087 ms, max err 3.112e-08 at (0,615,251)
+time: 0.093 0.103 0.087 ms, median 0.093 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-medium-wide status=AC err=3.112e-08 at=(0,615,251) time_ms=0.093 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case crt-medium-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+run 1: 0.302 ms, max err 1.011e-07 at (0,175,528)
+run 2: 0.306 ms, max err 1.011e-07 at (0,175,528)
+run 3: 0.297 ms, max err 1.011e-07 at (0,175,528)
+time: 0.302 0.306 0.297 ms, median 0.302 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=crt-medium-wide status=AC err=1.011e-07 at=(0,175,528) time_ms=0.302 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case crt-medium-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=24 moduli=8 slab_rows=640 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=25 moduli=8 slab_rows=640 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=25 moduli=8 slab_rows=640 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=25 moduli=8 slab_rows=640 swizzle=1 stages=2
+run 1: 0.090 ms, max err 3.112e-08 at (0,615,251)
+run 2: 0.095 ms, max err 3.112e-08 at (0,615,251)
+run 3: 0.086 ms, max err 3.112e-08 at (0,615,251)
+time: 0.090 0.095 0.086 ms, median 0.090 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-medium-wide status=AC err=3.112e-08 at=(0,615,251) time_ms=0.090 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

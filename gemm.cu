@@ -281,19 +281,22 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
-    const bool r8_arena=same(mode,"r8_tma_linear")||same(mode,"r8_tma_sync")||same(mode,"r8_tma_sw64");
-    // R8 remains opt-in. On rejection preserve the R7 keep policy.
+    // Keep the R7 arena alive across ordinary R8-keep calls.
+    if(same(mode,"r8_keep")){
+        bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&
+            d.tol>=1e-13&&d.tol<1e-5&&std::min(d.M,d.N)>=1024&&d.K>=512&&
+            d.M%128==0&&d.N%64==0&&2.0*d.M*d.N*d.K>=1e10&&2.0*d.M*d.N*d.K<6e10;
+        if(strict){
+            if(r7::dispatch("r7_prefetch",d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+            if(!r5::release())return 1;
+        }
+        mode="r7_keep";
+    }
+    const bool r8_arena=same(mode,"r8_tma_linear")||same(mode,"r8_tma_sync")||
+        same(mode,"r8_tma_sw64")||same(mode,"r8_crt_medium");
     if(std::strncmp(mode,"r8_",3)==0){
         if(!r8_arena&&!r5::release())return 1;
-        if(same(mode,"r8_keep")){
-            bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&
-                d.tol>=1e-13&&d.tol<1e-5&&std::min(d.M,d.N)>=1024&&d.K>=512&&
-                d.M%128==0&&d.N%64==0&&2.0*d.M*d.N*d.K>=1e10;
-            // Previously measured small strict matrices; use prefetch, not a new TMA kernel.
-            if(strict&&2.0*d.M*d.N*d.K<6e10){
-                if(r7::dispatch("r7_prefetch",d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
-            }
-        }else if(r8::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(r8::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         if(!r5::release())return 1;
         mode="r7_keep";
     }

@@ -116,10 +116,12 @@ __global__ void tma_tiles(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
         }
     }
 }
-template<bool SW,int S>
+template<bool SW,int S,bool MEDIUM=false>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
-    if(d.typeAB!=PP_FP64||d.typeC!=PP_FP64||d.batch!=1||d.M%128||d.N%64||
-       d.K<64||d.K>65536||!std::isfinite(d.tol)||d.tol<1e-13||d.tol>=1e-5||
+    if((d.typeAB!=PP_FP64&&(!MEDIUM||d.typeAB!=PP_FP32))||
+       (d.typeC!=PP_FP64&&(!MEDIUM||d.typeC!=PP_FP32))||d.batch!=1||d.M%128||d.N%64||
+       d.K<64||d.K>65536||!std::isfinite(d.tol)||
+       (MEDIUM?(d.tol<1e-5||d.tol>=.001):(d.tol<1e-13||d.tol>=1e-5))||
        !std::isfinite(d.alpha)||!std::isfinite(d.beta)||2.0*d.M*d.N*d.K<2e8)return false;
     constexpr size_t BUDGET=3ull<<30,SLAB=256ull<<20;
     int kp=divup(d.K,64)*64;
@@ -201,6 +203,7 @@ bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* 
     if(same(mode,"r8_tma_linear"))return crt<false,2>(d,A,B,C,st,"r8_tma_linear");
     if(same(mode,"r8_tma_sync"))return crt<true,1>(d,A,B,C,st,"r8_tma_sync");
     if(same(mode,"r8_tma_sw64"))return crt<true,2>(d,A,B,C,st,"r8_tma_sw64");
+    if(same(mode,"r8_crt_medium"))return crt<true,2,true>(d,A,B,C,st,"r8_crt_medium");
     if(same(mode,"r8_native_linear"))return native<false>(d,A,B,C,st,"r8_native_linear");
     if(same(mode,"r8_native_sw64"))return native<true>(d,A,B,C,st,"r8_native_sw64");
     if(same(mode,"r8_scaled_full"))return scaled<0>(d,A,B,C,st,"r8_scaled_full");

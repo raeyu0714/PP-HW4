@@ -281,6 +281,23 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
+    // R8.1 candidate: only previously verified large linear CRT route.
+    if(same(mode,"r81_keep")){
+        const bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&
+            d.tol>=1e-13&&d.tol<1e-5&&std::min(d.M,d.N)>=2048&&d.K>=4096&&
+            d.M%128==0&&d.N%64==0&&2.0*d.M*d.N*d.K>=3e11;
+        if(strict){
+            if(r8::dispatch("r8_tma_linear",d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+            if(!r5::release())return 1;
+        }
+        mode="r8_keep";
+    }
+    if(std::strncmp(mode,"r81_",4)==0){
+        if(!same(mode,"r81_sync_linear")&&!same(mode,"r81_medium_linear")&&!r5::release())return 1;
+        if(r8::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(!r5::release())return 1;
+        mode="r8_keep";
+    }
     // Keep the R7 arena alive across ordinary R8-keep calls.
     if(same(mode,"r8_keep")){
         bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&

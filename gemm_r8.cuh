@@ -21,8 +21,9 @@ bool map2d(CUtensorMap& map,const void* ptr,uint64_t width,uint64_t height,uint6
 }
 template<bool SW>
 __device__ __forceinline__ unsigned addr(unsigned base,int r,int byte){
-    // Each buffer starts at a 512B boundary (64B swizzle period).
-    int chunk=byte/16;if constexpr(SW)chunk^=r&3;
+    // PTX SW64: XOR 16-byte chunk with physical 128-byte line index mod 4.
+    // Each logical row is 64 bytes, hence two rows share one XOR phase.
+    int chunk=byte/16;if constexpr(SW)chunk^=((base+r*64)>>7)&3;
     return base+r*64+chunk*16+(byte&15);
 }
 template<int BM,int BN>
@@ -174,7 +175,7 @@ bool native(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,c
 }
 // Single FP16 product for A2, instead of multiple FP8/INT8 residual products.
 // Use actual per-vector quantization guard and bounded FP32 segment sums.
-template<int SEG>
+template<int SEG,bool SW=true>
 bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%128||d.N%64||
        d.K%32||d.K<32||d.K>16384||!std::isfinite(d.tol)||d.tol<1e-5||d.tol>=.1||
@@ -193,13 +194,17 @@ bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,c
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,f,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
         cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
     CUtensorMap ma{},mb{};
-    if(!map2d<true>(ma,p.a.p,uint64_t(d.K)*2,d.M,uint64_t(d.K)*2,128)||
-       !map2d<true>(mb,p.b.p,uint64_t(d.K)*2,d.N,uint64_t(d.K)*2,64))return false;
+    if(!map2d<SW>(ma,p.a.p,uint64_t(d.K)*2,d.M,uint64_t(d.K)*2,128)||
+       !map2d<SW>(mb,p.b.p,uint64_t(d.K)*2,d.N,uint64_t(d.K)*2,64))return false;
     log_path(label);
-    tma_tiles<1,true,2,SEG><<<dim3(d.N/64,d.M/128),256,0,st>>>(d,ma,mb,d.K*2,0,d.M,nullptr,C,p.ea,p.eb);
+    tma_tiles<1,SW,2,SEG><<<dim3(d.N/64,d.M/128),256,0,st>>>(d,ma,mb,d.K*2,0,d.M,nullptr,C,p.ea,p.eb);
     return true;
 }
 bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if(same(mode,"r81_sync_linear"))return crt<false,1>(d,A,B,C,st,"r81_sync_linear");
+    if(same(mode,"r81_medium_linear"))return crt<false,2,true>(d,A,B,C,st,"r81_medium_linear");
+    if(same(mode,"r81_scaled_full_linear"))return scaled<0,false>(d,A,B,C,st,"r81_scaled_full_linear");
+    if(same(mode,"r81_scaled_seg_linear"))return scaled<256,false>(d,A,B,C,st,"r81_scaled_seg_linear");
     if(same(mode,"r8_tma_linear"))return crt<false,2>(d,A,B,C,st,"r8_tma_linear");
     if(same(mode,"r8_tma_sync"))return crt<true,1>(d,A,B,C,st,"r8_tma_sync");
     if(same(mode,"r8_tma_sw64"))return crt<true,2>(d,A,B,C,st,"r8_tma_sw64");

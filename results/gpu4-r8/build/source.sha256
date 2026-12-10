@@ -1,0 +1,4 @@
+98f772a84d0f0f618264465f4ddb0d787b924afd08c560bc907a8f2b829def5a  submission/hw4a/gemm.cu
+1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475  submission/hw4a/gemm_device.cuh
+98f772a84d0f0f618264465f4ddb0d787b924afd08c560bc907a8f2b829def5a  /var/lib/hermes-native/.hermes/cache/scratch/gemm.cu
+1fbd2198f0e7e0ca8019a17fb89b390b00bdc7b25d983e212d91c040217a8475  /var/lib/hermes-native/.hermes/cache/scratch/gemm_device.cuh

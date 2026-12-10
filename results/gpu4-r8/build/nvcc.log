@@ -1,0 +1,19 @@
+/usr/local/cuda-13.3/bin/nvcc -O3 -std=c++17 -arch=sm_120 -o hw4a driver_gemm.cu gemm.cu
+gemm.cu(4400): error: no instance of function template "<unnamed>::r8::map2d" matches the argument list
+            argument types are: (CUtensorMap, <unnamed>::v2::Temp, unsigned long, int, unsigned long, int)
+      if(!map2d<true>(ma,p.a,uint64_t(d.K)*2,d.M,uint64_t(d.K)*2,128)||
+          ^
+gemm.cu(4212): note #3326-D: function template "<unnamed>::r8::map2d" does not match because argument #2 does not match parameter
+  bool map2d(CUtensorMap& map,const void* ptr,uint64_t width,uint64_t height,uint64_t stride,int rows){
+       ^
+
+gemm.cu(4401): error: no instance of function template "<unnamed>::r8::map2d" matches the argument list
+            argument types are: (CUtensorMap, <unnamed>::v2::Temp, unsigned long, int, unsigned long, int)
+         !map2d<true>(mb,p.b,uint64_t(d.K)*2,d.N,uint64_t(d.K)*2,64))return false;
+          ^
+gemm.cu(4212): note #3326-D: function template "<unnamed>::r8::map2d" does not match because argument #2 does not match parameter
+  bool map2d(CUtensorMap& map,const void* ptr,uint64_t width,uint64_t height,uint64_t stride,int rows){
+       ^
+
+2 errors detected in the compilation of "gemm.cu".
+make: *** [Makefile:17: hw4a] Error 2

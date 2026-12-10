@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "r6_batch",
+    "control": "r7_keep",
+    "case": "a31",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a31/screen/r6_batch/a31/screen/pair1.log",
+    "case_sha256": "05a08f5bdfa8d20d4165ed92eca495a2fe26d6211683db99ae1878c9f196cd42",
+    "base": {
+      "case": "a31",
+      "status": "AC",
+      "error": 2.446e-07,
+      "ms": 0.12,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "v4_batch_fp32"
+      ]
+    },
+    "new": {
+      "case": "a31",
+      "status": "AC",
+      "error": 2.446e-07,
+      "ms": 0.137,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_batch_fp32"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

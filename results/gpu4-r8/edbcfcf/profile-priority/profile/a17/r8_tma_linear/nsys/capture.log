@@ -1,0 +1,20 @@
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+PP_GEMM path=r8_tma_linear split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=512 swizzle=0 stages=2
+run 1: 46.138 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 47.919 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 47.040 ms, max err 2.667e-15 at (0,4524,2921)
+time: 46.138 47.919 47.040 ms, median 47.040 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=2.667e-15 at=(0,4524,2921) time_ms=47.040 limit_ms=290.000 workspace_mib=2080.0
+Collecting data...
+Generating '/home/pp26s108/hw4-r8-edbcfcf/profile-priority/tmp/nsys-report-0825.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [=17%                        ] capture.nsys-rep[1/1] [=====31%                    ] capture.nsys-rep[1/1] [============54%             ] capture.nsys-rep[1/1] [==================76%       ] capture.nsys-rep[1/1] [====================85%     ] capture.nsys-rep[1/1] [=======================94%  ] capture.nsys-rep[1/1] [=======================95%  ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-r8-edbcfcf/profile-priority/profile/a17/r8_tma_linear/nsys/capture.nsys-rep

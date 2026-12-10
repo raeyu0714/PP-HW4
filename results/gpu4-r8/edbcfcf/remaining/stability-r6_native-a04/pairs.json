@@ -1,0 +1,182 @@
+[
+  {
+    "mode": "r6_native",
+    "control": "r7_keep",
+    "case": "a04",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/1/pair1.log",
+    "case_sha256": "0b3eaf36b921221a68f157b56166d54269b1dd6ecf55af9942172f5060d01afe",
+    "base": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.297,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "new": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.298,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_native",
+    "control": "r7_keep",
+    "case": "a04",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/2/pair1.log",
+    "case_sha256": "0b3eaf36b921221a68f157b56166d54269b1dd6ecf55af9942172f5060d01afe",
+    "base": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.298,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "new": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.302,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_native",
+    "control": "r7_keep",
+    "case": "a04",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/3/pair1.log",
+    "case_sha256": "0b3eaf36b921221a68f157b56166d54269b1dd6ecf55af9942172f5060d01afe",
+    "base": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.298,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "new": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.298,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_native",
+    "control": "r7_keep",
+    "case": "a04",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/4/pair1.log",
+    "case_sha256": "0b3eaf36b921221a68f157b56166d54269b1dd6ecf55af9942172f5060d01afe",
+    "base": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.302,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "new": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.301,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_native",
+    "control": "r7_keep",
+    "case": "a04",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/5/pair1.log",
+    "case_sha256": "0b3eaf36b921221a68f157b56166d54269b1dd6ecf55af9942172f5060d01afe",
+    "base": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.297,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "new": {
+      "case": "a04",
+      "status": "AC",
+      "error": 0.0002531,
+      "ms": 0.298,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

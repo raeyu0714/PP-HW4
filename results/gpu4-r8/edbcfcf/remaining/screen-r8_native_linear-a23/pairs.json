@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "r8_native_linear",
+    "control": "r7_keep",
+    "case": "a23",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a23/screen/r8_native_linear/a23/screen/pair1.log",
+    "case_sha256": "58bf377e57c0bc84224461b69d5974becdb4f007daf2d62022137ab0e6120980",
+    "base": {
+      "case": "a23",
+      "status": "AC",
+      "error": 1.047e-07,
+      "ms": 0.963,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r6_native64"
+      ]
+    },
+    "new": {
+      "case": "a23",
+      "status": "AC",
+      "error": 1.047e-07,
+      "ms": 1.144,
+      "limit": 2.7,
+      "memory": 64.0,
+      "exit": 0,
+      "paths": [
+        "r8_native_linear"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

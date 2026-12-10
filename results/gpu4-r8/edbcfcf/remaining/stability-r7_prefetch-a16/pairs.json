@@ -1,0 +1,182 @@
+[
+  {
+    "mode": "r7_prefetch",
+    "control": "r7_keep",
+    "case": "a16",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/1/pair1.log",
+    "case_sha256": "1e76f0d6313716047dd54a3eb2b898092d10a7db3e4ed2bd7f68f65e622949d1",
+    "base": {
+      "case": "a16",
+      "status": "AC",
+      "error": 9.487e-17,
+      "ms": 3.141,
+      "limit": 7.7,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a16",
+      "status": "AC",
+      "error": 4.456e-15,
+      "ms": 1.492,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r7_keep",
+    "case": "a16",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/2/pair1.log",
+    "case_sha256": "1e76f0d6313716047dd54a3eb2b898092d10a7db3e4ed2bd7f68f65e622949d1",
+    "base": {
+      "case": "a16",
+      "status": "AC",
+      "error": 9.487e-17,
+      "ms": 3.064,
+      "limit": 7.7,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a16",
+      "status": "AC",
+      "error": 4.456e-15,
+      "ms": 1.5,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r7_keep",
+    "case": "a16",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/3/pair1.log",
+    "case_sha256": "1e76f0d6313716047dd54a3eb2b898092d10a7db3e4ed2bd7f68f65e622949d1",
+    "base": {
+      "case": "a16",
+      "status": "AC",
+      "error": 9.487e-17,
+      "ms": 3.146,
+      "limit": 7.7,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a16",
+      "status": "AC",
+      "error": 4.456e-15,
+      "ms": 1.513,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r7_keep",
+    "case": "a16",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/4/pair1.log",
+    "case_sha256": "1e76f0d6313716047dd54a3eb2b898092d10a7db3e4ed2bd7f68f65e622949d1",
+    "base": {
+      "case": "a16",
+      "status": "AC",
+      "error": 9.487e-17,
+      "ms": 3.05,
+      "limit": 7.7,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a16",
+      "status": "AC",
+      "error": 4.456e-15,
+      "ms": 1.489,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r7_keep",
+    "case": "a16",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/5/pair1.log",
+    "case_sha256": "1e76f0d6313716047dd54a3eb2b898092d10a7db3e4ed2bd7f68f65e622949d1",
+    "base": {
+      "case": "a16",
+      "status": "AC",
+      "error": 9.487e-17,
+      "ms": 3.052,
+      "limit": 7.7,
+      "memory": 128.0,
+      "exit": 0,
+      "paths": [
+        "r1_int_stream_p8"
+      ]
+    },
+    "new": {
+      "case": "a16",
+      "status": "AC",
+      "error": 4.456e-15,
+      "ms": 1.484,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

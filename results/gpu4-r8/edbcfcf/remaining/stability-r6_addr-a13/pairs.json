@@ -1,0 +1,182 @@
+[
+  {
+    "mode": "r6_addr",
+    "control": "r7_keep",
+    "case": "a13",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/1/pair1.log",
+    "case_sha256": "e7704ea8692857732e1598d7f75c6c88f603a1ad935d1c1a9b83dbc0d9750a9e",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.151,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.165,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_addr",
+    "control": "r7_keep",
+    "case": "a13",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/2/pair1.log",
+    "case_sha256": "e7704ea8692857732e1598d7f75c6c88f603a1ad935d1c1a9b83dbc0d9750a9e",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.031,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.002,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_addr",
+    "control": "r7_keep",
+    "case": "a13",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/3/pair1.log",
+    "case_sha256": "e7704ea8692857732e1598d7f75c6c88f603a1ad935d1c1a9b83dbc0d9750a9e",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.151,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.17,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_addr",
+    "control": "r7_keep",
+    "case": "a13",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/4/pair1.log",
+    "case_sha256": "e7704ea8692857732e1598d7f75c6c88f603a1ad935d1c1a9b83dbc0d9750a9e",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.164,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.154,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r6_addr",
+    "control": "r7_keep",
+    "case": "a13",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/5/pair1.log",
+    "case_sha256": "e7704ea8692857732e1598d7f75c6c88f603a1ad935d1c1a9b83dbc0d9750a9e",
+    "base": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 9.004,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "new": {
+      "case": "a13",
+      "status": "AC",
+      "error": 3.262e-15,
+      "ms": 8.986,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0,
+      "paths": [
+        "r6_addr"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

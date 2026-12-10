@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r6_native",
+    "case": "a26",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 1.36,
+      "new_ms": 1.328,
+      "ratio": 0.9764705882352941
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 1.361,
+      "new_ms": 1.324,
+      "ratio": 0.9728141072740633
+    }
+  }
+]

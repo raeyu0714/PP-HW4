@@ -1,0 +1,4 @@
+case,mode,control,n_pairs,base_median_ms,r8_median_ms,speedup_base_over_r8,r8_minus_control_pct,all_ac
+a14,r8_tma_linear,r6_x4 same binary,3,61.256,44.684,1.3709,-27.05,true
+a17,r8_tma_linear,r6_x4 same binary,3,60.615,44.868,1.3510,-25.98,true
+a20,r8_tma_linear,r6_x4 same binary,3,31.670,22.683,1.3962,-28.38,true

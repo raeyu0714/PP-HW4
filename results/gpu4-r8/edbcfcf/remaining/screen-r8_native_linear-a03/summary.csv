@@ -1,0 +1,2 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio,repeat_all_ac,repeat_base_ms,repeat_new_ms,repeat_ratio
+r8_native_linear,a03,repeat_failed_or_no_gain,True,3.326,3.117,0.9371617558628984,True,3.145,3.106,0.988542329726289

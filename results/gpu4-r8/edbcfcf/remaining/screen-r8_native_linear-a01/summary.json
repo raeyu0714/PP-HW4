@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "r8_native_linear",
+    "case": "a01",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 1.001,
+      "new_ms": 1.009,
+      "ratio": 1.007992007992008
+    },
+    "decision": "no_gain"
+  }
+]

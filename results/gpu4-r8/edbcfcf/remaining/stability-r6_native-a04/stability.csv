@@ -1,0 +1,6 @@
+case,mode,repeat,all_ac,base_ms,new_ms,ratio
+a04,r6_native,1,True,0.297,0.298,1.0033670033670035
+a04,r6_native,2,True,0.298,0.302,1.0134228187919463
+a04,r6_native,3,True,0.298,0.298,1.0
+a04,r6_native,4,True,0.302,0.301,0.9966887417218543
+a04,r6_native,5,True,0.297,0.298,1.0033670033670035

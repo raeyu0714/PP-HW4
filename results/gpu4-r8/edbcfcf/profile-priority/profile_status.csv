@@ -1,0 +1,5 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a17,r6_x4,nsys,pipeline,0,/home/pp26s108/hw4-r8-edbcfcf/profile-priority/profile/a17/r6_x4/nsys/capture.nsys-rep,0,0,
+a17,r6_x4,ncu,pipeline,0,/home/pp26s108/hw4-r8-edbcfcf/profile-priority/profile/a17/r6_x4/ncu/capture.ncu-repz,,,0
+a17,r8_tma_linear,nsys,tma_tiles,0,/home/pp26s108/hw4-r8-edbcfcf/profile-priority/profile/a17/r8_tma_linear/nsys/capture.nsys-rep,0,0,
+a17,r8_tma_linear,ncu,tma_tiles,0,/home/pp26s108/hw4-r8-edbcfcf/profile-priority/profile/a17/r8_tma_linear/ncu/capture.ncu-repz,,,0

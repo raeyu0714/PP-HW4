@@ -1,0 +1,3 @@
+case,mode,kernel,grid,block,dram_GB_s,dram_active_pct,sm_throughput_pct,tensor_pipe_pct,warps_active_pct,registers_thread,shared_mem_KiB,occupancy_register_blocks,metrics_csv
+a17,r6_x4,"void <unnamed>::pipeline<2, 1, 0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, int *)","(128, 4, 14)","(256, 1, 1)",24.091459,21.840922,31.826845,31.826845,65.506512,64,24.576000,4.000000,raw NCU exported replay metric row
+a17,r8_tma_linear,"void <unnamed>::tma_tiles<0, 0, 2, 0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)","(128, 4, 14)","(256, 1, 1)",30.821260,27.942338,46.718518,46.718518,49.241274,56,24.592000,4.000000,raw NCU exported replay metric row

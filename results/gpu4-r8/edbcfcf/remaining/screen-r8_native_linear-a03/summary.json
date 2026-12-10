@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r8_native_linear",
+    "case": "a03",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 3.326,
+      "new_ms": 3.117,
+      "ratio": 0.9371617558628984
+    },
+    "decision": "repeat_failed_or_no_gain",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 3.145,
+      "new_ms": 3.106,
+      "ratio": 0.988542329726289
+    }
+  }
+]

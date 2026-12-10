@@ -1,0 +1,5 @@
+category,cases,r8_sum_ms,r7_sum_ms_unpaired,delta_ms_unpaired,interpretation
+bf16_fp16_mixed,10,13.049,12.933,0.116,unpaired cross-run sum; not official score
+fp32,10,94.757,132.289,-37.532,unpaired cross-run sum; not official score
+fp64,12,240.023,240.646,-0.623,unpaired cross-run sum; not official score
+TOTAL,32,347.829,385.868,-38.039,unpaired cross-run sum; not official score

@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "r6_x4",
+    "control": "r7_keep",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_x4-a20/screen/r6_x4/a20/screen/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.687,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.703,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

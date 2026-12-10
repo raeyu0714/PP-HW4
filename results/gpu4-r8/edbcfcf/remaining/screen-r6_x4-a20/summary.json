@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "r6_x4",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 31.687,
+      "new_ms": 31.703,
+      "ratio": 1.0005049389339475
+    },
+    "decision": "no_gain"
+  }
+]

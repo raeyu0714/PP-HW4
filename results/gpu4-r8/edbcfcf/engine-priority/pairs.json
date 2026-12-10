@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "r8_tma_linear",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/engine-priority/engine/a17/r8_tma_linear/1/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 60.615,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 44.868,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r8_tma_linear"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r8_tma_linear",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/engine-priority/engine/a17/r8_tma_linear/2/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 60.719,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 44.927,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r8_tma_linear"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r8_tma_linear",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r8-edbcfcf/engine-priority/engine/a17/r8_tma_linear/3/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 60.604,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 44.77,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r8_tma_linear"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

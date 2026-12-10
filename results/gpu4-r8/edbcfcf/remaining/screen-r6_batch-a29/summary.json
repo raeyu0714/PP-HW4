@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "r6_batch",
+    "case": "a29",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.084,
+      "new_ms": 0.089,
+      "ratio": 1.0595238095238093
+    },
+    "decision": "no_gain"
+  }
+]

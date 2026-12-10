@@ -1,0 +1,7 @@
+RUN /home/pp26s108/hw4-r8-edbcfcf/engine-rest/engine/a14/r8_tma_linear/1/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/engine-rest/engine/a14/r8_tma_linear/2/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/engine-rest/engine/a14/r8_tma_linear/3/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/engine-rest/engine/a20/r8_tma_linear/1/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/engine-rest/engine/a20/r8_tma_linear/2/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/engine-rest/engine/a20/r8_tma_linear/3/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

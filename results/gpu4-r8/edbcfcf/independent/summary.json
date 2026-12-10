@@ -1,0 +1,64 @@
+[
+  {
+    "mode": "r8_tma_linear",
+    "case": "crt-linear-nt",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 1.147,
+      "new_ms": 0.113,
+      "ratio": 0.0985178727114211
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r8_tma_sync",
+    "case": "crt-sync-tn",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r8_tma_sw64",
+    "case": "crt-sw64-wide",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r8_native_linear",
+    "case": "native-linear-nt",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.022,
+      "new_ms": 0.023,
+      "ratio": 1.0454545454545454
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r8_native_sw64",
+    "case": "native-sw64-tn",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r8_scaled_seg256",
+    "case": "scaled-single",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r8_crt_medium",
+    "case": "crt-medium-wide",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  }
+]

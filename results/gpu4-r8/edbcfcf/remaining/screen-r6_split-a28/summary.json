@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r6_split",
+    "case": "a28",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.057,
+      "new_ms": 0.05,
+      "ratio": 0.8771929824561404
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 0.057,
+      "new_ms": 0.051,
+      "ratio": 0.8793103448275861
+    }
+  }
+]

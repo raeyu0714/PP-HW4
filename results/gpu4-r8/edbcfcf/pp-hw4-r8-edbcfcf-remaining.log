@@ -1,0 +1,135 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+RUN screen r8_tma_linear a13
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a13/screen/r8_tma_linear/a13/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a13/screen/r8_tma_linear/a13/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a13/screen/r8_tma_linear/a13/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a13/screen/r8_tma_linear/a13/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_tma_linear a14
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a14/screen/r8_tma_linear/a14/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a14/screen/r8_tma_linear/a14/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a14/screen/r8_tma_linear/a14/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a14/screen/r8_tma_linear/a14/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_tma_linear a16
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a16/screen/r8_tma_linear/a16/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a16/screen/r8_tma_linear/a16/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a16/screen/r8_tma_linear/a16/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a16/screen/r8_tma_linear/a16/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_tma_linear a17
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a17/screen/r8_tma_linear/a17/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a17/screen/r8_tma_linear/a17/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a17/screen/r8_tma_linear/a17/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a17/screen/r8_tma_linear/a17/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_tma_linear a20
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a20/screen/r8_tma_linear/a20/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a20/screen/r8_tma_linear/a20/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a20/screen/r8_tma_linear/a20/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_tma_linear-a20/screen/r8_tma_linear/a20/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_native_linear a01
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a01/screen/r8_native_linear/a01/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_native_linear a02
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a02/screen/r8_native_linear/a02/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_native_linear a03
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a03/screen/r8_native_linear/a03/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a03/screen/r8_native_linear/a03/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a03/screen/r8_native_linear/a03/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a03/screen/r8_native_linear/a03/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_native_linear a04
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a04/screen/r8_native_linear/a04/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r8_native_linear a23
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r8_native_linear-a23/screen/r8_native_linear/a23/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_x4 a14
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_x4-a14/screen/r6_x4/a14/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_x4 a17
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_x4-a17/screen/r6_x4/a17/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_x4 a20
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_x4-a20/screen/r6_x4/a20/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r7_prefetch a16
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r7_prefetch-a16/screen/r7_prefetch/a16/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r7_prefetch-a16/screen/r7_prefetch/a16/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r7_prefetch-a16/screen/r7_prefetch/a16/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r7_prefetch-a16/screen/r7_prefetch/a16/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_native a04
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a04/screen/r6_native/a04/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a04/screen/r6_native/a04/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a04/screen/r6_native/a04/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a04/screen/r6_native/a04/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_native a23
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a23/screen/r6_native/a23/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_native a26
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a26/screen/r6_native/a26/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a26/screen/r6_native/a26/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a26/screen/r6_native/a26/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_native-a26/screen/r6_native/a26/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_split a28
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_split-a28/screen/r6_split/a28/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_split-a28/screen/r6_split/a28/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_split-a28/screen/r6_split/a28/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_split-a28/screen/r6_split/a28/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_batch a29
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a29/screen/r6_batch/a29/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_batch a30
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a30/screen/r6_batch/a30/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a30/screen/r6_batch/a30/repeat/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a30/screen/r6_batch/a30/repeat/pair2.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a30/screen/r6_batch/a30/repeat/pair3.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_batch a31
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a31/screen/r6_batch/a31/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r6_batch a32
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a32/screen/r6_batch/a32/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN stability r6_native a04
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/1/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/2/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/3/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/4/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_native-a04/stability/a04/r6_native/5/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN stability r6_addr a13
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/1/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/2/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/3/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/4/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r6_addr-a13/stability/a13/r6_addr/5/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN stability r7_prefetch a16
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/1/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/2/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/3/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/4/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/stability-r7_prefetch-a16/stability/a16/r7_prefetch/5/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r7_prefetch a16
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/trace/r7_prefetch/a16/trace.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/profile/a16/r7_prefetch/nsys/capture.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/profile/a16/r7_prefetch/nsys/stats.csv
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/profile/a16/r7_prefetch/nsys/analysis.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/profile/a16/r7_prefetch/ncu/capture.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/profile/a16/r7_prefetch/ncu/metrics.csv
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r6_native a04
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+FINISHED []

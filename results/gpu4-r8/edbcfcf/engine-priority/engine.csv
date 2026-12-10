@@ -1,0 +1,4 @@
+case,mode,repeat,all_ac,base_ms,new_ms,ratio
+a17,r8_tma_linear,1,True,60.615,44.868,0.7402128186092551
+a17,r8_tma_linear,2,True,60.719,44.927,0.7399166652942242
+a17,r8_tma_linear,3,True,60.604,44.77,0.738730116823972

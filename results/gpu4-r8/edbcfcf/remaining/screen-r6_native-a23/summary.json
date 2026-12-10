@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "r6_native",
+    "case": "a23",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.969,
+      "new_ms": 0.971,
+      "ratio": 1.0020639834881322
+    },
+    "decision": "no_gain"
+  }
+]

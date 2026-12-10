@@ -1,0 +1,33 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a16,PP_R1_CALL_1,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,453,980808271,980905423,97152,
+a16,PP_R1_CALL_1,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,455,980905679,980987247,81568,
+a16,PP_R1_CALL_1,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,461,981622256,981694896,72640,
+a16,PP_R1_CALL_1,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,463,981695184,981774608,79424,
+a16,PP_R1_CALL_1,"void <unnamed>::r7::engine<(bool)0, (bool)1, (bool)0, (int)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, std::conditional<T3, float, int>::type *)",gemm,466,981775216,982696209,920993,
+a16,PP_R1_CALL_1,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,468,982697137,982934449,237312,
+a16,PP_R1_CALL_2,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,479,982978545,983073425,94880,
+a16,PP_R1_CALL_2,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,482,983074001,983155409,81408,
+a16,PP_R1_CALL_2,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,487,983172305,983243026,70721,
+a16,PP_R1_CALL_2,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,489,983243314,983320338,77024,
+a16,PP_R1_CALL_2,"void <unnamed>::r7::engine<(bool)0, (bool)1, (bool)0, (int)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, std::conditional<T3, float, int>::type *)",gemm,492,983320594,984234898,914304,
+a16,PP_R1_CALL_2,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,494,984235122,984470707,235585,
+a16,PP_R1_CALL_3,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,526,985414419,985500532,86113,
+a16,PP_R1_CALL_3,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,528,985500788,985579892,79104,
+a16,PP_R1_CALL_3,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,533,985598772,985672148,73376,
+a16,PP_R1_CALL_3,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,535,985672404,985750164,77760,
+a16,PP_R1_CALL_3,"void <unnamed>::r7::engine<(bool)0, (bool)1, (bool)0, (int)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, std::conditional<T3, float, int>::type *)",gemm,538,985750420,986666709,916289,
+a16,PP_R1_CALL_3,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,540,986666933,986904213,237280,
+a16,PP_R1_CALL_4,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,572,987805686,987891894,86208,
+a16,PP_R1_CALL_4,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)",other_kernel,574,987892150,987966774,74624,
+a16,PP_R1_CALL_4,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,579,987981238,988054134,72896,
+a16,PP_R1_CALL_4,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)",packing,581,988054422,988131606,77184,
+a16,PP_R1_CALL_4,"void <unnamed>::r7::engine<(bool)0, (bool)1, (bool)0, (int)0>(pp_gemm_desc, const signed char *, const signed char *, int, int, int, std::conditional<T3, float, int>::type *)",gemm,584,988131862,989048087,916225,
+a16,PP_R1_CALL_4,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)",reduction,586,989048343,989285111,236768,
+a16,PP_R1_CALL_1,memcpy,memcpy,457,980990511,980991151,640,8
+a16,PP_R1_CALL_2,memcpy,memcpy,484,983159953,983160305,352,8
+a16,PP_R1_CALL_3,memcpy,memcpy,530,985587252,985587572,320,8
+a16,PP_R1_CALL_4,memcpy,memcpy,576,987969078,987969398,320,8
+a16,PP_R1_CALL_1,memset,memset,451,980784879,980785519,640,8
+a16,PP_R1_CALL_2,memset,memset,477,982966545,982966801,256,8
+a16,PP_R1_CALL_3,memset,memset,524,985405779,985406035,256,8
+a16,PP_R1_CALL_4,memset,memset,570,987796630,987796918,288,8

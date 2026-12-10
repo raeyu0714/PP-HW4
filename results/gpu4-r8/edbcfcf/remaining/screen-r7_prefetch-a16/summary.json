@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r7_prefetch",
+    "case": "a16",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 3.064,
+      "new_ms": 1.509,
+      "ratio": 0.4924934725848564
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 3.071,
+      "new_ms": 1.503,
+      "ratio": 0.4905352480417754
+    }
+  }
+]

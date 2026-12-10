@@ -1,0 +1,3 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a16,r7_prefetch,nsys,engine,0,/home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/profile/a16/r7_prefetch/nsys/capture.nsys-rep,0,0,
+a16,r7_prefetch,ncu,engine,0,/home/pp26s108/hw4-r8-edbcfcf/remaining/profile-r7_prefetch-a16/profile/a16/r7_prefetch/ncu/capture.ncu-repz,,,0

@@ -1,0 +1,28 @@
+{
+  "baseline_sha": "64cf95dd079787e47143561cfb0f173c6ea6a6bd",
+  "candidate_sha": "edbcfcff60480aeb0dec41e4ce6e9de17b1ca3d9",
+  "argv": [
+    "/home/pp26s108/hw4-r8-edbcfcf/scripts/r8_bench.py",
+    "--stage",
+    "screen",
+    "--baseline",
+    "/home/pp26s108/hw4-r7-64cf95d/build/hw4a",
+    "--candidate",
+    "/home/pp26s108/hw4-r8-edbcfcf/build/hw4a",
+    "--candidate-sha",
+    "edbcfcff60480aeb0dec41e4ce6e9de17b1ca3d9",
+    "--case-dir",
+    "/home/pp26s108/hw4-r8-edbcfcf/build/testcases",
+    "--out",
+    "/home/pp26s108/hw4-r8-edbcfcf/remaining/screen-r6_batch-a29",
+    "--mode",
+    "r6_batch",
+    "--case",
+    "a29",
+    "--repeat",
+    "3"
+  ],
+  "stage": "screen",
+  "baseline_sha256": "2b7bb26b02bb44789efb5c1341e1bc80cf4d916d0db69ae5b8c2dbbe9cf44042",
+  "candidate_sha256": "caf9702ddb8b3741e0d11ea4e6e57625e737c95db8127bd054e6d9b83f69285c"
+}

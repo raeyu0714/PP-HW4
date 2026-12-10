@@ -1,0 +1,11 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+RUN /home/pp26s108/hw4-r8-edbcfcf/independent/screen/r8_tma_linear/crt-linear-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/independent/screen/r8_tma_sync/crt-sync-tn/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/independent/screen/r8_tma_sw64/crt-sw64-wide/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/independent/screen/r8_native_linear/native-linear-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/independent/screen/r8_native_sw64/native-sw64-tn/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/independent/screen/r8_scaled_seg256/scaled-single/screen/pair1.log
+RUN /home/pp26s108/hw4-r8-edbcfcf/independent/screen/r8_crt_medium/crt-medium-wide/screen/pair1.log
+R8 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

@@ -1,0 +1,57 @@
+srun: job 329402 queued and waiting for resources
+srun: job 329402 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 195 MHz, 405 MHz, 49, 26.33 W
+@@RUN TIMING base
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+run 1: 0.500 ms, max err 1.832e-16 at (0,356,565)
+run 2: 3.057 ms, max err 1.832e-16 at (0,356,565)
+run 3: 0.481 ms, max err 1.832e-16 at (0,356,565)
+time: 0.500 3.057 0.481 ms, median 0.500 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=AC err=1.832e-16 at=(0,356,565) time_ms=0.500 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+run 1: 0.110 ms, max err 2.815e-01 at (0,504,365)
+run 2: 0.108 ms, max err 2.815e-01 at (0,504,365)
+run 3: 0.108 ms, max err 2.815e-01 at (0,504,365)
+time: 0.110 0.108 0.108 ms, median 0.108 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=WA err=2.815e-01 at=(0,504,365) time_ms=0.108 limit_ms=10000.000 workspace_mib=64.0 reason="run 1: max err 2.815e-01 > tol 1.0e-12"
+@@EXIT 0
+@@RUN TRACE base
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 0.485 ms, max err 1.832e-16 at (0,356,565)
+run 2: 0.480 ms, max err 1.832e-16 at (0,356,565)
+run 3: 0.487 ms, max err 1.832e-16 at (0,356,565)
+time: 0.485 0.480 0.487 ms, median 0.485 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=AC err=1.832e-16 at=(0,356,565) time_ms=0.485 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case crt-sync-tn: gemm M=640 N=576 K=577 op=TN fp64->fp64 lda=649 ldb=581 ldc=589 batch=1 alpha=0.5 beta=0 tol=1e-12
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+PP_GEMM path=r8_tma_sync split=1
+PP_GEMM r8 q=46 moduli=14 slab_rows=640 swizzle=1 stages=1
+run 1: 0.115 ms, max err 2.815e-01 at (0,504,365)
+run 2: 0.111 ms, max err 2.815e-01 at (0,504,365)
+run 3: 0.113 ms, max err 2.815e-01 at (0,504,365)
+time: 0.115 0.111 0.113 ms, median 0.113 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=crt-sync-tn status=WA err=2.815e-01 at=(0,504,365) time_ms=0.113 limit_ms=10000.000 workspace_mib=64.0 reason="run 1: max err 2.815e-01 > tol 1.0e-12"
+@@EXIT 0

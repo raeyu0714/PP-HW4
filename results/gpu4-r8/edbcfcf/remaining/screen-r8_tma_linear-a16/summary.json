@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r8_tma_linear",
+    "case": "a16",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 3.068,
+      "new_ms": 1.182,
+      "ratio": 0.3852672750977835
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 3.066,
+      "new_ms": 1.18,
+      "ratio": 0.38486627527723416
+    }
+  }
+]

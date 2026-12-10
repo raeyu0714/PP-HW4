@@ -1,0 +1,8 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio
+r8_tma_linear,crt-linear-nt,ordinary_ac,True,1.147,0.113,0.0985178727114211
+r8_tma_sync,crt-sync-tn,failed_or_guard_fallback,False,,,
+r8_tma_sw64,crt-sw64-wide,failed_or_guard_fallback,False,,,
+r8_native_linear,native-linear-nt,ordinary_ac,True,0.022,0.023,1.0454545454545454
+r8_native_sw64,native-sw64-tn,failed_or_guard_fallback,False,,,
+r8_scaled_seg256,scaled-single,failed_or_guard_fallback,False,,,
+r8_crt_medium,crt-medium-wide,failed_or_guard_fallback,False,,,

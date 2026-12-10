@@ -4397,8 +4397,8 @@ bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,c
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,f,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
         cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
     CUtensorMap ma{},mb{};
-    if(!map2d<true>(ma,p.a,uint64_t(d.K)*2,d.M,uint64_t(d.K)*2,128)||
-       !map2d<true>(mb,p.b,uint64_t(d.K)*2,d.N,uint64_t(d.K)*2,64))return false;
+    if(!map2d<true>(ma,p.a.p,uint64_t(d.K)*2,d.M,uint64_t(d.K)*2,128)||
+       !map2d<true>(mb,p.b.p,uint64_t(d.K)*2,d.N,uint64_t(d.K)*2,64))return false;
     log_path(label);
     tma_tiles<1,true,2,SEG><<<dim3(d.N/64,d.M/128),256,0,st>>>(d,ma,mb,d.K*2,0,d.M,nullptr,C,p.ea,p.eb);
     return true;

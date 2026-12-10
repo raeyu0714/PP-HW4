@@ -9,7 +9,7 @@ __global__ void engine(pp_gemm_desc d,const signed char* A,const signed char* B,
     if constexpr(FP8){ap=(term==2||term==3);bp=(term==1||term==3);}
     A+=int64_t(ap)*d.M*kp;B+=int64_t(bp)*d.N*kp;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
-    int r=t/4,j=(t&3)*16,kj=j&31;
+    int r=(t&255)/4,j=(t&3)*16,kj=j&31;
     unsigned oa=(j/32)*BM*32+r*32+((kj/16)^((r>>2)&1))*16;
     unsigned ob=(j/32)*BN*32+r*32+((kj/16)^((r>>2)&1))*16;
     const signed char* ga=A+int64_t(row+r)*kp+j,*gb=B+int64_t(col+r)*kp+j;

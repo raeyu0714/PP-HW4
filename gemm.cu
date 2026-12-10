@@ -223,6 +223,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_r4.cuh"
 #include "gemm_r5.cuh"
 #include "gemm_r6.cuh"
+#include "gemm_r7.cuh"
 
 // Integrated R4 candidate: generic work, shape, type and tolerance routing.
 // Kernels unchanged; combined policy requires full regression.
@@ -274,6 +275,32 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
+    const bool r7_arena=same(mode,"r7_prefetch")||same(mode,"r7_producer")||same(mode,"r7_producer_prefetch")||same(mode,"r7_keep");
+    // Keep-only R7 is a separate candidate; default remains R4.
+    if(same(mode,"r7_keep")){
+        bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&
+            d.tol>=1e-13&&d.tol<1e-5&&std::min(d.M,d.N)>=2048&&d.K>=512&&
+            d.M%128==0&&d.N%64==0&&2.0*d.M*d.N*d.K>=6e10;
+        if(strict){
+            bool large=2.0*d.M*d.N*d.K>=3e11;
+            if(r6::dispatch(large?"r6_x4":"r6_addr",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        if(!r5::release())return 1;
+        bool low=d.typeAB==PP_FP16||d.typeAB==PP_BF16;
+        bool both_pack=d.opA!=PP_OP_N&&d.opB==PP_OP_N;
+        bool short_k=d.K<=64&&std::min(d.M,d.N)>=64;
+        if(low&&d.batch==1&&d.tol>=.005&&((both_pack&&2.0*d.M*d.N*d.K<32e9)||short_k)){
+            if(r6::dispatch("r6_native",d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        mode="r4_submit";
+    }
+    if(std::strncmp(mode,"r7_",3)==0){
+        if(!r7_arena&&!r5::release())return 1;
+        if(r7::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(!r5::release())return 1;
+        mode="r4_submit";
+    }
     const bool r6_arena=same(mode,"r6_addr")||same(mode,"r6_x4")||same(mode,"r6_pipe3")||same(mode,"r6_slab512")||same(mode,"r6_keep");
     if(!same(mode,"r5_workspace")&&!r6_arena&&!r5::release())return 1;
     if(same(mode,"r6_keep")){

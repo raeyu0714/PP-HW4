@@ -120,4 +120,87 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     }
     return true;
 }
+
+// Two E4M3 planes: x = 2^e (H/256 + L/4096 + error).
+// Norms measured on GPU. The omitted low-low product is bounded separately.
+__global__ void fp8_pack(pp_gemm_desc d,const void* src,signed char* dst,int* exp,
+                          unsigned long long* stat,int* bad,bool isA,int kp){
+    int r=blockIdx.x,t=threadIdx.x,l=t&31,w=t>>5,nr=isA?d.M:d.N;
+    __shared__ double red[3][8];__shared__ int e;
+    double mx=0;bool invalid=false;
+    for(int k=t;k<d.K;k+=256){double x=v2::operand(d,src,isA,0,r,k);if(isfinite(x))mx=fmax(mx,fabs(x));else invalid=true;}
+    for(int s=16;s;s/=2)mx=fmax(mx,__shfl_down_sync(0xffffffff,mx,s));
+    if(l==0)red[0][w]=mx;__syncthreads();
+    if(t==0){double m=0;for(int i=0;i<8;i++)m=fmax(m,red[0][i]);int z=0;if(m)frexp(m,&z);e=z;exp[r]=z;}
+    __syncthreads();
+    if(e<-450||e>450){if(t==0)atomicOr(bad,1);return;}
+    double norm=0,err=0,low=0;
+    int64_t plane=int64_t(nr)*kp,off=int64_t(r)*kp;
+    for(int k=t;k<kp;k+=256){
+        double x=k<d.K?v2::operand(d,src,isA,0,r,k):0,z=isfinite(x)?scalbn(x,-e):0;
+        __nv_fp8_e4m3 hi{float(z*256)};
+        double hv=double(float(hi))/256;
+        __nv_fp8_e4m3 lo{float((z-hv)*4096)};
+        double lv=double(float(lo))/4096,delta=z-hv-lv;
+        dst[off+k]=static_cast<signed char>(hi.__x);dst[plane+off+k]=static_cast<signed char>(lo.__x);
+        norm=fma(z,z,norm);err=fma(delta,delta,err);low=fma(lv,lv,low);
+    }
+    norm=ppg::warp_sum(norm);err=ppg::warp_sum(err);low=ppg::warp_sum(low);
+    if(l==0){red[0][w]=norm;red[1][w]=err;red[2][w]=low;}__syncthreads();
+    if(t==0){
+        double n=0,a=0,b=0;for(int i=0;i<8;i++){n+=red[0][i];a+=red[1][i];b+=red[2][i];}
+        if(!isfinite(n)||!isfinite(a)||!isfinite(b))invalid=true;
+        else if(n>0){atomicMax(stat,static_cast<unsigned long long>(__double_as_longlong(sqrt(a/n))));
+                     atomicMax(stat+1,static_cast<unsigned long long>(__double_as_longlong(sqrt(b/n))));}
+    }
+    if(invalid)atomicOr(bad,1);
+}
+template<int TERMS>
+__global__ void fp8_finish(pp_gemm_desc d,const float* raw,void* C,const int* ea,const int* eb,int r0,int rows){
+    int64_t n=int64_t(rows)*d.N;
+    for(int64_t i=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;i<n;i+=int64_t(gridDim.x)*blockDim.x){
+        double s=double(raw[i])*0x1p-16+(double(raw[n+i])+double(raw[2*n+i]))*0x1p-20;
+        if constexpr(TERMS==4)s+=double(raw[3*n+i])*0x1p-24;
+        int r=r0+int(i/d.N),c=int(i%d.N);
+        ppg::finish(d,C,0,r,c,scalbn(s,ea[r]+eb[c]));
+    }
+}
+template<int TERMS>
+bool fp8_residual(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%128||d.N%64||
+       d.K<64||d.K>16384||!std::isfinite(d.tol)||d.tol<1e-5||d.tol>=.1||
+       (d.typeC!=PP_FP64&&d.typeC!=PP_FP32)||!std::isfinite(d.alpha)||!std::isfinite(d.beta)||
+       2.0*d.M*d.N*d.K<2e8)return false;
+    constexpr size_t BUDGET=3ull<<30;
+    int kp=divup(d.K,64)*64;size_t ra=d.M,rb=d.N,pa=2*ra*kp,pb=2*rb*kp,rs=size_t(TERMS)*d.N*4;
+    size_t extra=(ra+rb)*4+36;
+    if(pa+pb+extra>BUDGET)return false;
+    size_t cap=std::min(size_t(256ull<<20),BUDGET-pa-pb-extra)/rs;
+    if(cap<size_t(d.M))cap=cap/128*128;if(!cap)return false;
+    int rows=int(std::min<size_t>(cap,d.M));
+    v2::Packed p(st);v2::Temp stats(st),partial(st);
+    if(!p.a.get(pa)||!p.b.get(pb)||!p.scales.get((ra+rb)*4)||!p.flag.get(4)||!stats.get(32)||!partial.get(size_t(rows)*rs))return false;
+    p.ea=static_cast<int*>(p.scales.p);p.eb=p.ea+d.M;
+    auto* f=static_cast<int*>(p.flag.p);auto* s=static_cast<unsigned long long*>(stats.p);
+    if(cudaMemsetAsync(f,0,4,st)!=cudaSuccess||cudaMemsetAsync(s,0,32,st)!=cudaSuccess)return false;
+    fp8_pack<<<d.M,256,0,st>>>(d,A,static_cast<signed char*>(p.a.p),p.ea,s,f,true,kp);
+    fp8_pack<<<d.N,256,0,st>>>(d,B,static_cast<signed char*>(p.b.p),p.eb,s+2,f,false,kp);
+    int bad=1;unsigned long long bits[4];double ratio[4];
+    if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&bad,f,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+        cudaMemcpyAsync(bits,s,32,cudaMemcpyDeviceToHost,st)!=cudaSuccess||cudaStreamSynchronize(st)!=cudaSuccess||bad)return false;
+    std::memcpy(ratio,bits,sizeof(bits));double ua=ratio[0],la=ratio[1],ub=ratio[2],lb=ratio[3];
+    double ha=1+ua+la,hb=1+ub+lb,ku=d.K*0x1p-24;
+    double accum=(4*ku/(1-ku))*(ha*hb+ha*lb+la*hb+(TERMS==4?la*lb:0));
+    double bound=ua+ub+ua*ub+(TERMS==3?la*lb:0)+accum+2e-7;
+    if(trace)std::fprintf(stderr,"PP_GEMM r7 fp8 terms=%d bound=%.17g omitted=%.17g accumulation=%.17g\n",TERMS,bound,la*lb,accum);
+    if(!std::isfinite(bound)||bound>d.tol*.9)return false;
+    log_path(TERMS==3?"r7_fp8_3":"r7_fp8_4");
+    for(int r=0;r<d.M;r+=rows){
+        int n=std::min(rows,d.M-r);
+        engine<false,true,true,TERMS><<<dim3(d.N/64,n/128,TERMS),256,0,st>>>(d,static_cast<const signed char*>(p.a.p),static_cast<const signed char*>(p.b.p),kp,r,n,static_cast<float*>(partial.p));
+        int64_t count=int64_t(n)*d.N;
+        fp8_finish<TERMS><<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,static_cast<const float*>(partial.p),C,p.ea,p.eb,r,n);
+    }
+    return true;
+}
 } // namespace r7

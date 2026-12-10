@@ -1,0 +1,11 @@
+variant,mangled_function,LDSM_total,LDSM_16_M88_2,LDSM_16_M88_4,LDGSTS,IMMA,HMMA,MMA_other,BAR_SYNC,BAR_other,CPASYNC_literal,registers,stack_bytes,shared_bytes,local_bytes,resource_record_found
+r7_prefetch,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r76engineILb0ELb1ELb0ELi0EEEv12pp_gemm_descPKaS4_iiiPNSt11conditionalIXT1_EfiE4typeE,72,0,72,30,144,0,0,10,0,0,62,0,25600,0,True
+r7_producer,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r76engineILb1ELb0ELb0ELi0EEEv12pp_gemm_descPKaS4_iiiPNSt11conditionalIXT1_EfiE4typeE,8,0,8,8,16,0,0,2,0,0,64,0,25600,0,True
+r7_producer_prefetch,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r76engineILb1ELb1ELb0ELi0EEEv12pp_gemm_descPKaS4_iiiPNSt11conditionalIXT1_EfiE4typeE,8,0,8,8,16,0,0,2,0,0,64,0,25600,0,True
+r7_fp8_3_engine,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r76engineILb0ELb1ELb1ELi3EEEv12pp_gemm_descPKaS4_iiiPNSt11conditionalIXT1_EfiE4typeE,72,0,72,30,0,0,0,10,0,0,62,0,25600,0,True
+r7_fp8_4_engine,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r76engineILb0ELb1ELb1ELi4EEEv12pp_gemm_descPKaS4_iiiPNSt11conditionalIXT1_EfiE4typeE,72,0,72,30,0,0,0,10,0,0,62,0,25600,0,True
+r7_fp8_pack,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r78fp8_packE12pp_gemm_descPKvPaPiPyS5_bi,0,0,0,0,0,0,0,3,0,0,60,0,1220,0,True
+r7_fp8_finish_3,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r710fp8_finishILi3EEEv12pp_gemm_descPKfPvPKiS7_ii,0,0,0,0,0,0,0,0,0,0,36,0,0,0,True
+r7_fp8_finish_4,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r710fp8_finishILi4EEEv12pp_gemm_descPKfPvPKiS7_ii,0,0,0,0,0,0,0,0,0,0,40,0,0,0,True
+r7_mixed64,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r78mixed128ILi64EEEv12pp_gemm_descPKtS4_PvllllPKiS7_,16,8,8,4,0,24,0,2,0,0,96,0,41984,0,True
+r7_mixed128,_ZN39_GLOBAL__N__59ec25a7_7_gemm_cu_4ad3d8cc2r78mixed128ILi128EEEv12pp_gemm_descPKtS4_PvllllPKiS7_,16,8,8,4,0,24,0,2,0,0,96,0,41984,0,True

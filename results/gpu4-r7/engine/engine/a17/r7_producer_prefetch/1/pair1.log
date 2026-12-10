@@ -1,0 +1,57 @@
+srun: job 316751 queued and waiting for resources
+srun: job 316751 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 697 MHz, 7001 MHz, 45, 57.66 W
+@@RUN TIMING base
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 60.560 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 61.273 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 60.978 ms, max err 2.667e-15 at (0,4524,2921)
+time: 60.560 61.273 60.978 ms, median 60.978 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=2.667e-15 at=(0,4524,2921) time_ms=60.978 limit_ms=290.000 workspace_mib=2080.0
+@@EXIT 0
+@@RUN TIMING new
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 64.552 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 65.993 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 65.281 ms, max err 2.667e-15 at (0,4524,2921)
+time: 64.552 65.993 65.281 ms, median 65.281 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=2.667e-15 at=(0,4524,2921) time_ms=65.281 limit_ms=290.000 workspace_mib=2080.0
+@@EXIT 0
+@@RUN TRACE base
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r6_x4 split=1
+PP_GEMM r6 q=46 moduli=14 slab_rows=512 stages=2 x4=1 scratch=234881024
+PP_GEMM path=r6_x4 split=1
+PP_GEMM r6 q=46 moduli=14 slab_rows=512 stages=2 x4=1 scratch=234881024
+PP_GEMM path=r6_x4 split=1
+PP_GEMM r6 q=46 moduli=14 slab_rows=512 stages=2 x4=1 scratch=234881024
+PP_GEMM path=r6_x4 split=1
+PP_GEMM r6 q=46 moduli=14 slab_rows=512 stages=2 x4=1 scratch=234881024
+run 1: 60.476 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 61.482 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 61.401 ms, max err 2.667e-15 at (0,4524,2921)
+time: 60.476 61.482 61.401 ms, median 61.401 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=2.667e-15 at=(0,4524,2921) time_ms=61.401 limit_ms=290.000 workspace_mib=2080.0
+@@EXIT 0
+@@RUN TRACE new
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r7_producer_prefetch split=1
+PP_GEMM r7 q=46 moduli=14 slab_rows=512 producer=1 prefetch=1 scratch=234881024
+PP_GEMM path=r7_producer_prefetch split=1
+PP_GEMM r7 q=46 moduli=14 slab_rows=512 producer=1 prefetch=1 scratch=234881024
+PP_GEMM path=r7_producer_prefetch split=1
+PP_GEMM r7 q=46 moduli=14 slab_rows=512 producer=1 prefetch=1 scratch=234881024
+PP_GEMM path=r7_producer_prefetch split=1
+PP_GEMM r7 q=46 moduli=14 slab_rows=512 producer=1 prefetch=1 scratch=234881024
+run 1: 64.341 ms, max err 2.667e-15 at (0,4524,2921)
+run 2: 65.773 ms, max err 2.667e-15 at (0,4524,2921)
+run 3: 65.417 ms, max err 2.667e-15 at (0,4524,2921)
+time: 64.341 65.773 65.417 ms, median 65.417 ms, limit 290.000 ms
+workspace: 2080.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=2.667e-15 at=(0,4524,2921) time_ms=65.417 limit_ms=290.000 workspace_mib=2080.0
+@@EXIT 0

@@ -1,0 +1,8 @@
+mode,case,decision,screen_all_ac
+r7_prefetch,crt-prefetch-nt,failed_or_guard_fallback,False
+r7_producer,crt-producer-tn,failed_or_guard_fallback,False
+r7_producer_prefetch,crt-producer-wide,failed_or_guard_fallback,False
+r7_fp8_3,fp8-residual-nt,failed_or_guard_fallback,False
+r7_fp8_4,fp8-residual-wide,failed_or_guard_fallback,False
+r7_mixed64,mixed-odd-tn,failed_or_guard_fallback,False
+r7_mixed128,mixed-wide,failed_or_guard_fallback,False

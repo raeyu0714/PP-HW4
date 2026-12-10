@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "r7_prefetch",
+    "case": "crt-prefetch-nt",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r7_producer",
+    "case": "crt-producer-tn",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "case": "crt-producer-wide",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r7_fp8_3",
+    "case": "fp8-residual-nt",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r7_fp8_4",
+    "case": "fp8-residual-wide",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r7_mixed64",
+    "case": "mixed-odd-tn",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  },
+  {
+    "mode": "r7_mixed128",
+    "case": "mixed-wide",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  }
+]

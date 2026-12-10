@@ -1,0 +1,2 @@
+device=NVIDIA GeForce RTX 5090 cc=12.0
+TMA_PROBE status=PASS errors=0 bytes=65536

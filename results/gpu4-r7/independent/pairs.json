@@ -1,0 +1,79 @@
+[
+  {
+    "mode": "r7_prefetch",
+    "control": "r4_submit",
+    "case": "crt-prefetch-nt",
+    "trial": 1,
+    "valid": false,
+    "exit": 1,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/independent/screen/r7_prefetch/crt-prefetch-nt/screen/pair1.log",
+    "case_sha256": "ad370b403357a52813736e2eb43cba4942c9b36cc0aa2f47894f5dbd1e982871",
+    "reason": "incomplete pair"
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r4_submit",
+    "case": "crt-producer-tn",
+    "trial": 1,
+    "valid": false,
+    "exit": 1,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/independent/screen/r7_producer/crt-producer-tn/screen/pair1.log",
+    "case_sha256": "0812d521b2f60c50151094e741abd55f0a572db670039fd901432890d6753089",
+    "reason": "incomplete pair"
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r4_submit",
+    "case": "crt-producer-wide",
+    "trial": 1,
+    "valid": false,
+    "exit": 1,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/independent/screen/r7_producer_prefetch/crt-producer-wide/screen/pair1.log",
+    "case_sha256": "bac0215a819a5cce7d1d2b993cf43c1e7d71f612fbff3793ecdfe58ac9ea835f",
+    "reason": "incomplete pair"
+  },
+  {
+    "mode": "r7_fp8_3",
+    "control": "r4_submit",
+    "case": "fp8-residual-nt",
+    "trial": 1,
+    "valid": false,
+    "exit": 1,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/independent/screen/r7_fp8_3/fp8-residual-nt/screen/pair1.log",
+    "case_sha256": "370736e3a1e1fbd2a4fcae34fec32248ffbacb8c2510c49d40a7d1391c4a1e0c",
+    "reason": "incomplete pair"
+  },
+  {
+    "mode": "r7_fp8_4",
+    "control": "r4_submit",
+    "case": "fp8-residual-wide",
+    "trial": 1,
+    "valid": false,
+    "exit": 1,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/independent/screen/r7_fp8_4/fp8-residual-wide/screen/pair1.log",
+    "case_sha256": "8f14701fb24e4f69945c19b1e1df3e6765dac5583264bb9d41a9628b49e9fc89",
+    "reason": "incomplete pair"
+  },
+  {
+    "mode": "r7_mixed64",
+    "control": "r4_submit",
+    "case": "mixed-odd-tn",
+    "trial": 1,
+    "valid": false,
+    "exit": 1,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/independent/screen/r7_mixed64/mixed-odd-tn/screen/pair1.log",
+    "case_sha256": "602a0105cda707879de7dd78c4a58342ef0c17a1de60f46b24574847e7933527",
+    "reason": "incomplete pair"
+  },
+  {
+    "mode": "r7_mixed128",
+    "control": "r4_submit",
+    "case": "mixed-wide",
+    "trial": 1,
+    "valid": false,
+    "exit": 1,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/independent/screen/r7_mixed128/mixed-wide/screen/pair1.log",
+    "case_sha256": "e704a40bf0fe02d50287aeecdf076565f3146213ace0827a58a40227ee36adf2",
+    "reason": "incomplete pair"
+  }
+]

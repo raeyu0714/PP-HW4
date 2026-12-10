@@ -1,0 +1,13 @@
+case,mode,kind,kernel,exit,report,observed_paths
+a17,r5_workspace,trace_gate,int8_engine,1,,
+a17,r6_x4,trace_gate,pipeline,1,,
+a17,r7_prefetch,trace_gate,engine,1,,
+a17,r7_producer,trace_gate,engine,1,,
+a17,r7_producer_prefetch,trace_gate,engine,1,,
+a05,r7_fp8_3,trace_gate,engine,1,,
+a08,r7_fp8_4,trace_gate,engine,1,,
+a09,r7_mixed64,trace_gate,mixed128,1,,
+a11,r7_mixed128,trace_gate,mixed128,1,,
+a13,r6_addr,trace_gate,pipeline,1,,
+a16,r7_prefetch,trace_gate,engine,1,,
+a04,r6_native,trace_gate,native64,1,,

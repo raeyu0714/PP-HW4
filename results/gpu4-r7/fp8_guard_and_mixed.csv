@@ -1,0 +1,16 @@
+mode,case,decision,screen_ac,screen_base_ms,screen_new_ms,screen_ratio,repeat_ac,repeat_new_ms,repeat_ratio,interpretation
+r7_fp8_3,a05,no_gain,True,13.523,18.971,1.4028691858315463,,,,real AC but slower
+r7_fp8_3,a06,no_gain,True,13.579,18.98,1.397746520362324,,,,real AC but slower
+r7_fp8_3,a07,failed_or_guard_fallback,False,,,,,,,intended path candidate TLE 9.193 ms > 7.4 ms; not fallback
+r7_fp8_3,a08,failed_or_guard_fallback,False,,,,,,,fallback/launch did not validate intended path; not counted as optimized AC
+r7_fp8_4,a05,no_gain,True,13.945,23.652,1.6960917891717462,,,,real AC but slower
+r7_fp8_4,a08,failed_or_guard_fallback,False,,,,,,,fallback/launch did not validate intended path; not counted as optimized AC
+r7_fp8_4,a09,failed_or_guard_fallback,False,,,,,,,fallback/launch did not validate intended path; not counted as optimized AC
+r7_mixed64,a09,no_gain,True,26.09,51.195,1.9622460712916827,,,,real AC but slower
+r7_mixed64,a10,no_gain,True,13.588,30.539,2.2474977921695616,,,,real AC but slower
+r7_mixed64,a11,no_gain,True,34.148,61.109,1.7895337940728593,,,,real AC but slower
+r7_mixed64,a12,no_gain,True,11.089,22.871,2.0624943637839297,,,,real AC but slower
+r7_mixed128,a09,no_gain,True,26.12,32.305,1.236791730474732,,,,real AC but slower
+r7_mixed128,a10,no_gain,True,13.557,19.663,1.4503946300804011,,,,real AC but slower
+r7_mixed128,a11,repeat_failed_or_no_gain,True,39.834,31.87,0.800070291710599,False,,,repeat candidate TLE 98.142 ms > 67 ms; not confirmed
+r7_mixed128,a12,no_gain,True,11.08,20.818,1.8788808664259928,,,,real AC but slower

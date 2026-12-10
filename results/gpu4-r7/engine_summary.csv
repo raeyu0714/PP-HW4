@@ -1,0 +1,10 @@
+mode,control,case,n,all_ac,base_median_ms,new_median_ms,ratio_median,speedup_percent
+r7_prefetch,r6_x4,a14,3,True,60.886000,61.130000,1.004255,-0.425
+r7_prefetch,r6_x4,a17,3,True,61.315000,61.220000,0.998713,0.129
+r7_prefetch,r6_x4,a20,3,True,31.334000,31.296000,0.998851,0.115
+r7_producer,r6_x4,a14,3,True,61.170000,65.051000,1.064682,-6.468
+r7_producer,r6_x4,a17,3,True,61.019000,64.805000,1.062046,-6.205
+r7_producer,r6_x4,a20,3,True,31.348000,33.063000,1.053398,-5.340
+r7_producer_prefetch,r6_x4,a14,3,True,61.240000,64.887000,1.059561,-5.956
+r7_producer_prefetch,r6_x4,a17,3,True,61.248000,64.054000,1.045814,-4.581
+r7_producer_prefetch,r6_x4,a20,3,True,31.682000,32.703000,1.033110,-3.311

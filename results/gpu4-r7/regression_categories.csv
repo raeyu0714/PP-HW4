@@ -1,0 +1,9 @@
+category,cases,r7_cases,r7_all_ac,r7_candidate_sum_ms,r4_candidate_sum_ms,delta_r7_minus_r4_ms,change_percent,r4_all_ac,comparison
+A1,a01;a02;a03;a04,4,True,10.239,11.250,-1.011,-8.99,False,unpaired: R7 regression single run vs R4 archived independent category medians
+A2,a05;a06;a07;a08,4,True,80.976,45.349,35.627,78.56,True,unpaired: R7 regression single run vs R4 archived independent category medians
+A3,a09;a10;a11;a12,4,True,79.020,80.740,-1.720,-2.13,True,unpaired: R7 regression single run vs R4 archived independent category medians
+A4,a13;a14;a15;a16,4,True,91.969,118.773,-26.804,-22.57,True,unpaired: R7 regression single run vs R4 archived independent category medians
+A5,a17;a18;a19;a20,4,True,109.452,167.952,-58.500,-34.83,True,unpaired: R7 regression single run vs R4 archived independent category medians
+A6,a21;a22;a23;a24,4,True,10.632,12.713,-2.081,-16.37,True,unpaired: R7 regression single run vs R4 archived independent category medians
+A7,a25;a26;a27;a28,4,True,3.150,3.669,-0.519,-14.15,True,unpaired: R7 regression single run vs R4 archived independent category medians
+A8,a29;a30;a31;a32,4,True,0.430,0.430,0.000,0.00,True,unpaired: R7 regression single run vs R4 archived independent category medians

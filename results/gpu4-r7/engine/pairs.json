@@ -1,0 +1,974 @@
+[
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_prefetch/1/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 60.886,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 60.959,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_prefetch/2/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 60.871,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.13,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_prefetch/3/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 60.982,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.247,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_producer/1/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.099,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 65.051,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_producer/2/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.303,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 64.715,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_producer/3/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.17,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 65.349,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_producer_prefetch/1/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.298,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 64.949,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_producer_prefetch/2/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.011,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 64.871,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a14",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a14/r7_producer_prefetch/3/pair1.log",
+    "case_sha256": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "base": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 61.24,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a14",
+      "status": "AC",
+      "error": 2.76e-15,
+      "ms": 64.887,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_prefetch/1/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.315,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.03,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_prefetch/2/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.259,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.22,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_prefetch/3/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.391,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.312,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_producer/1/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.113,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 64.887,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_producer/2/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 60.964,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 64.754,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_producer/3/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.019,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 64.805,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_producer_prefetch/1/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 60.978,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 65.281,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_producer_prefetch/2/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.248,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 64.054,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a17",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a17/r7_producer_prefetch/3/pair1.log",
+    "case_sha256": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "base": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 61.413,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a17",
+      "status": "AC",
+      "error": 2.667e-15,
+      "ms": 64.036,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_prefetch/1/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.272,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.296,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_prefetch/2/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.334,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.298,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_prefetch",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_prefetch/3/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.345,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.229,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_producer/1/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.387,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 33.063,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_producer/2/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.219,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 32.702,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_producer/3/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.348,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 33.071,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_producer_prefetch/1/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.715,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 32.703,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_producer_prefetch/2/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.204,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 32.571,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r7_producer_prefetch",
+    "control": "r6_x4",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r7-64cf95d/engine/engine/a20/r7_producer_prefetch/3/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 31.682,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r6_x4"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 32.731,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r7_producer_prefetch"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

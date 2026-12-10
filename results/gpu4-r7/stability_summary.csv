@@ -1,0 +1,4 @@
+case,mode,n,all_ac,new_median_ms,new_min_ms,new_max_ms,new_range_ms,ratio_median,ratio_min,ratio_max,source
+a13,r6_addr,5,True,9.008000,9.004000,9.163000,0.159000,0.551310,0.494789,0.551521,stability/stability.csv
+a04,r6_native,5,True,0.298000,0.297000,0.298000,0.001000,0.741294,0.725061,0.748744,stability/stability.csv
+a16,r7_prefetch,5,True,1.489000,1.488000,1.492000,0.004000,0.485323,0.484385,0.487422,stability/stability.csv

@@ -4472,6 +4472,59 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
+    // R8.2: integrate measured R8.1 winners only. Keep R81 intact.
+    // Shape/work/tolerance heuristics are independent of case names and seeds.
+    if(same(mode,"r82_keep")||same(mode,"r82_sync")){
+        const bool sync=same(mode,"r82_sync");
+        const bool low=d.typeAB==PP_FP16||d.typeAB==PP_BF16;
+        const int small=std::min(d.M,d.N),big=std::max(d.M,d.N);
+        const double work=2.0*d.M*d.N*d.K*d.batch;
+        const bool aligned=d.M>0&&d.N>0&&d.M%128==0&&d.N%64==0;
+        const bool finite=std::isfinite(d.alpha)&&std::isfinite(d.beta)&&std::isfinite(d.tol);
+        const bool strict=finite&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&
+            aligned&&small>=1024&&d.K>=512&&work>=1e10&&d.tol>=1e-13&&d.tol<1e-5;
+        const bool medium=finite&&d.batch==1&&aligned&&d.tol>=1e-5&&d.tol<.001&&
+            small>=1024&&d.K>=64&&d.K<=65536;
+        // Use the repeated all-eight strict SW64 winner. Single-stage is an
+        // isolated large-work ablation; do not pick it by public case identity.
+        if(strict){
+            const char* backend=sync&&work>=3e11?"r8_tma_sync":"r8_tma_sw64";
+            if(r8::dispatch(backend,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        // For medium FP64, linear TMA had a confirmed gain; for FP32,
+        // amortize packing/reconstruction only on very high-work balanced GEMM.
+        // These are heuristic eligibility ranges, not numerical guarantees.
+        if(medium){
+            const char* backend=nullptr;
+            if(d.typeAB==PP_FP64&&d.typeC==PP_FP64&&work>=2e11)
+                backend="r81_medium_linear";
+            else if(d.typeAB==PP_FP32&&d.typeC==PP_FP32&&work>=8e11&&
+                int64_t(big)<=2ll*small&&int64_t(d.K)<=2ll*small&&2ll*d.K>=big)
+                backend="r8_crt_medium";
+            if(backend&&r8::dispatch(backend,d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        // Release retained CRT capacity before allocating FP16/native scratch.
+        if(!r5::release())return 1;
+        if(finite&&!low&&d.batch==1&&aligned&&small>=64&&work>=2e8&&d.tol>=.001){
+            const char* backend=d.tol>=.005?"r81_scaled_full_linear":
+                (d.typeAB==PP_FP32?"r8_scaled_seg256":nullptr);
+            if(backend&&r8::dispatch(backend,d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        // Native output-half path: amortize TMA packing on substantial tiles.
+        // Keep existing short-K/both-pack path and irregular fallbacks.
+        if(finite&&low&&d.batch==1&&d.tol>=.005&&aligned&&
+           d.typeAB==PP_FP16&&d.typeC==PP_FP16&&d.K>=128&&work>=3e10&&
+           r8::dispatch("r8_native_sw64",d,A,B,C,st))
+            return cudaGetLastError()==cudaSuccess?0:1;
+        // Underfilled native split-K with bounded existing scratch.
+        if(finite&&low&&d.batch==1&&d.tol>=.005&&d.K>=512&&
+           int64_t(divup(d.M,32))*divup(d.N,32)<170&&
+           r6::dispatch("r6_split",d,A,B,C,st))
+            return cudaGetLastError()==cudaSuccess?0:1;
+        mode="r81_keep";
+    }
     // R8.1 candidate: only previously verified large linear CRT route.
     if(same(mode,"r81_keep")){
         const bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.batch==1&&

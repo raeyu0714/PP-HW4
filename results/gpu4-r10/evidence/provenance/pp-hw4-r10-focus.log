@@ -1,0 +1,5 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+srun: error: QOSMaxWallDurationPerJobLimit
+srun: error: Unable to allocate resources: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)

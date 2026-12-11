@@ -1,0 +1,119 @@
+stage,category,datatype_op,case,candidate,base_AC,new_AC,trials,base_median_ms,new_median_ms,new_over_base,trace_status,trace_paths,selected
+focus,focused tuning,NN/fp32/fp32/1,a09,r10_mixed_balanced,5,5,5,22.694,21.941,0.9668194236362034,AC,r10_mixed_balanced,True
+focus,focused tuning,NN/fp32/fp32/1,a09,r10_mixed_pipe,5,5,5,22.889,21.232,0.9276071475381188,AC,r10_mixed_pipe,True
+focus,focused tuning,NN/fp32/fp32/1,a09,r10_mixed_seg128,5,5,5,22.766,23.062,1.013001844856365,AC,r9_mixed_kahan,False
+focus,focused tuning,NN/fp32/fp32/1,a10,r10_mixed_balanced,5,5,5,12.679,11.753,0.9269658490417225,AC,r10_mixed_balanced,True
+focus,focused tuning,NN/fp32/fp32/1,a10,r10_mixed_pipe,5,5,5,12.607,12.058,0.956452764337273,AC,r10_mixed_pipe,True
+focus,focused tuning,NN/fp32/fp32/1,a10,r10_mixed_seg128,5,5,5,12.687,12.68,0.9994482541183889,AC,r9_mixed_kahan,False
+focus,focused tuning,NN/fp64/fp64/1,a11,r10_mixed_balanced,5,5,5,23.12,22.981,0.9939878892733565,AC,r10_mixed_balanced,True
+focus,focused tuning,NN/fp64/fp64/1,a11,r10_mixed_pipe,5,5,5,23.066,21.617,0.9371802653255875,AC,r10_mixed_pipe,True
+focus,focused tuning,NN/fp64/fp64/1,a11,r10_mixed_seg128,5,5,5,23.11,22.889,0.9904370402423194,AC,r9_mixed_kahan,False
+focus,focused tuning,NN/fp32/fp32/1,a12,r10_mixed_balanced,5,5,5,9.85,9.884,1.0034517766497462,AC,r10_mixed_balanced,True
+focus,focused tuning,NN/fp32/fp32/1,a12,r10_mixed_pipe,5,5,5,9.908,9.632,0.9721437222446508,AC,r10_mixed_pipe,True
+focus,focused tuning,NN/fp32/fp32/1,a12,r10_mixed_seg128,5,5,5,9.829,9.814,0.9984739037541968,AC,r9_mixed_kahan,False
+focus,focused tuning,NN/fp64/fp64/1,a14,r10_crt_fast64,5,5,5,41.443,43.21,1.0426368747436239,AC,r8_tma_sw64,False
+focus,focused tuning,NN/fp64/fp64/1,a14,r10_crt_pipe,5,5,5,41.188,40.446,0.9819850441876273,AC,r10_crt_pipe,True
+focus,focused tuning,NN/fp64/fp64/1,a14,r92_pairk,5,5,5,41.052,40.599,0.9889652148494591,AC,r9_pairk,True
+focus,focused tuning,NN/fp64/fp64/1,a17,r10_crt_fast64,5,5,5,41.14,42.619,1.0359504132231405,AC,r8_tma_sw64,False
+focus,focused tuning,NN/fp64/fp64/1,a17,r10_crt_pipe,5,5,5,41.738,40.365,0.9671043174085966,AC,r10_crt_pipe,True
+focus,focused tuning,NN/fp64/fp64/1,a17,r92_pairk,5,5,5,41.367,40.587,0.9811443904561609,AC,r9_pairk,True
+focus,focused tuning,NT/fp64/fp64/1,a20,r10_crt_fast64,5,5,5,20.984,22.255,1.0605699580632861,AC,r8_tma_sw64,False
+focus,focused tuning,NT/fp64/fp64/1,a20,r10_crt_pipe,5,5,5,21.164,20.397,0.9637592137592136,AC,r10_crt_pipe,True
+focus,focused tuning,NT/fp64/fp64/1,a20,r92_pairk,5,5,5,21.112,20.66,0.9785903751420993,AC,r9_pairk,True
+focus,focused tuning,TN/fp64/fp64/1,a27,judge,5,5,5,2.117,3.355,1.5847897968823808,AC,v4_fused_int8,policy
+full-keep-a02-on,official suite,NT/fp16/fp32/1,a02,r10_keep,3,3,3,5.868,5.831,0.993694614860259,AC,r1_native128,policy
+full-keep-a02-on,official suite,NN/fp16/fp16/1,a03,r10_keep,3,3,3,2.882,2.902,1.006939625260236,AC,r8_native_sw64,policy
+full-keep-a02-on,official suite,TN/bf16/bf16/1,a04,r10_keep,3,3,3,0.298,0.299,1.0033557046979866,AC,r6_native64,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a05,r10_keep,3,3,3,7.174,7.184,1.0013939224979092,AC,r9_direct_full,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a06,r10_keep,3,3,3,9.912,9.899,0.9986884584342209,AC,r9_reuse_full,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a07,r10_keep,3,3,3,1.013,1.013,1.0,AC,r9_direct_full,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a08,r10_keep,3,3,3,8.064,8.092,1.0034722222222223,AC,r9_direct_seg,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a09,r10_keep,3,3,3,22.606,21.368,0.9452357781120055,AC,r10_mixed_pipe,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a10,r10_keep,3,3,3,12.665,12.114,0.9564942755625742,AC,r10_mixed_pipe,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a11,r10_keep,3,3,3,23.085,21.684,0.939311241065627,AC,r10_mixed_pipe,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a12,r10_keep,3,3,3,9.839,9.567,0.9723549141172884,AC,r10_mixed_pipe,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a13,r10_keep,3,3,3,6.067,6.058,0.9985165650238997,AC,r9_crt_bound,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a14,r10_keep,3,3,3,41.022,40.608,0.9899078543220711,AC,r10_crt_pipe,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a15,r10_keep,3,3,3,13.002,12.831,0.986848177203507,AC,r9_crt_bound,policy
+full-keep-a02-on,official suite,TT/fp64/fp64/1,a16,r10_keep,3,3,3,1.181,1.174,0.9940728196443691,AC,r9_crt_bound,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a17,r10_keep,3,3,3,41.631,40.441,0.9714155316951311,AC,r10_crt_pipe,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a18,r10_keep,3,3,3,6.407,6.421,1.0021851100358983,AC,r9_crt_bound,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a19,r10_keep,3,3,3,6.064,6.04,0.996042216358839,AC,r9_crt_bound,policy
+full-keep-a02-on,official suite,NT/fp64/fp64/1,a20,r10_keep,3,3,3,21.145,20.425,0.9659493970205723,AC,r10_crt_pipe,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a21,r10_keep,3,3,3,0.973,0.969,0.9958890030832477,AC,v4_gemv_vec,policy
+full-keep-a02-on,official suite,NN/fp64/fp64/1,a22,r10_keep,3,3,3,6.211,6.225,1.0022540653678955,AC,r1_fp64_32x16,policy
+full-keep-a02-on,official suite,NN/bf16/fp32/1,a23,r10_keep,3,3,3,0.97,0.969,0.9989690721649485,AC,r6_native64,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a24,r10_keep,3,3,3,2.605,2.603,0.999232245681382,AC,v2_tiled_split_fp32,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/1,a25,r10_keep,3,3,3,0.008,0.008,1.0,AC,v4_gemv_vec,policy
+full-keep-a02-on,official suite,NT/fp16/fp32/1,a26,r10_keep,3,3,3,1.366,1.367,1.000732064421669,AC,v4_native_group,policy
+full-keep-a02-on,official suite,TN/fp64/fp64/1,a27,r10_keep,3,3,3,3.23,1.774,0.5492260061919505,AC,r1_int_stream_p8,policy
+full-keep-a02-on,official suite,TT/bf16/bf16/1,a28,r10_keep,3,3,3,0.05,0.052,1.0399999999999998,AC,r6_split32,policy
+full-keep-a02-on,official suite,NT/fp16/fp32/1024,a29,r10_keep,3,3,3,0.086,0.086,1.0,AC,r2_batch_vector,policy
+full-keep-a02-on,official suite,NN/bf16/fp32/1024,a30,r10_keep,3,3,3,0.07,0.07,1.0,AC,r2_batch_vector,policy
+full-keep-a02-on,official suite,NN/fp32/fp32/4096,a31,r10_keep,3,3,3,0.12,0.119,0.9916666666666667,AC,v4_batch_fp32,policy
+full-keep-a02-on,official suite,NN/fp16/fp16/64,a32,r10_keep,3,3,3,0.155,0.155,1.0,AC,r2_batch_vector,policy
+full-balanced-a02-on,official suite,NT/fp16/fp32/1,a02,r10_balanced,3,3,3,5.823,5.849,1.004465052378499,AC,r1_native128,policy
+full-balanced-a02-on,official suite,NN/fp16/fp16/1,a03,r10_balanced,3,3,3,2.885,2.882,0.9989601386481803,AC,r8_native_sw64,policy
+full-balanced-a02-on,official suite,TN/bf16/bf16/1,a04,r10_balanced,3,3,3,0.298,0.299,1.0033557046979866,AC,r6_native64,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a05,r10_balanced,3,3,3,7.161,7.152,0.9987431922915795,AC,r9_direct_full,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a06,r10_balanced,3,3,3,9.917,9.845,0.9927397398406778,AC,r9_reuse_full,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a07,r10_balanced,3,3,3,1.006,1.014,1.0079522862823063,AC,r9_direct_full,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a08,r10_balanced,3,3,3,8.068,8.102,1.004214179474467,AC,r9_direct_seg,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a09,r10_balanced,3,3,3,22.475,22.046,0.9809121245828698,AC,r10_mixed_balanced,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a10,r10_balanced,3,3,3,12.541,11.655,0.9293517263376125,AC,r10_mixed_balanced,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a11,r10_balanced,3,3,3,22.74,22.744,1.0001759014951628,AC,r10_mixed_balanced,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a12,r10_balanced,3,3,3,9.767,9.755,0.9987713729906831,AC,r10_mixed_balanced,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a13,r10_balanced,3,3,3,6.043,6.059,1.002647691543935,AC,r9_crt_bound,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a14,r10_balanced,3,3,3,41.453,40.321,0.9726919643934093,AC,r10_crt_pipe,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a15,r10_balanced,3,3,3,12.839,12.915,1.0059194641327205,AC,r9_crt_bound,policy
+full-balanced-a02-on,official suite,TT/fp64/fp64/1,a16,r10_balanced,3,3,3,1.176,1.176,1.0,AC,r9_crt_bound,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a17,r10_balanced,3,3,3,41.669,40.406,0.9696896973769469,AC,r10_crt_pipe,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a18,r10_balanced,3,3,3,6.42,6.413,0.9989096573208723,AC,r9_crt_bound,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a19,r10_balanced,3,3,3,6.024,6.055,1.0051460823373173,AC,r9_crt_bound,policy
+full-balanced-a02-on,official suite,NT/fp64/fp64/1,a20,r10_balanced,3,3,3,21.128,20.584,0.9742521772056039,AC,r10_crt_pipe,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a21,r10_balanced,3,3,3,0.971,0.973,1.0020597322348095,AC,v4_gemv_vec,policy
+full-balanced-a02-on,official suite,NN/fp64/fp64/1,a22,r10_balanced,3,3,3,6.202,6.237,1.0056433408577878,AC,r1_fp64_32x16,policy
+full-balanced-a02-on,official suite,NN/bf16/fp32/1,a23,r10_balanced,3,3,3,0.967,0.963,0.9958634953464323,AC,r6_native64,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a24,r10_balanced,3,3,3,2.593,2.596,1.0011569610489781,AC,v2_tiled_split_fp32,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/1,a25,r10_balanced,3,3,3,0.008,0.008,1.0,AC,v4_gemv_vec,policy
+full-balanced-a02-on,official suite,NT/fp16/fp32/1,a26,r10_balanced,3,3,3,1.367,1.37,1.0021945866861741,AC,v4_native_group,policy
+full-balanced-a02-on,official suite,TN/fp64/fp64/1,a27,r10_balanced,3,3,3,1.73,2.137,1.2352601156069365,AC,r1_int_stream_p8,policy
+full-balanced-a02-on,official suite,TT/bf16/bf16/1,a28,r10_balanced,3,3,3,0.051,0.05,0.9803921568627452,AC,r6_split32,policy
+full-balanced-a02-on,official suite,NT/fp16/fp32/1024,a29,r10_balanced,3,3,3,0.084,0.089,1.0595238095238093,AC,r2_batch_vector,policy
+full-balanced-a02-on,official suite,NN/bf16/fp32/1024,a30,r10_balanced,3,3,3,0.073,0.071,0.9726027397260274,AC,r2_batch_vector,policy
+full-balanced-a02-on,official suite,NN/fp32/fp32/4096,a31,r10_balanced,3,3,3,0.118,0.117,0.9915254237288137,AC,v4_batch_fp32,policy
+full-balanced-a02-on,official suite,NN/fp16/fp16/64,a32,r10_balanced,3,3,3,0.154,0.154,1.0,AC,r2_batch_vector,policy
+stability-a04-on,repeatability,TN/bf16/bf16/1,a04,r10_keep,10,10,10,0.2985,0.2985,1.0,AC,r6_native64,policy
+stability-a04-on,repeatability,NN/fp64/fp64/1,a07,r10_keep,10,10,10,1.017,1.012,0.9950835791543757,AC,r9_direct_full,policy
+stability-a04-on,repeatability,NN/fp64/fp64/1,a14,r10_keep,10,10,10,41.656499999999994,40.542500000000004,0.9732574748238573,AC,r10_crt_pipe,policy
+stability-a04-on,repeatability,NN/fp64/fp64/1,a17,r10_keep,10,10,10,41.4715,40.4975,0.9765139915363563,AC,r10_crt_pipe,policy
+stability-a04-on,repeatability,NT/fp64/fp64/1,a20,r10_keep,10,10,10,21.101,20.4035,0.9669446945642387,AC,r10_crt_pipe,policy
+stability-a04-on,repeatability,TN/fp64/fp64/1,a27,r10_keep,10,10,10,1.755,1.7445,0.994017094017094,AC,r1_int_stream_p8,policy
+independent,direct / full-fp64-tn,TN/fp64/fp64/1,direct-full-fp64-tn,r10_balanced,1,1,1,0.052,0.054,1.0384615384615385,AC,r9_direct_full,policy
+independent,direct / full-fp64-tn,TN/fp64/fp64/1,direct-full-fp64-tn,r10_keep,1,1,1,0.058,0.053,0.9137931034482758,AC,r9_direct_full,policy
+independent,direct / full-nt,NT/fp32/fp32/1,direct-full-nt,r10_balanced,1,1,1,0.058,0.054,0.9310344827586207,AC,r9_direct_full,policy
+independent,direct / full-nt,NT/fp32/fp32/1,direct-full-nt,r10_keep,1,1,1,0.057,0.058,1.0175438596491229,AC,r9_direct_full,policy
+independent,direct / seg-tn,TN/fp32/fp32/1,direct-seg-tn,r10_balanced,1,1,1,0.059,0.057,0.9661016949152543,AC,r9_direct_seg,policy
+independent,direct / seg-tn,TN/fp32/fp32/1,direct-seg-tn,r10_keep,1,1,1,0.058,0.058,1.0,AC,r9_direct_seg,policy
+independent,mixed / nn-k-tail,NN/fp32/fp32/1,mixed-nn-k-tail,r10_balanced,1,1,1,0.154,0.15,0.974025974025974,AC,r10_mixed_balanced,policy
+independent,mixed / nn-k-tail,NN/fp32/fp32/1,mixed-nn-k-tail,r10_keep,1,1,1,0.152,0.146,0.9605263157894737,AC,r10_mixed_pipe,policy
+independent,mixed / nt-k-tail,NT/fp64/fp64/1,mixed-nt-k-tail,r10_balanced,1,1,1,0.153,0.155,1.0130718954248366,AC,r10_mixed_pipe,policy
+independent,mixed / nt-k-tail,NT/fp64/fp64/1,mixed-nt-k-tail,r10_keep,1,1,1,0.168,0.144,0.857142857142857,AC,r10_mixed_pipe,policy
+independent,mixed / odd-k-fallback,NT/fp32/fp32/1,mixed-odd-k-fallback,r10_balanced,1,1,1,0.162,0.16,0.9876543209876543,AC,r1_simt128,policy
+independent,mixed / odd-k-fallback,NT/fp32/fp32/1,mixed-odd-k-fallback,r10_keep,1,1,1,0.157,0.161,1.0254777070063694,AC,r1_simt128,policy
+independent,mixed / odd-output-fallback,NN/fp32/fp32/1,mixed-odd-output-fallback,r10_balanced,1,1,1,0.102,0.102,1.0,AC,r1_simt128,policy
+independent,mixed / odd-output-fallback,NN/fp32/fp32/1,mixed-odd-output-fallback,r10_keep,1,1,1,0.102,0.102,1.0,AC,r1_simt128,policy
+independent,mixed / tn-k-tail,TN/fp32/fp32/1,mixed-tn-k-tail,r10_balanced,1,1,1,0.166,0.155,0.9337349397590361,AC,r10_mixed_pipe,policy
+independent,mixed / tn-k-tail,TN/fp32/fp32/1,mixed-tn-k-tail,r10_keep,1,1,1,0.17,0.157,0.9235294117647058,AC,r10_mixed_pipe,policy
+independent,mixed / tt-wide,TT/fp64/fp64/1,mixed-tt-wide,r10_balanced,1,1,1,0.156,0.147,0.9423076923076923,AC,r10_mixed_pipe,policy
+independent,mixed / tt-wide,TT/fp64/fp64/1,mixed-tt-wide,r10_keep,1,1,1,0.157,0.148,0.9426751592356687,AC,r10_mixed_pipe,policy
+independent,native / small-batch,NN/fp16/fp32/32,native-small-batch,r10_balanced,1,1,1,0.017,0.017,1.0,AC,r2_batch_vector,policy
+independent,native / small-batch,NN/fp16/fp32/32,native-small-batch,r10_keep,1,1,1,0.017,0.017,1.0,AC,r2_batch_vector,policy
+independent,strict / odd-output,NT/fp64/fp64/1,strict-odd-output,r10_balanced,1,1,1,0.456,0.41,0.8991228070175438,AC,r1_int_stream_p8,policy
+independent,strict / odd-output,NT/fp64/fp64/1,strict-odd-output,r10_keep,1,1,1,0.412,0.418,1.0145631067961165,AC,r1_int_stream_p8,policy
+independent,strict / tn,TN/fp64/fp64/1,strict-tn,r10_balanced,1,1,1,1.002,1.007,1.0049900199600796,AC,r9_crt_bound,policy
+independent,strict / tn,TN/fp64/fp64/1,strict-tn,r10_keep,1,1,1,1.002,1.007,1.0049900199600796,AC,r9_crt_bound,policy
+independent,strict / wide-odd-k,NT/fp64/fp64/1,strict-wide-odd-k,r10_balanced,1,1,1,1.052,1.052,1.0,AC,r9_crt_bound,policy
+independent,strict / wide-odd-k,NT/fp64/fp64/1,strict-wide-odd-k,r10_keep,1,1,1,1.042,1.044,1.0019193857965452,AC,r9_crt_bound,policy
+independent,wide / scaled-retry,NT/fp64/fp64/1,wide-scaled-retry,r10_balanced,1,1,1,0.105,0.1,0.9523809523809524,AC,r9_reuse_full,policy
+independent,wide / scaled-retry,NT/fp64/fp64/1,wide-scaled-retry,r10_keep,1,1,1,0.105,0.112,1.0666666666666667,AC,r9_reuse_full,policy

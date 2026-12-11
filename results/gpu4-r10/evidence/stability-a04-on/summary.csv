@@ -1,0 +1,7 @@
+case,candidate,base_AC,new_AC,trials,base_median_ms,new_median_ms,new_over_base,trace_status,trace_paths,selected
+a04,r10_keep,10,10,10,0.2985,0.2985,1.0,AC,r6_native64,policy
+a07,r10_keep,10,10,10,1.017,1.012,0.9950835791543757,AC,r9_direct_full,policy
+a14,r10_keep,10,10,10,41.656499999999994,40.542500000000004,0.9732574748238573,AC,r10_crt_pipe,policy
+a17,r10_keep,10,10,10,41.4715,40.4975,0.9765139915363563,AC,r10_crt_pipe,policy
+a20,r10_keep,10,10,10,21.101,20.4035,0.9669446945642387,AC,r10_crt_pipe,policy
+a27,r10_keep,10,10,10,1.755,1.7445,0.994017094017094,AC,r1_int_stream_p8,policy

@@ -1,0 +1,18 @@
+srun: job 361879 queued and waiting for resources
+srun: job 361879 has been allocated resources
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r10_mixed_pipe split=1
+PP_GEMM path=r10_mixed_pipe split=1
+PP_GEMM path=r10_mixed_pipe split=1
+PP_GEMM path=r10_mixed_pipe split=1
+run 1: 22.370 ms, max err 9.111e-09 at (0,5461,4081)
+run 2: 22.759 ms, max err 9.111e-09 at (0,5461,4081)
+run 3: 22.939 ms, max err 9.111e-09 at (0,5461,4081)
+time: 22.370 22.759 22.939 ms, median 22.759 ms, limit 67.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a11 status=AC err=9.111e-09 at=(0,5461,4081) time_ms=22.759 limit_ms=67.000 workspace_mib=576.0
+Collecting data...
+Generating '/home/pp26s108/hw4-r10-9181714/nsys/tmp/nsys-report-d720.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [13%                         ] capture.nsys-rep[1/1] [====25%                     ] capture.nsys-rep[1/1] [=======38%                  ] capture.nsys-rep[1/1] [===========52%              ] capture.nsys-rep[1/1] [===============67%          ] capture.nsys-rep[1/1] [====================83%     ] capture.nsys-rep[1/1] [=====================89%    ] capture.nsys-rep[1/1] [=======================95%  ] capture.nsys-rep[1/1] [=======================96%  ] capture.nsys-rep[1/1] [========================97% ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-r10-9181714/nsys/profile/a11/r10_keep/nsys/capture.nsys-rep

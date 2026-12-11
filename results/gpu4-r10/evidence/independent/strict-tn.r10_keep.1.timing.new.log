@@ -1,0 +1,9 @@
+srun: job 361683 queued and waiting for resources
+srun: job 361683 has been allocated resources
+case strict-tn: gemm M=2176 N=2048 K=1536 op=TN fp64->fp64 lda=2181 ldb=2053 ldc=2057 batch=1 alpha=0.5 beta=0 tol=1e-11
+run 1: 1.011 ms, max err 7.924e-14 at (0,1015,1555)
+run 2: 1.007 ms, max err 7.924e-14 at (0,1015,1555)
+run 3: 1.006 ms, max err 7.924e-14 at (0,1015,1555)
+time: 1.011 1.007 1.006 ms, median 1.007 ms, limit 10000.000 ms
+workspace: 352.0 MiB (limit 4096 MiB)
+RESULT case=strict-tn status=AC err=7.924e-14 at=(0,1015,1555) time_ms=1.007 limit_ms=10000.000 workspace_mib=352.0

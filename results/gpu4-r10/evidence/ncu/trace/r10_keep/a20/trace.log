@@ -1,0 +1,17 @@
+srun: job 362058 queued and waiting for resources
+srun: job 362058 has been allocated resources
+case a20: gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=r10_crt_pipe split=1
+PP_GEMM r10 q=45 moduli=14 slab_rows=1152 bk=128 stages=2 fast64=0
+PP_GEMM path=r10_crt_pipe split=1
+PP_GEMM r10 q=45 moduli=14 slab_rows=1152 bk=128 stages=2 fast64=0
+PP_GEMM path=r10_crt_pipe split=1
+PP_GEMM r10 q=45 moduli=14 slab_rows=1152 bk=128 stages=2 fast64=0
+PP_GEMM path=r10_crt_pipe split=1
+PP_GEMM r10 q=45 moduli=14 slab_rows=1152 bk=128 stages=2 fast64=0
+run 1: 20.568 ms, max err 2.246e-15 at (0,5192,2493)
+run 2: 20.430 ms, max err 2.246e-15 at (0,5192,2493)
+run 3: 20.277 ms, max err 2.246e-15 at (0,5192,2493)
+time: 20.568 20.430 20.277 ms, median 20.430 ms, limit 130.000 ms
+workspace: 1632.0 MiB (limit 4096 MiB)
+RESULT case=a20 status=AC err=2.246e-15 at=(0,5192,2493) time_ms=20.430 limit_ms=130.000 workspace_mib=1632.0

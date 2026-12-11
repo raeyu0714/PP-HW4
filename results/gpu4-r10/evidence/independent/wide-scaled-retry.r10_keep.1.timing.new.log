@@ -1,0 +1,9 @@
+srun: job 361742 queued and waiting for resources
+srun: job 361742 has been allocated resources
+case wide-scaled-retry: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+run 1: 0.112 ms, max err 6.679e-05 at (0,441,240)
+run 2: 0.115 ms, max err 6.679e-05 at (0,441,240)
+run 3: 0.108 ms, max err 6.679e-05 at (0,441,240)
+time: 0.112 0.115 0.108 ms, median 0.112 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=wide-scaled-retry status=AC err=6.679e-05 at=(0,441,240) time_ms=0.112 limit_ms=10000.000 workspace_mib=64.0

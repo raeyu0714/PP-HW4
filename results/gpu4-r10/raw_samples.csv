@@ -1,0 +1,1017 @@
+case,trial,base,candidate,phase,role,mode,exit,log,status,ms,paths,stage,category,datatype_op
+a14,1,r92_keep,r92_pairk,timing,base,r92_keep,0,a14.r92_pairk.1.timing.base.log,AC,40.689,,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r92_pairk,timing,new,r92_pairk,0,a14.r92_pairk.1.timing.new.log,AC,40.599,,focus,focused tuning,NN/fp64/fp64/1
+a14,2,r92_keep,r92_pairk,timing,new,r92_pairk,0,a14.r92_pairk.2.timing.new.log,AC,40.327,,focus,focused tuning,NN/fp64/fp64/1
+a14,2,r92_keep,r92_pairk,timing,base,r92_keep,0,a14.r92_pairk.2.timing.base.log,AC,41.529,,focus,focused tuning,NN/fp64/fp64/1
+a14,3,r92_keep,r92_pairk,timing,base,r92_keep,0,a14.r92_pairk.3.timing.base.log,AC,41.021,,focus,focused tuning,NN/fp64/fp64/1
+a14,3,r92_keep,r92_pairk,timing,new,r92_pairk,0,a14.r92_pairk.3.timing.new.log,AC,40.729,,focus,focused tuning,NN/fp64/fp64/1
+a14,4,r92_keep,r92_pairk,timing,new,r92_pairk,0,a14.r92_pairk.4.timing.new.log,AC,40.362,,focus,focused tuning,NN/fp64/fp64/1
+a14,4,r92_keep,r92_pairk,timing,base,r92_keep,0,a14.r92_pairk.4.timing.base.log,AC,41.052,,focus,focused tuning,NN/fp64/fp64/1
+a14,5,r92_keep,r92_pairk,timing,base,r92_keep,0,a14.r92_pairk.5.timing.base.log,AC,41.641,,focus,focused tuning,NN/fp64/fp64/1
+a14,5,r92_keep,r92_pairk,timing,new,r92_pairk,0,a14.r92_pairk.5.timing.new.log,AC,40.684,,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r92_pairk,trace,base,r92_keep,0,a14.r92_pairk.1.trace.base.log,AC,42.144,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r92_pairk,trace,new,r92_pairk,0,a14.r92_pairk.1.trace.new.log,AC,40.531,r9_pairk,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a14.r10_crt_pipe.1.timing.base.log,AC,41.249,,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a14.r10_crt_pipe.1.timing.new.log,AC,40.629,,focus,focused tuning,NN/fp64/fp64/1
+a14,2,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a14.r10_crt_pipe.2.timing.new.log,AC,40.419,,focus,focused tuning,NN/fp64/fp64/1
+a14,2,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a14.r10_crt_pipe.2.timing.base.log,AC,41.272,,focus,focused tuning,NN/fp64/fp64/1
+a14,3,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a14.r10_crt_pipe.3.timing.base.log,AC,41.075,,focus,focused tuning,NN/fp64/fp64/1
+a14,3,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a14.r10_crt_pipe.3.timing.new.log,AC,40.093,,focus,focused tuning,NN/fp64/fp64/1
+a14,4,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a14.r10_crt_pipe.4.timing.new.log,AC,40.446,,focus,focused tuning,NN/fp64/fp64/1
+a14,4,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a14.r10_crt_pipe.4.timing.base.log,AC,40.975,,focus,focused tuning,NN/fp64/fp64/1
+a14,5,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a14.r10_crt_pipe.5.timing.base.log,AC,41.188,,focus,focused tuning,NN/fp64/fp64/1
+a14,5,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a14.r10_crt_pipe.5.timing.new.log,AC,40.731,,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_pipe,trace,base,r92_keep,0,a14.r10_crt_pipe.1.trace.base.log,AC,42.145,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_pipe,trace,new,r10_crt_pipe,0,a14.r10_crt_pipe.1.trace.new.log,AC,40.357,r10_crt_pipe,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a14.r10_crt_fast64.1.timing.base.log,AC,41.381,,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a14.r10_crt_fast64.1.timing.new.log,AC,43.801,,focus,focused tuning,NN/fp64/fp64/1
+a14,2,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a14.r10_crt_fast64.2.timing.new.log,AC,44.176,,focus,focused tuning,NN/fp64/fp64/1
+a14,2,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a14.r10_crt_fast64.2.timing.base.log,AC,41.395,,focus,focused tuning,NN/fp64/fp64/1
+a14,3,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a14.r10_crt_fast64.3.timing.base.log,AC,41.443,,focus,focused tuning,NN/fp64/fp64/1
+a14,3,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a14.r10_crt_fast64.3.timing.new.log,AC,43.210,,focus,focused tuning,NN/fp64/fp64/1
+a14,4,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a14.r10_crt_fast64.4.timing.new.log,AC,42.876,,focus,focused tuning,NN/fp64/fp64/1
+a14,4,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a14.r10_crt_fast64.4.timing.base.log,AC,41.841,,focus,focused tuning,NN/fp64/fp64/1
+a14,5,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a14.r10_crt_fast64.5.timing.base.log,AC,41.629,,focus,focused tuning,NN/fp64/fp64/1
+a14,5,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a14.r10_crt_fast64.5.timing.new.log,AC,42.816,,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_fast64,trace,base,r92_keep,0,a14.r10_crt_fast64.1.trace.base.log,AC,41.446,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a14,1,r92_keep,r10_crt_fast64,trace,new,r10_crt_fast64,0,a14.r10_crt_fast64.1.trace.new.log,AC,43.237,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r92_pairk,timing,base,r92_keep,0,a17.r92_pairk.1.timing.base.log,AC,41.548,,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r92_pairk,timing,new,r92_pairk,0,a17.r92_pairk.1.timing.new.log,AC,40.811,,focus,focused tuning,NN/fp64/fp64/1
+a17,2,r92_keep,r92_pairk,timing,new,r92_pairk,0,a17.r92_pairk.2.timing.new.log,AC,40.316,,focus,focused tuning,NN/fp64/fp64/1
+a17,2,r92_keep,r92_pairk,timing,base,r92_keep,0,a17.r92_pairk.2.timing.base.log,AC,41.221,,focus,focused tuning,NN/fp64/fp64/1
+a17,3,r92_keep,r92_pairk,timing,base,r92_keep,0,a17.r92_pairk.3.timing.base.log,AC,41.367,,focus,focused tuning,NN/fp64/fp64/1
+a17,3,r92_keep,r92_pairk,timing,new,r92_pairk,0,a17.r92_pairk.3.timing.new.log,AC,40.587,,focus,focused tuning,NN/fp64/fp64/1
+a17,4,r92_keep,r92_pairk,timing,new,r92_pairk,0,a17.r92_pairk.4.timing.new.log,AC,40.061,,focus,focused tuning,NN/fp64/fp64/1
+a17,4,r92_keep,r92_pairk,timing,base,r92_keep,0,a17.r92_pairk.4.timing.base.log,AC,41.864,,focus,focused tuning,NN/fp64/fp64/1
+a17,5,r92_keep,r92_pairk,timing,base,r92_keep,0,a17.r92_pairk.5.timing.base.log,AC,41.129,,focus,focused tuning,NN/fp64/fp64/1
+a17,5,r92_keep,r92_pairk,timing,new,r92_pairk,0,a17.r92_pairk.5.timing.new.log,AC,40.935,,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r92_pairk,trace,base,r92_keep,0,a17.r92_pairk.1.trace.base.log,AC,41.525,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r92_pairk,trace,new,r92_pairk,0,a17.r92_pairk.1.trace.new.log,AC,40.115,r9_pairk,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a17.r10_crt_pipe.1.timing.base.log,AC,42.075,,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a17.r10_crt_pipe.1.timing.new.log,AC,40.844,,focus,focused tuning,NN/fp64/fp64/1
+a17,2,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a17.r10_crt_pipe.2.timing.new.log,AC,40.204,,focus,focused tuning,NN/fp64/fp64/1
+a17,2,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a17.r10_crt_pipe.2.timing.base.log,AC,41.318,,focus,focused tuning,NN/fp64/fp64/1
+a17,3,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a17.r10_crt_pipe.3.timing.base.log,AC,41.855,,focus,focused tuning,NN/fp64/fp64/1
+a17,3,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a17.r10_crt_pipe.3.timing.new.log,AC,41.080,,focus,focused tuning,NN/fp64/fp64/1
+a17,4,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a17.r10_crt_pipe.4.timing.new.log,AC,40.284,,focus,focused tuning,NN/fp64/fp64/1
+a17,4,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a17.r10_crt_pipe.4.timing.base.log,AC,41.738,,focus,focused tuning,NN/fp64/fp64/1
+a17,5,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a17.r10_crt_pipe.5.timing.base.log,AC,41.578,,focus,focused tuning,NN/fp64/fp64/1
+a17,5,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a17.r10_crt_pipe.5.timing.new.log,AC,40.365,,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_pipe,trace,base,r92_keep,0,a17.r10_crt_pipe.1.trace.base.log,AC,41.399,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_pipe,trace,new,r10_crt_pipe,0,a17.r10_crt_pipe.1.trace.new.log,AC,40.298,r10_crt_pipe,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a17.r10_crt_fast64.1.timing.base.log,AC,41.512,,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a17.r10_crt_fast64.1.timing.new.log,AC,43.661,,focus,focused tuning,NN/fp64/fp64/1
+a17,2,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a17.r10_crt_fast64.2.timing.new.log,AC,42.597,,focus,focused tuning,NN/fp64/fp64/1
+a17,2,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a17.r10_crt_fast64.2.timing.base.log,AC,40.600,,focus,focused tuning,NN/fp64/fp64/1
+a17,3,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a17.r10_crt_fast64.3.timing.base.log,AC,41.140,,focus,focused tuning,NN/fp64/fp64/1
+a17,3,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a17.r10_crt_fast64.3.timing.new.log,AC,42.423,,focus,focused tuning,NN/fp64/fp64/1
+a17,4,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a17.r10_crt_fast64.4.timing.new.log,AC,42.619,,focus,focused tuning,NN/fp64/fp64/1
+a17,4,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a17.r10_crt_fast64.4.timing.base.log,AC,40.617,,focus,focused tuning,NN/fp64/fp64/1
+a17,5,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a17.r10_crt_fast64.5.timing.base.log,AC,41.388,,focus,focused tuning,NN/fp64/fp64/1
+a17,5,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a17.r10_crt_fast64.5.timing.new.log,AC,43.214,,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_fast64,trace,base,r92_keep,0,a17.r10_crt_fast64.1.trace.base.log,AC,40.982,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a17,1,r92_keep,r10_crt_fast64,trace,new,r10_crt_fast64,0,a17.r10_crt_fast64.1.trace.new.log,AC,43.748,r8_tma_sw64,focus,focused tuning,NN/fp64/fp64/1
+a20,1,r92_keep,r92_pairk,timing,base,r92_keep,0,a20.r92_pairk.1.timing.base.log,AC,20.959,,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r92_pairk,timing,new,r92_pairk,0,a20.r92_pairk.1.timing.new.log,AC,20.722,,focus,focused tuning,NT/fp64/fp64/1
+a20,2,r92_keep,r92_pairk,timing,new,r92_pairk,0,a20.r92_pairk.2.timing.new.log,AC,20.707,,focus,focused tuning,NT/fp64/fp64/1
+a20,2,r92_keep,r92_pairk,timing,base,r92_keep,0,a20.r92_pairk.2.timing.base.log,AC,20.998,,focus,focused tuning,NT/fp64/fp64/1
+a20,3,r92_keep,r92_pairk,timing,base,r92_keep,0,a20.r92_pairk.3.timing.base.log,AC,21.112,,focus,focused tuning,NT/fp64/fp64/1
+a20,3,r92_keep,r92_pairk,timing,new,r92_pairk,0,a20.r92_pairk.3.timing.new.log,AC,20.660,,focus,focused tuning,NT/fp64/fp64/1
+a20,4,r92_keep,r92_pairk,timing,new,r92_pairk,0,a20.r92_pairk.4.timing.new.log,AC,20.554,,focus,focused tuning,NT/fp64/fp64/1
+a20,4,r92_keep,r92_pairk,timing,base,r92_keep,0,a20.r92_pairk.4.timing.base.log,AC,21.289,,focus,focused tuning,NT/fp64/fp64/1
+a20,5,r92_keep,r92_pairk,timing,base,r92_keep,0,a20.r92_pairk.5.timing.base.log,AC,21.158,,focus,focused tuning,NT/fp64/fp64/1
+a20,5,r92_keep,r92_pairk,timing,new,r92_pairk,0,a20.r92_pairk.5.timing.new.log,AC,20.554,,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r92_pairk,trace,base,r92_keep,0,a20.r92_pairk.1.trace.base.log,AC,21.179,r8_tma_sw64,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r92_pairk,trace,new,r92_pairk,0,a20.r92_pairk.1.trace.new.log,AC,20.578,r9_pairk,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a20.r10_crt_pipe.1.timing.base.log,AC,21.181,,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a20.r10_crt_pipe.1.timing.new.log,AC,20.370,,focus,focused tuning,NT/fp64/fp64/1
+a20,2,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a20.r10_crt_pipe.2.timing.new.log,AC,20.501,,focus,focused tuning,NT/fp64/fp64/1
+a20,2,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a20.r10_crt_pipe.2.timing.base.log,AC,21.204,,focus,focused tuning,NT/fp64/fp64/1
+a20,3,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a20.r10_crt_pipe.3.timing.base.log,AC,21.019,,focus,focused tuning,NT/fp64/fp64/1
+a20,3,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a20.r10_crt_pipe.3.timing.new.log,AC,20.434,,focus,focused tuning,NT/fp64/fp64/1
+a20,4,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a20.r10_crt_pipe.4.timing.new.log,AC,20.397,,focus,focused tuning,NT/fp64/fp64/1
+a20,4,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a20.r10_crt_pipe.4.timing.base.log,AC,21.164,,focus,focused tuning,NT/fp64/fp64/1
+a20,5,r92_keep,r10_crt_pipe,timing,base,r92_keep,0,a20.r10_crt_pipe.5.timing.base.log,AC,20.866,,focus,focused tuning,NT/fp64/fp64/1
+a20,5,r92_keep,r10_crt_pipe,timing,new,r10_crt_pipe,0,a20.r10_crt_pipe.5.timing.new.log,AC,20.389,,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_pipe,trace,base,r92_keep,0,a20.r10_crt_pipe.1.trace.base.log,AC,20.942,r8_tma_sw64,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_pipe,trace,new,r10_crt_pipe,0,a20.r10_crt_pipe.1.trace.new.log,AC,20.303,r10_crt_pipe,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a20.r10_crt_fast64.1.timing.base.log,AC,20.984,,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a20.r10_crt_fast64.1.timing.new.log,AC,22.129,,focus,focused tuning,NT/fp64/fp64/1
+a20,2,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a20.r10_crt_fast64.2.timing.new.log,AC,22.244,,focus,focused tuning,NT/fp64/fp64/1
+a20,2,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a20.r10_crt_fast64.2.timing.base.log,AC,21.163,,focus,focused tuning,NT/fp64/fp64/1
+a20,3,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a20.r10_crt_fast64.3.timing.base.log,AC,20.946,,focus,focused tuning,NT/fp64/fp64/1
+a20,3,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a20.r10_crt_fast64.3.timing.new.log,AC,22.255,,focus,focused tuning,NT/fp64/fp64/1
+a20,4,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a20.r10_crt_fast64.4.timing.new.log,AC,22.325,,focus,focused tuning,NT/fp64/fp64/1
+a20,4,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a20.r10_crt_fast64.4.timing.base.log,AC,21.009,,focus,focused tuning,NT/fp64/fp64/1
+a20,5,r92_keep,r10_crt_fast64,timing,base,r92_keep,0,a20.r10_crt_fast64.5.timing.base.log,AC,20.933,,focus,focused tuning,NT/fp64/fp64/1
+a20,5,r92_keep,r10_crt_fast64,timing,new,r10_crt_fast64,0,a20.r10_crt_fast64.5.timing.new.log,AC,22.353,,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_fast64,trace,base,r92_keep,0,a20.r10_crt_fast64.1.trace.base.log,AC,21.084,r8_tma_sw64,focus,focused tuning,NT/fp64/fp64/1
+a20,1,r92_keep,r10_crt_fast64,trace,new,r10_crt_fast64,0,a20.r10_crt_fast64.1.trace.new.log,AC,22.402,r8_tma_sw64,focus,focused tuning,NT/fp64/fp64/1
+a09,1,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a09.r10_mixed_pipe.1.timing.base.log,AC,22.616,,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a09.r10_mixed_pipe.1.timing.new.log,AC,21.155,,focus,focused tuning,NN/fp32/fp32/1
+a09,2,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a09.r10_mixed_pipe.2.timing.new.log,AC,21.232,,focus,focused tuning,NN/fp32/fp32/1
+a09,2,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a09.r10_mixed_pipe.2.timing.base.log,AC,22.889,,focus,focused tuning,NN/fp32/fp32/1
+a09,3,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a09.r10_mixed_pipe.3.timing.base.log,AC,22.976,,focus,focused tuning,NN/fp32/fp32/1
+a09,3,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a09.r10_mixed_pipe.3.timing.new.log,AC,21.459,,focus,focused tuning,NN/fp32/fp32/1
+a09,4,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a09.r10_mixed_pipe.4.timing.new.log,AC,20.996,,focus,focused tuning,NN/fp32/fp32/1
+a09,4,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a09.r10_mixed_pipe.4.timing.base.log,AC,23.128,,focus,focused tuning,NN/fp32/fp32/1
+a09,5,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a09.r10_mixed_pipe.5.timing.base.log,AC,22.483,,focus,focused tuning,NN/fp32/fp32/1
+a09,5,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a09.r10_mixed_pipe.5.timing.new.log,AC,21.441,,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_pipe,trace,base,r92_keep,0,a09.r10_mixed_pipe.1.trace.base.log,AC,23.033,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_pipe,trace,new,r10_mixed_pipe,0,a09.r10_mixed_pipe.1.trace.new.log,AC,21.287,r10_mixed_pipe,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a09.r10_mixed_balanced.1.timing.base.log,AC,22.780,,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a09.r10_mixed_balanced.1.timing.new.log,AC,22.107,,focus,focused tuning,NN/fp32/fp32/1
+a09,2,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a09.r10_mixed_balanced.2.timing.new.log,AC,22.110,,focus,focused tuning,NN/fp32/fp32/1
+a09,2,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a09.r10_mixed_balanced.2.timing.base.log,AC,22.482,,focus,focused tuning,NN/fp32/fp32/1
+a09,3,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a09.r10_mixed_balanced.3.timing.base.log,AC,22.946,,focus,focused tuning,NN/fp32/fp32/1
+a09,3,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a09.r10_mixed_balanced.3.timing.new.log,AC,21.684,,focus,focused tuning,NN/fp32/fp32/1
+a09,4,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a09.r10_mixed_balanced.4.timing.new.log,AC,21.941,,focus,focused tuning,NN/fp32/fp32/1
+a09,4,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a09.r10_mixed_balanced.4.timing.base.log,AC,22.694,,focus,focused tuning,NN/fp32/fp32/1
+a09,5,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a09.r10_mixed_balanced.5.timing.base.log,AC,22.547,,focus,focused tuning,NN/fp32/fp32/1
+a09,5,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a09.r10_mixed_balanced.5.timing.new.log,AC,21.887,,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_balanced,trace,base,r92_keep,0,a09.r10_mixed_balanced.1.trace.base.log,AC,22.518,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_balanced,trace,new,r10_mixed_balanced,0,a09.r10_mixed_balanced.1.trace.new.log,AC,22.102,r10_mixed_balanced,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a09.r10_mixed_seg128.1.timing.base.log,AC,22.766,,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a09.r10_mixed_seg128.1.timing.new.log,AC,23.113,,focus,focused tuning,NN/fp32/fp32/1
+a09,2,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a09.r10_mixed_seg128.2.timing.new.log,AC,23.062,,focus,focused tuning,NN/fp32/fp32/1
+a09,2,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a09.r10_mixed_seg128.2.timing.base.log,AC,22.730,,focus,focused tuning,NN/fp32/fp32/1
+a09,3,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a09.r10_mixed_seg128.3.timing.base.log,AC,22.583,,focus,focused tuning,NN/fp32/fp32/1
+a09,3,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a09.r10_mixed_seg128.3.timing.new.log,AC,22.609,,focus,focused tuning,NN/fp32/fp32/1
+a09,4,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a09.r10_mixed_seg128.4.timing.new.log,AC,23.154,,focus,focused tuning,NN/fp32/fp32/1
+a09,4,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a09.r10_mixed_seg128.4.timing.base.log,AC,22.908,,focus,focused tuning,NN/fp32/fp32/1
+a09,5,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a09.r10_mixed_seg128.5.timing.base.log,AC,22.876,,focus,focused tuning,NN/fp32/fp32/1
+a09,5,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a09.r10_mixed_seg128.5.timing.new.log,AC,22.979,,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_seg128,trace,base,r92_keep,0,a09.r10_mixed_seg128.1.trace.base.log,AC,23.015,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a09,1,r92_keep,r10_mixed_seg128,trace,new,r10_mixed_seg128,0,a09.r10_mixed_seg128.1.trace.new.log,AC,22.673,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a10.r10_mixed_pipe.1.timing.base.log,AC,12.746,,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a10.r10_mixed_pipe.1.timing.new.log,AC,12.035,,focus,focused tuning,NN/fp32/fp32/1
+a10,2,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a10.r10_mixed_pipe.2.timing.new.log,AC,12.114,,focus,focused tuning,NN/fp32/fp32/1
+a10,2,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a10.r10_mixed_pipe.2.timing.base.log,AC,12.713,,focus,focused tuning,NN/fp32/fp32/1
+a10,3,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a10.r10_mixed_pipe.3.timing.base.log,AC,12.607,,focus,focused tuning,NN/fp32/fp32/1
+a10,3,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a10.r10_mixed_pipe.3.timing.new.log,AC,12.044,,focus,focused tuning,NN/fp32/fp32/1
+a10,4,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a10.r10_mixed_pipe.4.timing.new.log,AC,12.070,,focus,focused tuning,NN/fp32/fp32/1
+a10,4,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a10.r10_mixed_pipe.4.timing.base.log,AC,12.591,,focus,focused tuning,NN/fp32/fp32/1
+a10,5,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a10.r10_mixed_pipe.5.timing.base.log,AC,12.601,,focus,focused tuning,NN/fp32/fp32/1
+a10,5,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a10.r10_mixed_pipe.5.timing.new.log,AC,12.058,,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_pipe,trace,base,r92_keep,0,a10.r10_mixed_pipe.1.trace.base.log,AC,12.624,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_pipe,trace,new,r10_mixed_pipe,0,a10.r10_mixed_pipe.1.trace.new.log,AC,12.245,r10_mixed_pipe,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a10.r10_mixed_balanced.1.timing.base.log,AC,12.711,,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a10.r10_mixed_balanced.1.timing.new.log,AC,11.812,,focus,focused tuning,NN/fp32/fp32/1
+a10,2,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a10.r10_mixed_balanced.2.timing.new.log,AC,11.697,,focus,focused tuning,NN/fp32/fp32/1
+a10,2,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a10.r10_mixed_balanced.2.timing.base.log,AC,12.672,,focus,focused tuning,NN/fp32/fp32/1
+a10,3,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a10.r10_mixed_balanced.3.timing.base.log,AC,12.711,,focus,focused tuning,NN/fp32/fp32/1
+a10,3,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a10.r10_mixed_balanced.3.timing.new.log,AC,11.740,,focus,focused tuning,NN/fp32/fp32/1
+a10,4,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a10.r10_mixed_balanced.4.timing.new.log,AC,11.768,,focus,focused tuning,NN/fp32/fp32/1
+a10,4,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a10.r10_mixed_balanced.4.timing.base.log,AC,12.679,,focus,focused tuning,NN/fp32/fp32/1
+a10,5,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a10.r10_mixed_balanced.5.timing.base.log,AC,12.635,,focus,focused tuning,NN/fp32/fp32/1
+a10,5,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a10.r10_mixed_balanced.5.timing.new.log,AC,11.753,,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_balanced,trace,base,r92_keep,0,a10.r10_mixed_balanced.1.trace.base.log,AC,12.702,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_balanced,trace,new,r10_mixed_balanced,0,a10.r10_mixed_balanced.1.trace.new.log,AC,11.739,r10_mixed_balanced,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a10.r10_mixed_seg128.1.timing.base.log,AC,12.687,,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a10.r10_mixed_seg128.1.timing.new.log,AC,12.709,,focus,focused tuning,NN/fp32/fp32/1
+a10,2,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a10.r10_mixed_seg128.2.timing.new.log,AC,12.656,,focus,focused tuning,NN/fp32/fp32/1
+a10,2,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a10.r10_mixed_seg128.2.timing.base.log,AC,12.700,,focus,focused tuning,NN/fp32/fp32/1
+a10,3,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a10.r10_mixed_seg128.3.timing.base.log,AC,12.659,,focus,focused tuning,NN/fp32/fp32/1
+a10,3,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a10.r10_mixed_seg128.3.timing.new.log,AC,12.683,,focus,focused tuning,NN/fp32/fp32/1
+a10,4,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a10.r10_mixed_seg128.4.timing.new.log,AC,12.601,,focus,focused tuning,NN/fp32/fp32/1
+a10,4,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a10.r10_mixed_seg128.4.timing.base.log,AC,12.610,,focus,focused tuning,NN/fp32/fp32/1
+a10,5,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a10.r10_mixed_seg128.5.timing.base.log,AC,12.768,,focus,focused tuning,NN/fp32/fp32/1
+a10,5,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a10.r10_mixed_seg128.5.timing.new.log,AC,12.680,,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_seg128,trace,base,r92_keep,0,a10.r10_mixed_seg128.1.trace.base.log,AC,12.699,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a10,1,r92_keep,r10_mixed_seg128,trace,new,r10_mixed_seg128,0,a10.r10_mixed_seg128.1.trace.new.log,AC,12.726,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a11,1,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a11.r10_mixed_pipe.1.timing.base.log,AC,23.066,,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a11.r10_mixed_pipe.1.timing.new.log,AC,21.626,,focus,focused tuning,NN/fp64/fp64/1
+a11,2,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a11.r10_mixed_pipe.2.timing.new.log,AC,21.608,,focus,focused tuning,NN/fp64/fp64/1
+a11,2,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a11.r10_mixed_pipe.2.timing.base.log,AC,23.088,,focus,focused tuning,NN/fp64/fp64/1
+a11,3,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a11.r10_mixed_pipe.3.timing.base.log,AC,22.953,,focus,focused tuning,NN/fp64/fp64/1
+a11,3,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a11.r10_mixed_pipe.3.timing.new.log,AC,21.617,,focus,focused tuning,NN/fp64/fp64/1
+a11,4,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a11.r10_mixed_pipe.4.timing.new.log,AC,21.547,,focus,focused tuning,NN/fp64/fp64/1
+a11,4,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a11.r10_mixed_pipe.4.timing.base.log,AC,22.849,,focus,focused tuning,NN/fp64/fp64/1
+a11,5,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a11.r10_mixed_pipe.5.timing.base.log,AC,23.117,,focus,focused tuning,NN/fp64/fp64/1
+a11,5,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a11.r10_mixed_pipe.5.timing.new.log,AC,21.852,,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_pipe,trace,base,r92_keep,0,a11.r10_mixed_pipe.1.trace.base.log,AC,23.145,r9_mixed_kahan,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_pipe,trace,new,r10_mixed_pipe,0,a11.r10_mixed_pipe.1.trace.new.log,AC,22.030,r10_mixed_pipe,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a11.r10_mixed_balanced.1.timing.base.log,AC,23.120,,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a11.r10_mixed_balanced.1.timing.new.log,AC,22.752,,focus,focused tuning,NN/fp64/fp64/1
+a11,2,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a11.r10_mixed_balanced.2.timing.new.log,AC,27.919,,focus,focused tuning,NN/fp64/fp64/1
+a11,2,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a11.r10_mixed_balanced.2.timing.base.log,AC,23.257,,focus,focused tuning,NN/fp64/fp64/1
+a11,3,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a11.r10_mixed_balanced.3.timing.base.log,AC,22.937,,focus,focused tuning,NN/fp64/fp64/1
+a11,3,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a11.r10_mixed_balanced.3.timing.new.log,AC,23.736,,focus,focused tuning,NN/fp64/fp64/1
+a11,4,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a11.r10_mixed_balanced.4.timing.new.log,AC,22.398,,focus,focused tuning,NN/fp64/fp64/1
+a11,4,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a11.r10_mixed_balanced.4.timing.base.log,AC,23.305,,focus,focused tuning,NN/fp64/fp64/1
+a11,5,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a11.r10_mixed_balanced.5.timing.base.log,AC,22.976,,focus,focused tuning,NN/fp64/fp64/1
+a11,5,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a11.r10_mixed_balanced.5.timing.new.log,AC,22.981,,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_balanced,trace,base,r92_keep,0,a11.r10_mixed_balanced.1.trace.base.log,AC,23.309,r9_mixed_kahan,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_balanced,trace,new,r10_mixed_balanced,0,a11.r10_mixed_balanced.1.trace.new.log,AC,23.976,r10_mixed_balanced,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a11.r10_mixed_seg128.1.timing.base.log,AC,23.110,,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a11.r10_mixed_seg128.1.timing.new.log,AC,22.889,,focus,focused tuning,NN/fp64/fp64/1
+a11,2,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a11.r10_mixed_seg128.2.timing.new.log,AC,22.911,,focus,focused tuning,NN/fp64/fp64/1
+a11,2,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a11.r10_mixed_seg128.2.timing.base.log,AC,23.203,,focus,focused tuning,NN/fp64/fp64/1
+a11,3,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a11.r10_mixed_seg128.3.timing.base.log,AC,23.114,,focus,focused tuning,NN/fp64/fp64/1
+a11,3,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a11.r10_mixed_seg128.3.timing.new.log,AC,22.752,,focus,focused tuning,NN/fp64/fp64/1
+a11,4,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a11.r10_mixed_seg128.4.timing.new.log,AC,23.098,,focus,focused tuning,NN/fp64/fp64/1
+a11,4,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a11.r10_mixed_seg128.4.timing.base.log,AC,23.005,,focus,focused tuning,NN/fp64/fp64/1
+a11,5,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a11.r10_mixed_seg128.5.timing.base.log,AC,23.023,,focus,focused tuning,NN/fp64/fp64/1
+a11,5,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a11.r10_mixed_seg128.5.timing.new.log,AC,22.872,,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_seg128,trace,base,r92_keep,0,a11.r10_mixed_seg128.1.trace.base.log,AC,23.142,r9_mixed_kahan,focus,focused tuning,NN/fp64/fp64/1
+a11,1,r92_keep,r10_mixed_seg128,trace,new,r10_mixed_seg128,0,a11.r10_mixed_seg128.1.trace.new.log,AC,22.883,r9_mixed_kahan,focus,focused tuning,NN/fp64/fp64/1
+a12,1,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a12.r10_mixed_pipe.1.timing.base.log,AC,9.911,,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a12.r10_mixed_pipe.1.timing.new.log,AC,9.595,,focus,focused tuning,NN/fp32/fp32/1
+a12,2,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a12.r10_mixed_pipe.2.timing.new.log,AC,9.590,,focus,focused tuning,NN/fp32/fp32/1
+a12,2,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a12.r10_mixed_pipe.2.timing.base.log,AC,9.925,,focus,focused tuning,NN/fp32/fp32/1
+a12,3,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a12.r10_mixed_pipe.3.timing.base.log,AC,9.908,,focus,focused tuning,NN/fp32/fp32/1
+a12,3,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a12.r10_mixed_pipe.3.timing.new.log,AC,9.721,,focus,focused tuning,NN/fp32/fp32/1
+a12,4,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a12.r10_mixed_pipe.4.timing.new.log,AC,9.697,,focus,focused tuning,NN/fp32/fp32/1
+a12,4,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a12.r10_mixed_pipe.4.timing.base.log,AC,9.816,,focus,focused tuning,NN/fp32/fp32/1
+a12,5,r92_keep,r10_mixed_pipe,timing,base,r92_keep,0,a12.r10_mixed_pipe.5.timing.base.log,AC,9.824,,focus,focused tuning,NN/fp32/fp32/1
+a12,5,r92_keep,r10_mixed_pipe,timing,new,r10_mixed_pipe,0,a12.r10_mixed_pipe.5.timing.new.log,AC,9.632,,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_pipe,trace,base,r92_keep,0,a12.r10_mixed_pipe.1.trace.base.log,AC,9.862,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_pipe,trace,new,r10_mixed_pipe,0,a12.r10_mixed_pipe.1.trace.new.log,AC,9.789,r10_mixed_pipe,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a12.r10_mixed_balanced.1.timing.base.log,AC,9.853,,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a12.r10_mixed_balanced.1.timing.new.log,AC,9.759,,focus,focused tuning,NN/fp32/fp32/1
+a12,2,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a12.r10_mixed_balanced.2.timing.new.log,AC,9.926,,focus,focused tuning,NN/fp32/fp32/1
+a12,2,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a12.r10_mixed_balanced.2.timing.base.log,AC,9.781,,focus,focused tuning,NN/fp32/fp32/1
+a12,3,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a12.r10_mixed_balanced.3.timing.base.log,AC,9.886,,focus,focused tuning,NN/fp32/fp32/1
+a12,3,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a12.r10_mixed_balanced.3.timing.new.log,AC,9.981,,focus,focused tuning,NN/fp32/fp32/1
+a12,4,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a12.r10_mixed_balanced.4.timing.new.log,AC,9.846,,focus,focused tuning,NN/fp32/fp32/1
+a12,4,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a12.r10_mixed_balanced.4.timing.base.log,AC,9.850,,focus,focused tuning,NN/fp32/fp32/1
+a12,5,r92_keep,r10_mixed_balanced,timing,base,r92_keep,0,a12.r10_mixed_balanced.5.timing.base.log,AC,9.840,,focus,focused tuning,NN/fp32/fp32/1
+a12,5,r92_keep,r10_mixed_balanced,timing,new,r10_mixed_balanced,0,a12.r10_mixed_balanced.5.timing.new.log,AC,9.884,,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_balanced,trace,base,r92_keep,0,a12.r10_mixed_balanced.1.trace.base.log,AC,9.842,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_balanced,trace,new,r10_mixed_balanced,0,a12.r10_mixed_balanced.1.trace.new.log,AC,9.952,r10_mixed_balanced,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a12.r10_mixed_seg128.1.timing.base.log,AC,9.785,,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a12.r10_mixed_seg128.1.timing.new.log,AC,9.805,,focus,focused tuning,NN/fp32/fp32/1
+a12,2,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a12.r10_mixed_seg128.2.timing.new.log,AC,9.814,,focus,focused tuning,NN/fp32/fp32/1
+a12,2,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a12.r10_mixed_seg128.2.timing.base.log,AC,9.829,,focus,focused tuning,NN/fp32/fp32/1
+a12,3,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a12.r10_mixed_seg128.3.timing.base.log,AC,9.847,,focus,focused tuning,NN/fp32/fp32/1
+a12,3,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a12.r10_mixed_seg128.3.timing.new.log,AC,9.839,,focus,focused tuning,NN/fp32/fp32/1
+a12,4,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a12.r10_mixed_seg128.4.timing.new.log,AC,9.800,,focus,focused tuning,NN/fp32/fp32/1
+a12,4,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a12.r10_mixed_seg128.4.timing.base.log,AC,9.818,,focus,focused tuning,NN/fp32/fp32/1
+a12,5,r92_keep,r10_mixed_seg128,timing,base,r92_keep,0,a12.r10_mixed_seg128.5.timing.base.log,AC,9.879,,focus,focused tuning,NN/fp32/fp32/1
+a12,5,r92_keep,r10_mixed_seg128,timing,new,r10_mixed_seg128,0,a12.r10_mixed_seg128.5.timing.new.log,AC,9.836,,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_seg128,trace,base,r92_keep,0,a12.r10_mixed_seg128.1.trace.base.log,AC,9.942,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a12,1,r92_keep,r10_mixed_seg128,trace,new,r10_mixed_seg128,0,a12.r10_mixed_seg128.1.trace.new.log,AC,9.814,r9_mixed_kahan,focus,focused tuning,NN/fp32/fp32/1
+a27,1,r92_keep,judge,timing,base,r92_keep,0,a27.judge.1.timing.base.log,AC,1.726,,focus,focused tuning,TN/fp64/fp64/1
+a27,1,r92_keep,judge,timing,new,judge,0,a27.judge.1.timing.new.log,AC,3.295,,focus,focused tuning,TN/fp64/fp64/1
+a27,2,r92_keep,judge,timing,new,judge,0,a27.judge.2.timing.new.log,AC,3.355,,focus,focused tuning,TN/fp64/fp64/1
+a27,2,r92_keep,judge,timing,base,r92_keep,0,a27.judge.2.timing.base.log,AC,2.117,,focus,focused tuning,TN/fp64/fp64/1
+a27,3,r92_keep,judge,timing,base,r92_keep,0,a27.judge.3.timing.base.log,AC,4.517,,focus,focused tuning,TN/fp64/fp64/1
+a27,3,r92_keep,judge,timing,new,judge,0,a27.judge.3.timing.new.log,AC,5.161,,focus,focused tuning,TN/fp64/fp64/1
+a27,4,r92_keep,judge,timing,new,judge,0,a27.judge.4.timing.new.log,AC,5.282,,focus,focused tuning,TN/fp64/fp64/1
+a27,4,r92_keep,judge,timing,base,r92_keep,0,a27.judge.4.timing.base.log,AC,1.990,,focus,focused tuning,TN/fp64/fp64/1
+a27,5,r92_keep,judge,timing,base,r92_keep,0,a27.judge.5.timing.base.log,AC,3.042,,focus,focused tuning,TN/fp64/fp64/1
+a27,5,r92_keep,judge,timing,new,judge,0,a27.judge.5.timing.new.log,AC,2.047,,focus,focused tuning,TN/fp64/fp64/1
+a27,1,r92_keep,judge,trace,base,r92_keep,0,a27.judge.1.trace.base.log,AC,4.176,r1_int_stream_p8,focus,focused tuning,TN/fp64/fp64/1
+a27,1,r92_keep,judge,trace,new,judge,0,a27.judge.1.trace.new.log,AC,2.070,v4_fused_int8,focus,focused tuning,TN/fp64/fp64/1
+a02,1,r92_keep,r10_keep,timing,base,r92_keep,0,a02.r10_keep.1.timing.base.log,AC,5.868,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a02,1,r92_keep,r10_keep,timing,new,r10_keep,0,a02.r10_keep.1.timing.new.log,AC,5.820,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a02,2,r92_keep,r10_keep,timing,new,r10_keep,0,a02.r10_keep.2.timing.new.log,AC,5.833,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a02,2,r92_keep,r10_keep,timing,base,r92_keep,0,a02.r10_keep.2.timing.base.log,AC,5.833,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a02,3,r92_keep,r10_keep,timing,base,r92_keep,0,a02.r10_keep.3.timing.base.log,AC,5.920,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a02,3,r92_keep,r10_keep,timing,new,r10_keep,0,a02.r10_keep.3.timing.new.log,AC,5.831,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a02,1,r92_keep,r10_keep,trace,base,r92_keep,0,a02.r10_keep.1.trace.base.log,AC,5.821,r1_native128,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a02,1,r92_keep,r10_keep,trace,new,r10_keep,0,a02.r10_keep.1.trace.new.log,AC,5.840,r1_native128,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a03,1,r92_keep,r10_keep,timing,base,r92_keep,0,a03.r10_keep.1.timing.base.log,AC,2.907,,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a03,1,r92_keep,r10_keep,timing,new,r10_keep,0,a03.r10_keep.1.timing.new.log,AC,2.876,,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a03,2,r92_keep,r10_keep,timing,new,r10_keep,0,a03.r10_keep.2.timing.new.log,AC,5.321,,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a03,2,r92_keep,r10_keep,timing,base,r92_keep,0,a03.r10_keep.2.timing.base.log,AC,2.882,,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a03,3,r92_keep,r10_keep,timing,base,r92_keep,0,a03.r10_keep.3.timing.base.log,AC,2.874,,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a03,3,r92_keep,r10_keep,timing,new,r10_keep,0,a03.r10_keep.3.timing.new.log,AC,2.902,,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a03,1,r92_keep,r10_keep,trace,base,r92_keep,0,a03.r10_keep.1.trace.base.log,AC,2.896,r8_native_sw64,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a03,1,r92_keep,r10_keep,trace,new,r10_keep,0,a03.r10_keep.1.trace.new.log,AC,2.882,r8_native_sw64,full-keep-a02-on,official suite,NN/fp16/fp16/1
+a04,1,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.1.timing.base.log,AC,0.302,,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a04,1,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.1.timing.new.log,AC,0.299,,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a04,2,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.2.timing.new.log,AC,0.304,,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a04,2,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.2.timing.base.log,AC,0.298,,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a04,3,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.3.timing.base.log,AC,0.297,,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a04,3,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.3.timing.new.log,AC,0.298,,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a04,1,r92_keep,r10_keep,trace,base,r92_keep,0,a04.r10_keep.1.trace.base.log,AC,0.311,r6_native64,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a04,1,r92_keep,r10_keep,trace,new,r10_keep,0,a04.r10_keep.1.trace.new.log,AC,0.304,r6_native64,full-keep-a02-on,official suite,TN/bf16/bf16/1
+a05,1,r92_keep,r10_keep,timing,base,r92_keep,0,a05.r10_keep.1.timing.base.log,AC,7.175,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a05,1,r92_keep,r10_keep,timing,new,r10_keep,0,a05.r10_keep.1.timing.new.log,AC,7.148,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a05,2,r92_keep,r10_keep,timing,new,r10_keep,0,a05.r10_keep.2.timing.new.log,AC,7.196,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a05,2,r92_keep,r10_keep,timing,base,r92_keep,0,a05.r10_keep.2.timing.base.log,AC,7.143,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a05,3,r92_keep,r10_keep,timing,base,r92_keep,0,a05.r10_keep.3.timing.base.log,AC,7.174,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a05,3,r92_keep,r10_keep,timing,new,r10_keep,0,a05.r10_keep.3.timing.new.log,AC,7.184,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a05,1,r92_keep,r10_keep,trace,base,r92_keep,0,a05.r10_keep.1.trace.base.log,AC,7.172,r9_direct_full,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a05,1,r92_keep,r10_keep,trace,new,r10_keep,0,a05.r10_keep.1.trace.new.log,AC,7.264,r9_direct_full,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_keep,timing,base,r92_keep,0,a06.r10_keep.1.timing.base.log,AC,9.936,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_keep,timing,new,r10_keep,0,a06.r10_keep.1.timing.new.log,AC,9.899,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,2,r92_keep,r10_keep,timing,new,r10_keep,0,a06.r10_keep.2.timing.new.log,AC,9.890,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,2,r92_keep,r10_keep,timing,base,r92_keep,0,a06.r10_keep.2.timing.base.log,AC,9.897,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,3,r92_keep,r10_keep,timing,base,r92_keep,0,a06.r10_keep.3.timing.base.log,AC,9.912,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,3,r92_keep,r10_keep,timing,new,r10_keep,0,a06.r10_keep.3.timing.new.log,AC,9.926,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_keep,trace,base,r92_keep,0,a06.r10_keep.1.trace.base.log,AC,9.891,r9_reuse_full,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_keep,trace,new,r10_keep,0,a06.r10_keep.1.trace.new.log,AC,9.926,r9_reuse_full,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a07,1,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.1.timing.base.log,AC,1.009,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a07,1,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.1.timing.new.log,AC,1.013,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a07,2,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.2.timing.new.log,AC,1.020,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a07,2,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.2.timing.base.log,AC,1.014,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a07,3,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.3.timing.base.log,AC,1.013,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a07,3,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.3.timing.new.log,AC,1.010,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a07,1,r92_keep,r10_keep,trace,base,r92_keep,0,a07.r10_keep.1.trace.base.log,AC,1.016,r9_direct_full,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a07,1,r92_keep,r10_keep,trace,new,r10_keep,0,a07.r10_keep.1.trace.new.log,AC,1.026,r9_direct_full,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a08,1,r92_keep,r10_keep,timing,base,r92_keep,0,a08.r10_keep.1.timing.base.log,AC,8.064,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a08,1,r92_keep,r10_keep,timing,new,r10_keep,0,a08.r10_keep.1.timing.new.log,AC,8.105,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a08,2,r92_keep,r10_keep,timing,new,r10_keep,0,a08.r10_keep.2.timing.new.log,AC,8.092,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a08,2,r92_keep,r10_keep,timing,base,r92_keep,0,a08.r10_keep.2.timing.base.log,AC,8.050,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a08,3,r92_keep,r10_keep,timing,base,r92_keep,0,a08.r10_keep.3.timing.base.log,AC,8.089,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a08,3,r92_keep,r10_keep,timing,new,r10_keep,0,a08.r10_keep.3.timing.new.log,AC,8.058,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a08,1,r92_keep,r10_keep,trace,base,r92_keep,0,a08.r10_keep.1.trace.base.log,AC,8.093,r9_direct_seg,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a08,1,r92_keep,r10_keep,trace,new,r10_keep,0,a08.r10_keep.1.trace.new.log,AC,8.110,r9_direct_seg,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_keep,timing,base,r92_keep,0,a09.r10_keep.1.timing.base.log,AC,23.224,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_keep,timing,new,r10_keep,0,a09.r10_keep.1.timing.new.log,AC,21.605,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,2,r92_keep,r10_keep,timing,new,r10_keep,0,a09.r10_keep.2.timing.new.log,AC,21.214,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,2,r92_keep,r10_keep,timing,base,r92_keep,0,a09.r10_keep.2.timing.base.log,AC,22.606,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,3,r92_keep,r10_keep,timing,base,r92_keep,0,a09.r10_keep.3.timing.base.log,AC,22.477,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,3,r92_keep,r10_keep,timing,new,r10_keep,0,a09.r10_keep.3.timing.new.log,AC,21.368,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_keep,trace,base,r92_keep,0,a09.r10_keep.1.trace.base.log,AC,22.459,r9_mixed_kahan,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_keep,trace,new,r10_keep,0,a09.r10_keep.1.trace.new.log,AC,21.210,r10_mixed_pipe,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_keep,timing,base,r92_keep,0,a10.r10_keep.1.timing.base.log,AC,12.645,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_keep,timing,new,r10_keep,0,a10.r10_keep.1.timing.new.log,AC,12.234,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,2,r92_keep,r10_keep,timing,new,r10_keep,0,a10.r10_keep.2.timing.new.log,AC,12.114,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,2,r92_keep,r10_keep,timing,base,r92_keep,0,a10.r10_keep.2.timing.base.log,AC,12.665,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,3,r92_keep,r10_keep,timing,base,r92_keep,0,a10.r10_keep.3.timing.base.log,AC,12.665,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,3,r92_keep,r10_keep,timing,new,r10_keep,0,a10.r10_keep.3.timing.new.log,AC,12.067,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_keep,trace,base,r92_keep,0,a10.r10_keep.1.trace.base.log,AC,12.689,r9_mixed_kahan,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_keep,trace,new,r10_keep,0,a10.r10_keep.1.trace.new.log,AC,12.063,r10_mixed_pipe,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a11,1,r92_keep,r10_keep,timing,base,r92_keep,0,a11.r10_keep.1.timing.base.log,AC,23.084,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a11,1,r92_keep,r10_keep,timing,new,r10_keep,0,a11.r10_keep.1.timing.new.log,AC,21.379,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a11,2,r92_keep,r10_keep,timing,new,r10_keep,0,a11.r10_keep.2.timing.new.log,AC,21.684,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a11,2,r92_keep,r10_keep,timing,base,r92_keep,0,a11.r10_keep.2.timing.base.log,AC,23.085,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a11,3,r92_keep,r10_keep,timing,base,r92_keep,0,a11.r10_keep.3.timing.base.log,AC,23.263,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a11,3,r92_keep,r10_keep,timing,new,r10_keep,0,a11.r10_keep.3.timing.new.log,AC,21.961,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a11,1,r92_keep,r10_keep,trace,base,r92_keep,0,a11.r10_keep.1.trace.base.log,AC,23.213,r9_mixed_kahan,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a11,1,r92_keep,r10_keep,trace,new,r10_keep,0,a11.r10_keep.1.trace.new.log,AC,21.662,r10_mixed_pipe,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a12,1,r92_keep,r10_keep,timing,base,r92_keep,0,a12.r10_keep.1.timing.base.log,AC,9.862,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a12,1,r92_keep,r10_keep,timing,new,r10_keep,0,a12.r10_keep.1.timing.new.log,AC,9.630,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a12,2,r92_keep,r10_keep,timing,new,r10_keep,0,a12.r10_keep.2.timing.new.log,AC,9.567,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a12,2,r92_keep,r10_keep,timing,base,r92_keep,0,a12.r10_keep.2.timing.base.log,AC,9.806,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a12,3,r92_keep,r10_keep,timing,base,r92_keep,0,a12.r10_keep.3.timing.base.log,AC,9.839,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a12,3,r92_keep,r10_keep,timing,new,r10_keep,0,a12.r10_keep.3.timing.new.log,AC,9.559,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a12,1,r92_keep,r10_keep,trace,base,r92_keep,0,a12.r10_keep.1.trace.base.log,AC,9.850,r9_mixed_kahan,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a12,1,r92_keep,r10_keep,trace,new,r10_keep,0,a12.r10_keep.1.trace.new.log,AC,9.711,r10_mixed_pipe,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a13,1,r92_keep,r10_keep,timing,base,r92_keep,0,a13.r10_keep.1.timing.base.log,AC,6.122,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a13,1,r92_keep,r10_keep,timing,new,r10_keep,0,a13.r10_keep.1.timing.new.log,AC,6.058,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a13,2,r92_keep,r10_keep,timing,new,r10_keep,0,a13.r10_keep.2.timing.new.log,AC,6.068,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a13,2,r92_keep,r10_keep,timing,base,r92_keep,0,a13.r10_keep.2.timing.base.log,AC,6.067,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a13,3,r92_keep,r10_keep,timing,base,r92_keep,0,a13.r10_keep.3.timing.base.log,AC,6.058,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a13,3,r92_keep,r10_keep,timing,new,r10_keep,0,a13.r10_keep.3.timing.new.log,AC,6.053,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a13,1,r92_keep,r10_keep,trace,base,r92_keep,0,a13.r10_keep.1.trace.base.log,AC,6.065,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a13,1,r92_keep,r10_keep,trace,new,r10_keep,0,a13.r10_keep.1.trace.new.log,AC,6.057,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.1.timing.base.log,AC,40.985,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.1.timing.new.log,AC,40.608,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,2,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.2.timing.new.log,AC,40.300,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,2,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.2.timing.base.log,AC,41.022,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,3,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.3.timing.base.log,AC,41.295,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,3,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.3.timing.new.log,AC,40.994,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,trace,base,r92_keep,0,a14.r10_keep.1.trace.base.log,AC,41.823,r8_tma_sw64,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,trace,new,r10_keep,0,a14.r10_keep.1.trace.new.log,AC,40.986,r10_crt_pipe,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_keep,timing,base,r92_keep,0,a15.r10_keep.1.timing.base.log,AC,13.029,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_keep,timing,new,r10_keep,0,a15.r10_keep.1.timing.new.log,AC,12.831,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,2,r92_keep,r10_keep,timing,new,r10_keep,0,a15.r10_keep.2.timing.new.log,AC,12.918,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,2,r92_keep,r10_keep,timing,base,r92_keep,0,a15.r10_keep.2.timing.base.log,AC,13.002,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,3,r92_keep,r10_keep,timing,base,r92_keep,0,a15.r10_keep.3.timing.base.log,AC,12.962,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,3,r92_keep,r10_keep,timing,new,r10_keep,0,a15.r10_keep.3.timing.new.log,AC,12.806,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_keep,trace,base,r92_keep,0,a15.r10_keep.1.trace.base.log,AC,13.052,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_keep,trace,new,r10_keep,0,a15.r10_keep.1.trace.new.log,AC,12.802,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a16,1,r92_keep,r10_keep,timing,base,r92_keep,0,a16.r10_keep.1.timing.base.log,AC,1.218,,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a16,1,r92_keep,r10_keep,timing,new,r10_keep,0,a16.r10_keep.1.timing.new.log,AC,1.169,,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a16,2,r92_keep,r10_keep,timing,new,r10_keep,0,a16.r10_keep.2.timing.new.log,AC,1.174,,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a16,2,r92_keep,r10_keep,timing,base,r92_keep,0,a16.r10_keep.2.timing.base.log,AC,1.175,,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a16,3,r92_keep,r10_keep,timing,base,r92_keep,0,a16.r10_keep.3.timing.base.log,AC,1.181,,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a16,3,r92_keep,r10_keep,timing,new,r10_keep,0,a16.r10_keep.3.timing.new.log,AC,1.197,,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a16,1,r92_keep,r10_keep,trace,base,r92_keep,0,a16.r10_keep.1.trace.base.log,AC,1.195,r9_crt_bound,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a16,1,r92_keep,r10_keep,trace,new,r10_keep,0,a16.r10_keep.1.trace.new.log,AC,1.177,r9_crt_bound,full-keep-a02-on,official suite,TT/fp64/fp64/1
+a17,1,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.1.timing.base.log,AC,41.245,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a17,1,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.1.timing.new.log,AC,40.296,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a17,2,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.2.timing.new.log,AC,40.441,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a17,2,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.2.timing.base.log,AC,41.647,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a17,3,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.3.timing.base.log,AC,41.631,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a17,3,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.3.timing.new.log,AC,40.538,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a17,1,r92_keep,r10_keep,trace,base,r92_keep,0,a17.r10_keep.1.trace.base.log,AC,41.805,r8_tma_sw64,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a17,1,r92_keep,r10_keep,trace,new,r10_keep,0,a17.r10_keep.1.trace.new.log,AC,40.269,r10_crt_pipe,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_keep,timing,base,r92_keep,0,a18.r10_keep.1.timing.base.log,AC,6.433,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_keep,timing,new,r10_keep,0,a18.r10_keep.1.timing.new.log,AC,6.421,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,2,r92_keep,r10_keep,timing,new,r10_keep,0,a18.r10_keep.2.timing.new.log,AC,6.429,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,2,r92_keep,r10_keep,timing,base,r92_keep,0,a18.r10_keep.2.timing.base.log,AC,6.407,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,3,r92_keep,r10_keep,timing,base,r92_keep,0,a18.r10_keep.3.timing.base.log,AC,6.386,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,3,r92_keep,r10_keep,timing,new,r10_keep,0,a18.r10_keep.3.timing.new.log,AC,6.407,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_keep,trace,base,r92_keep,0,a18.r10_keep.1.trace.base.log,AC,6.409,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_keep,trace,new,r10_keep,0,a18.r10_keep.1.trace.new.log,AC,6.438,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_keep,timing,base,r92_keep,0,a19.r10_keep.1.timing.base.log,AC,6.064,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_keep,timing,new,r10_keep,0,a19.r10_keep.1.timing.new.log,AC,6.040,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,2,r92_keep,r10_keep,timing,new,r10_keep,0,a19.r10_keep.2.timing.new.log,AC,6.053,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,2,r92_keep,r10_keep,timing,base,r92_keep,0,a19.r10_keep.2.timing.base.log,AC,6.080,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,3,r92_keep,r10_keep,timing,base,r92_keep,0,a19.r10_keep.3.timing.base.log,AC,6.046,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,3,r92_keep,r10_keep,timing,new,r10_keep,0,a19.r10_keep.3.timing.new.log,AC,6.040,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_keep,trace,base,r92_keep,0,a19.r10_keep.1.trace.base.log,AC,6.049,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_keep,trace,new,r10_keep,0,a19.r10_keep.1.trace.new.log,AC,6.050,r9_crt_bound,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a20,1,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.1.timing.base.log,AC,21.145,,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a20,1,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.1.timing.new.log,AC,20.425,,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a20,2,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.2.timing.new.log,AC,20.511,,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a20,2,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.2.timing.base.log,AC,21.232,,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a20,3,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.3.timing.base.log,AC,20.919,,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a20,3,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.3.timing.new.log,AC,20.270,,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a20,1,r92_keep,r10_keep,trace,base,r92_keep,0,a20.r10_keep.1.trace.base.log,AC,20.991,r8_tma_sw64,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a20,1,r92_keep,r10_keep,trace,new,r10_keep,0,a20.r10_keep.1.trace.new.log,AC,20.283,r10_crt_pipe,full-keep-a02-on,official suite,NT/fp64/fp64/1
+a21,1,r92_keep,r10_keep,timing,base,r92_keep,0,a21.r10_keep.1.timing.base.log,AC,0.969,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a21,1,r92_keep,r10_keep,timing,new,r10_keep,0,a21.r10_keep.1.timing.new.log,AC,0.964,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a21,2,r92_keep,r10_keep,timing,new,r10_keep,0,a21.r10_keep.2.timing.new.log,AC,0.980,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a21,2,r92_keep,r10_keep,timing,base,r92_keep,0,a21.r10_keep.2.timing.base.log,AC,0.979,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a21,3,r92_keep,r10_keep,timing,base,r92_keep,0,a21.r10_keep.3.timing.base.log,AC,0.973,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a21,3,r92_keep,r10_keep,timing,new,r10_keep,0,a21.r10_keep.3.timing.new.log,AC,0.969,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a21,1,r92_keep,r10_keep,trace,base,r92_keep,0,a21.r10_keep.1.trace.base.log,AC,0.995,v4_gemv_vec,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a21,1,r92_keep,r10_keep,trace,new,r10_keep,0,a21.r10_keep.1.trace.new.log,AC,0.974,v4_gemv_vec,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a22,1,r92_keep,r10_keep,timing,base,r92_keep,0,a22.r10_keep.1.timing.base.log,AC,6.252,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a22,1,r92_keep,r10_keep,timing,new,r10_keep,0,a22.r10_keep.1.timing.new.log,AC,6.231,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a22,2,r92_keep,r10_keep,timing,new,r10_keep,0,a22.r10_keep.2.timing.new.log,AC,6.225,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a22,2,r92_keep,r10_keep,timing,base,r92_keep,0,a22.r10_keep.2.timing.base.log,AC,6.167,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a22,3,r92_keep,r10_keep,timing,base,r92_keep,0,a22.r10_keep.3.timing.base.log,AC,6.211,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a22,3,r92_keep,r10_keep,timing,new,r10_keep,0,a22.r10_keep.3.timing.new.log,AC,6.185,,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a22,1,r92_keep,r10_keep,trace,base,r92_keep,0,a22.r10_keep.1.trace.base.log,AC,6.202,r1_fp64_32x16,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a22,1,r92_keep,r10_keep,trace,new,r10_keep,0,a22.r10_keep.1.trace.new.log,AC,6.132,r1_fp64_32x16,full-keep-a02-on,official suite,NN/fp64/fp64/1
+a23,1,r92_keep,r10_keep,timing,base,r92_keep,0,a23.r10_keep.1.timing.base.log,AC,0.970,,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a23,1,r92_keep,r10_keep,timing,new,r10_keep,0,a23.r10_keep.1.timing.new.log,AC,0.970,,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a23,2,r92_keep,r10_keep,timing,new,r10_keep,0,a23.r10_keep.2.timing.new.log,AC,0.969,,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a23,2,r92_keep,r10_keep,timing,base,r92_keep,0,a23.r10_keep.2.timing.base.log,AC,0.969,,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a23,3,r92_keep,r10_keep,timing,base,r92_keep,0,a23.r10_keep.3.timing.base.log,AC,0.970,,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a23,3,r92_keep,r10_keep,timing,new,r10_keep,0,a23.r10_keep.3.timing.new.log,AC,0.969,,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a23,1,r92_keep,r10_keep,trace,base,r92_keep,0,a23.r10_keep.1.trace.base.log,AC,0.977,r6_native64,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a23,1,r92_keep,r10_keep,trace,new,r10_keep,0,a23.r10_keep.1.trace.new.log,AC,0.976,r6_native64,full-keep-a02-on,official suite,NN/bf16/fp32/1
+a24,1,r92_keep,r10_keep,timing,base,r92_keep,0,a24.r10_keep.1.timing.base.log,AC,2.583,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a24,1,r92_keep,r10_keep,timing,new,r10_keep,0,a24.r10_keep.1.timing.new.log,AC,2.611,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a24,2,r92_keep,r10_keep,timing,new,r10_keep,0,a24.r10_keep.2.timing.new.log,AC,2.603,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a24,2,r92_keep,r10_keep,timing,base,r92_keep,0,a24.r10_keep.2.timing.base.log,AC,2.606,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a24,3,r92_keep,r10_keep,timing,base,r92_keep,0,a24.r10_keep.3.timing.base.log,AC,2.605,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a24,3,r92_keep,r10_keep,timing,new,r10_keep,0,a24.r10_keep.3.timing.new.log,AC,2.595,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a24,1,r92_keep,r10_keep,trace,base,r92_keep,0,a24.r10_keep.1.trace.base.log,AC,2.614,v2_tiled_split_fp32,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a24,1,r92_keep,r10_keep,trace,new,r10_keep,0,a24.r10_keep.1.trace.new.log,AC,2.611,v2_tiled_split_fp32,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_keep,timing,base,r92_keep,0,a25.r10_keep.1.timing.base.log,AC,0.008,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_keep,timing,new,r10_keep,0,a25.r10_keep.1.timing.new.log,AC,0.007,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,2,r92_keep,r10_keep,timing,new,r10_keep,0,a25.r10_keep.2.timing.new.log,AC,0.009,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,2,r92_keep,r10_keep,timing,base,r92_keep,0,a25.r10_keep.2.timing.base.log,AC,0.008,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,3,r92_keep,r10_keep,timing,base,r92_keep,0,a25.r10_keep.3.timing.base.log,AC,0.007,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,3,r92_keep,r10_keep,timing,new,r10_keep,0,a25.r10_keep.3.timing.new.log,AC,0.008,,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_keep,trace,base,r92_keep,0,a25.r10_keep.1.trace.base.log,AC,0.013,v4_gemv_vec,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_keep,trace,new,r10_keep,0,a25.r10_keep.1.trace.new.log,AC,0.011,v4_gemv_vec,full-keep-a02-on,official suite,NN/fp32/fp32/1
+a26,1,r92_keep,r10_keep,timing,base,r92_keep,0,a26.r10_keep.1.timing.base.log,AC,1.366,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a26,1,r92_keep,r10_keep,timing,new,r10_keep,0,a26.r10_keep.1.timing.new.log,AC,1.367,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a26,2,r92_keep,r10_keep,timing,new,r10_keep,0,a26.r10_keep.2.timing.new.log,AC,1.363,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a26,2,r92_keep,r10_keep,timing,base,r92_keep,0,a26.r10_keep.2.timing.base.log,AC,1.369,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a26,3,r92_keep,r10_keep,timing,base,r92_keep,0,a26.r10_keep.3.timing.base.log,AC,1.356,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a26,3,r92_keep,r10_keep,timing,new,r10_keep,0,a26.r10_keep.3.timing.new.log,AC,1.377,,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a26,1,r92_keep,r10_keep,trace,base,r92_keep,0,a26.r10_keep.1.trace.base.log,AC,1.369,v4_native_group,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a26,1,r92_keep,r10_keep,trace,new,r10_keep,0,a26.r10_keep.1.trace.new.log,AC,1.361,v4_native_group,full-keep-a02-on,official suite,NT/fp16/fp32/1
+a27,1,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.1.timing.base.log,AC,3.230,,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a27,1,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.1.timing.new.log,AC,1.949,,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a27,2,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.2.timing.new.log,AC,1.763,,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a27,2,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.2.timing.base.log,AC,5.454,,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a27,3,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.3.timing.base.log,AC,1.858,,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a27,3,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.3.timing.new.log,AC,1.774,,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a27,1,r92_keep,r10_keep,trace,base,r92_keep,0,a27.r10_keep.1.trace.base.log,AC,1.832,r1_int_stream_p8,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a27,1,r92_keep,r10_keep,trace,new,r10_keep,0,a27.r10_keep.1.trace.new.log,AC,1.859,r1_int_stream_p8,full-keep-a02-on,official suite,TN/fp64/fp64/1
+a28,1,r92_keep,r10_keep,timing,base,r92_keep,0,a28.r10_keep.1.timing.base.log,AC,0.050,,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a28,1,r92_keep,r10_keep,timing,new,r10_keep,0,a28.r10_keep.1.timing.new.log,AC,0.052,,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a28,2,r92_keep,r10_keep,timing,new,r10_keep,0,a28.r10_keep.2.timing.new.log,AC,0.055,,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a28,2,r92_keep,r10_keep,timing,base,r92_keep,0,a28.r10_keep.2.timing.base.log,AC,0.050,,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a28,3,r92_keep,r10_keep,timing,base,r92_keep,0,a28.r10_keep.3.timing.base.log,AC,0.053,,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a28,3,r92_keep,r10_keep,timing,new,r10_keep,0,a28.r10_keep.3.timing.new.log,AC,0.051,,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a28,1,r92_keep,r10_keep,trace,base,r92_keep,0,a28.r10_keep.1.trace.base.log,AC,0.054,r6_split32,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a28,1,r92_keep,r10_keep,trace,new,r10_keep,0,a28.r10_keep.1.trace.new.log,AC,0.054,r6_split32,full-keep-a02-on,official suite,TT/bf16/bf16/1
+a29,1,r92_keep,r10_keep,timing,base,r92_keep,0,a29.r10_keep.1.timing.base.log,AC,0.084,,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a29,1,r92_keep,r10_keep,timing,new,r10_keep,0,a29.r10_keep.1.timing.new.log,AC,0.083,,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a29,2,r92_keep,r10_keep,timing,new,r10_keep,0,a29.r10_keep.2.timing.new.log,AC,0.094,,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a29,2,r92_keep,r10_keep,timing,base,r92_keep,0,a29.r10_keep.2.timing.base.log,AC,0.088,,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a29,3,r92_keep,r10_keep,timing,base,r92_keep,0,a29.r10_keep.3.timing.base.log,AC,0.086,,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a29,3,r92_keep,r10_keep,timing,new,r10_keep,0,a29.r10_keep.3.timing.new.log,AC,0.086,,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a29,1,r92_keep,r10_keep,trace,base,r92_keep,0,a29.r10_keep.1.trace.base.log,AC,0.109,r2_batch_vector,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a29,1,r92_keep,r10_keep,trace,new,r10_keep,0,a29.r10_keep.1.trace.new.log,AC,0.096,r2_batch_vector,full-keep-a02-on,official suite,NT/fp16/fp32/1024
+a30,1,r92_keep,r10_keep,timing,base,r92_keep,0,a30.r10_keep.1.timing.base.log,AC,0.070,,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a30,1,r92_keep,r10_keep,timing,new,r10_keep,0,a30.r10_keep.1.timing.new.log,AC,0.071,,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a30,2,r92_keep,r10_keep,timing,new,r10_keep,0,a30.r10_keep.2.timing.new.log,AC,0.070,,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a30,2,r92_keep,r10_keep,timing,base,r92_keep,0,a30.r10_keep.2.timing.base.log,AC,0.070,,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a30,3,r92_keep,r10_keep,timing,base,r92_keep,0,a30.r10_keep.3.timing.base.log,AC,0.071,,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a30,3,r92_keep,r10_keep,timing,new,r10_keep,0,a30.r10_keep.3.timing.new.log,AC,0.070,,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a30,1,r92_keep,r10_keep,trace,base,r92_keep,0,a30.r10_keep.1.trace.base.log,AC,0.076,r2_batch_vector,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a30,1,r92_keep,r10_keep,trace,new,r10_keep,0,a30.r10_keep.1.trace.new.log,AC,0.075,r2_batch_vector,full-keep-a02-on,official suite,NN/bf16/fp32/1024
+a31,1,r92_keep,r10_keep,timing,base,r92_keep,0,a31.r10_keep.1.timing.base.log,AC,0.119,,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a31,1,r92_keep,r10_keep,timing,new,r10_keep,0,a31.r10_keep.1.timing.new.log,AC,0.119,,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a31,2,r92_keep,r10_keep,timing,new,r10_keep,0,a31.r10_keep.2.timing.new.log,AC,0.119,,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a31,2,r92_keep,r10_keep,timing,base,r92_keep,0,a31.r10_keep.2.timing.base.log,AC,0.120,,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a31,3,r92_keep,r10_keep,timing,base,r92_keep,0,a31.r10_keep.3.timing.base.log,AC,0.122,,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a31,3,r92_keep,r10_keep,timing,new,r10_keep,0,a31.r10_keep.3.timing.new.log,AC,0.120,,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a31,1,r92_keep,r10_keep,trace,base,r92_keep,0,a31.r10_keep.1.trace.base.log,AC,0.125,v4_batch_fp32,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a31,1,r92_keep,r10_keep,trace,new,r10_keep,0,a31.r10_keep.1.trace.new.log,AC,0.125,v4_batch_fp32,full-keep-a02-on,official suite,NN/fp32/fp32/4096
+a32,1,r92_keep,r10_keep,timing,base,r92_keep,0,a32.r10_keep.1.timing.base.log,AC,0.155,,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a32,1,r92_keep,r10_keep,timing,new,r10_keep,0,a32.r10_keep.1.timing.new.log,AC,0.153,,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a32,2,r92_keep,r10_keep,timing,new,r10_keep,0,a32.r10_keep.2.timing.new.log,AC,0.155,,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a32,2,r92_keep,r10_keep,timing,base,r92_keep,0,a32.r10_keep.2.timing.base.log,AC,0.156,,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a32,3,r92_keep,r10_keep,timing,base,r92_keep,0,a32.r10_keep.3.timing.base.log,AC,0.152,,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a32,3,r92_keep,r10_keep,timing,new,r10_keep,0,a32.r10_keep.3.timing.new.log,AC,0.156,,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a32,1,r92_keep,r10_keep,trace,base,r92_keep,0,a32.r10_keep.1.trace.base.log,AC,0.165,r2_batch_vector,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a32,1,r92_keep,r10_keep,trace,new,r10_keep,0,a32.r10_keep.1.trace.new.log,AC,0.159,r2_batch_vector,full-keep-a02-on,official suite,NN/fp16/fp16/64
+a02,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a02.r10_balanced.1.timing.base.log,AC,5.823,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a02,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a02.r10_balanced.1.timing.new.log,AC,5.849,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a02,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a02.r10_balanced.2.timing.new.log,AC,5.817,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a02,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a02.r10_balanced.2.timing.base.log,AC,5.820,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a02,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a02.r10_balanced.3.timing.base.log,AC,5.852,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a02,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a02.r10_balanced.3.timing.new.log,AC,5.895,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a02,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a02.r10_balanced.1.trace.base.log,AC,5.828,r1_native128,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a02,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a02.r10_balanced.1.trace.new.log,AC,5.813,r1_native128,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a03,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a03.r10_balanced.1.timing.base.log,AC,2.880,,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a03,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a03.r10_balanced.1.timing.new.log,AC,2.892,,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a03,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a03.r10_balanced.2.timing.new.log,AC,2.882,,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a03,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a03.r10_balanced.2.timing.base.log,AC,2.885,,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a03,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a03.r10_balanced.3.timing.base.log,AC,2.925,,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a03,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a03.r10_balanced.3.timing.new.log,AC,2.870,,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a03,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a03.r10_balanced.1.trace.base.log,AC,2.971,r8_native_sw64,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a03,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a03.r10_balanced.1.trace.new.log,AC,2.909,r8_native_sw64,full-balanced-a02-on,official suite,NN/fp16/fp16/1
+a04,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a04.r10_balanced.1.timing.base.log,AC,0.314,,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a04,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a04.r10_balanced.1.timing.new.log,AC,0.300,,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a04,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a04.r10_balanced.2.timing.new.log,AC,0.298,,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a04,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a04.r10_balanced.2.timing.base.log,AC,0.298,,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a04,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a04.r10_balanced.3.timing.base.log,AC,0.298,,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a04,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a04.r10_balanced.3.timing.new.log,AC,0.299,,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a04,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a04.r10_balanced.1.trace.base.log,AC,0.302,r6_native64,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a04,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a04.r10_balanced.1.trace.new.log,AC,0.301,r6_native64,full-balanced-a02-on,official suite,TN/bf16/bf16/1
+a05,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a05.r10_balanced.1.timing.base.log,AC,7.161,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a05,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a05.r10_balanced.1.timing.new.log,AC,7.152,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a05,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a05.r10_balanced.2.timing.new.log,AC,7.142,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a05,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a05.r10_balanced.2.timing.base.log,AC,7.151,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a05,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a05.r10_balanced.3.timing.base.log,AC,7.182,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a05,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a05.r10_balanced.3.timing.new.log,AC,7.166,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a05,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a05.r10_balanced.1.trace.base.log,AC,7.145,r9_direct_full,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a05,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a05.r10_balanced.1.trace.new.log,AC,7.176,r9_direct_full,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a06.r10_balanced.1.timing.base.log,AC,9.917,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a06.r10_balanced.1.timing.new.log,AC,9.820,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a06.r10_balanced.2.timing.new.log,AC,9.845,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a06.r10_balanced.2.timing.base.log,AC,9.953,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a06.r10_balanced.3.timing.base.log,AC,9.854,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a06.r10_balanced.3.timing.new.log,AC,9.862,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a06.r10_balanced.1.trace.base.log,AC,9.952,r9_reuse_full,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a06,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a06.r10_balanced.1.trace.new.log,AC,9.915,r9_reuse_full,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a07,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a07.r10_balanced.1.timing.base.log,AC,1.006,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a07,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a07.r10_balanced.1.timing.new.log,AC,1.022,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a07,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a07.r10_balanced.2.timing.new.log,AC,1.006,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a07,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a07.r10_balanced.2.timing.base.log,AC,1.003,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a07,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a07.r10_balanced.3.timing.base.log,AC,1.014,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a07,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a07.r10_balanced.3.timing.new.log,AC,1.014,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a07,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a07.r10_balanced.1.trace.base.log,AC,1.020,r9_direct_full,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a07,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a07.r10_balanced.1.trace.new.log,AC,1.026,r9_direct_full,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a08,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a08.r10_balanced.1.timing.base.log,AC,8.114,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a08,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a08.r10_balanced.1.timing.new.log,AC,8.106,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a08,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a08.r10_balanced.2.timing.new.log,AC,8.102,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a08,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a08.r10_balanced.2.timing.base.log,AC,8.026,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a08,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a08.r10_balanced.3.timing.base.log,AC,8.068,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a08,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a08.r10_balanced.3.timing.new.log,AC,8.017,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a08,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a08.r10_balanced.1.trace.base.log,AC,8.036,r9_direct_seg,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a08,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a08.r10_balanced.1.trace.new.log,AC,8.009,r9_direct_seg,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a09.r10_balanced.1.timing.base.log,AC,22.475,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a09.r10_balanced.1.timing.new.log,AC,22.046,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a09.r10_balanced.2.timing.new.log,AC,23.363,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a09.r10_balanced.2.timing.base.log,AC,22.438,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a09.r10_balanced.3.timing.base.log,AC,22.489,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a09.r10_balanced.3.timing.new.log,AC,21.693,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a09.r10_balanced.1.trace.base.log,AC,22.471,r9_mixed_kahan,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a09,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a09.r10_balanced.1.trace.new.log,AC,21.901,r10_mixed_balanced,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a10.r10_balanced.1.timing.base.log,AC,12.540,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a10.r10_balanced.1.timing.new.log,AC,11.655,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a10.r10_balanced.2.timing.new.log,AC,11.629,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a10.r10_balanced.2.timing.base.log,AC,12.541,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a10.r10_balanced.3.timing.base.log,AC,12.584,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a10.r10_balanced.3.timing.new.log,AC,11.677,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a10.r10_balanced.1.trace.base.log,AC,12.596,r9_mixed_kahan,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a10,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a10.r10_balanced.1.trace.new.log,AC,11.689,r10_mixed_balanced,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a11,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a11.r10_balanced.1.timing.base.log,AC,22.683,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a11,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a11.r10_balanced.1.timing.new.log,AC,22.519,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a11,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a11.r10_balanced.2.timing.new.log,AC,24.008,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a11,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a11.r10_balanced.2.timing.base.log,AC,22.740,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a11,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a11.r10_balanced.3.timing.base.log,AC,23.185,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a11,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a11.r10_balanced.3.timing.new.log,AC,22.744,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a11,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a11.r10_balanced.1.trace.base.log,AC,22.996,r9_mixed_kahan,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a11,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a11.r10_balanced.1.trace.new.log,AC,22.498,r10_mixed_balanced,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a12,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a12.r10_balanced.1.timing.base.log,AC,9.767,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a12,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a12.r10_balanced.1.timing.new.log,AC,9.748,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a12,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a12.r10_balanced.2.timing.new.log,AC,9.755,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a12,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a12.r10_balanced.2.timing.base.log,AC,9.751,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a12,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a12.r10_balanced.3.timing.base.log,AC,9.840,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a12,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a12.r10_balanced.3.timing.new.log,AC,9.870,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a12,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a12.r10_balanced.1.trace.base.log,AC,9.786,r9_mixed_kahan,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a12,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a12.r10_balanced.1.trace.new.log,AC,9.806,r10_mixed_balanced,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a13,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a13.r10_balanced.1.timing.base.log,AC,6.043,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a13,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a13.r10_balanced.1.timing.new.log,AC,6.052,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a13,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a13.r10_balanced.2.timing.new.log,AC,6.060,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a13,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a13.r10_balanced.2.timing.base.log,AC,6.028,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a13,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a13.r10_balanced.3.timing.base.log,AC,6.065,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a13,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a13.r10_balanced.3.timing.new.log,AC,6.059,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a13,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a13.r10_balanced.1.trace.base.log,AC,6.057,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a13,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a13.r10_balanced.1.trace.new.log,AC,6.033,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a14.r10_balanced.1.timing.base.log,AC,40.959,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a14.r10_balanced.1.timing.new.log,AC,39.930,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a14.r10_balanced.2.timing.new.log,AC,40.378,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a14.r10_balanced.2.timing.base.log,AC,41.643,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a14.r10_balanced.3.timing.base.log,AC,41.453,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a14.r10_balanced.3.timing.new.log,AC,40.321,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a14.r10_balanced.1.trace.base.log,AC,41.483,r8_tma_sw64,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a14,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a14.r10_balanced.1.trace.new.log,AC,40.371,r10_crt_pipe,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a15.r10_balanced.1.timing.base.log,AC,12.839,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a15.r10_balanced.1.timing.new.log,AC,12.908,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a15.r10_balanced.2.timing.new.log,AC,12.915,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a15.r10_balanced.2.timing.base.log,AC,12.925,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a15.r10_balanced.3.timing.base.log,AC,12.829,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a15.r10_balanced.3.timing.new.log,AC,12.943,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a15.r10_balanced.1.trace.base.log,AC,12.820,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a15,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a15.r10_balanced.1.trace.new.log,AC,12.937,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a16,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a16.r10_balanced.1.timing.base.log,AC,1.178,,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a16,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a16.r10_balanced.1.timing.new.log,AC,1.176,,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a16,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a16.r10_balanced.2.timing.new.log,AC,1.177,,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a16,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a16.r10_balanced.2.timing.base.log,AC,1.173,,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a16,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a16.r10_balanced.3.timing.base.log,AC,1.176,,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a16,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a16.r10_balanced.3.timing.new.log,AC,1.174,,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a16,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a16.r10_balanced.1.trace.base.log,AC,1.169,r9_crt_bound,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a16,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a16.r10_balanced.1.trace.new.log,AC,1.173,r9_crt_bound,full-balanced-a02-on,official suite,TT/fp64/fp64/1
+a17,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a17.r10_balanced.1.timing.base.log,AC,41.089,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a17,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a17.r10_balanced.1.timing.new.log,AC,40.193,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a17,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a17.r10_balanced.2.timing.new.log,AC,40.553,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a17,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a17.r10_balanced.2.timing.base.log,AC,41.888,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a17,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a17.r10_balanced.3.timing.base.log,AC,41.669,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a17,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a17.r10_balanced.3.timing.new.log,AC,40.406,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a17,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a17.r10_balanced.1.trace.base.log,AC,41.498,r8_tma_sw64,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a17,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a17.r10_balanced.1.trace.new.log,AC,40.659,r10_crt_pipe,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a18.r10_balanced.1.timing.base.log,AC,6.414,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a18.r10_balanced.1.timing.new.log,AC,6.420,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a18.r10_balanced.2.timing.new.log,AC,6.413,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a18.r10_balanced.2.timing.base.log,AC,6.472,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a18.r10_balanced.3.timing.base.log,AC,6.420,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a18.r10_balanced.3.timing.new.log,AC,6.410,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a18.r10_balanced.1.trace.base.log,AC,6.461,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a18,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a18.r10_balanced.1.trace.new.log,AC,6.446,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a19.r10_balanced.1.timing.base.log,AC,6.073,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a19.r10_balanced.1.timing.new.log,AC,6.055,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a19.r10_balanced.2.timing.new.log,AC,6.050,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a19.r10_balanced.2.timing.base.log,AC,6.024,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a19.r10_balanced.3.timing.base.log,AC,6.022,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a19.r10_balanced.3.timing.new.log,AC,6.055,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a19.r10_balanced.1.trace.base.log,AC,6.052,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a19,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a19.r10_balanced.1.trace.new.log,AC,6.032,r9_crt_bound,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a20,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a20.r10_balanced.1.timing.base.log,AC,21.128,,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a20,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a20.r10_balanced.1.timing.new.log,AC,20.584,,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a20,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a20.r10_balanced.2.timing.new.log,AC,20.643,,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a20,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a20.r10_balanced.2.timing.base.log,AC,21.190,,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a20,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a20.r10_balanced.3.timing.base.log,AC,21.082,,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a20,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a20.r10_balanced.3.timing.new.log,AC,20.372,,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a20,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a20.r10_balanced.1.trace.base.log,AC,21.173,r8_tma_sw64,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a20,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a20.r10_balanced.1.trace.new.log,AC,20.469,r10_crt_pipe,full-balanced-a02-on,official suite,NT/fp64/fp64/1
+a21,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a21.r10_balanced.1.timing.base.log,AC,0.971,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a21,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a21.r10_balanced.1.timing.new.log,AC,0.973,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a21,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a21.r10_balanced.2.timing.new.log,AC,0.973,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a21,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a21.r10_balanced.2.timing.base.log,AC,0.971,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a21,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a21.r10_balanced.3.timing.base.log,AC,0.968,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a21,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a21.r10_balanced.3.timing.new.log,AC,0.973,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a21,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a21.r10_balanced.1.trace.base.log,AC,0.978,v4_gemv_vec,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a21,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a21.r10_balanced.1.trace.new.log,AC,0.987,v4_gemv_vec,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a22,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a22.r10_balanced.1.timing.base.log,AC,6.202,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a22,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a22.r10_balanced.1.timing.new.log,AC,6.235,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a22,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a22.r10_balanced.2.timing.new.log,AC,6.260,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a22,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a22.r10_balanced.2.timing.base.log,AC,6.172,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a22,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a22.r10_balanced.3.timing.base.log,AC,6.217,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a22,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a22.r10_balanced.3.timing.new.log,AC,6.237,,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a22,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a22.r10_balanced.1.trace.base.log,AC,6.099,r1_fp64_32x16,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a22,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a22.r10_balanced.1.trace.new.log,AC,6.185,r1_fp64_32x16,full-balanced-a02-on,official suite,NN/fp64/fp64/1
+a23,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a23.r10_balanced.1.timing.base.log,AC,0.968,,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a23,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a23.r10_balanced.1.timing.new.log,AC,0.961,,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a23,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a23.r10_balanced.2.timing.new.log,AC,0.964,,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a23,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a23.r10_balanced.2.timing.base.log,AC,0.967,,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a23,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a23.r10_balanced.3.timing.base.log,AC,0.964,,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a23,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a23.r10_balanced.3.timing.new.log,AC,0.963,,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a23,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a23.r10_balanced.1.trace.base.log,AC,0.978,r6_native64,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a23,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a23.r10_balanced.1.trace.new.log,AC,0.969,r6_native64,full-balanced-a02-on,official suite,NN/bf16/fp32/1
+a24,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a24.r10_balanced.1.timing.base.log,AC,2.592,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a24,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a24.r10_balanced.1.timing.new.log,AC,2.592,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a24,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a24.r10_balanced.2.timing.new.log,AC,2.596,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a24,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a24.r10_balanced.2.timing.base.log,AC,2.599,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a24,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a24.r10_balanced.3.timing.base.log,AC,2.593,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a24,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a24.r10_balanced.3.timing.new.log,AC,2.597,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a24,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a24.r10_balanced.1.trace.base.log,AC,2.599,v2_tiled_split_fp32,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a24,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a24.r10_balanced.1.trace.new.log,AC,2.598,v2_tiled_split_fp32,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a25.r10_balanced.1.timing.base.log,AC,0.007,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a25.r10_balanced.1.timing.new.log,AC,0.008,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a25.r10_balanced.2.timing.new.log,AC,0.008,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a25.r10_balanced.2.timing.base.log,AC,0.008,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a25.r10_balanced.3.timing.base.log,AC,0.008,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a25.r10_balanced.3.timing.new.log,AC,0.008,,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a25.r10_balanced.1.trace.base.log,AC,0.013,v4_gemv_vec,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a25,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a25.r10_balanced.1.trace.new.log,AC,0.012,v4_gemv_vec,full-balanced-a02-on,official suite,NN/fp32/fp32/1
+a26,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a26.r10_balanced.1.timing.base.log,AC,1.366,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a26,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a26.r10_balanced.1.timing.new.log,AC,1.363,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a26,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a26.r10_balanced.2.timing.new.log,AC,1.370,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a26,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a26.r10_balanced.2.timing.base.log,AC,1.369,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a26,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a26.r10_balanced.3.timing.base.log,AC,1.367,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a26,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a26.r10_balanced.3.timing.new.log,AC,1.373,,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a26,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a26.r10_balanced.1.trace.base.log,AC,1.376,v4_native_group,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a26,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a26.r10_balanced.1.trace.new.log,AC,1.380,v4_native_group,full-balanced-a02-on,official suite,NT/fp16/fp32/1
+a27,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a27.r10_balanced.1.timing.base.log,AC,1.730,,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a27,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a27.r10_balanced.1.timing.new.log,AC,4.086,,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a27,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a27.r10_balanced.2.timing.new.log,AC,2.137,,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a27,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a27.r10_balanced.2.timing.base.log,AC,1.725,,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a27,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a27.r10_balanced.3.timing.base.log,AC,1.738,,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a27,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a27.r10_balanced.3.timing.new.log,AC,1.732,,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a27,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a27.r10_balanced.1.trace.base.log,AC,1.771,r1_int_stream_p8,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a27,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a27.r10_balanced.1.trace.new.log,AC,1.882,r1_int_stream_p8,full-balanced-a02-on,official suite,TN/fp64/fp64/1
+a28,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a28.r10_balanced.1.timing.base.log,AC,0.051,,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a28,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a28.r10_balanced.1.timing.new.log,AC,0.050,,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a28,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a28.r10_balanced.2.timing.new.log,AC,0.050,,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a28,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a28.r10_balanced.2.timing.base.log,AC,0.051,,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a28,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a28.r10_balanced.3.timing.base.log,AC,0.050,,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a28,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a28.r10_balanced.3.timing.new.log,AC,0.050,,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a28,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a28.r10_balanced.1.trace.base.log,AC,0.057,r6_split32,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a28,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a28.r10_balanced.1.trace.new.log,AC,0.056,r6_split32,full-balanced-a02-on,official suite,TT/bf16/bf16/1
+a29,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a29.r10_balanced.1.timing.base.log,AC,0.085,,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a29,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a29.r10_balanced.1.timing.new.log,AC,0.086,,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a29,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a29.r10_balanced.2.timing.new.log,AC,0.089,,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a29,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a29.r10_balanced.2.timing.base.log,AC,0.084,,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a29,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a29.r10_balanced.3.timing.base.log,AC,0.084,,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a29,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a29.r10_balanced.3.timing.new.log,AC,0.093,,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a29,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a29.r10_balanced.1.trace.base.log,AC,0.091,r2_batch_vector,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a29,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a29.r10_balanced.1.trace.new.log,AC,0.093,r2_batch_vector,full-balanced-a02-on,official suite,NT/fp16/fp32/1024
+a30,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a30.r10_balanced.1.timing.base.log,AC,0.076,,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a30,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a30.r10_balanced.1.timing.new.log,AC,0.080,,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a30,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a30.r10_balanced.2.timing.new.log,AC,0.071,,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a30,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a30.r10_balanced.2.timing.base.log,AC,0.073,,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a30,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a30.r10_balanced.3.timing.base.log,AC,0.072,,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a30,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a30.r10_balanced.3.timing.new.log,AC,0.071,,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a30,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a30.r10_balanced.1.trace.base.log,AC,0.075,r2_batch_vector,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a30,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a30.r10_balanced.1.trace.new.log,AC,0.077,r2_batch_vector,full-balanced-a02-on,official suite,NN/bf16/fp32/1024
+a31,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a31.r10_balanced.1.timing.base.log,AC,0.117,,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a31,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a31.r10_balanced.1.timing.new.log,AC,0.118,,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a31,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a31.r10_balanced.2.timing.new.log,AC,0.117,,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a31,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a31.r10_balanced.2.timing.base.log,AC,0.120,,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a31,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a31.r10_balanced.3.timing.base.log,AC,0.118,,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a31,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a31.r10_balanced.3.timing.new.log,AC,0.117,,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a31,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a31.r10_balanced.1.trace.base.log,AC,0.124,v4_batch_fp32,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a31,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a31.r10_balanced.1.trace.new.log,AC,0.123,v4_batch_fp32,full-balanced-a02-on,official suite,NN/fp32/fp32/4096
+a32,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a32.r10_balanced.1.timing.base.log,AC,0.153,,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a32,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a32.r10_balanced.1.timing.new.log,AC,0.154,,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a32,2,r92_keep,r10_balanced,timing,new,r10_balanced,0,a32.r10_balanced.2.timing.new.log,AC,0.154,,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a32,2,r92_keep,r10_balanced,timing,base,r92_keep,0,a32.r10_balanced.2.timing.base.log,AC,0.154,,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a32,3,r92_keep,r10_balanced,timing,base,r92_keep,0,a32.r10_balanced.3.timing.base.log,AC,0.155,,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a32,3,r92_keep,r10_balanced,timing,new,r10_balanced,0,a32.r10_balanced.3.timing.new.log,AC,0.156,,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a32,1,r92_keep,r10_balanced,trace,base,r92_keep,0,a32.r10_balanced.1.trace.base.log,AC,0.166,r2_batch_vector,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a32,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,a32.r10_balanced.1.trace.new.log,AC,0.159,r2_batch_vector,full-balanced-a02-on,official suite,NN/fp16/fp16/64
+a04,1,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.1.timing.base.log,AC,0.296,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,1,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.1.timing.new.log,AC,0.297,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,2,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.2.timing.new.log,AC,0.297,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,2,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.2.timing.base.log,AC,0.297,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,3,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.3.timing.base.log,AC,0.298,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,3,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.3.timing.new.log,AC,0.298,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,4,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.4.timing.new.log,AC,0.301,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,4,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.4.timing.base.log,AC,0.306,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,5,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.5.timing.base.log,AC,0.298,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,5,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.5.timing.new.log,AC,0.303,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,6,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.6.timing.new.log,AC,0.299,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,6,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.6.timing.base.log,AC,0.299,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,7,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.7.timing.base.log,AC,0.303,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,7,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.7.timing.new.log,AC,0.299,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,8,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.8.timing.new.log,AC,0.298,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,8,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.8.timing.base.log,AC,0.297,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,9,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.9.timing.base.log,AC,0.299,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,9,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.9.timing.new.log,AC,0.303,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,10,r92_keep,r10_keep,timing,new,r10_keep,0,a04.r10_keep.10.timing.new.log,AC,0.298,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,10,r92_keep,r10_keep,timing,base,r92_keep,0,a04.r10_keep.10.timing.base.log,AC,0.301,,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,1,r92_keep,r10_keep,trace,base,r92_keep,0,a04.r10_keep.1.trace.base.log,AC,0.305,r6_native64,stability-a04-on,repeatability,TN/bf16/bf16/1
+a04,1,r92_keep,r10_keep,trace,new,r10_keep,0,a04.r10_keep.1.trace.new.log,AC,0.310,r6_native64,stability-a04-on,repeatability,TN/bf16/bf16/1
+a07,1,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.1.timing.base.log,AC,1.034,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,1,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.1.timing.new.log,AC,1.011,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,2,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.2.timing.new.log,AC,1.010,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,2,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.2.timing.base.log,AC,1.022,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,3,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.3.timing.base.log,AC,1.046,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,3,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.3.timing.new.log,AC,1.013,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,4,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.4.timing.new.log,AC,1.010,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,4,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.4.timing.base.log,AC,1.014,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,5,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.5.timing.base.log,AC,1.019,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,5,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.5.timing.new.log,AC,1.014,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,6,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.6.timing.new.log,AC,1.016,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,6,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.6.timing.base.log,AC,1.050,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,7,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.7.timing.base.log,AC,1.012,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,7,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.7.timing.new.log,AC,1.014,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,8,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.8.timing.new.log,AC,1.047,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,8,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.8.timing.base.log,AC,1.015,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,9,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.9.timing.base.log,AC,1.015,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,9,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.9.timing.new.log,AC,1.010,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,10,r92_keep,r10_keep,timing,new,r10_keep,0,a07.r10_keep.10.timing.new.log,AC,1.010,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,10,r92_keep,r10_keep,timing,base,r92_keep,0,a07.r10_keep.10.timing.base.log,AC,1.010,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,1,r92_keep,r10_keep,trace,base,r92_keep,0,a07.r10_keep.1.trace.base.log,AC,1.015,r9_direct_full,stability-a04-on,repeatability,NN/fp64/fp64/1
+a07,1,r92_keep,r10_keep,trace,new,r10_keep,0,a07.r10_keep.1.trace.new.log,AC,1.019,r9_direct_full,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.1.timing.base.log,AC,41.629,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.1.timing.new.log,AC,40.552,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,2,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.2.timing.new.log,AC,40.438,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,2,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.2.timing.base.log,AC,41.684,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,3,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.3.timing.base.log,AC,41.617,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,3,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.3.timing.new.log,AC,40.584,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,4,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.4.timing.new.log,AC,40.659,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,4,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.4.timing.base.log,AC,41.727,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,5,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.5.timing.base.log,AC,41.625,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,5,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.5.timing.new.log,AC,40.307,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,6,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.6.timing.new.log,AC,40.322,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,6,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.6.timing.base.log,AC,41.304,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,7,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.7.timing.base.log,AC,41.464,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,7,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.7.timing.new.log,AC,40.533,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,8,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.8.timing.new.log,AC,41.236,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,8,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.8.timing.base.log,AC,42.018,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,9,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.9.timing.base.log,AC,41.766,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,9,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.9.timing.new.log,AC,40.606,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,10,r92_keep,r10_keep,timing,new,r10_keep,0,a14.r10_keep.10.timing.new.log,AC,40.195,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,10,r92_keep,r10_keep,timing,base,r92_keep,0,a14.r10_keep.10.timing.base.log,AC,41.922,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,trace,base,r92_keep,0,a14.r10_keep.1.trace.base.log,AC,42.070,r8_tma_sw64,stability-a04-on,repeatability,NN/fp64/fp64/1
+a14,1,r92_keep,r10_keep,trace,new,r10_keep,0,a14.r10_keep.1.trace.new.log,AC,40.396,r10_crt_pipe,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,1,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.1.timing.base.log,AC,41.327,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,1,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.1.timing.new.log,AC,40.497,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,2,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.2.timing.new.log,AC,40.793,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,2,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.2.timing.base.log,AC,41.451,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,3,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.3.timing.base.log,AC,41.492,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,3,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.3.timing.new.log,AC,40.753,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,4,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.4.timing.new.log,AC,40.498,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,4,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.4.timing.base.log,AC,41.912,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,5,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.5.timing.base.log,AC,41.658,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,5,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.5.timing.new.log,AC,40.662,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,6,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.6.timing.new.log,AC,40.249,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,6,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.6.timing.base.log,AC,41.281,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,7,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.7.timing.base.log,AC,41.119,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,7,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.7.timing.new.log,AC,40.280,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,8,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.8.timing.new.log,AC,40.237,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,8,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.8.timing.base.log,AC,41.325,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,9,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.9.timing.base.log,AC,42.302,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,9,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.9.timing.new.log,AC,40.545,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,10,r92_keep,r10_keep,timing,new,r10_keep,0,a17.r10_keep.10.timing.new.log,AC,40.234,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,10,r92_keep,r10_keep,timing,base,r92_keep,0,a17.r10_keep.10.timing.base.log,AC,42.157,,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,1,r92_keep,r10_keep,trace,base,r92_keep,0,a17.r10_keep.1.trace.base.log,AC,41.470,r8_tma_sw64,stability-a04-on,repeatability,NN/fp64/fp64/1
+a17,1,r92_keep,r10_keep,trace,new,r10_keep,0,a17.r10_keep.1.trace.new.log,AC,40.436,r10_crt_pipe,stability-a04-on,repeatability,NN/fp64/fp64/1
+a20,1,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.1.timing.base.log,AC,21.008,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,1,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.1.timing.new.log,AC,20.383,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,2,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.2.timing.new.log,AC,20.443,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,2,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.2.timing.base.log,AC,21.111,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,3,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.3.timing.base.log,AC,21.242,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,3,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.3.timing.new.log,AC,20.691,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,4,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.4.timing.new.log,AC,20.385,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,4,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.4.timing.base.log,AC,21.372,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,5,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.5.timing.base.log,AC,21.195,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,5,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.5.timing.new.log,AC,20.368,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,6,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.6.timing.new.log,AC,20.422,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,6,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.6.timing.base.log,AC,21.091,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,7,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.7.timing.base.log,AC,21.143,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,7,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.7.timing.new.log,AC,20.384,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,8,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.8.timing.new.log,AC,20.473,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,8,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.8.timing.base.log,AC,20.945,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,9,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.9.timing.base.log,AC,20.983,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,9,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.9.timing.new.log,AC,20.252,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,10,r92_keep,r10_keep,timing,new,r10_keep,0,a20.r10_keep.10.timing.new.log,AC,20.446,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,10,r92_keep,r10_keep,timing,base,r92_keep,0,a20.r10_keep.10.timing.base.log,AC,20.976,,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,1,r92_keep,r10_keep,trace,base,r92_keep,0,a20.r10_keep.1.trace.base.log,AC,21.106,r8_tma_sw64,stability-a04-on,repeatability,NT/fp64/fp64/1
+a20,1,r92_keep,r10_keep,trace,new,r10_keep,0,a20.r10_keep.1.trace.new.log,AC,20.486,r10_crt_pipe,stability-a04-on,repeatability,NT/fp64/fp64/1
+a27,1,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.1.timing.base.log,AC,1.745,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,1,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.1.timing.new.log,AC,1.751,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,2,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.2.timing.new.log,AC,1.726,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,2,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.2.timing.base.log,AC,1.740,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,3,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.3.timing.base.log,AC,2.388,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,3,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.3.timing.new.log,AC,1.736,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,4,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.4.timing.new.log,AC,1.760,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,4,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.4.timing.base.log,AC,5.356,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,5,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.5.timing.base.log,AC,1.761,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,5,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.5.timing.new.log,AC,1.738,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,6,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.6.timing.new.log,AC,3.973,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,6,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.6.timing.base.log,AC,4.640,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,7,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.7.timing.base.log,AC,1.749,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,7,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.7.timing.new.log,AC,2.426,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,8,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.8.timing.new.log,AC,1.730,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,8,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.8.timing.base.log,AC,1.727,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,9,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.9.timing.base.log,AC,2.061,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,9,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.9.timing.new.log,AC,2.479,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,10,r92_keep,r10_keep,timing,new,r10_keep,0,a27.r10_keep.10.timing.new.log,AC,1.725,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,10,r92_keep,r10_keep,timing,base,r92_keep,0,a27.r10_keep.10.timing.base.log,AC,1.736,,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,1,r92_keep,r10_keep,trace,base,r92_keep,0,a27.r10_keep.1.trace.base.log,AC,1.761,r1_int_stream_p8,stability-a04-on,repeatability,TN/fp64/fp64/1
+a27,1,r92_keep,r10_keep,trace,new,r10_keep,0,a27.r10_keep.1.trace.new.log,AC,1.762,r1_int_stream_p8,stability-a04-on,repeatability,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_keep,timing,base,r92_keep,0,direct-full-fp64-tn.r10_keep.1.timing.base.log,AC,0.058,,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_keep,timing,new,r10_keep,0,direct-full-fp64-tn.r10_keep.1.timing.new.log,AC,0.053,,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_keep,trace,base,r92_keep,0,direct-full-fp64-tn.r10_keep.1.trace.base.log,AC,0.063,r9_direct_full,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_keep,trace,new,r10_keep,0,direct-full-fp64-tn.r10_keep.1.trace.new.log,AC,0.056,r9_direct_full,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_balanced,timing,base,r92_keep,0,direct-full-fp64-tn.r10_balanced.1.timing.base.log,AC,0.052,,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,direct-full-fp64-tn.r10_balanced.1.timing.new.log,AC,0.054,,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_balanced,trace,base,r92_keep,0,direct-full-fp64-tn.r10_balanced.1.trace.base.log,AC,0.060,r9_direct_full,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-fp64-tn,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,direct-full-fp64-tn.r10_balanced.1.trace.new.log,AC,0.056,r9_direct_full,independent,direct / full-fp64-tn,TN/fp64/fp64/1
+direct-full-nt,1,r92_keep,r10_keep,timing,base,r92_keep,0,direct-full-nt.r10_keep.1.timing.base.log,AC,0.057,,independent,direct / full-nt,NT/fp32/fp32/1
+direct-full-nt,1,r92_keep,r10_keep,timing,new,r10_keep,0,direct-full-nt.r10_keep.1.timing.new.log,AC,0.058,,independent,direct / full-nt,NT/fp32/fp32/1
+direct-full-nt,1,r92_keep,r10_keep,trace,base,r92_keep,0,direct-full-nt.r10_keep.1.trace.base.log,AC,0.060,r9_direct_full,independent,direct / full-nt,NT/fp32/fp32/1
+direct-full-nt,1,r92_keep,r10_keep,trace,new,r10_keep,0,direct-full-nt.r10_keep.1.trace.new.log,AC,0.062,r9_direct_full,independent,direct / full-nt,NT/fp32/fp32/1
+direct-full-nt,1,r92_keep,r10_balanced,timing,base,r92_keep,0,direct-full-nt.r10_balanced.1.timing.base.log,AC,0.058,,independent,direct / full-nt,NT/fp32/fp32/1
+direct-full-nt,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,direct-full-nt.r10_balanced.1.timing.new.log,AC,0.054,,independent,direct / full-nt,NT/fp32/fp32/1
+direct-full-nt,1,r92_keep,r10_balanced,trace,base,r92_keep,0,direct-full-nt.r10_balanced.1.trace.base.log,AC,0.062,r9_direct_full,independent,direct / full-nt,NT/fp32/fp32/1
+direct-full-nt,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,direct-full-nt.r10_balanced.1.trace.new.log,AC,0.065,r9_direct_full,independent,direct / full-nt,NT/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_keep,timing,base,r92_keep,0,direct-seg-tn.r10_keep.1.timing.base.log,AC,0.058,,independent,direct / seg-tn,TN/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_keep,timing,new,r10_keep,0,direct-seg-tn.r10_keep.1.timing.new.log,AC,0.058,,independent,direct / seg-tn,TN/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_keep,trace,base,r92_keep,0,direct-seg-tn.r10_keep.1.trace.base.log,AC,0.069,r9_direct_seg,independent,direct / seg-tn,TN/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_keep,trace,new,r10_keep,0,direct-seg-tn.r10_keep.1.trace.new.log,AC,0.071,r9_direct_seg,independent,direct / seg-tn,TN/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_balanced,timing,base,r92_keep,0,direct-seg-tn.r10_balanced.1.timing.base.log,AC,0.059,,independent,direct / seg-tn,TN/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,direct-seg-tn.r10_balanced.1.timing.new.log,AC,0.057,,independent,direct / seg-tn,TN/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_balanced,trace,base,r92_keep,0,direct-seg-tn.r10_balanced.1.trace.base.log,AC,0.064,r9_direct_seg,independent,direct / seg-tn,TN/fp32/fp32/1
+direct-seg-tn,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,direct-seg-tn.r10_balanced.1.trace.new.log,AC,0.063,r9_direct_seg,independent,direct / seg-tn,TN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_keep,timing,base,r92_keep,0,mixed-nn-k-tail.r10_keep.1.timing.base.log,AC,0.152,,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_keep,timing,new,r10_keep,0,mixed-nn-k-tail.r10_keep.1.timing.new.log,AC,0.146,,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_keep,trace,base,r92_keep,0,mixed-nn-k-tail.r10_keep.1.trace.base.log,AC,0.176,r9_mixed_kahan,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_keep,trace,new,r10_keep,0,mixed-nn-k-tail.r10_keep.1.trace.new.log,AC,0.162,r10_mixed_pipe,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_balanced,timing,base,r92_keep,0,mixed-nn-k-tail.r10_balanced.1.timing.base.log,AC,0.154,,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,mixed-nn-k-tail.r10_balanced.1.timing.new.log,AC,0.150,,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_balanced,trace,base,r92_keep,0,mixed-nn-k-tail.r10_balanced.1.trace.base.log,AC,0.210,r9_mixed_kahan,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nn-k-tail,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,mixed-nn-k-tail.r10_balanced.1.trace.new.log,AC,0.151,r10_mixed_balanced,independent,mixed / nn-k-tail,NN/fp32/fp32/1
+mixed-nt-k-tail,1,r92_keep,r10_keep,timing,base,r92_keep,0,mixed-nt-k-tail.r10_keep.1.timing.base.log,AC,0.168,,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-nt-k-tail,1,r92_keep,r10_keep,timing,new,r10_keep,0,mixed-nt-k-tail.r10_keep.1.timing.new.log,AC,0.144,,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-nt-k-tail,1,r92_keep,r10_keep,trace,base,r92_keep,0,mixed-nt-k-tail.r10_keep.1.trace.base.log,AC,0.167,r9_mixed_kahan,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-nt-k-tail,1,r92_keep,r10_keep,trace,new,r10_keep,0,mixed-nt-k-tail.r10_keep.1.trace.new.log,AC,0.149,r10_mixed_pipe,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-nt-k-tail,1,r92_keep,r10_balanced,timing,base,r92_keep,0,mixed-nt-k-tail.r10_balanced.1.timing.base.log,AC,0.153,,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-nt-k-tail,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,mixed-nt-k-tail.r10_balanced.1.timing.new.log,AC,0.155,,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-nt-k-tail,1,r92_keep,r10_balanced,trace,base,r92_keep,0,mixed-nt-k-tail.r10_balanced.1.trace.base.log,AC,0.160,r9_mixed_kahan,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-nt-k-tail,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,mixed-nt-k-tail.r10_balanced.1.trace.new.log,AC,0.171,r10_mixed_pipe,independent,mixed / nt-k-tail,NT/fp64/fp64/1
+mixed-odd-k-fallback,1,r92_keep,r10_keep,timing,base,r92_keep,0,mixed-odd-k-fallback.r10_keep.1.timing.base.log,AC,0.157,,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-k-fallback,1,r92_keep,r10_keep,timing,new,r10_keep,0,mixed-odd-k-fallback.r10_keep.1.timing.new.log,AC,0.161,,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-k-fallback,1,r92_keep,r10_keep,trace,base,r92_keep,0,mixed-odd-k-fallback.r10_keep.1.trace.base.log,AC,0.171,r1_simt128,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-k-fallback,1,r92_keep,r10_keep,trace,new,r10_keep,0,mixed-odd-k-fallback.r10_keep.1.trace.new.log,AC,0.160,r1_simt128,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-k-fallback,1,r92_keep,r10_balanced,timing,base,r92_keep,0,mixed-odd-k-fallback.r10_balanced.1.timing.base.log,AC,0.162,,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-k-fallback,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,mixed-odd-k-fallback.r10_balanced.1.timing.new.log,AC,0.160,,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-k-fallback,1,r92_keep,r10_balanced,trace,base,r92_keep,0,mixed-odd-k-fallback.r10_balanced.1.trace.base.log,AC,0.163,r1_simt128,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-k-fallback,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,mixed-odd-k-fallback.r10_balanced.1.trace.new.log,AC,0.162,r1_simt128,independent,mixed / odd-k-fallback,NT/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_keep,timing,base,r92_keep,0,mixed-odd-output-fallback.r10_keep.1.timing.base.log,AC,0.102,,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_keep,timing,new,r10_keep,0,mixed-odd-output-fallback.r10_keep.1.timing.new.log,AC,0.102,,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_keep,trace,base,r92_keep,0,mixed-odd-output-fallback.r10_keep.1.trace.base.log,AC,0.107,r1_simt128,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_keep,trace,new,r10_keep,0,mixed-odd-output-fallback.r10_keep.1.trace.new.log,AC,0.108,r1_simt128,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_balanced,timing,base,r92_keep,0,mixed-odd-output-fallback.r10_balanced.1.timing.base.log,AC,0.102,,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,mixed-odd-output-fallback.r10_balanced.1.timing.new.log,AC,0.102,,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_balanced,trace,base,r92_keep,0,mixed-odd-output-fallback.r10_balanced.1.trace.base.log,AC,0.108,r1_simt128,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-odd-output-fallback,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,mixed-odd-output-fallback.r10_balanced.1.trace.new.log,AC,0.107,r1_simt128,independent,mixed / odd-output-fallback,NN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_keep,timing,base,r92_keep,0,mixed-tn-k-tail.r10_keep.1.timing.base.log,AC,0.170,,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_keep,timing,new,r10_keep,0,mixed-tn-k-tail.r10_keep.1.timing.new.log,AC,0.157,,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_keep,trace,base,r92_keep,0,mixed-tn-k-tail.r10_keep.1.trace.base.log,AC,0.169,r9_mixed_kahan,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_keep,trace,new,r10_keep,0,mixed-tn-k-tail.r10_keep.1.trace.new.log,AC,0.162,r10_mixed_pipe,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_balanced,timing,base,r92_keep,0,mixed-tn-k-tail.r10_balanced.1.timing.base.log,AC,0.166,,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,mixed-tn-k-tail.r10_balanced.1.timing.new.log,AC,0.155,,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_balanced,trace,base,r92_keep,0,mixed-tn-k-tail.r10_balanced.1.trace.base.log,AC,0.173,r9_mixed_kahan,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tn-k-tail,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,mixed-tn-k-tail.r10_balanced.1.trace.new.log,AC,0.158,r10_mixed_pipe,independent,mixed / tn-k-tail,TN/fp32/fp32/1
+mixed-tt-wide,1,r92_keep,r10_keep,timing,base,r92_keep,0,mixed-tt-wide.r10_keep.1.timing.base.log,AC,0.157,,independent,mixed / tt-wide,TT/fp64/fp64/1
+mixed-tt-wide,1,r92_keep,r10_keep,timing,new,r10_keep,0,mixed-tt-wide.r10_keep.1.timing.new.log,AC,0.148,,independent,mixed / tt-wide,TT/fp64/fp64/1
+mixed-tt-wide,1,r92_keep,r10_keep,trace,base,r92_keep,0,mixed-tt-wide.r10_keep.1.trace.base.log,AC,0.162,r9_mixed_kahan,independent,mixed / tt-wide,TT/fp64/fp64/1
+mixed-tt-wide,1,r92_keep,r10_keep,trace,new,r10_keep,0,mixed-tt-wide.r10_keep.1.trace.new.log,AC,0.156,r10_mixed_pipe,independent,mixed / tt-wide,TT/fp64/fp64/1
+mixed-tt-wide,1,r92_keep,r10_balanced,timing,base,r92_keep,0,mixed-tt-wide.r10_balanced.1.timing.base.log,AC,0.156,,independent,mixed / tt-wide,TT/fp64/fp64/1
+mixed-tt-wide,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,mixed-tt-wide.r10_balanced.1.timing.new.log,AC,0.147,,independent,mixed / tt-wide,TT/fp64/fp64/1
+mixed-tt-wide,1,r92_keep,r10_balanced,trace,base,r92_keep,0,mixed-tt-wide.r10_balanced.1.trace.base.log,AC,0.161,r9_mixed_kahan,independent,mixed / tt-wide,TT/fp64/fp64/1
+mixed-tt-wide,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,mixed-tt-wide.r10_balanced.1.trace.new.log,AC,0.152,r10_mixed_pipe,independent,mixed / tt-wide,TT/fp64/fp64/1
+native-small-batch,1,r92_keep,r10_keep,timing,base,r92_keep,0,native-small-batch.r10_keep.1.timing.base.log,AC,0.017,,independent,native / small-batch,NN/fp16/fp32/32
+native-small-batch,1,r92_keep,r10_keep,timing,new,r10_keep,0,native-small-batch.r10_keep.1.timing.new.log,AC,0.017,,independent,native / small-batch,NN/fp16/fp32/32
+native-small-batch,1,r92_keep,r10_keep,trace,base,r92_keep,0,native-small-batch.r10_keep.1.trace.base.log,AC,0.022,r2_batch_vector,independent,native / small-batch,NN/fp16/fp32/32
+native-small-batch,1,r92_keep,r10_keep,trace,new,r10_keep,0,native-small-batch.r10_keep.1.trace.new.log,AC,0.021,r2_batch_vector,independent,native / small-batch,NN/fp16/fp32/32
+native-small-batch,1,r92_keep,r10_balanced,timing,base,r92_keep,0,native-small-batch.r10_balanced.1.timing.base.log,AC,0.017,,independent,native / small-batch,NN/fp16/fp32/32
+native-small-batch,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,native-small-batch.r10_balanced.1.timing.new.log,AC,0.017,,independent,native / small-batch,NN/fp16/fp32/32
+native-small-batch,1,r92_keep,r10_balanced,trace,base,r92_keep,0,native-small-batch.r10_balanced.1.trace.base.log,AC,0.022,r2_batch_vector,independent,native / small-batch,NN/fp16/fp32/32
+native-small-batch,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,native-small-batch.r10_balanced.1.trace.new.log,AC,0.022,r2_batch_vector,independent,native / small-batch,NN/fp16/fp32/32
+strict-odd-output,1,r92_keep,r10_keep,timing,base,r92_keep,0,strict-odd-output.r10_keep.1.timing.base.log,AC,0.412,,independent,strict / odd-output,NT/fp64/fp64/1
+strict-odd-output,1,r92_keep,r10_keep,timing,new,r10_keep,0,strict-odd-output.r10_keep.1.timing.new.log,AC,0.418,,independent,strict / odd-output,NT/fp64/fp64/1
+strict-odd-output,1,r92_keep,r10_keep,trace,base,r92_keep,0,strict-odd-output.r10_keep.1.trace.base.log,AC,0.466,r1_int_stream_p8,independent,strict / odd-output,NT/fp64/fp64/1
+strict-odd-output,1,r92_keep,r10_keep,trace,new,r10_keep,0,strict-odd-output.r10_keep.1.trace.new.log,AC,0.450,r1_int_stream_p8,independent,strict / odd-output,NT/fp64/fp64/1
+strict-odd-output,1,r92_keep,r10_balanced,timing,base,r92_keep,0,strict-odd-output.r10_balanced.1.timing.base.log,AC,0.456,,independent,strict / odd-output,NT/fp64/fp64/1
+strict-odd-output,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,strict-odd-output.r10_balanced.1.timing.new.log,AC,0.410,,independent,strict / odd-output,NT/fp64/fp64/1
+strict-odd-output,1,r92_keep,r10_balanced,trace,base,r92_keep,0,strict-odd-output.r10_balanced.1.trace.base.log,AC,0.448,r1_int_stream_p8,independent,strict / odd-output,NT/fp64/fp64/1
+strict-odd-output,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,strict-odd-output.r10_balanced.1.trace.new.log,AC,0.448,r1_int_stream_p8,independent,strict / odd-output,NT/fp64/fp64/1
+strict-tn,1,r92_keep,r10_keep,timing,base,r92_keep,0,strict-tn.r10_keep.1.timing.base.log,AC,1.002,,independent,strict / tn,TN/fp64/fp64/1
+strict-tn,1,r92_keep,r10_keep,timing,new,r10_keep,0,strict-tn.r10_keep.1.timing.new.log,AC,1.007,,independent,strict / tn,TN/fp64/fp64/1
+strict-tn,1,r92_keep,r10_keep,trace,base,r92_keep,0,strict-tn.r10_keep.1.trace.base.log,AC,1.008,r9_crt_bound,independent,strict / tn,TN/fp64/fp64/1
+strict-tn,1,r92_keep,r10_keep,trace,new,r10_keep,0,strict-tn.r10_keep.1.trace.new.log,AC,1.004,r9_crt_bound,independent,strict / tn,TN/fp64/fp64/1
+strict-tn,1,r92_keep,r10_balanced,timing,base,r92_keep,0,strict-tn.r10_balanced.1.timing.base.log,AC,1.002,,independent,strict / tn,TN/fp64/fp64/1
+strict-tn,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,strict-tn.r10_balanced.1.timing.new.log,AC,1.007,,independent,strict / tn,TN/fp64/fp64/1
+strict-tn,1,r92_keep,r10_balanced,trace,base,r92_keep,0,strict-tn.r10_balanced.1.trace.base.log,AC,1.005,r9_crt_bound,independent,strict / tn,TN/fp64/fp64/1
+strict-tn,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,strict-tn.r10_balanced.1.trace.new.log,AC,1.001,r9_crt_bound,independent,strict / tn,TN/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_keep,timing,base,r92_keep,0,strict-wide-odd-k.r10_keep.1.timing.base.log,AC,1.042,,independent,strict / wide-odd-k,NT/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_keep,timing,new,r10_keep,0,strict-wide-odd-k.r10_keep.1.timing.new.log,AC,1.044,,independent,strict / wide-odd-k,NT/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_keep,trace,base,r92_keep,0,strict-wide-odd-k.r10_keep.1.trace.base.log,AC,1.052,r9_crt_bound,independent,strict / wide-odd-k,NT/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_keep,trace,new,r10_keep,0,strict-wide-odd-k.r10_keep.1.trace.new.log,AC,1.050,r9_crt_bound,independent,strict / wide-odd-k,NT/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_balanced,timing,base,r92_keep,0,strict-wide-odd-k.r10_balanced.1.timing.base.log,AC,1.052,,independent,strict / wide-odd-k,NT/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,strict-wide-odd-k.r10_balanced.1.timing.new.log,AC,1.052,,independent,strict / wide-odd-k,NT/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_balanced,trace,base,r92_keep,0,strict-wide-odd-k.r10_balanced.1.trace.base.log,AC,1.063,r9_crt_bound,independent,strict / wide-odd-k,NT/fp64/fp64/1
+strict-wide-odd-k,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,strict-wide-odd-k.r10_balanced.1.trace.new.log,AC,1.045,r9_crt_bound,independent,strict / wide-odd-k,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_keep,timing,base,r92_keep,0,wide-scaled-retry.r10_keep.1.timing.base.log,AC,0.105,,independent,wide / scaled-retry,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_keep,timing,new,r10_keep,0,wide-scaled-retry.r10_keep.1.timing.new.log,AC,0.112,,independent,wide / scaled-retry,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_keep,trace,base,r92_keep,0,wide-scaled-retry.r10_keep.1.trace.base.log,AC,0.112,r9_reuse_full,independent,wide / scaled-retry,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_keep,trace,new,r10_keep,0,wide-scaled-retry.r10_keep.1.trace.new.log,AC,0.111,r9_reuse_full,independent,wide / scaled-retry,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_balanced,timing,base,r92_keep,0,wide-scaled-retry.r10_balanced.1.timing.base.log,AC,0.105,,independent,wide / scaled-retry,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,wide-scaled-retry.r10_balanced.1.timing.new.log,AC,0.100,,independent,wide / scaled-retry,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_balanced,trace,base,r92_keep,0,wide-scaled-retry.r10_balanced.1.trace.base.log,AC,0.111,r9_reuse_full,independent,wide / scaled-retry,NT/fp64/fp64/1
+wide-scaled-retry,1,r92_keep,r10_balanced,trace,new,r10_balanced,0,wide-scaled-retry.r10_balanced.1.trace.new.log,AC,0.110,r9_reuse_full,independent,wide / scaled-retry,NT/fp64/fp64/1
+a01,1,r92_keep,r10_keep,timing,new,r10_keep,0,a01.r10_keep.2.timing.new.log,AC,2.972,,full-keep-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_keep,timing,new,r10_keep,0,a01.r10_keep.3.timing.new.log,AC,1.012,,full-keep-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_keep,timing,base,r92_keep,0,a01.r10_keep.2.timing.base.log,AC,0.998,,full-keep-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_keep,timing,base,r92_keep,0,a01.r10_keep.1.timing.base.log,AC,1.130,,full-keep-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_keep,timing,base,r92_keep,0,a01.r10_keep.3.timing.base.log,AC,1.285,,full-keep-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_keep,timing,new,r10_keep,0,a01.r10_keep.1.timing.new.log,AC,1.009,,full-keep-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a01.r10_balanced.2.timing.base.log,AC,1.932,,full-balanced-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a01.r10_balanced.3.timing.base.log,TLE,6.943,,full-balanced-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a01.r10_balanced.2.timing.new.log,AC,2.713,,full-balanced-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_balanced,timing,new,r10_balanced,0,a01.r10_balanced.1.timing.new.log,AC,3.623,,full-balanced-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_balanced,timing,base,r92_keep,0,a01.r10_balanced.1.timing.base.log,AC,2.246,,full-balanced-a01,partial / repeatability,NN/bf16/fp32/1
+a01,1,r92_keep,r10_keep,timing,base,r92_keep,0,a01.r10_keep.1.timing.base.log,TLE,5.189,,stability-a01,partial / repeatability,NN/bf16/fp32/1

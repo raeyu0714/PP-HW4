@@ -1,0 +1,9 @@
+srun: job 361602 queued and waiting for resources
+srun: job 361602 has been allocated resources
+case mixed-tn-k-tail: gemm M=1152 N=1056 K=992 op=TN fp32->fp32 lda=1157 ldb=1063 ldc=1061 batch=1 alpha=0.25 beta=0.5 tol=1e-05
+run 1: 0.170 ms, max err 2.947e-08 at (0,151,89)
+run 2: 0.169 ms, max err 2.947e-08 at (0,151,89)
+run 3: 0.172 ms, max err 2.947e-08 at (0,151,89)
+time: 0.170 0.169 0.172 ms, median 0.170 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tn-k-tail status=AC err=2.947e-08 at=(0,151,89) time_ms=0.170 limit_ms=10000.000 workspace_mib=64.0

@@ -1,0 +1,4 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+Evidence: /home/pp26s108/hw4-r10-9181714/stability-a04-on ; inspect summary.csv and actual trace paths; no official judge performed

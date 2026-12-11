@@ -1,0 +1,9 @@
+srun: job 358060 queued and waiting for resources
+srun: job 358060 has been allocated resources
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 22.269 ms, max err 1.020e-08 at (0,858,4545)
+run 2: 20.996 ms, max err 1.020e-08 at (0,858,4545)
+run 3: 20.830 ms, max err 1.020e-08 at (0,858,4545)
+time: 22.269 20.996 20.830 ms, median 20.996 ms, limit 59.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=1.020e-08 at=(0,858,4545) time_ms=20.996 limit_ms=59.000 workspace_mib=576.0

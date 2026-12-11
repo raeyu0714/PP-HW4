@@ -1,0 +1,22 @@
+{
+  "baseline_sha": "b9c6542f780ff1ed17a43a080b8096266948b258",
+  "candidate_sha": "91817143be96686bd5caae356def34585277e632",
+  "argv": [
+    "/home/pp26s108/hw4-r10-9181714/scripts/r10_nsys_adapter.py",
+    "--stage",
+    "profile",
+    "--baseline",
+    "/home/pp26s108/hw4-r10-9181714/build/hw4a",
+    "--candidate",
+    "/home/pp26s108/hw4-r10-9181714/build/hw4a",
+    "--candidate-sha",
+    "91817143be96686bd5caae356def34585277e632",
+    "--case-dir",
+    "/home/pp26s108/hw4-r10-9181714/build/testcases",
+    "--out",
+    "/home/pp26s108/hw4-r10-9181714/nsys"
+  ],
+  "stage": "profile",
+  "baseline_sha256": "c81e02633e2b28f796037706c3227de43e259f7a582d1f2bb9b8b4103be07470",
+  "candidate_sha256": "c81e02633e2b28f796037706c3227de43e259f7a582d1f2bb9b8b4103be07470"
+}

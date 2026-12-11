@@ -1,0 +1,17 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a11,PP_R1_CALL_1,memcpy,memcpy,1,1184,1184,1184
+a11,PP_R1_CALL_1,memset,memset,1,640,640,640
+a11,PP_R1_CALL_1,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,2,3441569,1674113,1767456
+a11,PP_R1_CALL_1,"void <unnamed>::r9::mixed_tma<(int)64, (bool)1>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,1,20313227,20313227,20313227
+a11,PP_R1_CALL_2,memcpy,memcpy,1,672,672,672
+a11,PP_R1_CALL_2,memset,memset,1,256,256,256
+a11,PP_R1_CALL_2,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,2,3438978,1676033,1762945
+a11,PP_R1_CALL_2,"void <unnamed>::r9::mixed_tma<(int)64, (bool)1>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,1,20782635,20782635,20782635
+a11,PP_R1_CALL_3,memcpy,memcpy,1,544,544,544
+a11,PP_R1_CALL_3,memset,memset,1,256,256,256
+a11,PP_R1_CALL_3,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,2,3491842,1697665,1794177
+a11,PP_R1_CALL_3,"void <unnamed>::r9::mixed_tma<(int)64, (bool)1>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,1,20571019,20571019,20571019
+a11,PP_R1_CALL_4,memcpy,memcpy,1,512,512,512
+a11,PP_R1_CALL_4,memset,memset,1,256,256,256
+a11,PP_R1_CALL_4,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,2,3435970,1679681,1756289
+a11,PP_R1_CALL_4,"void <unnamed>::r9::mixed_tma<(int)64, (bool)1>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,1,20424427,20424427,20424427

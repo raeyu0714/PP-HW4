@@ -1,0 +1,9 @@
+srun: job 361594 queued and waiting for resources
+srun: job 361594 has been allocated resources
+case mixed-odd-output-fallback: gemm M=1025 N=1057 K=1024 op=NN fp32->fp32 lda=1024 ldb=1057 ldc=1057 batch=1 alpha=0.5 beta=0 tol=1e-05
+run 1: 0.103 ms, max err 2.409e-07 at (0,218,118)
+run 2: 0.102 ms, max err 2.409e-07 at (0,218,118)
+run 3: 0.102 ms, max err 2.409e-07 at (0,218,118)
+time: 0.103 0.102 0.102 ms, median 0.102 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=mixed-odd-output-fallback status=AC err=2.409e-07 at=(0,218,118) time_ms=0.102 limit_ms=10000.000 workspace_mib=32.0

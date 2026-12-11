@@ -1,0 +1,17 @@
+srun: job 361999 queued and waiting for resources
+srun: job 361999 has been allocated resources
+case a11: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 3145800 (/home/pp26s108/hw4-r10-9181714/build/hw4a)
+PP_GEMM path=r10_mixed_pipe split=1
+PP_GEMM path=r10_mixed_pipe split=1
+==PROF== Profiling "mixed_pipe": 0%....50%....100% - 21 passes
+PP_GEMM path=r10_mixed_pipe split=1
+PP_GEMM path=r10_mixed_pipe split=1
+run 1: 3329.462 ms, max err 9.111e-09 at (0,5461,4081)
+run 2: 21.228 ms, max err 9.111e-09 at (0,5461,4081)
+run 3: 21.521 ms, max err 9.111e-09 at (0,5461,4081)
+time: 3329.462 21.228 21.521 ms, median 21.521 ms, limit 67.000 ms
+workspace: 5396.1 MiB (limit 4096 MiB)
+RESULT case=a11 status=WA err=9.111e-09 at=(0,5461,4081) time_ms=21.521 limit_ms=67.000 workspace_mib=5396.1 reason="workspace exceeded"
+==PROF== Disconnected from process 3145800
+==PROF== Report: /home/pp26s108/hw4-r10-9181714/ncu/profile/a11/r10_keep/ncu/capture.ncu-repz

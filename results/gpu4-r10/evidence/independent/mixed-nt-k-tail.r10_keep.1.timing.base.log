@@ -1,0 +1,9 @@
+srun: job 361543 queued and waiting for resources
+srun: job 361543 has been allocated resources
+case mixed-nt-k-tail: gemm M=1152 N=1056 K=992 op=NT fp64->fp64 lda=997 ldb=999 ldc=1061 batch=1 alpha=0.5 beta=0 tol=1e-05
+run 1: 0.168 ms, max err 2.516e-08 at (0,39,389)
+run 2: 0.174 ms, max err 2.516e-08 at (0,39,389)
+run 3: 0.166 ms, max err 2.516e-08 at (0,39,389)
+time: 0.168 0.174 0.166 ms, median 0.168 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-nt-k-tail status=AC err=2.516e-08 at=(0,39,389) time_ms=0.168 limit_ms=10000.000 workspace_mib=64.0

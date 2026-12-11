@@ -1,0 +1,6 @@
+case	trial	base	candidate	phase	role	mode	exit	log
+a01	1	r92_keep	r10_balanced	timing	base	r92_keep	0	a01.r10_balanced.1.timing.base.log
+a01	1	r92_keep	r10_balanced	timing	new	r10_balanced	0	a01.r10_balanced.1.timing.new.log
+a01	2	r92_keep	r10_balanced	timing	new	r10_balanced	0	a01.r10_balanced.2.timing.new.log
+a01	2	r92_keep	r10_balanced	timing	base	r92_keep	0	a01.r10_balanced.2.timing.base.log
+a01	3	r92_keep	r10_balanced	timing	base	r92_keep	0	a01.r10_balanced.3.timing.base.log

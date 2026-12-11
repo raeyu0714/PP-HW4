@@ -1,0 +1,9 @@
+srun: job 361456 queued and waiting for resources
+srun: job 361456 has been allocated resources
+case direct-full-nt: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0.25 tol=0.01
+run 1: 0.063 ms, max err 5.857e-05 at (0,17,329)
+run 2: 0.058 ms, max err 5.857e-05 at (0,17,329)
+run 3: 0.056 ms, max err 5.857e-05 at (0,17,329)
+time: 0.063 0.058 0.056 ms, median 0.058 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=direct-full-nt status=AC err=5.857e-05 at=(0,17,329) time_ms=0.058 limit_ms=10000.000 workspace_mib=32.0

@@ -1,0 +1,5 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+FAIL-CLOSED /home/pp26s108/hw4-r10-9181714/full-keep/a01.r10_keep.1.trace.new.log exit 0 result [('a01', 'TLE')]
+STOP case=a01 trial=1 phase=trace role=new mode=r10_keep exit=0 log=a01.r10_keep.1.trace.new.log

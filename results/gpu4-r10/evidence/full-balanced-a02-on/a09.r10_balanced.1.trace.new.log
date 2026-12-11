@@ -1,0 +1,13 @@
+srun: job 360293 queued and waiting for resources
+srun: job 360293 has been allocated resources
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r10_mixed_balanced split=1
+PP_GEMM path=r10_mixed_balanced split=1
+PP_GEMM path=r10_mixed_balanced split=1
+PP_GEMM path=r10_mixed_balanced split=1
+run 1: 21.723 ms, max err 1.020e-08 at (0,858,4545)
+run 2: 26.403 ms, max err 1.020e-08 at (0,858,4545)
+run 3: 21.901 ms, max err 1.020e-08 at (0,858,4545)
+time: 21.723 26.403 21.901 ms, median 21.901 ms, limit 59.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=1.020e-08 at=(0,858,4545) time_ms=21.901 limit_ms=59.000 workspace_mib=576.0

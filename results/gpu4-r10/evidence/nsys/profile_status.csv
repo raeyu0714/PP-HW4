@@ -1,0 +1,11 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit
+a09,r92_keep,nsys,mixed_tma,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a09/r92_keep/nsys/capture.nsys-rep,0,0
+a09,r10_keep,nsys,mixed_pipe,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a09/r10_keep/nsys/capture.nsys-rep,0,1
+a11,r92_keep,nsys,mixed_tma,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a11/r92_keep/nsys/capture.nsys-rep,0,0
+a11,r10_keep,nsys,mixed_pipe,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a11/r10_keep/nsys/capture.nsys-rep,0,1
+a14,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a14/r92_keep/nsys/capture.nsys-rep,0,0
+a14,r10_keep,nsys,crt_pipe,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a14/r10_keep/nsys/capture.nsys-rep,0,1
+a17,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a17/r92_keep/nsys/capture.nsys-rep,0,0
+a17,r10_keep,nsys,crt_pipe,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a17/r10_keep/nsys/capture.nsys-rep,0,1
+a20,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a20/r92_keep/nsys/capture.nsys-rep,0,0
+a20,r10_keep,nsys,crt_pipe,0,/home/pp26s108/hw4-r10-9181714/nsys/profile/a20/r10_keep/nsys/capture.nsys-rep,0,1

@@ -1,0 +1,1 @@
+STOP case=a01 trial=3 phase=timing role=base mode=r92_keep exit=0 log=a01.r10_balanced.3.timing.base.log

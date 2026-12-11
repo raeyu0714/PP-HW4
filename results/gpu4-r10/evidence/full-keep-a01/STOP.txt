@@ -1,0 +1,1 @@
+STOP case=a01 trial=1 phase=trace role=new mode=r10_keep exit=0 log=a01.r10_keep.1.trace.new.log

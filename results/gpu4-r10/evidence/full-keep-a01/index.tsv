@@ -1,0 +1,9 @@
+case	trial	base	candidate	phase	role	mode	exit	log
+a01	1	r92_keep	r10_keep	timing	base	r92_keep	0	a01.r10_keep.1.timing.base.log
+a01	1	r92_keep	r10_keep	timing	new	r10_keep	0	a01.r10_keep.1.timing.new.log
+a01	2	r92_keep	r10_keep	timing	new	r10_keep	0	a01.r10_keep.2.timing.new.log
+a01	2	r92_keep	r10_keep	timing	base	r92_keep	0	a01.r10_keep.2.timing.base.log
+a01	3	r92_keep	r10_keep	timing	base	r92_keep	0	a01.r10_keep.3.timing.base.log
+a01	3	r92_keep	r10_keep	timing	new	r10_keep	0	a01.r10_keep.3.timing.new.log
+a01	1	r92_keep	r10_keep	trace	base	r92_keep	0	a01.r10_keep.1.trace.base.log
+a01	1	r92_keep	r10_keep	trace	new	r10_keep	0	a01.r10_keep.1.trace.new.log

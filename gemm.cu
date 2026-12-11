@@ -231,6 +231,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_r7.cuh"
 #include "gemm_r8.cuh"
 #include "gemm_r9.cuh"
+#include "gemm_r10.cuh"
 
 // Integrated R4 candidate: generic work, shape, type and tolerance routing.
 // Kernels unchanged; combined policy requires full regression.
@@ -280,6 +281,29 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
+    // R10 research: baseline r92_keep remains unchanged and default is unchanged.
+    if(same(mode,"r10_keep")||same(mode,"r10_balanced")){
+        const bool balanced=same(mode,"r10_balanced");
+        const bool fp=d.typeAB==PP_FP32||d.typeAB==PP_FP64;
+        const double work=2.0*d.M*d.N*d.K;
+        const bool valid=fp&&(d.typeC==PP_FP32||d.typeC==PP_FP64)&&
+            d.batch==1&&d.M>0&&d.N>0&&d.K>0&&std::isfinite(d.tol)&&
+            std::isfinite(d.alpha)&&std::isfinite(d.beta);
+        const char* backend=nullptr;
+        if(valid&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
+           d.M%128==0&&d.N%64==0&&std::min(d.M,d.N)>=1024&&
+           d.K>=512&&work>=3e11&&d.tol>=1e-13&&d.tol<1e-5)
+            backend="r10_crt_pipe";
+        else if(valid&&work>=2e9&&d.tol>=1e-5&&d.tol<.001&&
+                d.M%128==0&&d.N%32==0&&d.K%32==0)
+            backend=balanced&&d.N%64==0?"r10_mixed_balanced":"r10_mixed_pipe";
+        if(backend&&r10::dispatch(backend,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        mode="r92_keep";
+    }
+    if(std::strncmp(mode,"r10_",4)==0){
+        if(r10::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        mode="r92_keep";
+    }
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
     // R9.1 integration, opt-in; keep the previously tested R82 control.

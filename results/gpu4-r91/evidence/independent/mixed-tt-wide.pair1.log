@@ -1,0 +1,49 @@
+srun: job 342116 queued and waiting for resources
+srun: job 342116 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 1897 MHz, 810 MHz, 44, 56.13 W
+@@RUN TIMING base
+case mixed-tt-wide: gemm M=1152 N=1056 K=992 op=TT fp64->fp64 lda=1157 ldb=999 ldc=1061 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.364 ms, max err 7.325e-08 at (0,1144,81)
+run 2: 0.364 ms, max err 7.325e-08 at (0,1144,81)
+run 3: 0.359 ms, max err 7.325e-08 at (0,1144,81)
+time: 0.364 0.364 0.359 ms, median 0.364 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tt-wide status=AC err=7.325e-08 at=(0,1144,81) time_ms=0.364 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case mixed-tt-wide: gemm M=1152 N=1056 K=992 op=TT fp64->fp64 lda=1157 ldb=999 ldc=1061 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.177 ms, max err 2.652e-08 at (0,176,529)
+run 2: 0.157 ms, max err 2.652e-08 at (0,176,529)
+run 3: 0.154 ms, max err 2.652e-08 at (0,176,529)
+time: 0.177 0.157 0.154 ms, median 0.157 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tt-wide status=AC err=2.652e-08 at=(0,176,529) time_ms=0.157 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case mixed-tt-wide: gemm M=1152 N=1056 K=992 op=TT fp64->fp64 lda=1157 ldb=999 ldc=1061 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+run 1: 2.785 ms, max err 7.325e-08 at (0,1144,81)
+run 2: 3.291 ms, max err 7.325e-08 at (0,1144,81)
+run 3: 2.414 ms, max err 7.325e-08 at (0,1144,81)
+time: 2.785 3.291 2.414 ms, median 2.785 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tt-wide status=AC err=7.325e-08 at=(0,1144,81) time_ms=2.785 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case mixed-tt-wide: gemm M=1152 N=1056 K=992 op=TT fp64->fp64 lda=1157 ldb=999 ldc=1061 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+run 1: 0.193 ms, max err 2.652e-08 at (0,176,529)
+run 2: 0.165 ms, max err 2.652e-08 at (0,176,529)
+run 3: 0.165 ms, max err 2.652e-08 at (0,176,529)
+time: 0.193 0.165 0.165 ms, median 0.165 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tt-wide status=AC err=2.652e-08 at=(0,176,529) time_ms=0.165 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

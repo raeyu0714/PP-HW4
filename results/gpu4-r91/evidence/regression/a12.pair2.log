@@ -1,0 +1,49 @@
+srun: job 342608 queued and waiting for resources
+srun: job 342608 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 592 MHz, 7001 MHz, 45, 76.68 W
+@@RUN TIMING new
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 9.824 ms, max err 1.046e-08 at (0,1113,2980)
+run 2: 9.814 ms, max err 1.046e-08 at (0,1113,2980)
+run 3: 9.832 ms, max err 1.046e-08 at (0,1113,2980)
+time: 9.824 9.814 9.832 ms, median 9.824 ms, limit 25.000 ms
+workspace: 352.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=1.046e-08 at=(0,1113,2980) time_ms=9.824 limit_ms=25.000 workspace_mib=352.0
+@@EXIT 0
+@@RUN TIMING base
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 10.959 ms, max err 2.672e-07 at (0,2602,698)
+run 2: 10.958 ms, max err 2.672e-07 at (0,2602,698)
+run 3: 11.025 ms, max err 2.672e-07 at (0,2602,698)
+time: 10.959 10.958 11.025 ms, median 10.959 ms, limit 25.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=2.672e-07 at=(0,2602,698) time_ms=10.959 limit_ms=25.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 10.972 ms, max err 2.672e-07 at (0,2602,698)
+run 2: 11.175 ms, max err 2.672e-07 at (0,2602,698)
+run 3: 11.160 ms, max err 2.672e-07 at (0,2602,698)
+time: 10.972 11.175 11.160 ms, median 11.160 ms, limit 25.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=2.672e-07 at=(0,2602,698) time_ms=11.160 limit_ms=25.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+run 1: 9.820 ms, max err 1.046e-08 at (0,1113,2980)
+run 2: 9.821 ms, max err 1.046e-08 at (0,1113,2980)
+run 3: 9.832 ms, max err 1.046e-08 at (0,1113,2980)
+time: 9.820 9.821 9.832 ms, median 9.821 ms, limit 25.000 ms
+workspace: 352.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=1.046e-08 at=(0,1113,2980) time_ms=9.821 limit_ms=25.000 workspace_mib=352.0
+@@EXIT 0

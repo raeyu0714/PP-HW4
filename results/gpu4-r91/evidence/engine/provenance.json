@@ -1,0 +1,15 @@
+{
+  "stage": "engine",
+  "baseline_sha": "9df338c4515a5e18dd014af387cb7a3fc897b564",
+  "candidate_sha": "9df338c4515a5e18dd014af387cb7a3fc897b564",
+  "baseline_mode": "r91_keep",
+  "candidate_mode": "r91_pairk",
+  "baseline_sha256": "223b89da1883c9e884dffcf3e22e72eae0fb67d3aca6967ed5ccc9c6c14b4c70",
+  "candidate_sha256": "223b89da1883c9e884dffcf3e22e72eae0fb67d3aca6967ed5ccc9c6c14b4c70",
+  "trials": 3,
+  "case_sha256": {
+    "a14": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "a17": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "a20": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228"
+  }
+}

@@ -1,0 +1,1669 @@
+stage,category,case,trial,role,raw_sample_index,raw_sample_ms,reported_median_ms,status,error,limit_ms,workspace_mib,trace_path,log
+independent,Independent / direct arithmetic,direct-full-nt,1,timing_base,1,0.264,0.264,AC,5.857e-05,10000.000,64.0,,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,timing_base,2,0.289,0.264,AC,5.857e-05,10000.000,64.0,,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,timing_base,3,0.261,0.264,AC,5.857e-05,10000.000,64.0,,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,timing_new,1,0.059,0.057,AC,5.857e-05,10000.000,64.0,,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,timing_new,2,0.056,0.057,AC,5.857e-05,10000.000,64.0,,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,timing_new,3,0.057,0.057,AC,5.857e-05,10000.000,64.0,,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,trace_base,1,0.284,0.284,AC,5.857e-05,10000.000,64.0,r81_scaled_full_linear,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,trace_base,2,0.297,0.284,AC,5.857e-05,10000.000,64.0,r81_scaled_full_linear,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,trace_base,3,0.284,0.284,AC,5.857e-05,10000.000,64.0,r81_scaled_full_linear,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,trace_new,1,0.067,0.065,AC,5.857e-05,10000.000,64.0,r9_direct_full,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,trace_new,2,0.065,0.065,AC,5.857e-05,10000.000,64.0,r9_direct_full,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-nt,1,trace_new,3,0.06,0.065,AC,5.857e-05,10000.000,64.0,r9_direct_full,independent/direct-full-nt.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,timing_base,1,0.269,0.269,AC,5.598e-05,10000.000,32.0,,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,timing_base,2,0.274,0.269,AC,5.598e-05,10000.000,32.0,,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,timing_base,3,0.261,0.269,AC,5.598e-05,10000.000,32.0,,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,timing_new,1,0.069,0.063,AC,5.598e-05,10000.000,64.0,,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,timing_new,2,0.058,0.063,AC,5.598e-05,10000.000,64.0,,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,timing_new,3,0.063,0.063,AC,5.598e-05,10000.000,64.0,,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,trace_base,1,1.553,1.553,AC,5.598e-05,10000.000,64.0,r81_scaled_full_linear,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,trace_base,2,1.294,1.553,AC,5.598e-05,10000.000,64.0,r81_scaled_full_linear,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,trace_base,3,2.949,1.553,AC,5.598e-05,10000.000,64.0,r81_scaled_full_linear,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,trace_new,1,0.052,0.056,AC,5.598e-05,10000.000,64.0,r9_direct_full,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,trace_new,2,0.058,0.056,AC,5.598e-05,10000.000,64.0,r9_direct_full,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-full-fp64-tn,1,trace_new,3,0.056,0.056,AC,5.598e-05,10000.000,64.0,r9_direct_full,independent/direct-full-fp64-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,timing_base,1,0.364,0.364,AC,6.410e-05,10000.000,64.0,,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,timing_base,2,0.551,0.364,AC,6.410e-05,10000.000,64.0,,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,timing_base,3,0.275,0.364,AC,6.410e-05,10000.000,64.0,,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,timing_new,1,0.058,0.058,AC,6.410e-05,10000.000,64.0,,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,timing_new,2,0.059,0.058,AC,6.410e-05,10000.000,64.0,,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,timing_new,3,0.056,0.058,AC,6.410e-05,10000.000,64.0,,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,trace_base,1,0.512,0.506,AC,6.410e-05,10000.000,64.0,r8_scaled_seg256,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,trace_base,2,0.506,0.506,AC,6.410e-05,10000.000,64.0,r8_scaled_seg256,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,trace_base,3,0.391,0.506,AC,6.410e-05,10000.000,64.0,r8_scaled_seg256,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,trace_new,1,0.064,0.063,AC,6.410e-05,10000.000,64.0,r9_direct_seg,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,trace_new,2,0.063,0.063,AC,6.410e-05,10000.000,64.0,r9_direct_seg,independent/direct-seg-tn.pair1.log
+independent,Independent / direct arithmetic,direct-seg-tn,1,trace_new,3,0.061,0.063,AC,6.410e-05,10000.000,64.0,r9_direct_seg,independent/direct-seg-tn.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,timing_base,1,0.268,0.274,AC,6.679e-05,10000.000,64.0,,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,timing_base,2,0.274,0.274,AC,6.679e-05,10000.000,64.0,,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,timing_base,3,0.332,0.274,AC,6.679e-05,10000.000,64.0,,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,timing_new,1,0.103,0.104,AC,6.679e-05,10000.000,64.0,,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,timing_new,2,0.104,0.104,AC,6.679e-05,10000.000,64.0,,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,timing_new,3,0.11,0.104,AC,6.679e-05,10000.000,64.0,,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,trace_base,1,1.711,1.711,AC,6.679e-05,10000.000,64.0,r81_scaled_full_linear,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,trace_base,2,1.423,1.711,AC,6.679e-05,10000.000,64.0,r81_scaled_full_linear,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,trace_base,3,1.945,1.711,AC,6.679e-05,10000.000,64.0,r81_scaled_full_linear,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,trace_new,1,0.107,0.110,AC,6.679e-05,10000.000,64.0,r9_reuse_full,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,trace_new,2,0.11,0.110,AC,6.679e-05,10000.000,64.0,r9_reuse_full,independent/wide-scaled-retry.pair1.log
+independent,Independent / wide scaled retry,wide-scaled-retry,1,trace_new,3,0.11,0.110,AC,6.679e-05,10000.000,64.0,r9_reuse_full,independent/wide-scaled-retry.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,timing_base,1,0.127,0.127,AC,2.389e-07,10000.000,32.0,,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,timing_base,2,0.126,0.127,AC,2.389e-07,10000.000,32.0,,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,timing_base,3,0.127,0.127,AC,2.389e-07,10000.000,32.0,,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,timing_new,1,0.152,0.153,AC,2.754e-08,10000.000,64.0,,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,timing_new,2,0.155,0.153,AC,2.754e-08,10000.000,64.0,,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,timing_new,3,0.153,0.153,AC,2.754e-08,10000.000,64.0,,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,trace_base,1,0.131,0.131,AC,2.389e-07,10000.000,32.0,r1_simt128,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,trace_base,2,0.131,0.131,AC,2.389e-07,10000.000,32.0,r1_simt128,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,trace_base,3,0.131,0.131,AC,2.389e-07,10000.000,32.0,r1_simt128,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,trace_new,1,0.161,0.161,AC,2.754e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,trace_new,2,0.162,0.161,AC,2.754e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nn-k-tail,1,trace_new,3,0.157,0.161,AC,2.754e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-nn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,timing_base,1,0.383,0.383,AC,7.560e-08,10000.000,64.0,,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,timing_base,2,0.355,0.383,AC,7.560e-08,10000.000,64.0,,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,timing_base,3,0.423,0.383,AC,7.560e-08,10000.000,64.0,,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,timing_new,1,0.152,0.153,AC,2.516e-08,10000.000,64.0,,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,timing_new,2,0.153,0.153,AC,2.516e-08,10000.000,64.0,,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,timing_new,3,0.153,0.153,AC,2.516e-08,10000.000,64.0,,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,trace_base,1,0.362,0.365,AC,7.560e-08,10000.000,32.0,r1_mixed3_seg,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,trace_base,2,0.371,0.365,AC,7.560e-08,10000.000,32.0,r1_mixed3_seg,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,trace_base,3,0.365,0.365,AC,7.560e-08,10000.000,32.0,r1_mixed3_seg,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,trace_new,1,0.16,0.158,AC,2.516e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,trace_new,2,0.158,0.158,AC,2.516e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-nt-k-tail,1,trace_new,3,0.158,0.158,AC,2.516e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-nt-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,timing_base,1,0.104,0.104,AC,1.997e-07,10000.000,32.0,,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,timing_base,2,0.103,0.104,AC,1.997e-07,10000.000,32.0,,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,timing_base,3,0.104,0.104,AC,1.997e-07,10000.000,32.0,,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,timing_new,1,0.159,0.159,AC,2.947e-08,10000.000,64.1,,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,timing_new,2,0.164,0.159,AC,2.947e-08,10000.000,64.1,,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,timing_new,3,0.157,0.159,AC,2.947e-08,10000.000,64.1,,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,trace_base,1,0.108,0.107,AC,1.997e-07,10000.000,32.0,r1_simt128,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,trace_base,2,0.107,0.107,AC,1.997e-07,10000.000,32.0,r1_simt128,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,trace_base,3,0.106,0.107,AC,1.997e-07,10000.000,32.0,r1_simt128,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,trace_new,1,0.167,0.167,AC,2.947e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,trace_new,2,0.163,0.167,AC,2.947e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tn-k-tail,1,trace_new,3,0.19,0.167,AC,2.947e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-tn-k-tail.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,timing_base,1,0.364,0.364,AC,7.325e-08,10000.000,64.0,,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,timing_base,2,0.364,0.364,AC,7.325e-08,10000.000,64.0,,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,timing_base,3,0.359,0.364,AC,7.325e-08,10000.000,64.0,,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,timing_new,1,0.177,0.157,AC,2.652e-08,10000.000,64.0,,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,timing_new,2,0.157,0.157,AC,2.652e-08,10000.000,64.0,,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,timing_new,3,0.154,0.157,AC,2.652e-08,10000.000,64.0,,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,trace_base,1,2.785,2.785,AC,7.325e-08,10000.000,64.0,r1_mixed3_seg,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,trace_base,2,3.291,2.785,AC,7.325e-08,10000.000,64.0,r1_mixed3_seg,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,trace_base,3,2.414,2.785,AC,7.325e-08,10000.000,64.0,r1_mixed3_seg,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,trace_new,1,0.193,0.165,AC,2.652e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,trace_new,2,0.165,0.165,AC,2.652e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-tt-wide,1,trace_new,3,0.165,0.165,AC,2.652e-08,10000.000,64.0,r9_mixed_kahan,independent/mixed-tt-wide.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,timing_base,1,0.159,0.158,AC,2.137e-07,10000.000,32.0,,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,timing_base,2,0.158,0.158,AC,2.137e-07,10000.000,32.0,,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,timing_base,3,0.158,0.158,AC,2.137e-07,10000.000,32.0,,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,timing_new,1,0.164,0.162,AC,2.137e-07,10000.000,32.0,,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,timing_new,2,0.158,0.162,AC,2.137e-07,10000.000,32.0,,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,timing_new,3,0.162,0.162,AC,2.137e-07,10000.000,32.0,,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,trace_base,1,0.185,0.179,AC,2.137e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,trace_base,2,0.168,0.179,AC,2.137e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,trace_base,3,0.179,0.179,AC,2.137e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,trace_new,1,0.163,0.164,AC,2.137e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,trace_new,2,0.164,0.164,AC,2.137e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-k-fallback,1,trace_new,3,0.173,0.164,AC,2.137e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-k-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,timing_base,1,0.102,0.102,AC,2.409e-07,10000.000,32.0,,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,timing_base,2,0.101,0.102,AC,2.409e-07,10000.000,32.0,,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,timing_base,3,0.103,0.102,AC,2.409e-07,10000.000,32.0,,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,timing_new,1,0.117,0.102,AC,2.409e-07,10000.000,32.0,,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,timing_new,2,0.102,0.102,AC,2.409e-07,10000.000,32.0,,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,timing_new,3,0.101,0.102,AC,2.409e-07,10000.000,32.0,,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,trace_base,1,0.105,0.109,AC,2.409e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,trace_base,2,0.109,0.109,AC,2.409e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,trace_base,3,0.109,0.109,AC,2.409e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,trace_new,1,0.106,0.106,AC,2.409e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,trace_new,2,0.106,0.106,AC,2.409e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / mixed precision & fallback,mixed-odd-output-fallback,1,trace_new,3,0.105,0.106,AC,2.409e-07,10000.000,32.0,r1_simt128,independent/mixed-odd-output-fallback.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,timing_base,1,0.994,0.994,AC,4.572e-14,10000.000,352.0,,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,timing_base,2,0.996,0.994,AC,4.572e-14,10000.000,352.0,,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,timing_base,3,0.994,0.994,AC,4.572e-14,10000.000,352.0,,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,timing_new,1,0.998,0.996,AC,7.924e-14,10000.000,352.0,,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,timing_new,2,0.996,0.996,AC,7.924e-14,10000.000,352.0,,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,timing_new,3,0.994,0.996,AC,7.924e-14,10000.000,352.0,,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,trace_base,1,0.999,0.999,AC,4.572e-14,10000.000,352.0,r8_tma_sw64,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,trace_base,2,0.996,0.999,AC,4.572e-14,10000.000,352.0,r8_tma_sw64,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,trace_base,3,1.002,0.999,AC,4.572e-14,10000.000,352.0,r8_tma_sw64,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,trace_new,1,1.052,1.020,AC,7.924e-14,10000.000,352.0,r9_crt_bound,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,trace_new,2,1.02,1.020,AC,7.924e-14,10000.000,352.0,r9_crt_bound,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-tn,1,trace_new,3,1.012,1.020,AC,7.924e-14,10000.000,352.0,r9_crt_bound,independent/strict-tn.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,timing_base,1,1.06,1.050,AC,3.240e-15,10000.000,352.0,,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,timing_base,2,1.05,1.050,AC,3.240e-15,10000.000,352.0,,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,timing_base,3,1.047,1.050,AC,3.240e-15,10000.000,352.0,,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,timing_new,1,1.074,1.053,AC,6.383e-15,10000.000,352.0,,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,timing_new,2,1.053,1.053,AC,6.383e-15,10000.000,352.0,,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,timing_new,3,1.048,1.053,AC,6.383e-15,10000.000,352.0,,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,trace_base,1,1.066,1.063,AC,3.240e-15,10000.000,352.0,r8_tma_sw64,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,trace_base,2,1.063,1.063,AC,3.240e-15,10000.000,352.0,r8_tma_sw64,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,trace_base,3,1.051,1.063,AC,3.240e-15,10000.000,352.0,r8_tma_sw64,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,trace_new,1,1.068,1.053,AC,6.383e-15,10000.000,352.0,r9_crt_bound,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,trace_new,2,1.053,1.053,AC,6.383e-15,10000.000,352.0,r9_crt_bound,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-wide-odd-k,1,trace_new,3,1.051,1.053,AC,6.383e-15,10000.000,352.0,r9_crt_bound,independent/strict-wide-odd-k.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,timing_base,1,0.416,0.418,AC,1.992e-16,10000.000,64.0,,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,timing_base,2,0.423,0.418,AC,1.992e-16,10000.000,64.0,,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,timing_base,3,0.418,0.418,AC,1.992e-16,10000.000,64.0,,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,timing_new,1,0.414,0.414,AC,1.992e-16,10000.000,64.0,,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,timing_new,2,0.419,0.414,AC,1.992e-16,10000.000,64.0,,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,timing_new,3,0.413,0.414,AC,1.992e-16,10000.000,64.0,,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,trace_base,1,0.432,0.432,AC,1.992e-16,10000.000,64.0,r1_int_stream_p8,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,trace_base,2,0.44,0.432,AC,1.992e-16,10000.000,64.0,r1_int_stream_p8,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,trace_base,3,0.428,0.432,AC,1.992e-16,10000.000,64.0,r1_int_stream_p8,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,trace_new,1,0.437,0.439,AC,1.992e-16,10000.000,64.0,r1_int_stream_p8,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,trace_new,2,0.448,0.439,AC,1.992e-16,10000.000,64.0,r1_int_stream_p8,independent/strict-odd-output.pair1.log
+independent,Independent / strict precision & fallback,strict-odd-output,1,trace_new,3,0.439,0.439,AC,1.992e-16,10000.000,64.0,r1_int_stream_p8,independent/strict-odd-output.pair1.log
+independent,Independent / native small batch,native-small-batch,1,timing_base,1,0.019,0.019,AC,1.360e-07,10000.000,32.0,,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,timing_base,2,0.019,0.019,AC,1.360e-07,10000.000,32.0,,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,timing_base,3,0.018,0.019,AC,1.360e-07,10000.000,32.0,,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,timing_new,1,0.018,0.018,AC,1.360e-07,10000.000,32.0,,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,timing_new,2,0.017,0.018,AC,1.360e-07,10000.000,32.0,,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,timing_new,3,0.019,0.018,AC,1.360e-07,10000.000,32.0,,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,trace_base,1,0.02,0.021,AC,1.360e-07,10000.000,32.0,r2_batch_vector,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,trace_base,2,0.029,0.021,AC,1.360e-07,10000.000,32.0,r2_batch_vector,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,trace_base,3,0.021,0.021,AC,1.360e-07,10000.000,32.0,r2_batch_vector,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,trace_new,1,0.02,0.020,AC,1.360e-07,10000.000,32.0,r2_batch_vector,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,trace_new,2,0.021,0.020,AC,1.360e-07,10000.000,32.0,r2_batch_vector,independent/native-small-batch.pair1.log
+independent,Independent / native small batch,native-small-batch,1,trace_new,3,0.02,0.020,AC,1.360e-07,10000.000,32.0,r2_batch_vector,independent/native-small-batch.pair1.log
+regression,A1,a01,1,timing_base,1,1.0,1.013,AC,4.287e-07,4.000,64.0,,regression/a01.pair1.log
+regression,A1,a01,1,timing_base,2,1.031,1.013,AC,4.287e-07,4.000,64.0,,regression/a01.pair1.log
+regression,A1,a01,1,timing_base,3,1.013,1.013,AC,4.287e-07,4.000,64.0,,regression/a01.pair1.log
+regression,A1,a01,1,timing_new,1,1.069,1.048,AC,4.287e-07,4.000,64.0,,regression/a01.pair1.log
+regression,A1,a01,1,timing_new,2,1.048,1.048,AC,4.287e-07,4.000,64.0,,regression/a01.pair1.log
+regression,A1,a01,1,timing_new,3,1.045,1.048,AC,4.287e-07,4.000,64.0,,regression/a01.pair1.log
+regression,A1,a01,1,trace_base,1,1.024,1.024,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair1.log
+regression,A1,a01,1,trace_base,2,1.016,1.024,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair1.log
+regression,A1,a01,1,trace_base,3,1.054,1.024,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair1.log
+regression,A1,a01,1,trace_new,1,1.024,1.024,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair1.log
+regression,A1,a01,1,trace_new,2,1.017,1.024,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair1.log
+regression,A1,a01,1,trace_new,3,1.03,1.024,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair1.log
+regression,A1,a01,2,timing_new,1,1.914,3.933,AC,4.287e-07,4.000,64.0,,regression/a01.pair2.log
+regression,A1,a01,2,timing_new,2,3.933,3.933,AC,4.287e-07,4.000,64.0,,regression/a01.pair2.log
+regression,A1,a01,2,timing_new,3,13.335,3.933,AC,4.287e-07,4.000,64.0,,regression/a01.pair2.log
+regression,A1,a01,2,timing_base,1,1.003,1.003,AC,4.287e-07,4.000,64.0,,regression/a01.pair2.log
+regression,A1,a01,2,timing_base,2,1.016,1.003,AC,4.287e-07,4.000,64.0,,regression/a01.pair2.log
+regression,A1,a01,2,timing_base,3,1.002,1.003,AC,4.287e-07,4.000,64.0,,regression/a01.pair2.log
+regression,A1,a01,2,trace_base,1,1.004,1.014,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair2.log
+regression,A1,a01,2,trace_base,2,1.014,1.014,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair2.log
+regression,A1,a01,2,trace_base,3,1.015,1.014,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair2.log
+regression,A1,a01,2,trace_new,1,1.012,1.020,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair2.log
+regression,A1,a01,2,trace_new,2,1.02,1.020,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair2.log
+regression,A1,a01,2,trace_new,3,1.026,1.020,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair2.log
+regression,A1,a01,3,timing_base,1,0.996,1.019,AC,4.287e-07,4.000,64.0,,regression/a01.pair3.log
+regression,A1,a01,3,timing_base,2,1.019,1.019,AC,4.287e-07,4.000,64.0,,regression/a01.pair3.log
+regression,A1,a01,3,timing_base,3,1.022,1.019,AC,4.287e-07,4.000,64.0,,regression/a01.pair3.log
+regression,A1,a01,3,timing_new,1,3.264,4.351,TLE,4.287e-07,4.000,64.0,,regression/a01.pair3.log
+regression,A1,a01,3,timing_new,2,4.351,4.351,TLE,4.287e-07,4.000,64.0,,regression/a01.pair3.log
+regression,A1,a01,3,timing_new,3,4.376,4.351,TLE,4.287e-07,4.000,64.0,,regression/a01.pair3.log
+regression,A1,a01,3,trace_base,1,1.055,1.986,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair3.log
+regression,A1,a01,3,trace_base,2,2.025,1.986,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair3.log
+regression,A1,a01,3,trace_base,3,1.986,1.986,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair3.log
+regression,A1,a01,3,trace_new,1,2.497,1.928,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair3.log
+regression,A1,a01,3,trace_new,2,1.859,1.928,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair3.log
+regression,A1,a01,3,trace_new,3,1.928,1.928,AC,4.287e-07,4.000,64.0,r1_native128,regression/a01.pair3.log
+regression,A1,a02,1,timing_base,1,5.794,5.765,AC,6.806e-07,34.000,32.0,,regression/a02.pair1.log
+regression,A1,a02,1,timing_base,2,5.765,5.765,AC,6.806e-07,34.000,32.0,,regression/a02.pair1.log
+regression,A1,a02,1,timing_base,3,5.763,5.765,AC,6.806e-07,34.000,32.0,,regression/a02.pair1.log
+regression,A1,a02,1,timing_new,1,5.803,5.772,AC,6.806e-07,34.000,32.0,,regression/a02.pair1.log
+regression,A1,a02,1,timing_new,2,5.772,5.772,AC,6.806e-07,34.000,32.0,,regression/a02.pair1.log
+regression,A1,a02,1,timing_new,3,5.762,5.772,AC,6.806e-07,34.000,32.0,,regression/a02.pair1.log
+regression,A1,a02,1,trace_base,1,5.806,5.794,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair1.log
+regression,A1,a02,1,trace_base,2,5.794,5.794,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair1.log
+regression,A1,a02,1,trace_base,3,5.765,5.794,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair1.log
+regression,A1,a02,1,trace_new,1,5.812,5.781,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair1.log
+regression,A1,a02,1,trace_new,2,5.781,5.781,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair1.log
+regression,A1,a02,1,trace_new,3,5.781,5.781,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair1.log
+regression,A1,a02,2,timing_new,1,5.838,5.811,AC,6.806e-07,34.000,32.0,,regression/a02.pair2.log
+regression,A1,a02,2,timing_new,2,5.811,5.811,AC,6.806e-07,34.000,32.0,,regression/a02.pair2.log
+regression,A1,a02,2,timing_new,3,5.796,5.811,AC,6.806e-07,34.000,32.0,,regression/a02.pair2.log
+regression,A1,a02,2,timing_base,1,5.842,5.821,AC,6.806e-07,34.000,32.0,,regression/a02.pair2.log
+regression,A1,a02,2,timing_base,2,5.821,5.821,AC,6.806e-07,34.000,32.0,,regression/a02.pair2.log
+regression,A1,a02,2,timing_base,3,5.814,5.821,AC,6.806e-07,34.000,32.0,,regression/a02.pair2.log
+regression,A1,a02,2,trace_base,1,5.859,5.836,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair2.log
+regression,A1,a02,2,trace_base,2,5.834,5.836,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair2.log
+regression,A1,a02,2,trace_base,3,5.836,5.836,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair2.log
+regression,A1,a02,2,trace_new,1,5.87,5.857,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair2.log
+regression,A1,a02,2,trace_new,2,5.855,5.857,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair2.log
+regression,A1,a02,2,trace_new,3,5.857,5.857,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair2.log
+regression,A1,a02,3,timing_base,1,5.878,5.846,AC,6.806e-07,34.000,32.0,,regression/a02.pair3.log
+regression,A1,a02,3,timing_base,2,5.846,5.846,AC,6.806e-07,34.000,32.0,,regression/a02.pair3.log
+regression,A1,a02,3,timing_base,3,5.846,5.846,AC,6.806e-07,34.000,32.0,,regression/a02.pair3.log
+regression,A1,a02,3,timing_new,1,5.893,5.893,AC,6.806e-07,34.000,32.0,,regression/a02.pair3.log
+regression,A1,a02,3,timing_new,2,5.858,5.893,AC,6.806e-07,34.000,32.0,,regression/a02.pair3.log
+regression,A1,a02,3,timing_new,3,5.927,5.893,AC,6.806e-07,34.000,32.0,,regression/a02.pair3.log
+regression,A1,a02,3,trace_base,1,5.895,5.870,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair3.log
+regression,A1,a02,3,trace_base,2,5.863,5.870,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair3.log
+regression,A1,a02,3,trace_base,3,5.87,5.870,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair3.log
+regression,A1,a02,3,trace_new,1,5.895,5.862,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair3.log
+regression,A1,a02,3,trace_new,2,5.859,5.862,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair3.log
+regression,A1,a02,3,trace_new,3,5.862,5.862,AC,6.806e-07,34.000,32.0,r1_native128,regression/a02.pair3.log
+regression,A1,a03,1,timing_base,1,7.951,4.938,AC,2.940e-05,12.000,128.0,,regression/a03.pair1.log
+regression,A1,a03,1,timing_base,2,4.938,4.938,AC,2.940e-05,12.000,128.0,,regression/a03.pair1.log
+regression,A1,a03,1,timing_base,3,4.122,4.938,AC,2.940e-05,12.000,128.0,,regression/a03.pair1.log
+regression,A1,a03,1,timing_new,1,2.865,2.869,AC,2.940e-05,12.000,128.0,,regression/a03.pair1.log
+regression,A1,a03,1,timing_new,2,2.871,2.869,AC,2.940e-05,12.000,128.0,,regression/a03.pair1.log
+regression,A1,a03,1,timing_new,3,2.869,2.869,AC,2.940e-05,12.000,128.0,,regression/a03.pair1.log
+regression,A1,a03,1,trace_base,1,24.154,7.347,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair1.log
+regression,A1,a03,1,trace_base,2,7.347,7.347,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair1.log
+regression,A1,a03,1,trace_base,3,6.907,7.347,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair1.log
+regression,A1,a03,1,trace_new,1,2.941,2.941,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair1.log
+regression,A1,a03,1,trace_new,2,2.941,2.941,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair1.log
+regression,A1,a03,1,trace_new,3,2.953,2.941,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair1.log
+regression,A1,a03,2,timing_new,1,2.895,2.888,AC,2.940e-05,12.000,128.0,,regression/a03.pair2.log
+regression,A1,a03,2,timing_new,2,2.888,2.888,AC,2.940e-05,12.000,128.0,,regression/a03.pair2.log
+regression,A1,a03,2,timing_new,3,2.877,2.888,AC,2.940e-05,12.000,128.0,,regression/a03.pair2.log
+regression,A1,a03,2,timing_base,1,2.862,2.907,AC,2.940e-05,12.000,128.0,,regression/a03.pair2.log
+regression,A1,a03,2,timing_base,2,2.911,2.907,AC,2.940e-05,12.000,128.0,,regression/a03.pair2.log
+regression,A1,a03,2,timing_base,3,2.907,2.907,AC,2.940e-05,12.000,128.0,,regression/a03.pair2.log
+regression,A1,a03,2,trace_base,1,2.873,2.892,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair2.log
+regression,A1,a03,2,trace_base,2,2.906,2.892,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair2.log
+regression,A1,a03,2,trace_base,3,2.892,2.892,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair2.log
+regression,A1,a03,2,trace_new,1,2.894,2.891,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair2.log
+regression,A1,a03,2,trace_new,2,2.891,2.891,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair2.log
+regression,A1,a03,2,trace_new,3,2.874,2.891,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair2.log
+regression,A1,a03,3,timing_base,1,2.883,2.883,AC,2.940e-05,12.000,128.0,,regression/a03.pair3.log
+regression,A1,a03,3,timing_base,2,2.876,2.883,AC,2.940e-05,12.000,128.0,,regression/a03.pair3.log
+regression,A1,a03,3,timing_base,3,2.887,2.883,AC,2.940e-05,12.000,128.0,,regression/a03.pair3.log
+regression,A1,a03,3,timing_new,1,2.87,2.870,AC,2.940e-05,12.000,128.0,,regression/a03.pair3.log
+regression,A1,a03,3,timing_new,2,2.887,2.870,AC,2.940e-05,12.000,128.0,,regression/a03.pair3.log
+regression,A1,a03,3,timing_new,3,2.867,2.870,AC,2.940e-05,12.000,128.0,,regression/a03.pair3.log
+regression,A1,a03,3,trace_base,1,2.87,2.873,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair3.log
+regression,A1,a03,3,trace_base,2,2.873,2.873,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair3.log
+regression,A1,a03,3,trace_base,3,2.883,2.873,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair3.log
+regression,A1,a03,3,trace_new,1,2.87,2.892,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair3.log
+regression,A1,a03,3,trace_new,2,2.892,2.892,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair3.log
+regression,A1,a03,3,trace_new,3,2.894,2.892,AC,2.940e-05,12.000,128.0,r8_native_sw64,regression/a03.pair3.log
+regression,A1,a04,1,timing_base,1,0.374,0.303,AC,2.531e-04,1.000,32.0,,regression/a04.pair1.log
+regression,A1,a04,1,timing_base,2,0.302,0.303,AC,2.531e-04,1.000,32.0,,regression/a04.pair1.log
+regression,A1,a04,1,timing_base,3,0.303,0.303,AC,2.531e-04,1.000,32.0,,regression/a04.pair1.log
+regression,A1,a04,1,timing_new,1,0.374,0.303,AC,2.531e-04,1.000,32.0,,regression/a04.pair1.log
+regression,A1,a04,1,timing_new,2,0.303,0.303,AC,2.531e-04,1.000,32.0,,regression/a04.pair1.log
+regression,A1,a04,1,timing_new,3,0.302,0.303,AC,2.531e-04,1.000,32.0,,regression/a04.pair1.log
+regression,A1,a04,1,trace_base,1,0.377,0.306,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair1.log
+regression,A1,a04,1,trace_base,2,0.306,0.306,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair1.log
+regression,A1,a04,1,trace_base,3,0.306,0.306,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair1.log
+regression,A1,a04,1,trace_new,1,0.378,0.308,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair1.log
+regression,A1,a04,1,trace_new,2,0.306,0.308,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair1.log
+regression,A1,a04,1,trace_new,3,0.308,0.308,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair1.log
+regression,A1,a04,2,timing_new,1,0.375,0.310,AC,2.531e-04,1.000,32.0,,regression/a04.pair2.log
+regression,A1,a04,2,timing_new,2,0.31,0.310,AC,2.531e-04,1.000,32.0,,regression/a04.pair2.log
+regression,A1,a04,2,timing_new,3,0.298,0.310,AC,2.531e-04,1.000,32.0,,regression/a04.pair2.log
+regression,A1,a04,2,timing_base,1,0.373,0.297,AC,2.531e-04,1.000,32.0,,regression/a04.pair2.log
+regression,A1,a04,2,timing_base,2,0.297,0.297,AC,2.531e-04,1.000,32.0,,regression/a04.pair2.log
+regression,A1,a04,2,timing_base,3,0.297,0.297,AC,2.531e-04,1.000,32.0,,regression/a04.pair2.log
+regression,A1,a04,2,trace_base,1,0.375,0.303,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair2.log
+regression,A1,a04,2,trace_base,2,0.303,0.303,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair2.log
+regression,A1,a04,2,trace_base,3,0.3,0.303,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair2.log
+regression,A1,a04,2,trace_new,1,0.375,0.303,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair2.log
+regression,A1,a04,2,trace_new,2,0.301,0.303,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair2.log
+regression,A1,a04,2,trace_new,3,0.303,0.303,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair2.log
+regression,A1,a04,3,timing_base,1,0.369,0.296,AC,2.531e-04,1.000,32.0,,regression/a04.pair3.log
+regression,A1,a04,3,timing_base,2,0.296,0.296,AC,2.531e-04,1.000,32.0,,regression/a04.pair3.log
+regression,A1,a04,3,timing_base,3,0.295,0.296,AC,2.531e-04,1.000,32.0,,regression/a04.pair3.log
+regression,A1,a04,3,timing_new,1,0.384,0.310,AC,2.531e-04,1.000,32.0,,regression/a04.pair3.log
+regression,A1,a04,3,timing_new,2,0.31,0.310,AC,2.531e-04,1.000,32.0,,regression/a04.pair3.log
+regression,A1,a04,3,timing_new,3,0.302,0.310,AC,2.531e-04,1.000,32.0,,regression/a04.pair3.log
+regression,A1,a04,3,trace_base,1,0.376,0.301,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair3.log
+regression,A1,a04,3,trace_base,2,0.3,0.301,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair3.log
+regression,A1,a04,3,trace_base,3,0.301,0.301,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair3.log
+regression,A1,a04,3,trace_new,1,0.381,0.317,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair3.log
+regression,A1,a04,3,trace_new,2,0.317,0.317,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair3.log
+regression,A1,a04,3,trace_new,3,0.309,0.317,AC,2.531e-04,1.000,32.0,r6_native64,regression/a04.pair3.log
+regression,A2,a05,1,timing_base,1,19.107,16.223,AC,1.841e-05,56.000,320.0,,regression/a05.pair1.log
+regression,A2,a05,1,timing_base,2,16.047,16.223,AC,1.841e-05,56.000,320.0,,regression/a05.pair1.log
+regression,A2,a05,1,timing_base,3,16.223,16.223,AC,1.841e-05,56.000,320.0,,regression/a05.pair1.log
+regression,A2,a05,1,timing_new,1,7.112,7.133,AC,1.841e-05,56.000,320.0,,regression/a05.pair1.log
+regression,A2,a05,1,timing_new,2,7.154,7.133,AC,1.841e-05,56.000,320.0,,regression/a05.pair1.log
+regression,A2,a05,1,timing_new,3,7.133,7.133,AC,1.841e-05,56.000,320.0,,regression/a05.pair1.log
+regression,A2,a05,1,trace_base,1,10.925,10.885,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair1.log
+regression,A2,a05,1,trace_base,2,10.885,10.885,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair1.log
+regression,A2,a05,1,trace_base,3,10.863,10.885,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair1.log
+regression,A2,a05,1,trace_new,1,7.169,7.138,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair1.log
+regression,A2,a05,1,trace_new,2,7.138,7.138,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair1.log
+regression,A2,a05,1,trace_new,3,7.135,7.138,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair1.log
+regression,A2,a05,2,timing_new,1,7.149,7.142,AC,1.841e-05,56.000,320.0,,regression/a05.pair2.log
+regression,A2,a05,2,timing_new,2,7.142,7.142,AC,1.841e-05,56.000,320.0,,regression/a05.pair2.log
+regression,A2,a05,2,timing_new,3,7.104,7.142,AC,1.841e-05,56.000,320.0,,regression/a05.pair2.log
+regression,A2,a05,2,timing_base,1,12.743,16.984,AC,1.841e-05,56.000,320.0,,regression/a05.pair2.log
+regression,A2,a05,2,timing_base,2,16.984,16.984,AC,1.841e-05,56.000,320.0,,regression/a05.pair2.log
+regression,A2,a05,2,timing_base,3,24.941,16.984,AC,1.841e-05,56.000,320.0,,regression/a05.pair2.log
+regression,A2,a05,2,trace_base,1,10.531,10.535,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair2.log
+regression,A2,a05,2,trace_base,2,10.535,10.535,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair2.log
+regression,A2,a05,2,trace_base,3,10.547,10.535,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair2.log
+regression,A2,a05,2,trace_new,1,7.342,7.267,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair2.log
+regression,A2,a05,2,trace_new,2,7.267,7.267,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair2.log
+regression,A2,a05,2,trace_new,3,7.16,7.267,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair2.log
+regression,A2,a05,3,timing_base,1,10.534,10.534,AC,1.841e-05,56.000,320.0,,regression/a05.pair3.log
+regression,A2,a05,3,timing_base,2,10.505,10.534,AC,1.841e-05,56.000,320.0,,regression/a05.pair3.log
+regression,A2,a05,3,timing_base,3,10.537,10.534,AC,1.841e-05,56.000,320.0,,regression/a05.pair3.log
+regression,A2,a05,3,timing_new,1,7.096,7.138,AC,1.841e-05,56.000,320.0,,regression/a05.pair3.log
+regression,A2,a05,3,timing_new,2,7.138,7.138,AC,1.841e-05,56.000,320.0,,regression/a05.pair3.log
+regression,A2,a05,3,timing_new,3,7.152,7.138,AC,1.841e-05,56.000,320.0,,regression/a05.pair3.log
+regression,A2,a05,3,trace_base,1,12.365,14.380,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair3.log
+regression,A2,a05,3,trace_base,2,14.38,14.380,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair3.log
+regression,A2,a05,3,trace_base,3,138.206,14.380,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,regression/a05.pair3.log
+regression,A2,a05,3,trace_new,1,7.163,7.155,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair3.log
+regression,A2,a05,3,trace_new,2,7.155,7.155,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair3.log
+regression,A2,a05,3,trace_new,3,7.125,7.155,AC,1.841e-05,56.000,320.0,r9_direct_full,regression/a05.pair3.log
+regression,A2,a06,1,timing_base,1,10.554,10.513,AC,1.650e-05,55.000,320.0,,regression/a06.pair1.log
+regression,A2,a06,1,timing_base,2,10.513,10.513,AC,1.650e-05,55.000,320.0,,regression/a06.pair1.log
+regression,A2,a06,1,timing_base,3,10.5,10.513,AC,1.650e-05,55.000,320.0,,regression/a06.pair1.log
+regression,A2,a06,1,timing_new,1,9.808,9.809,AC,1.650e-05,55.000,320.0,,regression/a06.pair1.log
+regression,A2,a06,1,timing_new,2,9.809,9.809,AC,1.650e-05,55.000,320.0,,regression/a06.pair1.log
+regression,A2,a06,1,timing_new,3,9.847,9.809,AC,1.650e-05,55.000,320.0,,regression/a06.pair1.log
+regression,A2,a06,1,trace_base,1,10.54,10.535,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair1.log
+regression,A2,a06,1,trace_base,2,10.535,10.535,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair1.log
+regression,A2,a06,1,trace_base,3,10.504,10.535,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair1.log
+regression,A2,a06,1,trace_new,1,9.862,9.872,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair1.log
+regression,A2,a06,1,trace_new,2,9.894,9.872,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair1.log
+regression,A2,a06,1,trace_new,3,9.872,9.872,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair1.log
+regression,A2,a06,2,timing_new,1,9.84,9.833,AC,1.650e-05,55.000,320.0,,regression/a06.pair2.log
+regression,A2,a06,2,timing_new,2,9.819,9.833,AC,1.650e-05,55.000,320.0,,regression/a06.pair2.log
+regression,A2,a06,2,timing_new,3,9.833,9.833,AC,1.650e-05,55.000,320.0,,regression/a06.pair2.log
+regression,A2,a06,2,timing_base,1,11.124,11.124,AC,1.650e-05,55.000,320.0,,regression/a06.pair2.log
+regression,A2,a06,2,timing_base,2,10.629,11.124,AC,1.650e-05,55.000,320.0,,regression/a06.pair2.log
+regression,A2,a06,2,timing_base,3,11.142,11.124,AC,1.650e-05,55.000,320.0,,regression/a06.pair2.log
+regression,A2,a06,2,trace_base,1,25.879,17.394,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair2.log
+regression,A2,a06,2,trace_base,2,17.394,17.394,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair2.log
+regression,A2,a06,2,trace_base,3,15.21,17.394,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair2.log
+regression,A2,a06,2,trace_new,1,9.845,9.845,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair2.log
+regression,A2,a06,2,trace_new,2,9.92,9.845,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair2.log
+regression,A2,a06,2,trace_new,3,9.838,9.845,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair2.log
+regression,A2,a06,3,timing_base,1,24.645,24.645,AC,1.650e-05,55.000,320.0,,regression/a06.pair3.log
+regression,A2,a06,3,timing_base,2,31.709,24.645,AC,1.650e-05,55.000,320.0,,regression/a06.pair3.log
+regression,A2,a06,3,timing_base,3,22.976,24.645,AC,1.650e-05,55.000,320.0,,regression/a06.pair3.log
+regression,A2,a06,3,timing_new,1,9.845,9.845,AC,1.650e-05,55.000,320.0,,regression/a06.pair3.log
+regression,A2,a06,3,timing_new,2,9.911,9.845,AC,1.650e-05,55.000,320.0,,regression/a06.pair3.log
+regression,A2,a06,3,timing_new,3,9.839,9.845,AC,1.650e-05,55.000,320.0,,regression/a06.pair3.log
+regression,A2,a06,3,trace_base,1,19.796,19.796,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair3.log
+regression,A2,a06,3,trace_base,2,17.978,19.796,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair3.log
+regression,A2,a06,3,trace_base,3,26.584,19.796,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,regression/a06.pair3.log
+regression,A2,a06,3,trace_new,1,9.854,9.842,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair3.log
+regression,A2,a06,3,trace_new,2,9.835,9.842,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair3.log
+regression,A2,a06,3,trace_new,3,9.842,9.842,AC,1.650e-05,55.000,320.0,r9_reuse_full,regression/a06.pair3.log
+regression,A2,a07,1,timing_base,1,2.205,2.205,AC,2.333e-05,7.400,128.0,,regression/a07.pair1.log
+regression,A2,a07,1,timing_base,2,2.192,2.205,AC,2.333e-05,7.400,128.0,,regression/a07.pair1.log
+regression,A2,a07,1,timing_base,3,2.208,2.205,AC,2.333e-05,7.400,128.0,,regression/a07.pair1.log
+regression,A2,a07,1,timing_new,1,1.007,1.006,AC,2.325e-05,7.400,128.0,,regression/a07.pair1.log
+regression,A2,a07,1,timing_new,2,1.003,1.006,AC,2.325e-05,7.400,128.0,,regression/a07.pair1.log
+regression,A2,a07,1,timing_new,3,1.006,1.006,AC,2.325e-05,7.400,128.0,,regression/a07.pair1.log
+regression,A2,a07,1,trace_base,1,2.204,2.204,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair1.log
+regression,A2,a07,1,trace_base,2,2.201,2.204,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair1.log
+regression,A2,a07,1,trace_base,3,2.211,2.204,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair1.log
+regression,A2,a07,1,trace_new,1,1.013,1.011,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair1.log
+regression,A2,a07,1,trace_new,2,1.011,1.011,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair1.log
+regression,A2,a07,1,trace_new,3,1.01,1.011,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair1.log
+regression,A2,a07,2,timing_new,1,1.009,1.010,AC,2.325e-05,7.400,128.0,,regression/a07.pair2.log
+regression,A2,a07,2,timing_new,2,1.01,1.010,AC,2.325e-05,7.400,128.0,,regression/a07.pair2.log
+regression,A2,a07,2,timing_new,3,1.013,1.010,AC,2.325e-05,7.400,128.0,,regression/a07.pair2.log
+regression,A2,a07,2,timing_base,1,2.225,2.225,AC,2.333e-05,7.400,128.0,,regression/a07.pair2.log
+regression,A2,a07,2,timing_base,2,2.247,2.225,AC,2.333e-05,7.400,128.0,,regression/a07.pair2.log
+regression,A2,a07,2,timing_base,3,2.223,2.225,AC,2.333e-05,7.400,128.0,,regression/a07.pair2.log
+regression,A2,a07,2,trace_base,1,2.962,2.415,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair2.log
+regression,A2,a07,2,trace_base,2,2.415,2.415,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair2.log
+regression,A2,a07,2,trace_base,3,2.243,2.415,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair2.log
+regression,A2,a07,2,trace_new,1,1.021,1.020,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair2.log
+regression,A2,a07,2,trace_new,2,1.02,1.020,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair2.log
+regression,A2,a07,2,trace_new,3,1.017,1.020,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair2.log
+regression,A2,a07,3,timing_base,1,2.23,2.474,AC,2.333e-05,7.400,128.0,,regression/a07.pair3.log
+regression,A2,a07,3,timing_base,2,2.474,2.474,AC,2.333e-05,7.400,128.0,,regression/a07.pair3.log
+regression,A2,a07,3,timing_base,3,38.92,2.474,AC,2.333e-05,7.400,128.0,,regression/a07.pair3.log
+regression,A2,a07,3,timing_new,1,1.036,1.030,AC,2.325e-05,7.400,128.0,,regression/a07.pair3.log
+regression,A2,a07,3,timing_new,2,1.02,1.030,AC,2.325e-05,7.400,128.0,,regression/a07.pair3.log
+regression,A2,a07,3,timing_new,3,1.03,1.030,AC,2.325e-05,7.400,128.0,,regression/a07.pair3.log
+regression,A2,a07,3,trace_base,1,2.241,2.282,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair3.log
+regression,A2,a07,3,trace_base,2,2.282,2.282,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair3.log
+regression,A2,a07,3,trace_base,3,4.483,2.282,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,regression/a07.pair3.log
+regression,A2,a07,3,trace_new,1,1.026,1.017,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair3.log
+regression,A2,a07,3,trace_new,2,1.017,1.017,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair3.log
+regression,A2,a07,3,trace_new,3,1.014,1.017,AC,2.325e-05,7.400,128.0,r9_direct_full,regression/a07.pair3.log
+regression,A2,a08,1,timing_base,1,11.609,11.613,AC,1.767e-05,55.000,320.0,,regression/a08.pair1.log
+regression,A2,a08,1,timing_base,2,11.613,11.613,AC,1.767e-05,55.000,320.0,,regression/a08.pair1.log
+regression,A2,a08,1,timing_base,3,11.619,11.613,AC,1.767e-05,55.000,320.0,,regression/a08.pair1.log
+regression,A2,a08,1,timing_new,1,8.038,8.047,AC,1.767e-05,55.000,320.0,,regression/a08.pair1.log
+regression,A2,a08,1,timing_new,2,8.05,8.047,AC,1.767e-05,55.000,320.0,,regression/a08.pair1.log
+regression,A2,a08,1,timing_new,3,8.047,8.047,AC,1.767e-05,55.000,320.0,,regression/a08.pair1.log
+regression,A2,a08,1,trace_base,1,11.627,11.646,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair1.log
+regression,A2,a08,1,trace_base,2,11.646,11.646,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair1.log
+regression,A2,a08,1,trace_base,3,11.657,11.646,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair1.log
+regression,A2,a08,1,trace_new,1,8.057,8.050,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair1.log
+regression,A2,a08,1,trace_new,2,8.049,8.050,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair1.log
+regression,A2,a08,1,trace_new,3,8.05,8.050,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair1.log
+regression,A2,a08,2,timing_new,1,8.039,8.041,AC,1.767e-05,55.000,320.0,,regression/a08.pair2.log
+regression,A2,a08,2,timing_new,2,8.041,8.041,AC,1.767e-05,55.000,320.0,,regression/a08.pair2.log
+regression,A2,a08,2,timing_new,3,8.043,8.041,AC,1.767e-05,55.000,320.0,,regression/a08.pair2.log
+regression,A2,a08,2,timing_base,1,11.564,11.607,AC,1.767e-05,55.000,320.0,,regression/a08.pair2.log
+regression,A2,a08,2,timing_base,2,11.612,11.607,AC,1.767e-05,55.000,320.0,,regression/a08.pair2.log
+regression,A2,a08,2,timing_base,3,11.607,11.607,AC,1.767e-05,55.000,320.0,,regression/a08.pair2.log
+regression,A2,a08,2,trace_base,1,11.677,11.692,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair2.log
+regression,A2,a08,2,trace_base,2,11.692,11.692,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair2.log
+regression,A2,a08,2,trace_base,3,11.724,11.692,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair2.log
+regression,A2,a08,2,trace_new,1,8.06,8.045,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair2.log
+regression,A2,a08,2,trace_new,2,8.017,8.045,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair2.log
+regression,A2,a08,2,trace_new,3,8.045,8.045,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair2.log
+regression,A2,a08,3,timing_base,1,11.563,11.635,AC,1.767e-05,55.000,320.0,,regression/a08.pair3.log
+regression,A2,a08,3,timing_base,2,14.127,11.635,AC,1.767e-05,55.000,320.0,,regression/a08.pair3.log
+regression,A2,a08,3,timing_base,3,11.635,11.635,AC,1.767e-05,55.000,320.0,,regression/a08.pair3.log
+regression,A2,a08,3,timing_new,1,8.038,8.073,AC,1.767e-05,55.000,320.0,,regression/a08.pair3.log
+regression,A2,a08,3,timing_new,2,8.073,8.073,AC,1.767e-05,55.000,320.0,,regression/a08.pair3.log
+regression,A2,a08,3,timing_new,3,8.075,8.073,AC,1.767e-05,55.000,320.0,,regression/a08.pair3.log
+regression,A2,a08,3,trace_base,1,13.604,11.636,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair3.log
+regression,A2,a08,3,trace_base,2,11.596,11.636,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair3.log
+regression,A2,a08,3,trace_base,3,11.636,11.636,AC,1.767e-05,55.000,320.0,r8_scaled_seg256,regression/a08.pair3.log
+regression,A2,a08,3,trace_new,1,8.079,8.080,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair3.log
+regression,A2,a08,3,trace_new,2,8.084,8.080,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair3.log
+regression,A2,a08,3,trace_new,3,8.08,8.080,AC,1.767e-05,55.000,320.0,r9_direct_seg,regression/a08.pair3.log
+regression,A3,a09,1,timing_base,1,24.538,24.462,AC,1.205e-08,59.000,1344.0,,regression/a09.pair1.log
+regression,A3,a09,1,timing_base,2,24.462,24.462,AC,1.205e-08,59.000,1344.0,,regression/a09.pair1.log
+regression,A3,a09,1,timing_base,3,24.243,24.462,AC,1.205e-08,59.000,1344.0,,regression/a09.pair1.log
+regression,A3,a09,1,timing_new,1,22.388,22.402,AC,1.020e-08,59.000,576.0,,regression/a09.pair1.log
+regression,A3,a09,1,timing_new,2,22.551,22.402,AC,1.020e-08,59.000,576.0,,regression/a09.pair1.log
+regression,A3,a09,1,timing_new,3,22.402,22.402,AC,1.020e-08,59.000,576.0,,regression/a09.pair1.log
+regression,A3,a09,1,trace_base,1,24.56,24.416,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair1.log
+regression,A3,a09,1,trace_base,2,24.294,24.416,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair1.log
+regression,A3,a09,1,trace_base,3,24.416,24.416,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair1.log
+regression,A3,a09,1,trace_new,1,22.287,22.289,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair1.log
+regression,A3,a09,1,trace_new,2,22.817,22.289,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair1.log
+regression,A3,a09,1,trace_new,3,22.289,22.289,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair1.log
+regression,A3,a09,2,timing_new,1,22.382,22.586,AC,1.020e-08,59.000,576.0,,regression/a09.pair2.log
+regression,A3,a09,2,timing_new,2,22.718,22.586,AC,1.020e-08,59.000,576.0,,regression/a09.pair2.log
+regression,A3,a09,2,timing_new,3,22.586,22.586,AC,1.020e-08,59.000,576.0,,regression/a09.pair2.log
+regression,A3,a09,2,timing_base,1,24.566,24.566,AC,1.205e-08,59.000,1344.0,,regression/a09.pair2.log
+regression,A3,a09,2,timing_base,2,24.424,24.566,AC,1.205e-08,59.000,1344.0,,regression/a09.pair2.log
+regression,A3,a09,2,timing_base,3,24.571,24.566,AC,1.205e-08,59.000,1344.0,,regression/a09.pair2.log
+regression,A3,a09,2,trace_base,1,24.573,24.573,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair2.log
+regression,A3,a09,2,trace_base,2,24.414,24.573,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair2.log
+regression,A3,a09,2,trace_base,3,24.625,24.573,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair2.log
+regression,A3,a09,2,trace_new,1,22.415,22.447,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair2.log
+regression,A3,a09,2,trace_new,2,23.067,22.447,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair2.log
+regression,A3,a09,2,trace_new,3,22.447,22.447,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair2.log
+regression,A3,a09,3,timing_base,1,24.382,24.382,AC,1.205e-08,59.000,1344.0,,regression/a09.pair3.log
+regression,A3,a09,3,timing_base,2,24.358,24.382,AC,1.205e-08,59.000,1344.0,,regression/a09.pair3.log
+regression,A3,a09,3,timing_base,3,24.634,24.382,AC,1.205e-08,59.000,1344.0,,regression/a09.pair3.log
+regression,A3,a09,3,timing_new,1,22.473,22.678,AC,1.020e-08,59.000,576.0,,regression/a09.pair3.log
+regression,A3,a09,3,timing_new,2,22.725,22.678,AC,1.020e-08,59.000,576.0,,regression/a09.pair3.log
+regression,A3,a09,3,timing_new,3,22.678,22.678,AC,1.020e-08,59.000,576.0,,regression/a09.pair3.log
+regression,A3,a09,3,trace_base,1,24.634,24.634,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair3.log
+regression,A3,a09,3,trace_base,2,24.4,24.634,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair3.log
+regression,A3,a09,3,trace_base,3,24.666,24.634,AC,1.205e-08,59.000,1344.0,r8_crt_medium,regression/a09.pair3.log
+regression,A3,a09,3,trace_new,1,22.512,22.726,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair3.log
+regression,A3,a09,3,trace_new,2,22.904,22.726,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair3.log
+regression,A3,a09,3,trace_new,3,22.726,22.726,AC,1.020e-08,59.000,576.0,r9_mixed_kahan,regression/a09.pair3.log
+regression,A3,a10,1,timing_base,1,13.495,13.495,AC,2.470e-07,33.000,32.0,,regression/a10.pair1.log
+regression,A3,a10,1,timing_base,2,13.597,13.495,AC,2.470e-07,33.000,32.0,,regression/a10.pair1.log
+regression,A3,a10,1,timing_base,3,13.49,13.495,AC,2.470e-07,33.000,32.0,,regression/a10.pair1.log
+regression,A3,a10,1,timing_new,1,12.612,12.643,AC,6.834e-09,33.000,576.0,,regression/a10.pair1.log
+regression,A3,a10,1,timing_new,2,12.645,12.643,AC,6.834e-09,33.000,576.0,,regression/a10.pair1.log
+regression,A3,a10,1,timing_new,3,12.643,12.643,AC,6.834e-09,33.000,576.0,,regression/a10.pair1.log
+regression,A3,a10,1,trace_base,1,13.518,13.518,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair1.log
+regression,A3,a10,1,trace_base,2,13.677,13.518,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair1.log
+regression,A3,a10,1,trace_base,3,13.497,13.518,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair1.log
+regression,A3,a10,1,trace_new,1,12.648,12.636,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair1.log
+regression,A3,a10,1,trace_new,2,12.633,12.636,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair1.log
+regression,A3,a10,1,trace_new,3,12.636,12.636,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair1.log
+regression,A3,a10,2,timing_new,1,12.612,12.612,AC,6.834e-09,33.000,576.0,,regression/a10.pair2.log
+regression,A3,a10,2,timing_new,2,12.627,12.612,AC,6.834e-09,33.000,576.0,,regression/a10.pair2.log
+regression,A3,a10,2,timing_new,3,12.606,12.612,AC,6.834e-09,33.000,576.0,,regression/a10.pair2.log
+regression,A3,a10,2,timing_base,1,13.474,13.460,AC,2.470e-07,33.000,32.0,,regression/a10.pair2.log
+regression,A3,a10,2,timing_base,2,13.46,13.460,AC,2.470e-07,33.000,32.0,,regression/a10.pair2.log
+regression,A3,a10,2,timing_base,3,13.459,13.460,AC,2.470e-07,33.000,32.0,,regression/a10.pair2.log
+regression,A3,a10,2,trace_base,1,13.48,13.494,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair2.log
+regression,A3,a10,2,trace_base,2,13.621,13.494,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair2.log
+regression,A3,a10,2,trace_base,3,13.494,13.494,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair2.log
+regression,A3,a10,2,trace_new,1,12.627,12.627,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair2.log
+regression,A3,a10,2,trace_new,2,12.618,12.627,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair2.log
+regression,A3,a10,2,trace_new,3,12.638,12.627,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair2.log
+regression,A3,a10,3,timing_base,1,13.372,13.392,AC,2.470e-07,33.000,32.1,,regression/a10.pair3.log
+regression,A3,a10,3,timing_base,2,13.663,13.392,AC,2.470e-07,33.000,32.1,,regression/a10.pair3.log
+regression,A3,a10,3,timing_base,3,13.392,13.392,AC,2.470e-07,33.000,32.1,,regression/a10.pair3.log
+regression,A3,a10,3,timing_new,1,12.559,12.552,AC,6.834e-09,33.000,576.0,,regression/a10.pair3.log
+regression,A3,a10,3,timing_new,2,12.552,12.552,AC,6.834e-09,33.000,576.0,,regression/a10.pair3.log
+regression,A3,a10,3,timing_new,3,12.551,12.552,AC,6.834e-09,33.000,576.0,,regression/a10.pair3.log
+regression,A3,a10,3,trace_base,1,13.432,13.386,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair3.log
+regression,A3,a10,3,trace_base,2,13.362,13.386,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair3.log
+regression,A3,a10,3,trace_base,3,13.386,13.386,AC,2.470e-07,33.000,32.0,r1_simt128,regression/a10.pair3.log
+regression,A3,a10,3,trace_new,1,12.513,12.540,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair3.log
+regression,A3,a10,3,trace_new,2,12.541,12.540,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair3.log
+regression,A3,a10,3,trace_new,3,12.54,12.540,AC,6.834e-09,33.000,576.0,r9_mixed_kahan,regression/a10.pair3.log
+regression,A3,a11,1,timing_base,1,26.552,26.542,AC,2.176e-08,67.000,1344.0,,regression/a11.pair1.log
+regression,A3,a11,1,timing_base,2,26.542,26.542,AC,2.176e-08,67.000,1344.0,,regression/a11.pair1.log
+regression,A3,a11,1,timing_base,3,26.533,26.542,AC,2.176e-08,67.000,1344.0,,regression/a11.pair1.log
+regression,A3,a11,1,timing_new,1,22.636,22.711,AC,9.111e-09,67.000,576.0,,regression/a11.pair1.log
+regression,A3,a11,1,timing_new,2,22.825,22.711,AC,9.111e-09,67.000,576.0,,regression/a11.pair1.log
+regression,A3,a11,1,timing_new,3,22.711,22.711,AC,9.111e-09,67.000,576.0,,regression/a11.pair1.log
+regression,A3,a11,1,trace_base,1,26.516,26.590,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair1.log
+regression,A3,a11,1,trace_base,2,26.59,26.590,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair1.log
+regression,A3,a11,1,trace_base,3,26.694,26.590,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair1.log
+regression,A3,a11,1,trace_new,1,22.605,22.630,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair1.log
+regression,A3,a11,1,trace_new,2,22.808,22.630,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair1.log
+regression,A3,a11,1,trace_new,3,22.63,22.630,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair1.log
+regression,A3,a11,2,timing_new,1,22.768,22.929,AC,9.111e-09,67.000,576.0,,regression/a11.pair2.log
+regression,A3,a11,2,timing_new,2,23.096,22.929,AC,9.111e-09,67.000,576.0,,regression/a11.pair2.log
+regression,A3,a11,2,timing_new,3,22.929,22.929,AC,9.111e-09,67.000,576.0,,regression/a11.pair2.log
+regression,A3,a11,2,timing_base,1,26.679,26.679,AC,2.176e-08,67.000,1344.0,,regression/a11.pair2.log
+regression,A3,a11,2,timing_base,2,26.702,26.679,AC,2.176e-08,67.000,1344.0,,regression/a11.pair2.log
+regression,A3,a11,2,timing_base,3,26.666,26.679,AC,2.176e-08,67.000,1344.0,,regression/a11.pair2.log
+regression,A3,a11,2,trace_base,1,26.664,26.692,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair2.log
+regression,A3,a11,2,trace_base,2,26.692,26.692,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair2.log
+regression,A3,a11,2,trace_base,3,26.731,26.692,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair2.log
+regression,A3,a11,2,trace_new,1,23.267,23.267,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair2.log
+regression,A3,a11,2,trace_new,2,23.339,23.267,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair2.log
+regression,A3,a11,2,trace_new,3,22.904,23.267,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair2.log
+regression,A3,a11,3,timing_base,1,26.669,26.711,AC,2.176e-08,67.000,1344.0,,regression/a11.pair3.log
+regression,A3,a11,3,timing_base,2,26.711,26.711,AC,2.176e-08,67.000,1344.0,,regression/a11.pair3.log
+regression,A3,a11,3,timing_base,3,26.729,26.711,AC,2.176e-08,67.000,1344.0,,regression/a11.pair3.log
+regression,A3,a11,3,timing_new,1,22.798,22.798,AC,9.111e-09,67.000,576.0,,regression/a11.pair3.log
+regression,A3,a11,3,timing_new,2,23.145,22.798,AC,9.111e-09,67.000,576.0,,regression/a11.pair3.log
+regression,A3,a11,3,timing_new,3,22.774,22.798,AC,9.111e-09,67.000,576.0,,regression/a11.pair3.log
+regression,A3,a11,3,trace_base,1,26.713,26.713,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair3.log
+regression,A3,a11,3,trace_base,2,26.706,26.713,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair3.log
+regression,A3,a11,3,trace_base,3,26.724,26.713,AC,2.176e-08,67.000,1344.0,r81_medium_linear,regression/a11.pair3.log
+regression,A3,a11,3,trace_new,1,23.144,23.144,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair3.log
+regression,A3,a11,3,trace_new,2,23.226,23.144,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair3.log
+regression,A3,a11,3,trace_new,3,23.031,23.144,AC,9.111e-09,67.000,576.0,r9_mixed_kahan,regression/a11.pair3.log
+regression,A3,a12,1,timing_base,1,10.7,10.817,AC,2.672e-07,25.000,32.0,,regression/a12.pair1.log
+regression,A3,a12,1,timing_base,2,10.817,10.817,AC,2.672e-07,25.000,32.0,,regression/a12.pair1.log
+regression,A3,a12,1,timing_base,3,10.933,10.817,AC,2.672e-07,25.000,32.0,,regression/a12.pair1.log
+regression,A3,a12,1,timing_new,1,9.733,9.746,AC,1.046e-08,25.000,352.0,,regression/a12.pair1.log
+regression,A3,a12,1,timing_new,2,9.746,9.746,AC,1.046e-08,25.000,352.0,,regression/a12.pair1.log
+regression,A3,a12,1,timing_new,3,9.747,9.746,AC,1.046e-08,25.000,352.0,,regression/a12.pair1.log
+regression,A3,a12,1,trace_base,1,10.747,10.784,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair1.log
+regression,A3,a12,1,trace_base,2,10.784,10.784,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair1.log
+regression,A3,a12,1,trace_base,3,10.963,10.784,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair1.log
+regression,A3,a12,1,trace_new,1,9.761,9.762,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair1.log
+regression,A3,a12,1,trace_new,2,9.762,9.762,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair1.log
+regression,A3,a12,1,trace_new,3,9.768,9.762,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair1.log
+regression,A3,a12,2,timing_new,1,9.824,9.824,AC,1.046e-08,25.000,352.0,,regression/a12.pair2.log
+regression,A3,a12,2,timing_new,2,9.814,9.824,AC,1.046e-08,25.000,352.0,,regression/a12.pair2.log
+regression,A3,a12,2,timing_new,3,9.832,9.824,AC,1.046e-08,25.000,352.0,,regression/a12.pair2.log
+regression,A3,a12,2,timing_base,1,10.959,10.959,AC,2.672e-07,25.000,32.0,,regression/a12.pair2.log
+regression,A3,a12,2,timing_base,2,10.958,10.959,AC,2.672e-07,25.000,32.0,,regression/a12.pair2.log
+regression,A3,a12,2,timing_base,3,11.025,10.959,AC,2.672e-07,25.000,32.0,,regression/a12.pair2.log
+regression,A3,a12,2,trace_base,1,10.972,11.160,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair2.log
+regression,A3,a12,2,trace_base,2,11.175,11.160,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair2.log
+regression,A3,a12,2,trace_base,3,11.16,11.160,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair2.log
+regression,A3,a12,2,trace_new,1,9.82,9.821,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair2.log
+regression,A3,a12,2,trace_new,2,9.821,9.821,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair2.log
+regression,A3,a12,2,trace_new,3,9.832,9.821,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair2.log
+regression,A3,a12,3,timing_base,1,10.701,10.813,AC,2.672e-07,25.000,32.0,,regression/a12.pair3.log
+regression,A3,a12,3,timing_base,2,10.813,10.813,AC,2.672e-07,25.000,32.0,,regression/a12.pair3.log
+regression,A3,a12,3,timing_base,3,10.955,10.813,AC,2.672e-07,25.000,32.0,,regression/a12.pair3.log
+regression,A3,a12,3,timing_new,1,9.77,9.754,AC,1.046e-08,25.000,352.0,,regression/a12.pair3.log
+regression,A3,a12,3,timing_new,2,9.754,9.754,AC,1.046e-08,25.000,352.0,,regression/a12.pair3.log
+regression,A3,a12,3,timing_new,3,9.754,9.754,AC,1.046e-08,25.000,352.0,,regression/a12.pair3.log
+regression,A3,a12,3,trace_base,1,10.728,10.728,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair3.log
+regression,A3,a12,3,trace_base,2,10.722,10.728,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair3.log
+regression,A3,a12,3,trace_base,3,10.848,10.728,AC,2.672e-07,25.000,32.0,r1_simt128,regression/a12.pair3.log
+regression,A3,a12,3,trace_new,1,9.783,9.775,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair3.log
+regression,A3,a12,3,trace_new,2,9.775,9.775,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair3.log
+regression,A3,a12,3,trace_new,3,9.775,9.775,AC,1.046e-08,25.000,352.0,r9_mixed_kahan,regression/a12.pair3.log
+regression,A4,a13,1,timing_base,1,6.425,6.413,AC,3.262e-15,35.000,736.0,,regression/a13.pair1.log
+regression,A4,a13,1,timing_base,2,6.413,6.413,AC,3.262e-15,35.000,736.0,,regression/a13.pair1.log
+regression,A4,a13,1,timing_base,3,6.406,6.413,AC,3.262e-15,35.000,736.0,,regression/a13.pair1.log
+regression,A4,a13,1,timing_new,1,6.045,6.028,AC,7.331e-15,35.000,704.0,,regression/a13.pair1.log
+regression,A4,a13,1,timing_new,2,6.028,6.028,AC,7.331e-15,35.000,704.0,,regression/a13.pair1.log
+regression,A4,a13,1,timing_new,3,6.028,6.028,AC,7.331e-15,35.000,704.0,,regression/a13.pair1.log
+regression,A4,a13,1,trace_base,1,6.431,6.412,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair1.log
+regression,A4,a13,1,trace_base,2,6.412,6.412,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair1.log
+regression,A4,a13,1,trace_base,3,6.412,6.412,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair1.log
+regression,A4,a13,1,trace_new,1,6.055,6.046,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair1.log
+regression,A4,a13,1,trace_new,2,6.033,6.046,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair1.log
+regression,A4,a13,1,trace_new,3,6.046,6.046,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair1.log
+regression,A4,a13,2,timing_new,1,6.046,6.036,AC,7.331e-15,35.000,704.0,,regression/a13.pair2.log
+regression,A4,a13,2,timing_new,2,6.035,6.036,AC,7.331e-15,35.000,704.0,,regression/a13.pair2.log
+regression,A4,a13,2,timing_new,3,6.036,6.036,AC,7.331e-15,35.000,704.0,,regression/a13.pair2.log
+regression,A4,a13,2,timing_base,1,6.421,6.421,AC,3.262e-15,35.000,736.0,,regression/a13.pair2.log
+regression,A4,a13,2,timing_base,2,6.424,6.421,AC,3.262e-15,35.000,736.0,,regression/a13.pair2.log
+regression,A4,a13,2,timing_base,3,6.413,6.421,AC,3.262e-15,35.000,736.0,,regression/a13.pair2.log
+regression,A4,a13,2,trace_base,1,6.426,6.426,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair2.log
+regression,A4,a13,2,trace_base,2,6.428,6.426,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair2.log
+regression,A4,a13,2,trace_base,3,6.416,6.426,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair2.log
+regression,A4,a13,2,trace_new,1,6.051,6.051,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair2.log
+regression,A4,a13,2,trace_new,2,6.048,6.051,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair2.log
+regression,A4,a13,2,trace_new,3,6.057,6.051,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair2.log
+regression,A4,a13,3,timing_base,1,6.385,6.382,AC,3.262e-15,35.000,736.0,,regression/a13.pair3.log
+regression,A4,a13,3,timing_base,2,6.376,6.382,AC,3.262e-15,35.000,736.0,,regression/a13.pair3.log
+regression,A4,a13,3,timing_base,3,6.382,6.382,AC,3.262e-15,35.000,736.0,,regression/a13.pair3.log
+regression,A4,a13,3,timing_new,1,6.023,6.021,AC,7.331e-15,35.000,704.0,,regression/a13.pair3.log
+regression,A4,a13,3,timing_new,2,6.009,6.021,AC,7.331e-15,35.000,704.0,,regression/a13.pair3.log
+regression,A4,a13,3,timing_new,3,6.021,6.021,AC,7.331e-15,35.000,704.0,,regression/a13.pair3.log
+regression,A4,a13,3,trace_base,1,6.39,6.390,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair3.log
+regression,A4,a13,3,trace_base,2,6.38,6.390,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair3.log
+regression,A4,a13,3,trace_base,3,6.392,6.390,AC,3.262e-15,35.000,736.0,r8_tma_sw64,regression/a13.pair3.log
+regression,A4,a13,3,trace_new,1,6.028,6.028,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair3.log
+regression,A4,a13,3,trace_new,2,6.018,6.028,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair3.log
+regression,A4,a13,3,trace_new,3,6.031,6.028,AC,7.331e-15,35.000,704.0,r9_crt_bound,regression/a13.pair3.log
+regression,A4,a14,1,timing_base,1,41.426,41.426,AC,2.760e-15,290.000,2080.0,,regression/a14.pair1.log
+regression,A4,a14,1,timing_base,2,41.498,41.426,AC,2.760e-15,290.000,2080.0,,regression/a14.pair1.log
+regression,A4,a14,1,timing_base,3,41.17,41.426,AC,2.760e-15,290.000,2080.0,,regression/a14.pair1.log
+regression,A4,a14,1,timing_new,1,52.901,52.714,AC,2.760e-15,290.000,2080.0,,regression/a14.pair1.log
+regression,A4,a14,1,timing_new,2,52.574,52.714,AC,2.760e-15,290.000,2080.0,,regression/a14.pair1.log
+regression,A4,a14,1,timing_new,3,52.714,52.714,AC,2.760e-15,290.000,2080.0,,regression/a14.pair1.log
+regression,A4,a14,1,trace_base,1,41.666,40.829,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair1.log
+regression,A4,a14,1,trace_base,2,40.813,40.829,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair1.log
+regression,A4,a14,1,trace_base,3,40.829,40.829,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair1.log
+regression,A4,a14,1,trace_new,1,52.78,52.729,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair1.log
+regression,A4,a14,1,trace_new,2,52.645,52.729,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair1.log
+regression,A4,a14,1,trace_new,3,52.729,52.729,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair1.log
+regression,A4,a14,2,timing_new,1,52.986,52.711,AC,2.760e-15,290.000,2080.0,,regression/a14.pair2.log
+regression,A4,a14,2,timing_new,2,52.711,52.711,AC,2.760e-15,290.000,2080.0,,regression/a14.pair2.log
+regression,A4,a14,2,timing_new,3,52.514,52.711,AC,2.760e-15,290.000,2080.0,,regression/a14.pair2.log
+regression,A4,a14,2,timing_base,1,41.685,41.099,AC,2.760e-15,290.000,2080.0,,regression/a14.pair2.log
+regression,A4,a14,2,timing_base,2,41.099,41.099,AC,2.760e-15,290.000,2080.0,,regression/a14.pair2.log
+regression,A4,a14,2,timing_base,3,40.832,41.099,AC,2.760e-15,290.000,2080.0,,regression/a14.pair2.log
+regression,A4,a14,2,trace_base,1,41.642,41.502,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair2.log
+regression,A4,a14,2,trace_base,2,41.502,41.502,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair2.log
+regression,A4,a14,2,trace_base,3,40.973,41.502,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair2.log
+regression,A4,a14,2,trace_new,1,52.699,52.699,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair2.log
+regression,A4,a14,2,trace_new,2,52.733,52.699,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair2.log
+regression,A4,a14,2,trace_new,3,52.618,52.699,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair2.log
+regression,A4,a14,3,timing_base,1,40.937,40.904,AC,2.760e-15,290.000,2080.0,,regression/a14.pair3.log
+regression,A4,a14,3,timing_base,2,40.904,40.904,AC,2.760e-15,290.000,2080.0,,regression/a14.pair3.log
+regression,A4,a14,3,timing_base,3,40.618,40.904,AC,2.760e-15,290.000,2080.0,,regression/a14.pair3.log
+regression,A4,a14,3,timing_new,1,175.267,53.778,AC,2.760e-15,290.000,2080.0,,regression/a14.pair3.log
+regression,A4,a14,3,timing_new,2,53.778,53.778,AC,2.760e-15,290.000,2080.0,,regression/a14.pair3.log
+regression,A4,a14,3,timing_new,3,52.368,53.778,AC,2.760e-15,290.000,2080.0,,regression/a14.pair3.log
+regression,A4,a14,3,trace_base,1,41.336,40.636,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair3.log
+regression,A4,a14,3,trace_base,2,40.485,40.636,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair3.log
+regression,A4,a14,3,trace_base,3,40.636,40.636,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair3.log
+regression,A4,a14,3,trace_new,1,53.097,69.779,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair3.log
+regression,A4,a14,3,trace_new,2,69.779,69.779,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair3.log
+regression,A4,a14,3,trace_new,3,72.917,69.779,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,regression/a14.pair3.log
+regression,A4,a15,1,timing_base,1,13.816,13.653,AC,4.183e-14,57.000,672.0,,regression/a15.pair1.log
+regression,A4,a15,1,timing_base,2,13.63,13.653,AC,4.183e-14,57.000,672.0,,regression/a15.pair1.log
+regression,A4,a15,1,timing_base,3,13.653,13.653,AC,4.183e-14,57.000,672.0,,regression/a15.pair1.log
+regression,A4,a15,1,timing_new,1,12.933,12.915,AC,8.237e-14,57.000,672.0,,regression/a15.pair1.log
+regression,A4,a15,1,timing_new,2,12.915,12.915,AC,8.237e-14,57.000,672.0,,regression/a15.pair1.log
+regression,A4,a15,1,timing_new,3,12.737,12.915,AC,8.237e-14,57.000,672.0,,regression/a15.pair1.log
+regression,A4,a15,1,trace_base,1,13.847,13.642,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair1.log
+regression,A4,a15,1,trace_base,2,13.587,13.642,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair1.log
+regression,A4,a15,1,trace_base,3,13.642,13.642,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair1.log
+regression,A4,a15,1,trace_new,1,12.94,12.863,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair1.log
+regression,A4,a15,1,trace_new,2,12.863,12.863,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair1.log
+regression,A4,a15,1,trace_new,3,12.707,12.863,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair1.log
+regression,A4,a15,2,timing_new,1,12.889,12.885,AC,8.237e-14,57.000,672.0,,regression/a15.pair2.log
+regression,A4,a15,2,timing_new,2,12.885,12.885,AC,8.237e-14,57.000,672.0,,regression/a15.pair2.log
+regression,A4,a15,2,timing_new,3,12.796,12.885,AC,8.237e-14,57.000,672.0,,regression/a15.pair2.log
+regression,A4,a15,2,timing_base,1,13.78,13.745,AC,4.183e-14,57.000,672.0,,regression/a15.pair2.log
+regression,A4,a15,2,timing_base,2,13.745,13.745,AC,4.183e-14,57.000,672.0,,regression/a15.pair2.log
+regression,A4,a15,2,timing_base,3,13.669,13.745,AC,4.183e-14,57.000,672.0,,regression/a15.pair2.log
+regression,A4,a15,2,trace_base,1,13.774,13.766,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair2.log
+regression,A4,a15,2,trace_base,2,13.766,13.766,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair2.log
+regression,A4,a15,2,trace_base,3,13.68,13.766,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair2.log
+regression,A4,a15,2,trace_new,1,12.892,12.892,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair2.log
+regression,A4,a15,2,trace_new,2,12.904,12.892,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair2.log
+regression,A4,a15,2,trace_new,3,12.854,12.892,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair2.log
+regression,A4,a15,3,timing_base,1,13.78,13.608,AC,4.183e-14,57.000,672.0,,regression/a15.pair3.log
+regression,A4,a15,3,timing_base,2,13.608,13.608,AC,4.183e-14,57.000,672.0,,regression/a15.pair3.log
+regression,A4,a15,3,timing_base,3,13.554,13.608,AC,4.183e-14,57.000,672.0,,regression/a15.pair3.log
+regression,A4,a15,3,timing_new,1,12.858,12.838,AC,8.237e-14,57.000,672.0,,regression/a15.pair3.log
+regression,A4,a15,3,timing_new,2,12.838,12.838,AC,8.237e-14,57.000,672.0,,regression/a15.pair3.log
+regression,A4,a15,3,timing_new,3,12.742,12.838,AC,8.237e-14,57.000,672.0,,regression/a15.pair3.log
+regression,A4,a15,3,trace_base,1,13.757,13.740,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair3.log
+regression,A4,a15,3,trace_base,2,13.74,13.740,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair3.log
+regression,A4,a15,3,trace_base,3,13.571,13.740,AC,4.183e-14,57.000,672.0,r8_tma_sw64,regression/a15.pair3.log
+regression,A4,a15,3,trace_new,1,12.879,12.711,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair3.log
+regression,A4,a15,3,trace_new,2,12.685,12.711,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair3.log
+regression,A4,a15,3,trace_new,3,12.711,12.711,AC,8.237e-14,57.000,672.0,r9_crt_bound,regression/a15.pair3.log
+regression,A4,a16,1,timing_base,1,1.179,1.170,AC,4.456e-15,7.700,384.0,,regression/a16.pair1.log
+regression,A4,a16,1,timing_base,2,1.17,1.170,AC,4.456e-15,7.700,384.0,,regression/a16.pair1.log
+regression,A4,a16,1,timing_base,3,1.169,1.170,AC,4.456e-15,7.700,384.0,,regression/a16.pair1.log
+regression,A4,a16,1,timing_new,1,1.176,1.172,AC,9.508e-15,7.700,384.0,,regression/a16.pair1.log
+regression,A4,a16,1,timing_new,2,1.172,1.172,AC,9.508e-15,7.700,384.0,,regression/a16.pair1.log
+regression,A4,a16,1,timing_new,3,1.169,1.172,AC,9.508e-15,7.700,384.0,,regression/a16.pair1.log
+regression,A4,a16,1,trace_base,1,1.178,1.174,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair1.log
+regression,A4,a16,1,trace_base,2,1.173,1.174,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair1.log
+regression,A4,a16,1,trace_base,3,1.174,1.174,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair1.log
+regression,A4,a16,1,trace_new,1,1.179,1.177,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair1.log
+regression,A4,a16,1,trace_new,2,1.177,1.177,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair1.log
+regression,A4,a16,1,trace_new,3,1.172,1.177,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair1.log
+regression,A4,a16,2,timing_new,1,1.174,1.170,AC,9.508e-15,7.700,384.0,,regression/a16.pair2.log
+regression,A4,a16,2,timing_new,2,1.17,1.170,AC,9.508e-15,7.700,384.0,,regression/a16.pair2.log
+regression,A4,a16,2,timing_new,3,1.165,1.170,AC,9.508e-15,7.700,384.0,,regression/a16.pair2.log
+regression,A4,a16,2,timing_base,1,1.177,1.168,AC,4.456e-15,7.700,384.0,,regression/a16.pair2.log
+regression,A4,a16,2,timing_base,2,1.168,1.168,AC,4.456e-15,7.700,384.0,,regression/a16.pair2.log
+regression,A4,a16,2,timing_base,3,1.166,1.168,AC,4.456e-15,7.700,384.0,,regression/a16.pair2.log
+regression,A4,a16,2,trace_base,1,1.179,1.170,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair2.log
+regression,A4,a16,2,trace_base,2,1.17,1.170,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair2.log
+regression,A4,a16,2,trace_base,3,1.169,1.170,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair2.log
+regression,A4,a16,2,trace_new,1,1.178,1.170,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair2.log
+regression,A4,a16,2,trace_new,2,1.166,1.170,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair2.log
+regression,A4,a16,2,trace_new,3,1.17,1.170,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair2.log
+regression,A4,a16,3,timing_base,1,1.177,1.169,AC,4.456e-15,7.700,384.0,,regression/a16.pair3.log
+regression,A4,a16,3,timing_base,2,1.169,1.169,AC,4.456e-15,7.700,384.0,,regression/a16.pair3.log
+regression,A4,a16,3,timing_base,3,1.165,1.169,AC,4.456e-15,7.700,384.0,,regression/a16.pair3.log
+regression,A4,a16,3,timing_new,1,1.174,1.168,AC,9.508e-15,7.700,384.0,,regression/a16.pair3.log
+regression,A4,a16,3,timing_new,2,1.168,1.168,AC,9.508e-15,7.700,384.0,,regression/a16.pair3.log
+regression,A4,a16,3,timing_new,3,1.166,1.168,AC,9.508e-15,7.700,384.0,,regression/a16.pair3.log
+regression,A4,a16,3,trace_base,1,1.18,1.171,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair3.log
+regression,A4,a16,3,trace_base,2,1.171,1.171,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair3.log
+regression,A4,a16,3,trace_base,3,1.168,1.171,AC,4.456e-15,7.700,384.0,r8_tma_sw64,regression/a16.pair3.log
+regression,A4,a16,3,trace_new,1,1.183,1.168,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair3.log
+regression,A4,a16,3,trace_new,2,1.168,1.168,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair3.log
+regression,A4,a16,3,trace_new,3,1.164,1.168,AC,9.508e-15,7.700,384.0,r9_crt_bound,regression/a16.pair3.log
+regression,A5,a17,1,timing_base,1,41.453,41.380,AC,2.667e-15,290.000,2080.0,,regression/a17.pair1.log
+regression,A5,a17,1,timing_base,2,41.38,41.380,AC,2.667e-15,290.000,2080.0,,regression/a17.pair1.log
+regression,A5,a17,1,timing_base,3,40.742,41.380,AC,2.667e-15,290.000,2080.0,,regression/a17.pair1.log
+regression,A5,a17,1,timing_new,1,52.826,52.826,AC,2.667e-15,290.000,2080.0,,regression/a17.pair1.log
+regression,A5,a17,1,timing_new,2,52.954,52.826,AC,2.667e-15,290.000,2080.0,,regression/a17.pair1.log
+regression,A5,a17,1,timing_new,3,52.685,52.826,AC,2.667e-15,290.000,2080.0,,regression/a17.pair1.log
+regression,A5,a17,1,trace_base,1,41.471,41.471,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair1.log
+regression,A5,a17,1,trace_base,2,41.005,41.471,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair1.log
+regression,A5,a17,1,trace_base,3,43.579,41.471,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair1.log
+regression,A5,a17,1,trace_new,1,52.971,52.657,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair1.log
+regression,A5,a17,1,trace_new,2,52.657,52.657,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair1.log
+regression,A5,a17,1,trace_new,3,52.583,52.657,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair1.log
+regression,A5,a17,2,timing_new,1,52.815,53.103,AC,2.667e-15,290.000,2080.0,,regression/a17.pair2.log
+regression,A5,a17,2,timing_new,2,53.103,53.103,AC,2.667e-15,290.000,2080.0,,regression/a17.pair2.log
+regression,A5,a17,2,timing_new,3,56.761,53.103,AC,2.667e-15,290.000,2080.0,,regression/a17.pair2.log
+regression,A5,a17,2,timing_base,1,41.356,41.256,AC,2.667e-15,290.000,2080.0,,regression/a17.pair2.log
+regression,A5,a17,2,timing_base,2,41.256,41.256,AC,2.667e-15,290.000,2080.0,,regression/a17.pair2.log
+regression,A5,a17,2,timing_base,3,40.915,41.256,AC,2.667e-15,290.000,2080.0,,regression/a17.pair2.log
+regression,A5,a17,2,trace_base,1,41.531,41.028,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair2.log
+regression,A5,a17,2,trace_base,2,41.028,41.028,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair2.log
+regression,A5,a17,2,trace_base,3,40.841,41.028,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair2.log
+regression,A5,a17,2,trace_new,1,53.021,53.021,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair2.log
+regression,A5,a17,2,trace_new,2,52.867,53.021,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair2.log
+regression,A5,a17,2,trace_new,3,53.027,53.021,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair2.log
+regression,A5,a17,3,timing_base,1,41.554,41.310,AC,2.667e-15,290.000,2080.0,,regression/a17.pair3.log
+regression,A5,a17,3,timing_base,2,41.31,41.310,AC,2.667e-15,290.000,2080.0,,regression/a17.pair3.log
+regression,A5,a17,3,timing_base,3,41.003,41.310,AC,2.667e-15,290.000,2080.0,,regression/a17.pair3.log
+regression,A5,a17,3,timing_new,1,52.809,52.809,AC,2.667e-15,290.000,2080.0,,regression/a17.pair3.log
+regression,A5,a17,3,timing_new,2,52.609,52.809,AC,2.667e-15,290.000,2080.0,,regression/a17.pair3.log
+regression,A5,a17,3,timing_new,3,148.52,52.809,AC,2.667e-15,290.000,2080.0,,regression/a17.pair3.log
+regression,A5,a17,3,trace_base,1,41.66,41.241,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair3.log
+regression,A5,a17,3,trace_base,2,41.241,41.241,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair3.log
+regression,A5,a17,3,trace_base,3,40.779,41.241,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair3.log
+regression,A5,a17,3,trace_new,1,134.476,68.812,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair3.log
+regression,A5,a17,3,trace_new,2,68.812,68.812,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair3.log
+regression,A5,a17,3,trace_new,3,58.292,68.812,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,regression/a17.pair3.log
+regression,A5,a18,1,timing_base,1,6.412,6.402,AC,2.831e-15,43.000,736.0,,regression/a18.pair1.log
+regression,A5,a18,1,timing_base,2,6.402,6.402,AC,2.831e-15,43.000,736.0,,regression/a18.pair1.log
+regression,A5,a18,1,timing_base,3,6.4,6.402,AC,2.831e-15,43.000,736.0,,regression/a18.pair1.log
+regression,A5,a18,1,timing_new,1,6.422,6.416,AC,5.491e-15,43.000,736.0,,regression/a18.pair1.log
+regression,A5,a18,1,timing_new,2,6.416,6.416,AC,5.491e-15,43.000,736.0,,regression/a18.pair1.log
+regression,A5,a18,1,timing_new,3,6.408,6.416,AC,5.491e-15,43.000,736.0,,regression/a18.pair1.log
+regression,A5,a18,1,trace_base,1,6.413,6.413,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair1.log
+regression,A5,a18,1,trace_base,2,6.41,6.413,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair1.log
+regression,A5,a18,1,trace_base,3,6.423,6.413,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair1.log
+regression,A5,a18,1,trace_new,1,6.429,6.429,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair1.log
+regression,A5,a18,1,trace_new,2,6.408,6.429,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair1.log
+regression,A5,a18,1,trace_new,3,6.429,6.429,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair1.log
+regression,A5,a18,2,timing_new,1,6.401,6.383,AC,5.491e-15,43.000,736.0,,regression/a18.pair2.log
+regression,A5,a18,2,timing_new,2,6.383,6.383,AC,5.491e-15,43.000,736.0,,regression/a18.pair2.log
+regression,A5,a18,2,timing_new,3,6.38,6.383,AC,5.491e-15,43.000,736.0,,regression/a18.pair2.log
+regression,A5,a18,2,timing_base,1,6.382,6.382,AC,2.831e-15,43.000,736.0,,regression/a18.pair2.log
+regression,A5,a18,2,timing_base,2,6.38,6.382,AC,2.831e-15,43.000,736.0,,regression/a18.pair2.log
+regression,A5,a18,2,timing_base,3,6.39,6.382,AC,2.831e-15,43.000,736.0,,regression/a18.pair2.log
+regression,A5,a18,2,trace_base,1,6.397,6.388,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair2.log
+regression,A5,a18,2,trace_base,2,6.388,6.388,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair2.log
+regression,A5,a18,2,trace_base,3,6.387,6.388,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair2.log
+regression,A5,a18,2,trace_new,1,6.396,6.385,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair2.log
+regression,A5,a18,2,trace_new,2,6.384,6.385,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair2.log
+regression,A5,a18,2,trace_new,3,6.385,6.385,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair2.log
+regression,A5,a18,3,timing_base,1,6.409,6.409,AC,2.831e-15,43.000,736.0,,regression/a18.pair3.log
+regression,A5,a18,3,timing_base,2,6.401,6.409,AC,2.831e-15,43.000,736.0,,regression/a18.pair3.log
+regression,A5,a18,3,timing_base,3,6.413,6.409,AC,2.831e-15,43.000,736.0,,regression/a18.pair3.log
+regression,A5,a18,3,timing_new,1,6.415,6.415,AC,5.491e-15,43.000,736.0,,regression/a18.pair3.log
+regression,A5,a18,3,timing_new,2,6.418,6.415,AC,5.491e-15,43.000,736.0,,regression/a18.pair3.log
+regression,A5,a18,3,timing_new,3,6.409,6.415,AC,5.491e-15,43.000,736.0,,regression/a18.pair3.log
+regression,A5,a18,3,trace_base,1,6.426,6.411,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair3.log
+regression,A5,a18,3,trace_base,2,6.411,6.411,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair3.log
+regression,A5,a18,3,trace_base,3,6.409,6.411,AC,2.831e-15,43.000,736.0,r8_tma_sw64,regression/a18.pair3.log
+regression,A5,a18,3,trace_new,1,6.412,6.411,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair3.log
+regression,A5,a18,3,trace_new,2,6.408,6.411,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair3.log
+regression,A5,a18,3,trace_new,3,6.411,6.411,AC,5.491e-15,43.000,736.0,r9_crt_bound,regression/a18.pair3.log
+regression,A5,a19,1,timing_base,1,6.048,6.041,AC,3.839e-14,43.000,704.0,,regression/a19.pair1.log
+regression,A5,a19,1,timing_base,2,6.025,6.041,AC,3.839e-14,43.000,704.0,,regression/a19.pair1.log
+regression,A5,a19,1,timing_base,3,6.041,6.041,AC,3.839e-14,43.000,704.0,,regression/a19.pair1.log
+regression,A5,a19,1,timing_new,1,6.03,6.030,AC,6.760e-14,43.000,704.0,,regression/a19.pair1.log
+regression,A5,a19,1,timing_new,2,6.023,6.030,AC,6.760e-14,43.000,704.0,,regression/a19.pair1.log
+regression,A5,a19,1,timing_new,3,6.034,6.030,AC,6.760e-14,43.000,704.0,,regression/a19.pair1.log
+regression,A5,a19,1,trace_base,1,6.04,6.040,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair1.log
+regression,A5,a19,1,trace_base,2,6.038,6.040,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair1.log
+regression,A5,a19,1,trace_base,3,6.04,6.040,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair1.log
+regression,A5,a19,1,trace_new,1,6.043,6.039,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair1.log
+regression,A5,a19,1,trace_new,2,6.033,6.039,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair1.log
+regression,A5,a19,1,trace_new,3,6.039,6.039,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair1.log
+regression,A5,a19,2,timing_new,1,6.046,6.040,AC,6.760e-14,43.000,704.0,,regression/a19.pair2.log
+regression,A5,a19,2,timing_new,2,6.028,6.040,AC,6.760e-14,43.000,704.0,,regression/a19.pair2.log
+regression,A5,a19,2,timing_new,3,6.04,6.040,AC,6.760e-14,43.000,704.0,,regression/a19.pair2.log
+regression,A5,a19,2,timing_base,1,6.048,6.036,AC,3.839e-14,43.000,704.0,,regression/a19.pair2.log
+regression,A5,a19,2,timing_base,2,6.032,6.036,AC,3.839e-14,43.000,704.0,,regression/a19.pair2.log
+regression,A5,a19,2,timing_base,3,6.036,6.036,AC,3.839e-14,43.000,704.0,,regression/a19.pair2.log
+regression,A5,a19,2,trace_base,1,6.05,6.039,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair2.log
+regression,A5,a19,2,trace_base,2,6.031,6.039,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair2.log
+regression,A5,a19,2,trace_base,3,6.039,6.039,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair2.log
+regression,A5,a19,2,trace_new,1,6.048,6.045,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair2.log
+regression,A5,a19,2,trace_new,2,6.035,6.045,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair2.log
+regression,A5,a19,2,trace_new,3,6.045,6.045,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair2.log
+regression,A5,a19,3,timing_base,1,6.052,6.042,AC,3.839e-14,43.000,704.0,,regression/a19.pair3.log
+regression,A5,a19,3,timing_base,2,6.028,6.042,AC,3.839e-14,43.000,704.0,,regression/a19.pair3.log
+regression,A5,a19,3,timing_base,3,6.042,6.042,AC,3.839e-14,43.000,704.0,,regression/a19.pair3.log
+regression,A5,a19,3,timing_new,1,6.048,6.048,AC,6.760e-14,43.000,704.0,,regression/a19.pair3.log
+regression,A5,a19,3,timing_new,2,6.055,6.048,AC,6.760e-14,43.000,704.0,,regression/a19.pair3.log
+regression,A5,a19,3,timing_new,3,6.045,6.048,AC,6.760e-14,43.000,704.0,,regression/a19.pair3.log
+regression,A5,a19,3,trace_base,1,6.044,6.044,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair3.log
+regression,A5,a19,3,trace_base,2,6.045,6.044,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair3.log
+regression,A5,a19,3,trace_base,3,6.035,6.044,AC,3.839e-14,43.000,704.0,r8_tma_sw64,regression/a19.pair3.log
+regression,A5,a19,3,trace_new,1,6.052,6.052,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair3.log
+regression,A5,a19,3,trace_new,2,6.045,6.052,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair3.log
+regression,A5,a19,3,trace_new,3,6.053,6.052,AC,6.760e-14,43.000,704.0,r9_crt_bound,regression/a19.pair3.log
+regression,A5,a20,1,timing_base,1,21.191,21.115,AC,2.246e-15,130.000,1632.0,,regression/a20.pair1.log
+regression,A5,a20,1,timing_base,2,20.932,21.115,AC,2.246e-15,130.000,1632.0,,regression/a20.pair1.log
+regression,A5,a20,1,timing_base,3,21.115,21.115,AC,2.246e-15,130.000,1632.0,,regression/a20.pair1.log
+regression,A5,a20,1,timing_new,1,30.235,30.288,AC,2.246e-15,130.000,1632.0,,regression/a20.pair1.log
+regression,A5,a20,1,timing_new,2,30.324,30.288,AC,2.246e-15,130.000,1632.0,,regression/a20.pair1.log
+regression,A5,a20,1,timing_new,3,30.288,30.288,AC,2.246e-15,130.000,1632.0,,regression/a20.pair1.log
+regression,A5,a20,1,trace_base,1,21.169,21.100,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair1.log
+regression,A5,a20,1,trace_base,2,21.012,21.100,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair1.log
+regression,A5,a20,1,trace_base,3,21.1,21.100,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair1.log
+regression,A5,a20,1,trace_new,1,221.754,221.754,TLE,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair1.log
+regression,A5,a20,1,trace_new,2,65.179,221.754,TLE,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair1.log
+regression,A5,a20,1,trace_new,3,224.029,221.754,TLE,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair1.log
+regression,A5,a20,2,timing_new,1,125.369,31.033,AC,2.246e-15,130.000,1632.0,,regression/a20.pair2.log
+regression,A5,a20,2,timing_new,2,31.033,31.033,AC,2.246e-15,130.000,1632.0,,regression/a20.pair2.log
+regression,A5,a20,2,timing_new,3,30.076,31.033,AC,2.246e-15,130.000,1632.0,,regression/a20.pair2.log
+regression,A5,a20,2,timing_base,1,21.121,20.982,AC,2.246e-15,130.000,1632.0,,regression/a20.pair2.log
+regression,A5,a20,2,timing_base,2,20.75,20.982,AC,2.246e-15,130.000,1632.0,,regression/a20.pair2.log
+regression,A5,a20,2,timing_base,3,20.982,20.982,AC,2.246e-15,130.000,1632.0,,regression/a20.pair2.log
+regression,A5,a20,2,trace_base,1,20.938,20.938,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair2.log
+regression,A5,a20,2,trace_base,2,20.842,20.938,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair2.log
+regression,A5,a20,2,trace_base,3,20.955,20.938,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair2.log
+regression,A5,a20,2,trace_new,1,30.388,30.388,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair2.log
+regression,A5,a20,2,trace_new,2,30.424,30.388,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair2.log
+regression,A5,a20,2,trace_new,3,30.355,30.388,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair2.log
+regression,A5,a20,3,timing_base,1,21.02,20.899,AC,2.246e-15,130.000,1632.0,,regression/a20.pair3.log
+regression,A5,a20,3,timing_base,2,20.899,20.899,AC,2.246e-15,130.000,1632.0,,regression/a20.pair3.log
+regression,A5,a20,3,timing_base,3,20.857,20.899,AC,2.246e-15,130.000,1632.0,,regression/a20.pair3.log
+regression,A5,a20,3,timing_new,1,40.213,40.213,AC,2.246e-15,130.000,1632.0,,regression/a20.pair3.log
+regression,A5,a20,3,timing_new,2,30.335,40.213,AC,2.246e-15,130.000,1632.0,,regression/a20.pair3.log
+regression,A5,a20,3,timing_new,3,81.881,40.213,AC,2.246e-15,130.000,1632.0,,regression/a20.pair3.log
+regression,A5,a20,3,trace_base,1,21.212,21.196,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair3.log
+regression,A5,a20,3,trace_base,2,21.196,21.196,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair3.log
+regression,A5,a20,3,trace_base,3,21.07,21.196,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair3.log
+regression,A5,a20,3,trace_new,1,196.421,196.421,TLE,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair3.log
+regression,A5,a20,3,trace_new,2,50.882,196.421,TLE,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair3.log
+regression,A5,a20,3,trace_new,3,282.678,196.421,TLE,2.246e-15,130.000,1632.0,r8_tma_sw64,regression/a20.pair3.log
+regression,A6,a21,1,timing_base,1,0.966,0.968,AC,1.387e-09,5.100,32.0,,regression/a21.pair1.log
+regression,A6,a21,1,timing_base,2,0.968,0.968,AC,1.387e-09,5.100,32.0,,regression/a21.pair1.log
+regression,A6,a21,1,timing_base,3,0.972,0.968,AC,1.387e-09,5.100,32.0,,regression/a21.pair1.log
+regression,A6,a21,1,timing_new,1,0.964,0.968,AC,1.387e-09,5.100,32.0,,regression/a21.pair1.log
+regression,A6,a21,1,timing_new,2,0.968,0.968,AC,1.387e-09,5.100,32.0,,regression/a21.pair1.log
+regression,A6,a21,1,timing_new,3,0.97,0.968,AC,1.387e-09,5.100,32.0,,regression/a21.pair1.log
+regression,A6,a21,1,trace_base,1,0.976,0.973,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair1.log
+regression,A6,a21,1,trace_base,2,0.971,0.973,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair1.log
+regression,A6,a21,1,trace_base,3,0.973,0.973,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair1.log
+regression,A6,a21,1,trace_new,1,0.972,0.972,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair1.log
+regression,A6,a21,1,trace_new,2,0.969,0.972,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair1.log
+regression,A6,a21,1,trace_new,3,0.974,0.972,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair1.log
+regression,A6,a21,2,timing_new,1,0.969,0.969,AC,1.387e-09,5.100,32.0,,regression/a21.pair2.log
+regression,A6,a21,2,timing_new,2,0.966,0.969,AC,1.387e-09,5.100,32.0,,regression/a21.pair2.log
+regression,A6,a21,2,timing_new,3,0.969,0.969,AC,1.387e-09,5.100,32.0,,regression/a21.pair2.log
+regression,A6,a21,2,timing_base,1,0.969,0.969,AC,1.387e-09,5.100,32.0,,regression/a21.pair2.log
+regression,A6,a21,2,timing_base,2,0.966,0.969,AC,1.387e-09,5.100,32.0,,regression/a21.pair2.log
+regression,A6,a21,2,timing_base,3,0.969,0.969,AC,1.387e-09,5.100,32.0,,regression/a21.pair2.log
+regression,A6,a21,2,trace_base,1,0.966,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair2.log
+regression,A6,a21,2,trace_base,2,0.971,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair2.log
+regression,A6,a21,2,trace_base,3,0.97,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair2.log
+regression,A6,a21,2,trace_new,1,0.969,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair2.log
+regression,A6,a21,2,trace_new,2,0.97,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair2.log
+regression,A6,a21,2,trace_new,3,0.974,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair2.log
+regression,A6,a21,3,timing_base,1,0.966,0.966,AC,1.387e-09,5.100,32.0,,regression/a21.pair3.log
+regression,A6,a21,3,timing_base,2,0.965,0.966,AC,1.387e-09,5.100,32.0,,regression/a21.pair3.log
+regression,A6,a21,3,timing_base,3,0.967,0.966,AC,1.387e-09,5.100,32.0,,regression/a21.pair3.log
+regression,A6,a21,3,timing_new,1,0.965,0.965,AC,1.387e-09,5.100,32.0,,regression/a21.pair3.log
+regression,A6,a21,3,timing_new,2,0.965,0.965,AC,1.387e-09,5.100,32.0,,regression/a21.pair3.log
+regression,A6,a21,3,timing_new,3,0.97,0.965,AC,1.387e-09,5.100,32.0,,regression/a21.pair3.log
+regression,A6,a21,3,trace_base,1,0.97,0.973,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair3.log
+regression,A6,a21,3,trace_base,2,0.973,0.973,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair3.log
+regression,A6,a21,3,trace_base,3,0.975,0.973,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair3.log
+regression,A6,a21,3,trace_new,1,0.972,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair3.log
+regression,A6,a21,3,trace_new,2,0.97,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair3.log
+regression,A6,a21,3,trace_new,3,0.97,0.970,AC,1.387e-09,5.100,32.0,v4_gemv_vec,regression/a21.pair3.log
+regression,A6,a22,1,timing_base,1,6.168,6.168,AC,3.494e-16,64.000,32.0,,regression/a22.pair1.log
+regression,A6,a22,1,timing_base,2,6.111,6.168,AC,3.494e-16,64.000,32.0,,regression/a22.pair1.log
+regression,A6,a22,1,timing_base,3,6.189,6.168,AC,3.494e-16,64.000,32.0,,regression/a22.pair1.log
+regression,A6,a22,1,timing_new,1,6.149,6.149,AC,3.494e-16,64.000,32.0,,regression/a22.pair1.log
+regression,A6,a22,1,timing_new,2,6.151,6.149,AC,3.494e-16,64.000,32.0,,regression/a22.pair1.log
+regression,A6,a22,1,timing_new,3,6.135,6.149,AC,3.494e-16,64.000,32.0,,regression/a22.pair1.log
+regression,A6,a22,1,trace_base,1,6.219,6.169,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair1.log
+regression,A6,a22,1,trace_base,2,6.059,6.169,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair1.log
+regression,A6,a22,1,trace_base,3,6.169,6.169,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair1.log
+regression,A6,a22,1,trace_new,1,6.569,6.193,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair1.log
+regression,A6,a22,1,trace_new,2,6.193,6.193,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair1.log
+regression,A6,a22,1,trace_new,3,6.165,6.193,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair1.log
+regression,A6,a22,2,timing_new,1,6.185,6.192,AC,3.494e-16,64.000,32.0,,regression/a22.pair2.log
+regression,A6,a22,2,timing_new,2,6.245,6.192,AC,3.494e-16,64.000,32.0,,regression/a22.pair2.log
+regression,A6,a22,2,timing_new,3,6.192,6.192,AC,3.494e-16,64.000,32.0,,regression/a22.pair2.log
+regression,A6,a22,2,timing_base,1,6.197,6.197,AC,3.494e-16,64.000,32.0,,regression/a22.pair2.log
+regression,A6,a22,2,timing_base,2,6.215,6.197,AC,3.494e-16,64.000,32.0,,regression/a22.pair2.log
+regression,A6,a22,2,timing_base,3,6.192,6.197,AC,3.494e-16,64.000,32.0,,regression/a22.pair2.log
+regression,A6,a22,2,trace_base,1,6.424,6.216,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair2.log
+regression,A6,a22,2,trace_base,2,6.216,6.216,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair2.log
+regression,A6,a22,2,trace_base,3,6.183,6.216,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair2.log
+regression,A6,a22,2,trace_new,1,6.573,6.208,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair2.log
+regression,A6,a22,2,trace_new,2,6.208,6.208,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair2.log
+regression,A6,a22,2,trace_new,3,6.112,6.208,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair2.log
+regression,A6,a22,3,timing_base,1,6.219,6.180,AC,3.494e-16,64.000,32.0,,regression/a22.pair3.log
+regression,A6,a22,3,timing_base,2,6.18,6.180,AC,3.494e-16,64.000,32.0,,regression/a22.pair3.log
+regression,A6,a22,3,timing_base,3,6.101,6.180,AC,3.494e-16,64.000,32.0,,regression/a22.pair3.log
+regression,A6,a22,3,timing_new,1,6.158,6.155,AC,3.494e-16,64.000,32.0,,regression/a22.pair3.log
+regression,A6,a22,3,timing_new,2,6.155,6.155,AC,3.494e-16,64.000,32.0,,regression/a22.pair3.log
+regression,A6,a22,3,timing_new,3,6.132,6.155,AC,3.494e-16,64.000,32.0,,regression/a22.pair3.log
+regression,A6,a22,3,trace_base,1,6.164,6.164,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair3.log
+regression,A6,a22,3,trace_base,2,6.149,6.164,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair3.log
+regression,A6,a22,3,trace_base,3,6.275,6.164,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair3.log
+regression,A6,a22,3,trace_new,1,6.234,6.187,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair3.log
+regression,A6,a22,3,trace_new,2,6.142,6.187,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair3.log
+regression,A6,a22,3,trace_new,3,6.187,6.187,AC,3.494e-16,64.000,32.0,r1_fp64_32x16,regression/a22.pair3.log
+regression,A6,a23,1,timing_base,1,0.962,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair1.log
+regression,A6,a23,1,timing_base,2,0.965,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair1.log
+regression,A6,a23,1,timing_base,3,0.966,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair1.log
+regression,A6,a23,1,timing_new,1,0.963,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair1.log
+regression,A6,a23,1,timing_new,2,0.965,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair1.log
+regression,A6,a23,1,timing_new,3,0.968,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair1.log
+regression,A6,a23,1,trace_base,1,0.971,0.971,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair1.log
+regression,A6,a23,1,trace_base,2,0.971,0.971,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair1.log
+regression,A6,a23,1,trace_base,3,0.977,0.971,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair1.log
+regression,A6,a23,1,trace_new,1,0.97,0.974,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair1.log
+regression,A6,a23,1,trace_new,2,0.979,0.974,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair1.log
+regression,A6,a23,1,trace_new,3,0.974,0.974,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair1.log
+regression,A6,a23,2,timing_new,1,0.964,0.964,AC,1.047e-07,2.700,32.0,,regression/a23.pair2.log
+regression,A6,a23,2,timing_new,2,0.965,0.964,AC,1.047e-07,2.700,32.0,,regression/a23.pair2.log
+regression,A6,a23,2,timing_new,3,0.96,0.964,AC,1.047e-07,2.700,32.0,,regression/a23.pair2.log
+regression,A6,a23,2,timing_base,1,0.964,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair2.log
+regression,A6,a23,2,timing_base,2,0.965,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair2.log
+regression,A6,a23,2,timing_base,3,0.974,0.965,AC,1.047e-07,2.700,32.0,,regression/a23.pair2.log
+regression,A6,a23,2,trace_base,1,0.967,0.998,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair2.log
+regression,A6,a23,2,trace_base,2,0.998,0.998,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair2.log
+regression,A6,a23,2,trace_base,3,1.011,0.998,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair2.log
+regression,A6,a23,2,trace_new,1,0.967,0.972,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair2.log
+regression,A6,a23,2,trace_new,2,0.972,0.972,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair2.log
+regression,A6,a23,2,trace_new,3,0.992,0.972,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair2.log
+regression,A6,a23,3,timing_base,1,0.964,0.970,AC,1.047e-07,2.700,32.0,,regression/a23.pair3.log
+regression,A6,a23,3,timing_base,2,0.971,0.970,AC,1.047e-07,2.700,32.0,,regression/a23.pair3.log
+regression,A6,a23,3,timing_base,3,0.97,0.970,AC,1.047e-07,2.700,32.0,,regression/a23.pair3.log
+regression,A6,a23,3,timing_new,1,0.967,0.971,AC,1.047e-07,2.700,32.0,,regression/a23.pair3.log
+regression,A6,a23,3,timing_new,2,0.971,0.971,AC,1.047e-07,2.700,32.0,,regression/a23.pair3.log
+regression,A6,a23,3,timing_new,3,0.971,0.971,AC,1.047e-07,2.700,32.0,,regression/a23.pair3.log
+regression,A6,a23,3,trace_base,1,0.971,0.977,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair3.log
+regression,A6,a23,3,trace_base,2,0.977,0.977,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair3.log
+regression,A6,a23,3,trace_base,3,0.977,0.977,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair3.log
+regression,A6,a23,3,trace_new,1,0.976,0.975,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair3.log
+regression,A6,a23,3,trace_new,2,0.972,0.975,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair3.log
+regression,A6,a23,3,trace_new,3,0.975,0.975,AC,1.047e-07,2.700,32.0,r6_native64,regression/a23.pair3.log
+regression,A6,a24,1,timing_base,1,2.594,2.601,AC,4.663e-09,18.000,32.0,,regression/a24.pair1.log
+regression,A6,a24,1,timing_base,2,2.601,2.601,AC,4.663e-09,18.000,32.0,,regression/a24.pair1.log
+regression,A6,a24,1,timing_base,3,2.606,2.601,AC,4.663e-09,18.000,32.0,,regression/a24.pair1.log
+regression,A6,a24,1,timing_new,1,2.605,2.606,AC,4.663e-09,18.000,32.0,,regression/a24.pair1.log
+regression,A6,a24,1,timing_new,2,2.611,2.606,AC,4.663e-09,18.000,32.0,,regression/a24.pair1.log
+regression,A6,a24,1,timing_new,3,2.606,2.606,AC,4.663e-09,18.000,32.0,,regression/a24.pair1.log
+regression,A6,a24,1,trace_base,1,2.606,2.606,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair1.log
+regression,A6,a24,1,trace_base,2,2.607,2.606,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair1.log
+regression,A6,a24,1,trace_base,3,2.606,2.606,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair1.log
+regression,A6,a24,1,trace_new,1,2.614,2.613,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair1.log
+regression,A6,a24,1,trace_new,2,2.611,2.613,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair1.log
+regression,A6,a24,1,trace_new,3,2.613,2.613,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair1.log
+regression,A6,a24,2,timing_new,1,2.582,2.588,AC,4.663e-09,18.000,32.0,,regression/a24.pair2.log
+regression,A6,a24,2,timing_new,2,2.596,2.588,AC,4.663e-09,18.000,32.0,,regression/a24.pair2.log
+regression,A6,a24,2,timing_new,3,2.588,2.588,AC,4.663e-09,18.000,32.0,,regression/a24.pair2.log
+regression,A6,a24,2,timing_base,1,2.585,2.590,AC,4.663e-09,18.000,32.0,,regression/a24.pair2.log
+regression,A6,a24,2,timing_base,2,2.59,2.590,AC,4.663e-09,18.000,32.0,,regression/a24.pair2.log
+regression,A6,a24,2,timing_base,3,2.59,2.590,AC,4.663e-09,18.000,32.0,,regression/a24.pair2.log
+regression,A6,a24,2,trace_base,1,2.597,2.597,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair2.log
+regression,A6,a24,2,trace_base,2,2.597,2.597,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair2.log
+regression,A6,a24,2,trace_base,3,2.605,2.597,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair2.log
+regression,A6,a24,2,trace_new,1,2.598,2.603,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair2.log
+regression,A6,a24,2,trace_new,2,2.603,2.603,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair2.log
+regression,A6,a24,2,trace_new,3,2.603,2.603,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair2.log
+regression,A6,a24,3,timing_base,1,2.596,2.596,AC,4.663e-09,18.000,32.0,,regression/a24.pair3.log
+regression,A6,a24,3,timing_base,2,2.596,2.596,AC,4.663e-09,18.000,32.0,,regression/a24.pair3.log
+regression,A6,a24,3,timing_base,3,2.597,2.596,AC,4.663e-09,18.000,32.0,,regression/a24.pair3.log
+regression,A6,a24,3,timing_new,1,2.601,2.602,AC,4.663e-09,18.000,32.0,,regression/a24.pair3.log
+regression,A6,a24,3,timing_new,2,2.602,2.602,AC,4.663e-09,18.000,32.0,,regression/a24.pair3.log
+regression,A6,a24,3,timing_new,3,2.603,2.602,AC,4.663e-09,18.000,32.0,,regression/a24.pair3.log
+regression,A6,a24,3,trace_base,1,2.615,2.615,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair3.log
+regression,A6,a24,3,trace_base,2,2.619,2.615,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair3.log
+regression,A6,a24,3,trace_base,3,2.607,2.615,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair3.log
+regression,A6,a24,3,trace_new,1,2.597,2.611,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair3.log
+regression,A6,a24,3,trace_new,2,2.614,2.611,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair3.log
+regression,A6,a24,3,trace_new,3,2.611,2.611,AC,4.663e-09,18.000,32.0,v2_tiled_split_fp32,regression/a24.pair3.log
+regression,A7,a25,1,timing_base,1,0.009,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair1.log
+regression,A7,a25,1,timing_base,2,0.008,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair1.log
+regression,A7,a25,1,timing_base,3,0.008,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair1.log
+regression,A7,a25,1,timing_new,1,0.017,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair1.log
+regression,A7,a25,1,timing_new,2,0.008,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair1.log
+regression,A7,a25,1,timing_new,3,0.007,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair1.log
+regression,A7,a25,1,trace_base,1,0.01,0.009,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair1.log
+regression,A7,a25,1,trace_base,2,0.009,0.009,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair1.log
+regression,A7,a25,1,trace_base,3,0.008,0.009,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair1.log
+regression,A7,a25,1,trace_new,1,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair1.log
+regression,A7,a25,1,trace_new,2,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair1.log
+regression,A7,a25,1,trace_new,3,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair1.log
+regression,A7,a25,2,timing_new,1,0.008,0.007,AC,9.901e-09,1.000,32.0,,regression/a25.pair2.log
+regression,A7,a25,2,timing_new,2,0.007,0.007,AC,9.901e-09,1.000,32.0,,regression/a25.pair2.log
+regression,A7,a25,2,timing_new,3,0.007,0.007,AC,9.901e-09,1.000,32.0,,regression/a25.pair2.log
+regression,A7,a25,2,timing_base,1,0.009,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair2.log
+regression,A7,a25,2,timing_base,2,0.008,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair2.log
+regression,A7,a25,2,timing_base,3,0.007,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair2.log
+regression,A7,a25,2,trace_base,1,0.01,0.008,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair2.log
+regression,A7,a25,2,trace_base,2,0.008,0.008,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair2.log
+regression,A7,a25,2,trace_base,3,0.008,0.008,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair2.log
+regression,A7,a25,2,trace_new,1,0.01,0.010,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair2.log
+regression,A7,a25,2,trace_new,2,0.01,0.010,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair2.log
+regression,A7,a25,2,trace_new,3,0.011,0.010,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair2.log
+regression,A7,a25,3,timing_base,1,0.007,0.007,AC,9.901e-09,1.000,32.0,,regression/a25.pair3.log
+regression,A7,a25,3,timing_base,2,0.008,0.007,AC,9.901e-09,1.000,32.0,,regression/a25.pair3.log
+regression,A7,a25,3,timing_base,3,0.007,0.007,AC,9.901e-09,1.000,32.0,,regression/a25.pair3.log
+regression,A7,a25,3,timing_new,1,0.008,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair3.log
+regression,A7,a25,3,timing_new,2,0.008,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair3.log
+regression,A7,a25,3,timing_new,3,0.007,0.008,AC,9.901e-09,1.000,32.0,,regression/a25.pair3.log
+regression,A7,a25,3,trace_base,1,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair3.log
+regression,A7,a25,3,trace_base,2,0.012,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair3.log
+regression,A7,a25,3,trace_base,3,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair3.log
+regression,A7,a25,3,trace_new,1,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair3.log
+regression,A7,a25,3,trace_new,2,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair3.log
+regression,A7,a25,3,trace_new,3,0.011,0.011,AC,9.901e-09,1.000,32.0,v4_gemv_vec,regression/a25.pair3.log
+regression,A7,a26,1,timing_base,1,1.385,1.363,AC,5.789e-07,4.000,32.0,,regression/a26.pair1.log
+regression,A7,a26,1,timing_base,2,1.363,1.363,AC,5.789e-07,4.000,32.0,,regression/a26.pair1.log
+regression,A7,a26,1,timing_base,3,1.342,1.363,AC,5.789e-07,4.000,32.0,,regression/a26.pair1.log
+regression,A7,a26,1,timing_new,1,1.386,1.362,AC,5.789e-07,4.000,32.0,,regression/a26.pair1.log
+regression,A7,a26,1,timing_new,2,1.362,1.362,AC,5.789e-07,4.000,32.0,,regression/a26.pair1.log
+regression,A7,a26,1,timing_new,3,1.343,1.362,AC,5.789e-07,4.000,32.0,,regression/a26.pair1.log
+regression,A7,a26,1,trace_base,1,1.391,1.365,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair1.log
+regression,A7,a26,1,trace_base,2,1.365,1.365,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair1.log
+regression,A7,a26,1,trace_base,3,1.348,1.365,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair1.log
+regression,A7,a26,1,trace_new,1,1.394,1.363,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair1.log
+regression,A7,a26,1,trace_new,2,1.363,1.363,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair1.log
+regression,A7,a26,1,trace_new,3,1.352,1.363,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair1.log
+regression,A7,a26,2,timing_new,1,1.376,1.349,AC,5.789e-07,4.000,32.0,,regression/a26.pair2.log
+regression,A7,a26,2,timing_new,2,1.349,1.349,AC,5.789e-07,4.000,32.0,,regression/a26.pair2.log
+regression,A7,a26,2,timing_new,3,1.335,1.349,AC,5.789e-07,4.000,32.0,,regression/a26.pair2.log
+regression,A7,a26,2,timing_base,1,1.379,1.349,AC,5.789e-07,4.000,32.0,,regression/a26.pair2.log
+regression,A7,a26,2,timing_base,2,1.349,1.349,AC,5.789e-07,4.000,32.0,,regression/a26.pair2.log
+regression,A7,a26,2,timing_base,3,1.336,1.349,AC,5.789e-07,4.000,32.0,,regression/a26.pair2.log
+regression,A7,a26,2,trace_base,1,1.385,1.356,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair2.log
+regression,A7,a26,2,trace_base,2,1.356,1.356,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair2.log
+regression,A7,a26,2,trace_base,3,1.339,1.356,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair2.log
+regression,A7,a26,2,trace_new,1,1.386,1.355,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair2.log
+regression,A7,a26,2,trace_new,2,1.355,1.355,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair2.log
+regression,A7,a26,2,trace_new,3,1.342,1.355,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair2.log
+regression,A7,a26,3,timing_base,1,1.381,1.355,AC,5.789e-07,4.000,32.0,,regression/a26.pair3.log
+regression,A7,a26,3,timing_base,2,1.355,1.355,AC,5.789e-07,4.000,32.0,,regression/a26.pair3.log
+regression,A7,a26,3,timing_base,3,1.343,1.355,AC,5.789e-07,4.000,32.0,,regression/a26.pair3.log
+regression,A7,a26,3,timing_new,1,1.379,1.360,AC,5.789e-07,4.000,32.0,,regression/a26.pair3.log
+regression,A7,a26,3,timing_new,2,1.36,1.360,AC,5.789e-07,4.000,32.0,,regression/a26.pair3.log
+regression,A7,a26,3,timing_new,3,1.335,1.360,AC,5.789e-07,4.000,32.0,,regression/a26.pair3.log
+regression,A7,a26,3,trace_base,1,1.393,1.360,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair3.log
+regression,A7,a26,3,trace_base,2,1.36,1.360,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair3.log
+regression,A7,a26,3,trace_base,3,1.344,1.360,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair3.log
+regression,A7,a26,3,trace_new,1,1.395,1.362,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair3.log
+regression,A7,a26,3,trace_new,2,1.362,1.362,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair3.log
+regression,A7,a26,3,trace_new,3,1.342,1.362,AC,5.789e-07,4.000,32.0,v4_native_group,regression/a26.pair3.log
+regression,A7,a27,1,timing_base,1,1.865,2.361,AC,1.654e-16,7.200,64.0,,regression/a27.pair1.log
+regression,A7,a27,1,timing_base,2,2.38,2.361,AC,1.654e-16,7.200,64.0,,regression/a27.pair1.log
+regression,A7,a27,1,timing_base,3,2.361,2.361,AC,1.654e-16,7.200,64.0,,regression/a27.pair1.log
+regression,A7,a27,1,timing_new,1,1.774,1.739,AC,1.654e-16,7.200,64.0,,regression/a27.pair1.log
+regression,A7,a27,1,timing_new,2,1.732,1.739,AC,1.654e-16,7.200,64.0,,regression/a27.pair1.log
+regression,A7,a27,1,timing_new,3,1.739,1.739,AC,1.654e-16,7.200,64.0,,regression/a27.pair1.log
+regression,A7,a27,1,trace_base,1,1.746,1.752,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair1.log
+regression,A7,a27,1,trace_base,2,1.763,1.752,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair1.log
+regression,A7,a27,1,trace_base,3,1.752,1.752,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair1.log
+regression,A7,a27,1,trace_new,1,3.003,1.756,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair1.log
+regression,A7,a27,1,trace_new,2,1.756,1.756,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair1.log
+regression,A7,a27,1,trace_new,3,1.746,1.756,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair1.log
+regression,A7,a27,2,timing_new,1,1.724,1.720,AC,1.654e-16,7.200,64.0,,regression/a27.pair2.log
+regression,A7,a27,2,timing_new,2,1.72,1.720,AC,1.654e-16,7.200,64.0,,regression/a27.pair2.log
+regression,A7,a27,2,timing_new,3,1.711,1.720,AC,1.654e-16,7.200,64.0,,regression/a27.pair2.log
+regression,A7,a27,2,timing_base,1,1.739,1.705,AC,1.654e-16,7.200,64.0,,regression/a27.pair2.log
+regression,A7,a27,2,timing_base,2,1.705,1.705,AC,1.654e-16,7.200,64.0,,regression/a27.pair2.log
+regression,A7,a27,2,timing_base,3,1.705,1.705,AC,1.654e-16,7.200,64.0,,regression/a27.pair2.log
+regression,A7,a27,2,trace_base,1,1.745,1.731,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair2.log
+regression,A7,a27,2,trace_base,2,1.724,1.731,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair2.log
+regression,A7,a27,2,trace_base,3,1.731,1.731,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair2.log
+regression,A7,a27,2,trace_new,1,1.741,1.730,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair2.log
+regression,A7,a27,2,trace_new,2,1.725,1.730,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair2.log
+regression,A7,a27,2,trace_new,3,1.73,1.730,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair2.log
+regression,A7,a27,3,timing_base,1,2.242,2.242,AC,1.654e-16,7.200,64.0,,regression/a27.pair3.log
+regression,A7,a27,3,timing_base,2,3.078,2.242,AC,1.654e-16,7.200,64.0,,regression/a27.pair3.log
+regression,A7,a27,3,timing_base,3,1.825,2.242,AC,1.654e-16,7.200,64.0,,regression/a27.pair3.log
+regression,A7,a27,3,timing_new,1,1.747,1.747,AC,1.654e-16,7.200,64.0,,regression/a27.pair3.log
+regression,A7,a27,3,timing_new,2,1.746,1.747,AC,1.654e-16,7.200,64.0,,regression/a27.pair3.log
+regression,A7,a27,3,timing_new,3,8.038,1.747,AC,1.654e-16,7.200,64.0,,regression/a27.pair3.log
+regression,A7,a27,3,trace_base,1,1.749,1.765,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair3.log
+regression,A7,a27,3,trace_base,2,1.765,1.765,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair3.log
+regression,A7,a27,3,trace_base,3,1.784,1.765,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair3.log
+regression,A7,a27,3,trace_new,1,1.76,1.748,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair3.log
+regression,A7,a27,3,trace_new,2,1.746,1.748,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair3.log
+regression,A7,a27,3,trace_new,3,1.748,1.748,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,regression/a27.pair3.log
+regression,A7,a28,1,timing_base,1,0.053,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair1.log
+regression,A7,a28,1,timing_base,2,0.05,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair1.log
+regression,A7,a28,1,timing_base,3,0.05,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair1.log
+regression,A7,a28,1,timing_new,1,0.053,0.051,AC,9.190e-05,1.600,32.0,,regression/a28.pair1.log
+regression,A7,a28,1,timing_new,2,0.051,0.051,AC,9.190e-05,1.600,32.0,,regression/a28.pair1.log
+regression,A7,a28,1,timing_new,3,0.05,0.051,AC,9.190e-05,1.600,32.0,,regression/a28.pair1.log
+regression,A7,a28,1,trace_base,1,0.056,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair1.log
+regression,A7,a28,1,trace_base,2,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair1.log
+regression,A7,a28,1,trace_base,3,0.053,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair1.log
+regression,A7,a28,1,trace_new,1,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair1.log
+regression,A7,a28,1,trace_new,2,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair1.log
+regression,A7,a28,1,trace_new,3,0.053,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair1.log
+regression,A7,a28,2,timing_new,1,0.052,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair2.log
+regression,A7,a28,2,timing_new,2,0.05,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair2.log
+regression,A7,a28,2,timing_new,3,0.049,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair2.log
+regression,A7,a28,2,timing_base,1,0.051,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair2.log
+regression,A7,a28,2,timing_base,2,0.05,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair2.log
+regression,A7,a28,2,timing_base,3,0.049,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair2.log
+regression,A7,a28,2,trace_base,1,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair2.log
+regression,A7,a28,2,trace_base,2,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair2.log
+regression,A7,a28,2,trace_base,3,0.053,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair2.log
+regression,A7,a28,2,trace_new,1,0.056,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair2.log
+regression,A7,a28,2,trace_new,2,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair2.log
+regression,A7,a28,2,trace_new,3,0.051,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair2.log
+regression,A7,a28,3,timing_base,1,0.051,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair3.log
+regression,A7,a28,3,timing_base,2,0.05,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair3.log
+regression,A7,a28,3,timing_base,3,0.05,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair3.log
+regression,A7,a28,3,timing_new,1,0.052,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair3.log
+regression,A7,a28,3,timing_new,2,0.05,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair3.log
+regression,A7,a28,3,timing_new,3,0.049,0.050,AC,9.190e-05,1.600,32.0,,regression/a28.pair3.log
+regression,A7,a28,3,trace_base,1,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair3.log
+regression,A7,a28,3,trace_base,2,0.055,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair3.log
+regression,A7,a28,3,trace_base,3,0.053,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair3.log
+regression,A7,a28,3,trace_new,1,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair3.log
+regression,A7,a28,3,trace_new,2,0.054,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair3.log
+regression,A7,a28,3,trace_new,3,0.053,0.054,AC,9.190e-05,1.600,32.0,r6_split32,regression/a28.pair3.log
+regression,A8,a29,1,timing_base,1,0.102,0.084,AC,1.550e-07,1.000,32.0,,regression/a29.pair1.log
+regression,A8,a29,1,timing_base,2,0.084,0.084,AC,1.550e-07,1.000,32.0,,regression/a29.pair1.log
+regression,A8,a29,1,timing_base,3,0.084,0.084,AC,1.550e-07,1.000,32.0,,regression/a29.pair1.log
+regression,A8,a29,1,timing_new,1,0.109,0.089,AC,1.550e-07,1.000,32.0,,regression/a29.pair1.log
+regression,A8,a29,1,timing_new,2,0.089,0.089,AC,1.550e-07,1.000,32.0,,regression/a29.pair1.log
+regression,A8,a29,1,timing_new,3,0.084,0.089,AC,1.550e-07,1.000,32.0,,regression/a29.pair1.log
+regression,A8,a29,1,trace_base,1,0.106,0.089,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair1.log
+regression,A8,a29,1,trace_base,2,0.088,0.089,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair1.log
+regression,A8,a29,1,trace_base,3,0.089,0.089,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair1.log
+regression,A8,a29,1,trace_new,1,0.106,0.088,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair1.log
+regression,A8,a29,1,trace_new,2,0.088,0.088,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair1.log
+regression,A8,a29,1,trace_new,3,0.087,0.088,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair1.log
+regression,A8,a29,2,timing_new,1,0.102,0.102,AC,1.550e-07,1.000,32.0,,regression/a29.pair2.log
+regression,A8,a29,2,timing_new,2,0.176,0.102,AC,1.550e-07,1.000,32.0,,regression/a29.pair2.log
+regression,A8,a29,2,timing_new,3,0.083,0.102,AC,1.550e-07,1.000,32.0,,regression/a29.pair2.log
+regression,A8,a29,2,timing_base,1,0.102,0.084,AC,1.550e-07,1.000,32.0,,regression/a29.pair2.log
+regression,A8,a29,2,timing_base,2,0.084,0.084,AC,1.550e-07,1.000,32.0,,regression/a29.pair2.log
+regression,A8,a29,2,timing_base,3,0.083,0.084,AC,1.550e-07,1.000,32.0,,regression/a29.pair2.log
+regression,A8,a29,2,trace_base,1,0.104,0.090,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair2.log
+regression,A8,a29,2,trace_base,2,0.089,0.090,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair2.log
+regression,A8,a29,2,trace_base,3,0.09,0.090,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair2.log
+regression,A8,a29,2,trace_new,1,0.106,0.088,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair2.log
+regression,A8,a29,2,trace_new,2,0.088,0.088,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair2.log
+regression,A8,a29,2,trace_new,3,0.087,0.088,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair2.log
+regression,A8,a29,3,timing_base,1,0.101,0.083,AC,1.550e-07,1.000,32.0,,regression/a29.pair3.log
+regression,A8,a29,3,timing_base,2,0.083,0.083,AC,1.550e-07,1.000,32.0,,regression/a29.pair3.log
+regression,A8,a29,3,timing_base,3,0.083,0.083,AC,1.550e-07,1.000,32.0,,regression/a29.pair3.log
+regression,A8,a29,3,timing_new,1,0.103,0.083,AC,1.550e-07,1.000,32.0,,regression/a29.pair3.log
+regression,A8,a29,3,timing_new,2,0.083,0.083,AC,1.550e-07,1.000,32.0,,regression/a29.pair3.log
+regression,A8,a29,3,timing_new,3,0.082,0.083,AC,1.550e-07,1.000,32.0,,regression/a29.pair3.log
+regression,A8,a29,3,trace_base,1,0.215,0.089,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair3.log
+regression,A8,a29,3,trace_base,2,0.088,0.089,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair3.log
+regression,A8,a29,3,trace_base,3,0.089,0.089,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair3.log
+regression,A8,a29,3,trace_new,1,0.105,0.092,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair3.log
+regression,A8,a29,3,trace_new,2,0.087,0.092,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair3.log
+regression,A8,a29,3,trace_new,3,0.092,0.092,AC,1.550e-07,1.000,32.0,r2_batch_vector,regression/a29.pair3.log
+regression,A8,a30,1,timing_base,1,0.093,0.071,AC,1.051e-07,1.000,32.0,,regression/a30.pair1.log
+regression,A8,a30,1,timing_base,2,0.071,0.071,AC,1.051e-07,1.000,32.0,,regression/a30.pair1.log
+regression,A8,a30,1,timing_base,3,0.069,0.071,AC,1.051e-07,1.000,32.0,,regression/a30.pair1.log
+regression,A8,a30,1,timing_new,1,0.092,0.071,AC,1.051e-07,1.000,32.0,,regression/a30.pair1.log
+regression,A8,a30,1,timing_new,2,0.071,0.071,AC,1.051e-07,1.000,32.0,,regression/a30.pair1.log
+regression,A8,a30,1,timing_new,3,0.071,0.071,AC,1.051e-07,1.000,32.0,,regression/a30.pair1.log
+regression,A8,a30,1,trace_base,1,0.096,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair1.log
+regression,A8,a30,1,trace_base,2,0.074,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair1.log
+regression,A8,a30,1,trace_base,3,0.074,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair1.log
+regression,A8,a30,1,trace_new,1,0.095,0.075,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair1.log
+regression,A8,a30,1,trace_new,2,0.075,0.075,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair1.log
+regression,A8,a30,1,trace_new,3,0.074,0.075,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair1.log
+regression,A8,a30,2,timing_new,1,0.092,0.072,AC,1.051e-07,1.000,32.0,,regression/a30.pair2.log
+regression,A8,a30,2,timing_new,2,0.072,0.072,AC,1.051e-07,1.000,32.0,,regression/a30.pair2.log
+regression,A8,a30,2,timing_new,3,0.069,0.072,AC,1.051e-07,1.000,32.0,,regression/a30.pair2.log
+regression,A8,a30,2,timing_base,1,0.091,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair2.log
+regression,A8,a30,2,timing_base,2,0.07,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair2.log
+regression,A8,a30,2,timing_base,3,0.069,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair2.log
+regression,A8,a30,2,trace_base,1,0.095,0.073,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair2.log
+regression,A8,a30,2,trace_base,2,0.073,0.073,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair2.log
+regression,A8,a30,2,trace_base,3,0.072,0.073,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair2.log
+regression,A8,a30,2,trace_new,1,0.096,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair2.log
+regression,A8,a30,2,trace_new,2,0.074,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair2.log
+regression,A8,a30,2,trace_new,3,0.073,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair2.log
+regression,A8,a30,3,timing_base,1,0.092,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair3.log
+regression,A8,a30,3,timing_base,2,0.07,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair3.log
+regression,A8,a30,3,timing_base,3,0.069,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair3.log
+regression,A8,a30,3,timing_new,1,0.092,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair3.log
+regression,A8,a30,3,timing_new,2,0.07,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair3.log
+regression,A8,a30,3,timing_new,3,0.068,0.070,AC,1.051e-07,1.000,32.0,,regression/a30.pair3.log
+regression,A8,a30,3,trace_base,1,0.096,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair3.log
+regression,A8,a30,3,trace_base,2,0.074,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair3.log
+regression,A8,a30,3,trace_base,3,0.073,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair3.log
+regression,A8,a30,3,trace_new,1,0.095,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair3.log
+regression,A8,a30,3,trace_new,2,0.074,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair3.log
+regression,A8,a30,3,trace_new,3,0.072,0.074,AC,1.051e-07,1.000,32.0,r2_batch_vector,regression/a30.pair3.log
+regression,A8,a31,1,timing_base,1,0.138,0.117,AC,2.446e-07,1.000,32.0,,regression/a31.pair1.log
+regression,A8,a31,1,timing_base,2,0.117,0.117,AC,2.446e-07,1.000,32.0,,regression/a31.pair1.log
+regression,A8,a31,1,timing_base,3,0.117,0.117,AC,2.446e-07,1.000,32.0,,regression/a31.pair1.log
+regression,A8,a31,1,timing_new,1,0.139,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair1.log
+regression,A8,a31,1,timing_new,2,0.118,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair1.log
+regression,A8,a31,1,timing_new,3,0.118,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair1.log
+regression,A8,a31,1,trace_base,1,0.142,0.122,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair1.log
+regression,A8,a31,1,trace_base,2,0.122,0.122,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair1.log
+regression,A8,a31,1,trace_base,3,0.122,0.122,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair1.log
+regression,A8,a31,1,trace_new,1,0.143,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair1.log
+regression,A8,a31,1,trace_new,2,0.123,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair1.log
+regression,A8,a31,1,trace_new,3,0.121,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair1.log
+regression,A8,a31,2,timing_new,1,0.139,0.126,AC,2.446e-07,1.000,32.0,,regression/a31.pair2.log
+regression,A8,a31,2,timing_new,2,0.126,0.126,AC,2.446e-07,1.000,32.0,,regression/a31.pair2.log
+regression,A8,a31,2,timing_new,3,0.119,0.126,AC,2.446e-07,1.000,32.0,,regression/a31.pair2.log
+regression,A8,a31,2,timing_base,1,0.139,0.126,AC,2.446e-07,1.000,32.0,,regression/a31.pair2.log
+regression,A8,a31,2,timing_base,2,0.126,0.126,AC,2.446e-07,1.000,32.0,,regression/a31.pair2.log
+regression,A8,a31,2,timing_base,3,0.118,0.126,AC,2.446e-07,1.000,32.0,,regression/a31.pair2.log
+regression,A8,a31,2,trace_base,1,0.144,0.125,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair2.log
+regression,A8,a31,2,trace_base,2,0.125,0.125,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair2.log
+regression,A8,a31,2,trace_base,3,0.122,0.125,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair2.log
+regression,A8,a31,2,trace_new,1,0.148,0.125,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair2.log
+regression,A8,a31,2,trace_new,2,0.125,0.125,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair2.log
+regression,A8,a31,2,trace_new,3,0.125,0.125,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair2.log
+regression,A8,a31,3,timing_base,1,0.135,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair3.log
+regression,A8,a31,3,timing_base,2,0.118,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair3.log
+regression,A8,a31,3,timing_base,3,0.118,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair3.log
+regression,A8,a31,3,timing_new,1,0.139,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair3.log
+regression,A8,a31,3,timing_new,2,0.118,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair3.log
+regression,A8,a31,3,timing_new,3,0.118,0.118,AC,2.446e-07,1.000,32.0,,regression/a31.pair3.log
+regression,A8,a31,3,trace_base,1,0.143,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair3.log
+regression,A8,a31,3,trace_base,2,0.123,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair3.log
+regression,A8,a31,3,trace_base,3,0.121,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair3.log
+regression,A8,a31,3,trace_new,1,0.141,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair3.log
+regression,A8,a31,3,trace_new,2,0.123,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair3.log
+regression,A8,a31,3,trace_new,3,0.121,0.123,AC,2.446e-07,1.000,32.0,v4_batch_fp32,regression/a31.pair3.log
+regression,A8,a32,1,timing_base,1,0.223,0.155,AC,1.920e-04,1.000,32.0,,regression/a32.pair1.log
+regression,A8,a32,1,timing_base,2,0.155,0.155,AC,1.920e-04,1.000,32.0,,regression/a32.pair1.log
+regression,A8,a32,1,timing_base,3,0.155,0.155,AC,1.920e-04,1.000,32.0,,regression/a32.pair1.log
+regression,A8,a32,1,timing_new,1,0.227,0.154,AC,1.920e-04,1.000,32.0,,regression/a32.pair1.log
+regression,A8,a32,1,timing_new,2,0.154,0.154,AC,1.920e-04,1.000,32.0,,regression/a32.pair1.log
+regression,A8,a32,1,timing_new,3,0.154,0.154,AC,1.920e-04,1.000,32.0,,regression/a32.pair1.log
+regression,A8,a32,1,trace_base,1,0.23,0.211,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair1.log
+regression,A8,a32,1,trace_base,2,0.159,0.211,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair1.log
+regression,A8,a32,1,trace_base,3,0.211,0.211,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair1.log
+regression,A8,a32,1,trace_new,1,0.231,0.159,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair1.log
+regression,A8,a32,1,trace_new,2,0.159,0.159,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair1.log
+regression,A8,a32,1,trace_new,3,0.158,0.159,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair1.log
+regression,A8,a32,2,timing_new,1,0.228,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair2.log
+regression,A8,a32,2,timing_new,2,0.152,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair2.log
+regression,A8,a32,2,timing_new,3,0.153,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair2.log
+regression,A8,a32,2,timing_base,1,0.222,0.151,AC,1.920e-04,1.000,32.0,,regression/a32.pair2.log
+regression,A8,a32,2,timing_base,2,0.151,0.151,AC,1.920e-04,1.000,32.0,,regression/a32.pair2.log
+regression,A8,a32,2,timing_base,3,0.151,0.151,AC,1.920e-04,1.000,32.0,,regression/a32.pair2.log
+regression,A8,a32,2,trace_base,1,0.236,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair2.log
+regression,A8,a32,2,trace_base,2,0.158,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair2.log
+regression,A8,a32,2,trace_base,3,0.156,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair2.log
+regression,A8,a32,2,trace_new,1,0.227,0.156,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair2.log
+regression,A8,a32,2,trace_new,2,0.156,0.156,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair2.log
+regression,A8,a32,2,trace_new,3,0.155,0.156,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair2.log
+regression,A8,a32,3,timing_base,1,0.224,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair3.log
+regression,A8,a32,3,timing_base,2,0.153,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair3.log
+regression,A8,a32,3,timing_base,3,0.153,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair3.log
+regression,A8,a32,3,timing_new,1,0.223,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair3.log
+regression,A8,a32,3,timing_new,2,0.153,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair3.log
+regression,A8,a32,3,timing_new,3,0.153,0.153,AC,1.920e-04,1.000,32.0,,regression/a32.pair3.log
+regression,A8,a32,3,trace_base,1,0.235,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair3.log
+regression,A8,a32,3,trace_base,2,0.158,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair3.log
+regression,A8,a32,3,trace_base,3,0.157,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair3.log
+regression,A8,a32,3,trace_new,1,0.23,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair3.log
+regression,A8,a32,3,trace_new,2,0.156,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair3.log
+regression,A8,a32,3,trace_new,3,0.158,0.158,AC,1.920e-04,1.000,32.0,r2_batch_vector,regression/a32.pair3.log
+stability,A2,a05,1,timing_base,1,46.023,46.023,AC,1.841e-05,56.000,320.0,,stability/a05.pair1.log
+stability,A2,a05,1,timing_base,2,13.261,46.023,AC,1.841e-05,56.000,320.0,,stability/a05.pair1.log
+stability,A2,a05,1,timing_base,3,72.871,46.023,AC,1.841e-05,56.000,320.0,,stability/a05.pair1.log
+stability,A2,a05,1,timing_new,1,7.133,7.133,AC,1.841e-05,56.000,320.0,,stability/a05.pair1.log
+stability,A2,a05,1,timing_new,2,7.125,7.133,AC,1.841e-05,56.000,320.0,,stability/a05.pair1.log
+stability,A2,a05,1,timing_new,3,7.17,7.133,AC,1.841e-05,56.000,320.0,,stability/a05.pair1.log
+stability,A2,a05,1,trace_base,1,51.521,43.852,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair1.log
+stability,A2,a05,1,trace_base,2,39.619,43.852,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair1.log
+stability,A2,a05,1,trace_base,3,43.852,43.852,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair1.log
+stability,A2,a05,1,trace_new,1,7.11,7.110,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair1.log
+stability,A2,a05,1,trace_new,2,7.083,7.110,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair1.log
+stability,A2,a05,1,trace_new,3,7.194,7.110,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair1.log
+stability,A2,a05,2,timing_new,1,7.109,7.139,AC,1.841e-05,56.000,320.0,,stability/a05.pair2.log
+stability,A2,a05,2,timing_new,2,7.139,7.139,AC,1.841e-05,56.000,320.0,,stability/a05.pair2.log
+stability,A2,a05,2,timing_new,3,7.151,7.139,AC,1.841e-05,56.000,320.0,,stability/a05.pair2.log
+stability,A2,a05,2,timing_base,1,10.531,10.561,AC,1.841e-05,56.000,320.0,,stability/a05.pair2.log
+stability,A2,a05,2,timing_base,2,10.568,10.561,AC,1.841e-05,56.000,320.0,,stability/a05.pair2.log
+stability,A2,a05,2,timing_base,3,10.561,10.561,AC,1.841e-05,56.000,320.0,,stability/a05.pair2.log
+stability,A2,a05,2,trace_base,1,10.541,10.541,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair2.log
+stability,A2,a05,2,trace_base,2,10.534,10.541,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair2.log
+stability,A2,a05,2,trace_base,3,10.545,10.541,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair2.log
+stability,A2,a05,2,trace_new,1,7.135,7.149,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair2.log
+stability,A2,a05,2,trace_new,2,7.248,7.149,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair2.log
+stability,A2,a05,2,trace_new,3,7.149,7.149,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair2.log
+stability,A2,a05,3,timing_base,1,17.079,11.768,AC,1.841e-05,56.000,320.0,,stability/a05.pair3.log
+stability,A2,a05,3,timing_base,2,10.798,11.768,AC,1.841e-05,56.000,320.0,,stability/a05.pair3.log
+stability,A2,a05,3,timing_base,3,11.768,11.768,AC,1.841e-05,56.000,320.0,,stability/a05.pair3.log
+stability,A2,a05,3,timing_new,1,7.196,7.164,AC,1.841e-05,56.000,320.0,,stability/a05.pair3.log
+stability,A2,a05,3,timing_new,2,7.161,7.164,AC,1.841e-05,56.000,320.0,,stability/a05.pair3.log
+stability,A2,a05,3,timing_new,3,7.164,7.164,AC,1.841e-05,56.000,320.0,,stability/a05.pair3.log
+stability,A2,a05,3,trace_base,1,14.405,14.405,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair3.log
+stability,A2,a05,3,trace_base,2,25.915,14.405,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair3.log
+stability,A2,a05,3,trace_base,3,11.731,14.405,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair3.log
+stability,A2,a05,3,trace_new,1,7.186,7.186,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair3.log
+stability,A2,a05,3,trace_new,2,7.194,7.186,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair3.log
+stability,A2,a05,3,trace_new,3,7.181,7.186,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair3.log
+stability,A2,a05,4,timing_new,1,7.18,7.211,AC,1.841e-05,56.000,320.0,,stability/a05.pair4.log
+stability,A2,a05,4,timing_new,2,7.211,7.211,AC,1.841e-05,56.000,320.0,,stability/a05.pair4.log
+stability,A2,a05,4,timing_new,3,7.212,7.211,AC,1.841e-05,56.000,320.0,,stability/a05.pair4.log
+stability,A2,a05,4,timing_base,1,11.451,10.608,AC,1.841e-05,56.000,320.0,,stability/a05.pair4.log
+stability,A2,a05,4,timing_base,2,10.59,10.608,AC,1.841e-05,56.000,320.0,,stability/a05.pair4.log
+stability,A2,a05,4,timing_base,3,10.608,10.608,AC,1.841e-05,56.000,320.0,,stability/a05.pair4.log
+stability,A2,a05,4,trace_base,1,20.707,20.707,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair4.log
+stability,A2,a05,4,trace_base,2,20.302,20.707,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair4.log
+stability,A2,a05,4,trace_base,3,26.99,20.707,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair4.log
+stability,A2,a05,4,trace_new,1,7.223,7.218,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair4.log
+stability,A2,a05,4,trace_new,2,7.218,7.218,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair4.log
+stability,A2,a05,4,trace_new,3,7.173,7.218,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair4.log
+stability,A2,a05,5,timing_base,1,47.137,47.137,AC,1.841e-05,56.000,320.0,,stability/a05.pair5.log
+stability,A2,a05,5,timing_base,2,57.475,47.137,AC,1.841e-05,56.000,320.0,,stability/a05.pair5.log
+stability,A2,a05,5,timing_base,3,35.621,47.137,AC,1.841e-05,56.000,320.0,,stability/a05.pair5.log
+stability,A2,a05,5,timing_new,1,7.245,7.245,AC,1.841e-05,56.000,320.0,,stability/a05.pair5.log
+stability,A2,a05,5,timing_new,2,7.205,7.245,AC,1.841e-05,56.000,320.0,,stability/a05.pair5.log
+stability,A2,a05,5,timing_new,3,16.294,7.245,AC,1.841e-05,56.000,320.0,,stability/a05.pair5.log
+stability,A2,a05,5,trace_base,1,10.677,10.618,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair5.log
+stability,A2,a05,5,trace_base,2,10.618,10.618,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair5.log
+stability,A2,a05,5,trace_base,3,10.617,10.618,AC,1.841e-05,56.000,320.0,r81_scaled_full_linear,stability/a05.pair5.log
+stability,A2,a05,5,trace_new,1,7.166,7.184,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair5.log
+stability,A2,a05,5,trace_new,2,7.184,7.184,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair5.log
+stability,A2,a05,5,trace_new,3,7.188,7.184,AC,1.841e-05,56.000,320.0,r9_direct_full,stability/a05.pair5.log
+stability,A2,a06,1,timing_base,1,56.54,32.853,AC,1.650e-05,55.000,320.0,,stability/a06.pair1.log
+stability,A2,a06,1,timing_base,2,32.853,32.853,AC,1.650e-05,55.000,320.0,,stability/a06.pair1.log
+stability,A2,a06,1,timing_base,3,27.206,32.853,AC,1.650e-05,55.000,320.0,,stability/a06.pair1.log
+stability,A2,a06,1,timing_new,1,9.885,9.877,AC,1.650e-05,55.000,320.0,,stability/a06.pair1.log
+stability,A2,a06,1,timing_new,2,9.867,9.877,AC,1.650e-05,55.000,320.0,,stability/a06.pair1.log
+stability,A2,a06,1,timing_new,3,9.877,9.877,AC,1.650e-05,55.000,320.0,,stability/a06.pair1.log
+stability,A2,a06,1,trace_base,1,84.996,59.628,TLE,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair1.log
+stability,A2,a06,1,trace_base,2,59.628,59.628,TLE,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair1.log
+stability,A2,a06,1,trace_base,3,20.919,59.628,TLE,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair1.log
+stability,A2,a06,1,trace_new,1,9.939,9.911,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair1.log
+stability,A2,a06,1,trace_new,2,9.88,9.911,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair1.log
+stability,A2,a06,1,trace_new,3,9.911,9.911,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair1.log
+stability,A2,a06,2,timing_new,1,9.829,9.828,AC,1.650e-05,55.000,320.0,,stability/a06.pair2.log
+stability,A2,a06,2,timing_new,2,9.828,9.828,AC,1.650e-05,55.000,320.0,,stability/a06.pair2.log
+stability,A2,a06,2,timing_new,3,9.825,9.828,AC,1.650e-05,55.000,320.0,,stability/a06.pair2.log
+stability,A2,a06,2,timing_base,1,13.249,27.200,AC,1.650e-05,55.000,320.0,,stability/a06.pair2.log
+stability,A2,a06,2,timing_base,2,27.2,27.200,AC,1.650e-05,55.000,320.0,,stability/a06.pair2.log
+stability,A2,a06,2,timing_base,3,42.917,27.200,AC,1.650e-05,55.000,320.0,,stability/a06.pair2.log
+stability,A2,a06,2,trace_base,1,40.484,26.357,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair2.log
+stability,A2,a06,2,trace_base,2,26.357,26.357,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair2.log
+stability,A2,a06,2,trace_base,3,11.896,26.357,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair2.log
+stability,A2,a06,2,trace_new,1,9.863,9.893,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair2.log
+stability,A2,a06,2,trace_new,2,9.893,9.893,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair2.log
+stability,A2,a06,2,trace_new,3,9.984,9.893,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair2.log
+stability,A2,a06,3,timing_base,1,11.707,11.707,AC,1.650e-05,55.000,320.0,,stability/a06.pair3.log
+stability,A2,a06,3,timing_base,2,12.4,11.707,AC,1.650e-05,55.000,320.0,,stability/a06.pair3.log
+stability,A2,a06,3,timing_base,3,10.547,11.707,AC,1.650e-05,55.000,320.0,,stability/a06.pair3.log
+stability,A2,a06,3,timing_new,1,9.89,9.890,AC,1.650e-05,55.000,320.0,,stability/a06.pair3.log
+stability,A2,a06,3,timing_new,2,9.82,9.890,AC,1.650e-05,55.000,320.0,,stability/a06.pair3.log
+stability,A2,a06,3,timing_new,3,10.075,9.890,AC,1.650e-05,55.000,320.0,,stability/a06.pair3.log
+stability,A2,a06,3,trace_base,1,24.068,16.216,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair3.log
+stability,A2,a06,3,trace_base,2,16.216,16.216,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair3.log
+stability,A2,a06,3,trace_base,3,10.569,16.216,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair3.log
+stability,A2,a06,3,trace_new,1,9.847,9.853,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair3.log
+stability,A2,a06,3,trace_new,2,9.862,9.853,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair3.log
+stability,A2,a06,3,trace_new,3,9.853,9.853,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair3.log
+stability,A2,a06,4,timing_new,1,9.842,9.842,AC,1.650e-05,55.000,320.0,,stability/a06.pair4.log
+stability,A2,a06,4,timing_new,2,9.827,9.842,AC,1.650e-05,55.000,320.0,,stability/a06.pair4.log
+stability,A2,a06,4,timing_new,3,9.862,9.842,AC,1.650e-05,55.000,320.0,,stability/a06.pair4.log
+stability,A2,a06,4,timing_base,1,41.206,43.570,AC,1.650e-05,55.000,320.0,,stability/a06.pair4.log
+stability,A2,a06,4,timing_base,2,195.33,43.570,AC,1.650e-05,55.000,320.0,,stability/a06.pair4.log
+stability,A2,a06,4,timing_base,3,43.57,43.570,AC,1.650e-05,55.000,320.0,,stability/a06.pair4.log
+stability,A2,a06,4,trace_base,1,35.203,35.203,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair4.log
+stability,A2,a06,4,trace_base,2,41.348,35.203,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair4.log
+stability,A2,a06,4,trace_base,3,11.828,35.203,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair4.log
+stability,A2,a06,4,trace_new,1,9.849,9.849,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair4.log
+stability,A2,a06,4,trace_new,2,9.844,9.849,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair4.log
+stability,A2,a06,4,trace_new,3,9.851,9.849,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair4.log
+stability,A2,a06,5,timing_base,1,10.662,10.662,AC,1.650e-05,55.000,320.0,,stability/a06.pair5.log
+stability,A2,a06,5,timing_base,2,11.642,10.662,AC,1.650e-05,55.000,320.0,,stability/a06.pair5.log
+stability,A2,a06,5,timing_base,3,10.649,10.662,AC,1.650e-05,55.000,320.0,,stability/a06.pair5.log
+stability,A2,a06,5,timing_new,1,9.882,9.898,AC,1.650e-05,55.000,320.0,,stability/a06.pair5.log
+stability,A2,a06,5,timing_new,2,9.898,9.898,AC,1.650e-05,55.000,320.0,,stability/a06.pair5.log
+stability,A2,a06,5,timing_new,3,9.9,9.898,AC,1.650e-05,55.000,320.0,,stability/a06.pair5.log
+stability,A2,a06,5,trace_base,1,23.083,14.494,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair5.log
+stability,A2,a06,5,trace_base,2,14.494,14.494,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair5.log
+stability,A2,a06,5,trace_base,3,10.561,14.494,AC,1.650e-05,55.000,320.0,r81_scaled_full_linear,stability/a06.pair5.log
+stability,A2,a06,5,trace_new,1,9.932,9.927,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair5.log
+stability,A2,a06,5,trace_new,2,9.927,9.927,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair5.log
+stability,A2,a06,5,trace_new,3,9.874,9.927,AC,1.650e-05,55.000,320.0,r9_reuse_full,stability/a06.pair5.log
+stability,A2,a07,1,timing_base,1,2.243,2.243,AC,2.333e-05,7.400,128.0,,stability/a07.pair1.log
+stability,A2,a07,1,timing_base,2,2.269,2.243,AC,2.333e-05,7.400,128.0,,stability/a07.pair1.log
+stability,A2,a07,1,timing_base,3,2.233,2.243,AC,2.333e-05,7.400,128.0,,stability/a07.pair1.log
+stability,A2,a07,1,timing_new,1,1.018,1.016,AC,2.325e-05,7.400,128.0,,stability/a07.pair1.log
+stability,A2,a07,1,timing_new,2,1.016,1.016,AC,2.325e-05,7.400,128.0,,stability/a07.pair1.log
+stability,A2,a07,1,timing_new,3,1.012,1.016,AC,2.325e-05,7.400,128.0,,stability/a07.pair1.log
+stability,A2,a07,1,trace_base,1,11.523,5.549,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair1.log
+stability,A2,a07,1,trace_base,2,5.549,5.549,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair1.log
+stability,A2,a07,1,trace_base,3,4.884,5.549,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair1.log
+stability,A2,a07,1,trace_new,1,1.023,1.021,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair1.log
+stability,A2,a07,1,trace_new,2,1.018,1.021,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair1.log
+stability,A2,a07,1,trace_new,3,1.021,1.021,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair1.log
+stability,A2,a07,2,timing_new,1,1.011,1.011,AC,2.325e-05,7.400,128.0,,stability/a07.pair2.log
+stability,A2,a07,2,timing_new,2,1.016,1.011,AC,2.325e-05,7.400,128.0,,stability/a07.pair2.log
+stability,A2,a07,2,timing_new,3,1.01,1.011,AC,2.325e-05,7.400,128.0,,stability/a07.pair2.log
+stability,A2,a07,2,timing_base,1,6.383,4.312,AC,2.333e-05,7.400,128.0,,stability/a07.pair2.log
+stability,A2,a07,2,timing_base,2,3.73,4.312,AC,2.333e-05,7.400,128.0,,stability/a07.pair2.log
+stability,A2,a07,2,timing_base,3,4.312,4.312,AC,2.333e-05,7.400,128.0,,stability/a07.pair2.log
+stability,A2,a07,2,trace_base,1,9.91,9.910,TLE,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair2.log
+stability,A2,a07,2,trace_base,2,16.884,9.910,TLE,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair2.log
+stability,A2,a07,2,trace_base,3,6.942,9.910,TLE,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair2.log
+stability,A2,a07,2,trace_new,1,1.025,1.019,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair2.log
+stability,A2,a07,2,trace_new,2,1.018,1.019,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair2.log
+stability,A2,a07,2,trace_new,3,1.019,1.019,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair2.log
+stability,A2,a07,3,timing_base,1,2.263,2.263,AC,2.333e-05,7.400,128.0,,stability/a07.pair3.log
+stability,A2,a07,3,timing_base,2,2.266,2.263,AC,2.333e-05,7.400,128.0,,stability/a07.pair3.log
+stability,A2,a07,3,timing_base,3,2.263,2.263,AC,2.333e-05,7.400,128.0,,stability/a07.pair3.log
+stability,A2,a07,3,timing_new,1,1.026,1.019,AC,2.325e-05,7.400,128.0,,stability/a07.pair3.log
+stability,A2,a07,3,timing_new,2,1.019,1.019,AC,2.325e-05,7.400,128.0,,stability/a07.pair3.log
+stability,A2,a07,3,timing_new,3,1.014,1.019,AC,2.325e-05,7.400,128.0,,stability/a07.pair3.log
+stability,A2,a07,3,trace_base,1,2.266,2.302,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair3.log
+stability,A2,a07,3,trace_base,2,34.887,2.302,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair3.log
+stability,A2,a07,3,trace_base,3,2.302,2.302,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair3.log
+stability,A2,a07,3,trace_new,1,1.024,1.022,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair3.log
+stability,A2,a07,3,trace_new,2,1.021,1.022,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair3.log
+stability,A2,a07,3,trace_new,3,1.022,1.022,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair3.log
+stability,A2,a07,4,timing_new,1,1.012,1.012,AC,2.325e-05,7.400,128.0,,stability/a07.pair4.log
+stability,A2,a07,4,timing_new,2,1.011,1.012,AC,2.325e-05,7.400,128.0,,stability/a07.pair4.log
+stability,A2,a07,4,timing_new,3,1.012,1.012,AC,2.325e-05,7.400,128.0,,stability/a07.pair4.log
+stability,A2,a07,4,timing_base,1,2.229,2.239,AC,2.333e-05,7.400,128.0,,stability/a07.pair4.log
+stability,A2,a07,4,timing_base,2,2.252,2.239,AC,2.333e-05,7.400,128.0,,stability/a07.pair4.log
+stability,A2,a07,4,timing_base,3,2.239,2.239,AC,2.333e-05,7.400,128.0,,stability/a07.pair4.log
+stability,A2,a07,4,trace_base,1,2.25,2.250,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair4.log
+stability,A2,a07,4,trace_base,2,2.246,2.250,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair4.log
+stability,A2,a07,4,trace_base,3,2.268,2.250,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair4.log
+stability,A2,a07,4,trace_new,1,1.024,1.020,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair4.log
+stability,A2,a07,4,trace_new,2,1.02,1.020,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair4.log
+stability,A2,a07,4,trace_new,3,1.019,1.020,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair4.log
+stability,A2,a07,5,timing_base,1,2.249,2.237,AC,2.333e-05,7.400,128.0,,stability/a07.pair5.log
+stability,A2,a07,5,timing_base,2,2.237,2.237,AC,2.333e-05,7.400,128.0,,stability/a07.pair5.log
+stability,A2,a07,5,timing_base,3,2.218,2.237,AC,2.333e-05,7.400,128.0,,stability/a07.pair5.log
+stability,A2,a07,5,timing_new,1,1.013,1.011,AC,2.325e-05,7.400,128.0,,stability/a07.pair5.log
+stability,A2,a07,5,timing_new,2,1.011,1.011,AC,2.325e-05,7.400,128.0,,stability/a07.pair5.log
+stability,A2,a07,5,timing_new,3,1.01,1.011,AC,2.325e-05,7.400,128.0,,stability/a07.pair5.log
+stability,A2,a07,5,trace_base,1,2.276,2.272,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair5.log
+stability,A2,a07,5,trace_base,2,2.254,2.272,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair5.log
+stability,A2,a07,5,trace_base,3,2.272,2.272,AC,2.333e-05,7.400,128.0,r81_scaled_full_linear,stability/a07.pair5.log
+stability,A2,a07,5,trace_new,1,1.019,1.019,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair5.log
+stability,A2,a07,5,trace_new,2,1.017,1.019,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair5.log
+stability,A2,a07,5,trace_new,3,1.021,1.019,AC,2.325e-05,7.400,128.0,r9_direct_full,stability/a07.pair5.log
+stability,A7,a27,1,timing_base,1,1.759,1.726,AC,1.654e-16,7.200,64.0,,stability/a27.pair1.log
+stability,A7,a27,1,timing_base,2,1.726,1.726,AC,1.654e-16,7.200,64.0,,stability/a27.pair1.log
+stability,A7,a27,1,timing_base,3,1.725,1.726,AC,1.654e-16,7.200,64.0,,stability/a27.pair1.log
+stability,A7,a27,1,timing_new,1,1.736,1.729,AC,1.654e-16,7.200,64.0,,stability/a27.pair1.log
+stability,A7,a27,1,timing_new,2,1.729,1.729,AC,1.654e-16,7.200,64.0,,stability/a27.pair1.log
+stability,A7,a27,1,timing_new,3,1.725,1.729,AC,1.654e-16,7.200,64.0,,stability/a27.pair1.log
+stability,A7,a27,1,trace_base,1,1.761,1.736,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair1.log
+stability,A7,a27,1,trace_base,2,1.731,1.736,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair1.log
+stability,A7,a27,1,trace_base,3,1.736,1.736,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair1.log
+stability,A7,a27,1,trace_new,1,1.775,1.736,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair1.log
+stability,A7,a27,1,trace_new,2,1.736,1.736,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair1.log
+stability,A7,a27,1,trace_new,3,1.736,1.736,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair1.log
+stability,A7,a27,2,timing_new,1,1.878,1.965,AC,1.654e-16,7.200,64.0,,stability/a27.pair2.log
+stability,A7,a27,2,timing_new,2,2.033,1.965,AC,1.654e-16,7.200,64.0,,stability/a27.pair2.log
+stability,A7,a27,2,timing_new,3,1.965,1.965,AC,1.654e-16,7.200,64.0,,stability/a27.pair2.log
+stability,A7,a27,2,timing_base,1,1.746,1.746,AC,1.654e-16,7.200,64.0,,stability/a27.pair2.log
+stability,A7,a27,2,timing_base,2,1.742,1.746,AC,1.654e-16,7.200,64.0,,stability/a27.pair2.log
+stability,A7,a27,2,timing_base,3,1.782,1.746,AC,1.654e-16,7.200,64.0,,stability/a27.pair2.log
+stability,A7,a27,2,trace_base,1,2.164,2.280,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair2.log
+stability,A7,a27,2,trace_base,2,6.847,2.280,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair2.log
+stability,A7,a27,2,trace_base,3,2.28,2.280,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair2.log
+stability,A7,a27,2,trace_new,1,1.787,1.789,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair2.log
+stability,A7,a27,2,trace_new,2,1.802,1.789,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair2.log
+stability,A7,a27,2,trace_new,3,1.789,1.789,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair2.log
+stability,A7,a27,3,timing_base,1,1.884,1.828,AC,1.654e-16,7.200,64.0,,stability/a27.pair3.log
+stability,A7,a27,3,timing_base,2,1.828,1.828,AC,1.654e-16,7.200,64.0,,stability/a27.pair3.log
+stability,A7,a27,3,timing_base,3,1.785,1.828,AC,1.654e-16,7.200,64.0,,stability/a27.pair3.log
+stability,A7,a27,3,timing_new,1,1.785,1.785,AC,1.654e-16,7.200,64.0,,stability/a27.pair3.log
+stability,A7,a27,3,timing_new,2,1.785,1.785,AC,1.654e-16,7.200,64.0,,stability/a27.pair3.log
+stability,A7,a27,3,timing_new,3,1.791,1.785,AC,1.654e-16,7.200,64.0,,stability/a27.pair3.log
+stability,A7,a27,3,trace_base,1,1.732,1.719,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair3.log
+stability,A7,a27,3,trace_base,2,1.716,1.719,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair3.log
+stability,A7,a27,3,trace_base,3,1.719,1.719,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair3.log
+stability,A7,a27,3,trace_new,1,2.023,2.528,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair3.log
+stability,A7,a27,3,trace_new,2,2.528,2.528,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair3.log
+stability,A7,a27,3,trace_new,3,11.557,2.528,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair3.log
+stability,A7,a27,4,timing_new,1,19.479,12.484,TLE,1.654e-16,7.200,64.0,,stability/a27.pair4.log
+stability,A7,a27,4,timing_new,2,7.013,12.484,TLE,1.654e-16,7.200,64.0,,stability/a27.pair4.log
+stability,A7,a27,4,timing_new,3,12.484,12.484,TLE,1.654e-16,7.200,64.0,,stability/a27.pair4.log
+stability,A7,a27,4,timing_base,1,13.607,13.607,TLE,1.654e-16,7.200,64.0,,stability/a27.pair4.log
+stability,A7,a27,4,timing_base,2,14.337,13.607,TLE,1.654e-16,7.200,64.0,,stability/a27.pair4.log
+stability,A7,a27,4,timing_base,3,2.513,13.607,TLE,1.654e-16,7.200,64.0,,stability/a27.pair4.log
+stability,A7,a27,4,trace_base,1,9.779,4.244,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair4.log
+stability,A7,a27,4,trace_base,2,4.244,4.244,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair4.log
+stability,A7,a27,4,trace_base,3,2.395,4.244,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair4.log
+stability,A7,a27,4,trace_new,1,1.745,1.969,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair4.log
+stability,A7,a27,4,trace_new,2,3.367,1.969,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair4.log
+stability,A7,a27,4,trace_new,3,1.969,1.969,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair4.log
+stability,A7,a27,5,timing_base,1,2.644,3.672,AC,1.654e-16,7.200,64.0,,stability/a27.pair5.log
+stability,A7,a27,5,timing_base,2,3.672,3.672,AC,1.654e-16,7.200,64.0,,stability/a27.pair5.log
+stability,A7,a27,5,timing_base,3,3.879,3.672,AC,1.654e-16,7.200,64.0,,stability/a27.pair5.log
+stability,A7,a27,5,timing_new,1,1.748,2.069,AC,1.654e-16,7.200,64.0,,stability/a27.pair5.log
+stability,A7,a27,5,timing_new,2,4.31,2.069,AC,1.654e-16,7.200,64.0,,stability/a27.pair5.log
+stability,A7,a27,5,timing_new,3,2.069,2.069,AC,1.654e-16,7.200,64.0,,stability/a27.pair5.log
+stability,A7,a27,5,trace_base,1,4.695,4.695,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair5.log
+stability,A7,a27,5,trace_base,2,7.582,4.695,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair5.log
+stability,A7,a27,5,trace_base,3,4.677,4.695,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair5.log
+stability,A7,a27,5,trace_new,1,1.743,1.731,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair5.log
+stability,A7,a27,5,trace_new,2,1.726,1.731,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair5.log
+stability,A7,a27,5,trace_new,3,1.731,1.731,AC,1.654e-16,7.200,64.0,r1_int_stream_p8,stability/a27.pair5.log
+engine,Engine / large-K FP64,a14,1,timing_base,1,52.416,72.961,AC,2.760e-15,290.000,2080.0,,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,timing_base,2,74.088,72.961,AC,2.760e-15,290.000,2080.0,,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,timing_base,3,72.961,72.961,AC,2.760e-15,290.000,2080.0,,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,timing_new,1,40.43,40.345,AC,2.760e-15,290.000,2080.0,,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,timing_new,2,40.328,40.345,AC,2.760e-15,290.000,2080.0,,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,timing_new,3,40.345,40.345,AC,2.760e-15,290.000,2080.0,,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,trace_base,1,52.55,52.550,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,trace_base,2,52.613,52.550,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,trace_base,3,52.415,52.550,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,trace_new,1,40.314,40.314,AC,2.760e-15,290.000,2080.1,r9_pairk,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,trace_new,2,40.471,40.314,AC,2.760e-15,290.000,2080.1,r9_pairk,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,1,trace_new,3,40.181,40.314,AC,2.760e-15,290.000,2080.1,r9_pairk,engine/a14.pair1.log
+engine,Engine / large-K FP64,a14,2,timing_new,1,40.018,40.018,AC,2.760e-15,290.000,2080.0,,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,timing_new,2,40.03,40.018,AC,2.760e-15,290.000,2080.0,,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,timing_new,3,39.942,40.018,AC,2.760e-15,290.000,2080.0,,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,timing_base,1,52.806,52.412,AC,2.760e-15,290.000,2080.0,,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,timing_base,2,52.287,52.412,AC,2.760e-15,290.000,2080.0,,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,timing_base,3,52.412,52.412,AC,2.760e-15,290.000,2080.0,,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,trace_base,1,87.807,87.807,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,trace_base,2,117.814,87.807,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,trace_base,3,52.521,87.807,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,trace_new,1,40.4,40.067,AC,2.760e-15,290.000,2080.0,r9_pairk,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,trace_new,2,40.05,40.067,AC,2.760e-15,290.000,2080.0,r9_pairk,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,2,trace_new,3,40.067,40.067,AC,2.760e-15,290.000,2080.0,r9_pairk,engine/a14.pair2.log
+engine,Engine / large-K FP64,a14,3,timing_base,1,78.433,63.807,AC,2.760e-15,290.000,2080.0,,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,timing_base,2,63.807,63.807,AC,2.760e-15,290.000,2080.0,,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,timing_base,3,53.751,63.807,AC,2.760e-15,290.000,2080.0,,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,timing_new,1,40.759,40.759,AC,2.760e-15,290.000,2080.0,,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,timing_new,2,40.747,40.759,AC,2.760e-15,290.000,2080.0,,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,timing_new,3,40.819,40.759,AC,2.760e-15,290.000,2080.0,,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,trace_base,1,59.859,59.859,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,trace_base,2,98.534,59.859,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,trace_base,3,58.767,59.859,AC,2.760e-15,290.000,2080.0,r8_tma_sw64,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,trace_new,1,40.838,40.690,AC,2.760e-15,290.000,2080.0,r9_pairk,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,trace_new,2,40.69,40.690,AC,2.760e-15,290.000,2080.0,r9_pairk,engine/a14.pair3.log
+engine,Engine / large-K FP64,a14,3,trace_new,3,40.507,40.690,AC,2.760e-15,290.000,2080.0,r9_pairk,engine/a14.pair3.log
+engine,Engine / large-K FP64,a17,1,timing_base,1,53.643,53.643,AC,2.667e-15,290.000,2080.0,,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,timing_base,2,90.782,53.643,AC,2.667e-15,290.000,2080.0,,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,timing_base,3,52.949,53.643,AC,2.667e-15,290.000,2080.0,,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,timing_new,1,40.47,40.061,AC,2.667e-15,290.000,2080.0,,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,timing_new,2,40.061,40.061,AC,2.667e-15,290.000,2080.0,,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,timing_new,3,40.028,40.061,AC,2.667e-15,290.000,2080.0,,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,trace_base,1,53.286,53.750,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,trace_base,2,77.799,53.750,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,trace_base,3,53.75,53.750,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,trace_new,1,40.278,40.108,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,trace_new,2,40.108,40.108,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,1,trace_new,3,39.97,40.108,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair1.log
+engine,Engine / large-K FP64,a17,2,timing_new,1,40.152,40.249,AC,2.667e-15,290.000,2080.0,,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,timing_new,2,40.318,40.249,AC,2.667e-15,290.000,2080.0,,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,timing_new,3,40.249,40.249,AC,2.667e-15,290.000,2080.0,,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,timing_base,1,52.967,52.967,AC,2.667e-15,290.000,2080.0,,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,timing_base,2,52.604,52.967,AC,2.667e-15,290.000,2080.0,,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,timing_base,3,58.083,52.967,AC,2.667e-15,290.000,2080.0,,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,trace_base,1,52.709,52.602,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,trace_base,2,52.34,52.602,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,trace_base,3,52.602,52.602,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,trace_new,1,40.291,40.291,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,trace_new,2,40.321,40.291,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,2,trace_new,3,40.27,40.291,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair2.log
+engine,Engine / large-K FP64,a17,3,timing_base,1,54.345,54.466,AC,2.667e-15,290.000,2080.0,,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,timing_base,2,54.466,54.466,AC,2.667e-15,290.000,2080.0,,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,timing_base,3,65.733,54.466,AC,2.667e-15,290.000,2080.0,,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,timing_new,1,40.684,40.557,AC,2.667e-15,290.000,2080.0,,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,timing_new,2,40.404,40.557,AC,2.667e-15,290.000,2080.0,,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,timing_new,3,40.557,40.557,AC,2.667e-15,290.000,2080.0,,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,trace_base,1,52.859,52.799,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,trace_base,2,52.799,52.799,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,trace_base,3,52.747,52.799,AC,2.667e-15,290.000,2080.0,r8_tma_sw64,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,trace_new,1,40.95,40.684,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,trace_new,2,40.684,40.684,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair3.log
+engine,Engine / large-K FP64,a17,3,trace_new,3,40.334,40.684,AC,2.667e-15,290.000,2080.0,r9_pairk,engine/a17.pair3.log
+engine,Engine / large-K FP64,a20,1,timing_base,1,30.189,30.146,AC,2.246e-15,130.000,1632.0,,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,timing_base,2,30.146,30.146,AC,2.246e-15,130.000,1632.0,,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,timing_base,3,30.077,30.146,AC,2.246e-15,130.000,1632.0,,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,timing_new,1,20.706,20.620,AC,2.246e-15,130.000,1632.0,,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,timing_new,2,20.499,20.620,AC,2.246e-15,130.000,1632.0,,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,timing_new,3,20.62,20.620,AC,2.246e-15,130.000,1632.0,,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,trace_base,1,37.942,37.942,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,trace_base,2,96.502,37.942,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,trace_base,3,35.429,37.942,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,trace_new,1,20.817,20.661,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,trace_new,2,20.554,20.661,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,1,trace_new,3,20.661,20.661,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair1.log
+engine,Engine / large-K FP64,a20,2,timing_new,1,20.632,20.585,AC,2.246e-15,130.000,1632.0,,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,timing_new,2,20.451,20.585,AC,2.246e-15,130.000,1632.0,,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,timing_new,3,20.585,20.585,AC,2.246e-15,130.000,1632.0,,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,timing_base,1,30.416,30.411,AC,2.246e-15,130.000,1632.0,,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,timing_base,2,30.411,30.411,AC,2.246e-15,130.000,1632.0,,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,timing_base,3,30.17,30.411,AC,2.246e-15,130.000,1632.0,,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,trace_base,1,30.524,30.532,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,trace_base,2,30.532,30.532,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,trace_base,3,42.078,30.532,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,trace_new,1,20.838,20.635,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,trace_new,2,20.483,20.635,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,2,trace_new,3,20.635,20.635,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair2.log
+engine,Engine / large-K FP64,a20,3,timing_base,1,35.351,35.351,AC,2.246e-15,130.000,1632.0,,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,timing_base,2,30.602,35.351,AC,2.246e-15,130.000,1632.0,,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,timing_base,3,48.246,35.351,AC,2.246e-15,130.000,1632.0,,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,timing_new,1,20.866,20.659,AC,2.246e-15,130.000,1632.0,,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,timing_new,2,20.456,20.659,AC,2.246e-15,130.000,1632.0,,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,timing_new,3,20.659,20.659,AC,2.246e-15,130.000,1632.0,,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,trace_base,1,30.533,30.533,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,trace_base,2,30.486,30.533,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,trace_base,3,30.757,30.533,AC,2.246e-15,130.000,1632.0,r8_tma_sw64,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,trace_new,1,20.886,20.687,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,trace_new,2,20.426,20.687,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair3.log
+engine,Engine / large-K FP64,a20,3,trace_new,3,20.687,20.687,AC,2.246e-15,130.000,1632.0,r9_pairk,engine/a20.pair3.log

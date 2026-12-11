@@ -1,0 +1,49 @@
+srun: job 342241 queued and waiting for resources
+srun: job 342241 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 1755 MHz, 810 MHz, 53, 60.85 W
+@@RUN TIMING base
+case native-small-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+run 1: 0.019 ms, max err 1.360e-07 at (9,75,119)
+run 2: 0.019 ms, max err 1.360e-07 at (9,75,119)
+run 3: 0.018 ms, max err 1.360e-07 at (9,75,119)
+time: 0.019 0.019 0.018 ms, median 0.019 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-small-batch status=AC err=1.360e-07 at=(9,75,119) time_ms=0.019 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case native-small-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+run 1: 0.018 ms, max err 1.360e-07 at (9,75,119)
+run 2: 0.017 ms, max err 1.360e-07 at (9,75,119)
+run 3: 0.019 ms, max err 1.360e-07 at (9,75,119)
+time: 0.018 0.017 0.019 ms, median 0.018 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-small-batch status=AC err=1.360e-07 at=(9,75,119) time_ms=0.018 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case native-small-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+run 1: 0.020 ms, max err 1.360e-07 at (9,75,119)
+run 2: 0.029 ms, max err 1.360e-07 at (9,75,119)
+run 3: 0.021 ms, max err 1.360e-07 at (9,75,119)
+time: 0.020 0.029 0.021 ms, median 0.021 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-small-batch status=AC err=1.360e-07 at=(9,75,119) time_ms=0.021 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case native-small-batch: gemm M=129 N=123 K=67 op=NN fp16->fp32 lda=73 ldb=129 ldc=131 batch=32 alpha=0.125 beta=0.25 tol=0.01
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+PP_GEMM path=r2_batch_vector split=1
+run 1: 0.020 ms, max err 1.360e-07 at (9,75,119)
+run 2: 0.021 ms, max err 1.360e-07 at (9,75,119)
+run 3: 0.020 ms, max err 1.360e-07 at (9,75,119)
+time: 0.020 0.021 0.020 ms, median 0.020 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=native-small-batch status=AC err=1.360e-07 at=(9,75,119) time_ms=0.020 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0

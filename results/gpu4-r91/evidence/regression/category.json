@@ -1,0 +1,65 @@
+{
+  "full_32": true,
+  "candidate_ac_count": 31,
+  "paired_ac_count": 31,
+  "candidate_trace_ok_count": 32,
+  "rows": 32,
+  "complete_32_ac": false,
+  "note": "Ordinary candidate medians; not official Judge. Trace/control gates tracked separately.",
+  "categories": {
+    "A1": {
+      "complete": true,
+      "candidate_ac": 3,
+      "paired_ac": 3
+    },
+    "A2": {
+      "complete": true,
+      "candidate_ac": 4,
+      "paired_ac": 4,
+      "candidate_ms": 26.028000000000002,
+      "baseline_ms": 41.185
+    },
+    "A3": {
+      "complete": true,
+      "candidate_ac": 4,
+      "paired_ac": 4,
+      "candidate_ms": 67.75,
+      "baseline_ms": 75.418
+    },
+    "A4": {
+      "complete": true,
+      "candidate_ac": 4,
+      "paired_ac": 4,
+      "candidate_ms": 72.797,
+      "baseline_ms": 62.333999999999996
+    },
+    "A5": {
+      "complete": true,
+      "candidate_ac": 4,
+      "paired_ac": 4,
+      "candidate_ms": 96.31400000000001,
+      "baseline_ms": 74.735
+    },
+    "A6": {
+      "complete": true,
+      "candidate_ac": 4,
+      "paired_ac": 4,
+      "candidate_ms": 10.69,
+      "baseline_ms": 10.709
+    },
+    "A7": {
+      "complete": true,
+      "candidate_ac": 4,
+      "paired_ac": 4,
+      "candidate_ms": 3.157,
+      "baseline_ms": 3.655
+    },
+    "A8": {
+      "complete": true,
+      "candidate_ac": 4,
+      "paired_ac": 4,
+      "candidate_ms": 0.431,
+      "baseline_ms": 0.425
+    }
+  }
+}

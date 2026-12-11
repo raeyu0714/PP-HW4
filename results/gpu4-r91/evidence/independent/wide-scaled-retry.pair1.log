@@ -1,0 +1,49 @@
+srun: job 341986 queued and waiting for resources
+srun: job 341986 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 337 MHz, 810 MHz, 45, 20.11 W
+@@RUN TIMING base
+case wide-scaled-retry: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+run 1: 0.268 ms, max err 6.679e-05 at (0,441,240)
+run 2: 0.274 ms, max err 6.679e-05 at (0,441,240)
+run 3: 0.332 ms, max err 6.679e-05 at (0,441,240)
+time: 0.268 0.274 0.332 ms, median 0.274 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=wide-scaled-retry status=AC err=6.679e-05 at=(0,441,240) time_ms=0.274 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case wide-scaled-retry: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+run 1: 0.103 ms, max err 6.679e-05 at (0,441,240)
+run 2: 0.104 ms, max err 6.679e-05 at (0,441,240)
+run 3: 0.110 ms, max err 6.679e-05 at (0,441,240)
+time: 0.103 0.104 0.110 ms, median 0.104 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=wide-scaled-retry status=AC err=6.679e-05 at=(0,441,240) time_ms=0.104 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case wide-scaled-retry: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+run 1: 1.711 ms, max err 6.679e-05 at (0,441,240)
+run 2: 1.423 ms, max err 6.679e-05 at (0,441,240)
+run 3: 1.945 ms, max err 6.679e-05 at (0,441,240)
+time: 1.711 1.423 1.945 ms, median 1.711 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=wide-scaled-retry status=AC err=6.679e-05 at=(0,441,240) time_ms=1.711 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case wide-scaled-retry: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+PP_GEMM path=r9_reuse_full split=1
+PP_GEMM path=r9_reuse_full split=1
+PP_GEMM path=r9_reuse_full split=1
+PP_GEMM path=r9_reuse_full split=1
+run 1: 0.107 ms, max err 6.679e-05 at (0,441,240)
+run 2: 0.110 ms, max err 6.679e-05 at (0,441,240)
+run 3: 0.110 ms, max err 6.679e-05 at (0,441,240)
+time: 0.107 0.110 0.110 ms, median 0.110 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=wide-scaled-retry status=AC err=6.679e-05 at=(0,441,240) time_ms=0.110 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

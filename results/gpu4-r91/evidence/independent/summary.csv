@@ -1,0 +1,15 @@
+case,trials,baseline_ac,candidate_ac,candidate_trace_ok,paired_ac,expected_path,candidate_paths,max_candidate_sample_ms,above_limit_samples,base_statuses,new_statuses,base_ms,new_ms,paired_ratio
+direct-full-nt,1,True,True,True,True,r9_direct_full,r9_direct_full,0.059,0,AC,AC,0.264,0.057,0.2159090909090909
+direct-full-fp64-tn,1,True,True,True,True,r9_direct_full,r9_direct_full,0.069,0,AC,AC,0.269,0.063,0.23420074349442377
+direct-seg-tn,1,True,True,True,True,r9_direct_seg,r9_direct_seg,0.059,0,AC,AC,0.364,0.058,0.15934065934065936
+wide-scaled-retry,1,True,True,True,True,r9_reuse_full,r9_reuse_full,0.11,0,AC,AC,0.274,0.104,0.3795620437956204
+mixed-nn-k-tail,1,True,True,True,True,r9_mixed_kahan,r9_mixed_kahan,0.155,0,AC,AC,0.127,0.153,1.2047244094488188
+mixed-nt-k-tail,1,True,True,True,True,r9_mixed_kahan,r9_mixed_kahan,0.153,0,AC,AC,0.383,0.153,0.39947780678851175
+mixed-tn-k-tail,1,True,True,True,True,r9_mixed_kahan,r9_mixed_kahan,0.164,0,AC,AC,0.104,0.159,1.528846153846154
+mixed-tt-wide,1,True,True,True,True,r9_mixed_kahan,r9_mixed_kahan,0.177,0,AC,AC,0.364,0.157,0.43131868131868134
+mixed-odd-k-fallback,1,True,True,True,True,,r1_simt128,0.164,0,AC,AC,0.158,0.162,1.0253164556962024
+mixed-odd-output-fallback,1,True,True,True,True,,r1_simt128,0.117,0,AC,AC,0.102,0.102,1.0
+strict-tn,1,True,True,True,True,r9_crt_bound,r9_crt_bound,0.998,0,AC,AC,0.994,0.996,1.0020120724346075
+strict-wide-odd-k,1,True,True,True,True,r9_crt_bound,r9_crt_bound,1.074,0,AC,AC,1.05,1.053,1.0028571428571427
+strict-odd-output,1,True,True,True,True,,r1_int_stream_p8,0.419,0,AC,AC,0.418,0.414,0.9904306220095693
+native-small-batch,1,True,True,True,True,,r2_batch_vector,0.019,0,AC,AC,0.019,0.018,0.9473684210526315

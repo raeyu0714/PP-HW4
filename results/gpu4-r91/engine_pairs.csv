@@ -1,0 +1,10 @@
+case,trial,slurm_exit,base_status,base_ms,candidate_status,candidate_ms,candidate_error,candidate_workspace_mib,limit_ms,base_trace_status,base_trace_paths,candidate_trace_status,candidate_trace_paths,base_samples_ms,candidate_samples_ms,log
+a14,1,0,AC,72.961,AC,40.345,2.76e-15,2080.0,290.0,AC,r8_tma_sw64,AC,r9_pairk,52.416|74.088|72.961,40.43|40.328|40.345,a14.pair1.log
+a14,2,0,AC,52.412,AC,40.018,2.76e-15,2080.0,290.0,AC,r8_tma_sw64,AC,r9_pairk,52.806|52.287|52.412,40.018|40.03|39.942,a14.pair2.log
+a14,3,0,AC,63.807,AC,40.759,2.76e-15,2080.0,290.0,AC,r8_tma_sw64,AC,r9_pairk,78.433|63.807|53.751,40.759|40.747|40.819,a14.pair3.log
+a17,1,0,AC,53.643,AC,40.061,2.667e-15,2080.0,290.0,AC,r8_tma_sw64,AC,r9_pairk,53.643|90.782|52.949,40.47|40.061|40.028,a17.pair1.log
+a17,2,0,AC,52.967,AC,40.249,2.667e-15,2080.0,290.0,AC,r8_tma_sw64,AC,r9_pairk,52.967|52.604|58.083,40.152|40.318|40.249,a17.pair2.log
+a17,3,0,AC,54.466,AC,40.557,2.667e-15,2080.0,290.0,AC,r8_tma_sw64,AC,r9_pairk,54.345|54.466|65.733,40.684|40.404|40.557,a17.pair3.log
+a20,1,0,AC,30.146,AC,20.62,2.246e-15,1632.0,130.0,AC,r8_tma_sw64,AC,r9_pairk,30.189|30.146|30.077,20.706|20.499|20.62,a20.pair1.log
+a20,2,0,AC,30.411,AC,20.585,2.246e-15,1632.0,130.0,AC,r8_tma_sw64,AC,r9_pairk,30.416|30.411|30.17,20.632|20.451|20.585,a20.pair2.log
+a20,3,0,AC,35.351,AC,20.659,2.246e-15,1632.0,130.0,AC,r8_tma_sw64,AC,r9_pairk,35.351|30.602|48.246,20.866|20.456|20.659,a20.pair3.log

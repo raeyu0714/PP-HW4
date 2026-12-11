@@ -1,0 +1,132 @@
+PAIR a05 1
+PAIR a05 2
+PAIR a05 3
+PAIR a05 4
+PAIR a05 5
+PAIR a06 1
+PAIR a06 2
+PAIR a06 3
+PAIR a06 4
+PAIR a06 5
+PAIR a07 1
+PAIR a07 2
+PAIR a07 3
+PAIR a07 4
+PAIR a07 5
+PAIR a27 1
+PAIR a27 2
+PAIR a27 3
+PAIR a27 4
+PAIR a27 5
+{
+  "full_32": false,
+  "candidate_ac_count": 3,
+  "paired_ac_count": 3,
+  "candidate_trace_ok_count": 4,
+  "rows": 4,
+  "complete_32_ac": false,
+  "note": "Ordinary candidate medians; not official Judge. Trace/control gates tracked separately.",
+  "categories": {
+    "A1": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A2": {
+      "complete": false,
+      "candidate_ac": 3,
+      "paired_ac": 3
+    },
+    "A3": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A4": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A5": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A6": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A7": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A8": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    }
+  }
+}
+stability has non-AC/trace results; retained
+PAIR a14 1
+PAIR a14 2
+PAIR a14 3
+PAIR a17 1
+PAIR a17 2
+PAIR a17 3
+PAIR a20 1
+PAIR a20 2
+PAIR a20 3
+{
+  "full_32": false,
+  "candidate_ac_count": 3,
+  "paired_ac_count": 3,
+  "candidate_trace_ok_count": 3,
+  "rows": 3,
+  "complete_32_ac": false,
+  "note": "Ordinary candidate medians; not official Judge. Trace/control gates tracked separately.",
+  "categories": {
+    "A1": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A2": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A3": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A4": {
+      "complete": false,
+      "candidate_ac": 1,
+      "paired_ac": 1
+    },
+    "A5": {
+      "complete": false,
+      "candidate_ac": 2,
+      "paired_ac": 2
+    },
+    "A6": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A7": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    },
+    "A8": {
+      "complete": false,
+      "candidate_ac": 0,
+      "paired_ac": 0
+    }
+  }
+}

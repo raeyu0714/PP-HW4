@@ -1,0 +1,49 @@
+srun: job 342086 queued and waiting for resources
+srun: job 342086 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2932 MHz, 14001 MHz, 42, 102.88 W
+@@RUN TIMING base
+case mixed-tn-k-tail: gemm M=1152 N=1056 K=992 op=TN fp32->fp32 lda=1157 ldb=1063 ldc=1061 batch=1 alpha=0.25 beta=0.5 tol=1e-05
+run 1: 0.104 ms, max err 1.997e-07 at (0,1119,670)
+run 2: 0.103 ms, max err 1.997e-07 at (0,1119,670)
+run 3: 0.104 ms, max err 1.997e-07 at (0,1119,670)
+time: 0.104 0.103 0.104 ms, median 0.104 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tn-k-tail status=AC err=1.997e-07 at=(0,1119,670) time_ms=0.104 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case mixed-tn-k-tail: gemm M=1152 N=1056 K=992 op=TN fp32->fp32 lda=1157 ldb=1063 ldc=1061 batch=1 alpha=0.25 beta=0.5 tol=1e-05
+run 1: 0.159 ms, max err 2.947e-08 at (0,151,89)
+run 2: 0.164 ms, max err 2.947e-08 at (0,151,89)
+run 3: 0.157 ms, max err 2.947e-08 at (0,151,89)
+time: 0.159 0.164 0.157 ms, median 0.159 ms, limit 10000.000 ms
+workspace: 64.1 MiB (limit 4096 MiB)
+RESULT case=mixed-tn-k-tail status=AC err=2.947e-08 at=(0,151,89) time_ms=0.159 limit_ms=10000.000 workspace_mib=64.1
+@@EXIT 0
+@@RUN TRACE base
+case mixed-tn-k-tail: gemm M=1152 N=1056 K=992 op=TN fp32->fp32 lda=1157 ldb=1063 ldc=1061 batch=1 alpha=0.25 beta=0.5 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 0.108 ms, max err 1.997e-07 at (0,1119,670)
+run 2: 0.107 ms, max err 1.997e-07 at (0,1119,670)
+run 3: 0.106 ms, max err 1.997e-07 at (0,1119,670)
+time: 0.108 0.107 0.106 ms, median 0.107 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tn-k-tail status=AC err=1.997e-07 at=(0,1119,670) time_ms=0.107 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case mixed-tn-k-tail: gemm M=1152 N=1056 K=992 op=TN fp32->fp32 lda=1157 ldb=1063 ldc=1061 batch=1 alpha=0.25 beta=0.5 tol=1e-05
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+run 1: 0.167 ms, max err 2.947e-08 at (0,151,89)
+run 2: 0.163 ms, max err 2.947e-08 at (0,151,89)
+run 3: 0.190 ms, max err 2.947e-08 at (0,151,89)
+time: 0.167 0.163 0.190 ms, median 0.167 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-tn-k-tail status=AC err=2.947e-08 at=(0,151,89) time_ms=0.167 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

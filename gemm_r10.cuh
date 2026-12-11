@@ -21,7 +21,9 @@ __device__ __forceinline__ r8::Bar::arrival_token issue_pair(r8::Bar& bar,
 __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                     const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,int* raw){
     constexpr int BM=128,BN=64,AS=BM*64,BS=BN*64;
-    __shared__ __align__(512) unsigned char As[2][2][AS],Bs[2][2][BS];
+    extern __shared__ __align__(512) unsigned char smem[];
+    auto* As=reinterpret_cast<unsigned char (*)[2][AS]>(smem);
+    auto* Bs=reinterpret_cast<unsigned char (*)[2][BS]>(smem+4*AS);
     using Bar=r8::Bar;
     #pragma nv_diag_suppress static_var_with_dynamic_init
     __shared__ Bar bars[2];
@@ -96,6 +98,9 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     CUtensorMap ma{},mb{};
     if(!r8::map2d<true>(ma,a,kp,uint64_t(plan.n)*d.M,kp,128)||
        !r8::map2d<true>(mb,b,kp,uint64_t(plan.n)*d.N,kp,64))return false;
+    // 48 KiB operand storage plus static barriers needs explicit opt-in.
+    constexpr int SHMEM=4*(128+64)*64;
+    if(cudaFuncSetAttribute(crt_pipe,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
     r4::pack<<<d.M,256,0,st>>>(d,A,a,ea,true,plan.n,q,kp);
     r4::pack<<<d.N,256,0,st>>>(d,B,b,eb,false,plan.n,q,kp);
     if(cudaGetLastError()!=cudaSuccess)return false;
@@ -103,7 +108,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=2 fast64=%d\n",q,plan.n,rows,int(FAST64));
     for(int r=0;r<d.M;r+=rows){
         int n=std::min(rows,d.M-r);
-        crt_pipe<<<dim3(d.N/64,n/128,plan.n),256,0,st>>>(d,ma,mb,kp,r,n,partial);
+        crt_pipe<<<dim3(d.N/64,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial);
         int64_t count=int64_t(n)*d.N;
         if constexpr(FAST64) r9::reconstruct64<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
         else r3::crt_reconstruct<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);

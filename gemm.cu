@@ -285,8 +285,11 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     // R9.1 integration, opt-in; keep the previously tested R82 control.
     // Retry direct quantization with scaled packing in the same retained arena.
     // No input-dependent values, guard decisions or outputs cached across calls.
-    if(same(mode,"r91_keep")||same(mode,"r91_safe")||same(mode,"r91_pairk")){
-        const bool safe=same(mode,"r91_safe"),pairk=same(mode,"r91_pairk");
+    if(same(mode,"r91_keep")||same(mode,"r91_safe")||same(mode,"r91_pairk")||
+       same(mode,"r92_keep")||same(mode,"r92_safe")||same(mode,"r92_pairk")){
+        const bool retain=same(mode,"r92_keep")||same(mode,"r92_safe")||same(mode,"r92_pairk");
+        const bool safe=same(mode,"r91_safe")||same(mode,"r92_safe");
+        const bool pairk=same(mode,"r91_pairk")||same(mode,"r92_pairk");
         const bool fp=d.typeAB==PP_FP32||d.typeAB==PP_FP64;
         const bool outfp=d.typeC==PP_FP32||d.typeC==PP_FP64;
         const bool valid=fp&&outfp&&d.batch==1&&d.M>0&&d.N>0&&d.K>0&&
@@ -321,7 +324,11 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
             if(pairk&&work>=3e11&&r9::dispatch("r9_pairk",d,A,B,C,st))
                 return cudaGetLastError()==cudaSuccess?0:1;
         }
-        if(!r5::release())return 1;
+        // R92: R82's strict/medium CRT paths own the same stream-ordered
+        // arena. Let R82 decide when to release (before non-arena scratch).
+        // R91 explicitly preserves the old release behavior for paired A/B.
+        if(!retain&&!r5::release())return 1;
+        if(retain&&trace)std::fprintf(stderr,"PP_R92 handoff retained_bytes=%zu\n",r5::arena_bytes);
         mode="r82_keep";
     }
     // R9 independent research modes. Retained capacity is never cached data.

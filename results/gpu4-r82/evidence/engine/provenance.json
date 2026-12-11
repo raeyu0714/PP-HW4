@@ -1,0 +1,15 @@
+{
+  "stage": "engine",
+  "baseline_sha": "b9c6542f780ff1ed17a43a080b8096266948b258",
+  "candidate_sha": "b9c6542f780ff1ed17a43a080b8096266948b258",
+  "baseline_mode": "r82_keep",
+  "candidate_mode": "r82_sync",
+  "baseline_sha256": "647f7e28ab4f9bca4f7f95141201315c176817dceb803ffdafa6604d50a7be79",
+  "candidate_sha256": "647f7e28ab4f9bca4f7f95141201315c176817dceb803ffdafa6604d50a7be79",
+  "trials": 3,
+  "case_sha256": {
+    "a14": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "a17": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "a20": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228"
+  }
+}

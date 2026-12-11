@@ -1,0 +1,9 @@
+case,trials,baseline_ac,candidate_ac,candidate_trace_ok,paired_ac,expected_path,candidate_paths,base_statuses,new_statuses,base_ms,new_ms,paired_ratio
+strict-wide-odd-k,1,True,True,True,True,r8_tma_sw64,r8_tma_sw64,AC,AC,1.324,1.052,0.7945619335347432
+strict-tn,1,True,True,True,True,r8_tma_sw64,r8_tma_sw64,AC,AC,1.254,0.998,0.79585326953748
+scaled-full-fp32,1,True,True,True,True,r81_scaled_full_linear,r81_scaled_full_linear,AC,AC,1.32,0.261,0.19772727272727272
+scaled-full-fp64,1,True,True,True,True,r81_scaled_full_linear,r81_scaled_full_linear,AC,AC,1.334,0.262,0.19640179910044978
+scaled-seg,1,True,True,True,True,r8_scaled_seg256,r8_scaled_seg256,AC,AC,0.609,0.261,0.4285714285714286
+strict-odd-output,1,True,True,True,True,,r1_int_stream_p8,AC,AC,0.46,0.401,0.8717391304347826
+split-odd,1,True,True,True,True,r6_split32,r6_split32,AC,AC,0.029,0.027,0.9310344827586207
+native-small-batch,1,True,True,True,True,,r2_batch_vector,AC,AC,0.018,0.017,0.9444444444444445

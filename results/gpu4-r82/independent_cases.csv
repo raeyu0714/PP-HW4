@@ -1,0 +1,9 @@
+dataset,category,case,trials,baseline_statuses,candidate_statuses,paired_AC_trials,baseline_timing_median_ms,candidate_timing_median_ms,ratio_candidate_over_baseline,baseline_trace_path,candidate_trace_path,expected_path_gate,baseline_trace_workspace_MiB_max,candidate_trace_workspace_MiB_max,candidate_error_max,limit_ms
+independent,,native-small-batch,1,AC,AC,1,0.018,0.017,0.9444444444444445,r2_batch_vector,r2_batch_vector,not asserted,32.0,32.0,1.405e-07,10000.0
+independent,,scaled-full-fp32,1,AC,AC,1,1.32,0.261,0.19772727272727272,v4_scaled,r81_scaled_full_linear,r81_scaled_full_linear,64.0,64.0,5.73e-05,10000.0
+independent,,scaled-full-fp64,1,AC,AC,1,1.334,0.262,0.19640179910044978,v4_scaled,r81_scaled_full_linear,r81_scaled_full_linear,64.0,64.0,6.361e-05,10000.0
+independent,,scaled-seg,1,AC,AC,1,0.609,0.261,0.4285714285714286,r2_pack_once_seg256,r8_scaled_seg256,r8_scaled_seg256,32.0,64.0,6.076e-05,10000.0
+independent,,split-odd,1,AC,AC,1,0.029,0.027,0.9310344827586207,r2_direct_split,r6_split32,r6_split32,32.0,32.0,0.0001254,10000.0
+independent,,strict-odd-output,1,AC,AC,1,0.46,0.401,0.8717391304347826,r1_int_stream_p8,r1_int_stream_p8,not asserted,64.0,32.0,2.154e-16,10000.0
+independent,,strict-tn,1,AC,AC,1,1.254,0.998,0.79585326953748,r7_prefetch,r8_tma_sw64,r8_tma_sw64,352.0,352.0,4.732e-14,10000.0
+independent,,strict-wide-odd-k,1,AC,AC,1,1.324,1.052,0.7945619335347432,r7_prefetch,r8_tma_sw64,r8_tma_sw64,352.0,352.0,3.504e-15,10000.0

@@ -1,0 +1,4 @@
+dataset,category,case,trials,baseline_statuses,candidate_statuses,paired_AC_trials,baseline_timing_median_ms,candidate_timing_median_ms,ratio_candidate_over_baseline,baseline_trace_path,candidate_trace_path,expected_path_gate,baseline_trace_workspace_MiB_max,candidate_trace_workspace_MiB_max,candidate_error_max,limit_ms
+engine,A4,a14,3,AC|AC|AC,AC|AC|AC,3,40.701,40.73,1.0007125132060637,r8_tma_sw64,r8_tma_sync,not asserted,2080.0,2080.0,2.76e-15,290.0
+engine,A5,a17,3,AC|AC|AC,AC|AC|AC,3,40.719,40.907,1.0046170092585769,r8_tma_sw64,r8_tma_sync,not asserted,2080.0,2080.0,2.667e-15,290.0
+engine,A5,a20,3,AC|AC|AC,AC|AC|AC,3,20.932,20.915,0.9991878463596408,r8_tma_sw64,r8_tma_sync,not asserted,1632.0,1632.0,2.246e-15,130.0

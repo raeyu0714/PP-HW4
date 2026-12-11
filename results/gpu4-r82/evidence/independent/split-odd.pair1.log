@@ -1,0 +1,49 @@
+srun: job 336802 queued and waiting for resources
+srun: job 336802 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 510 MHz, 810 MHz, 41, 48.16 W
+@@RUN TIMING base
+case split-odd: gemm M=1537 N=23 K=4099 op=TT bf16->bf16 lda=1543 ldb=4105 ldc=29 batch=1 alpha=0.5 beta=0.25 tol=0.03
+run 1: 0.028 ms, max err 1.254e-04 at (0,1459,3)
+run 2: 0.029 ms, max err 1.254e-04 at (0,1459,3)
+run 3: 0.029 ms, max err 1.254e-04 at (0,1459,3)
+time: 0.028 0.029 0.029 ms, median 0.029 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=split-odd status=AC err=1.254e-04 at=(0,1459,3) time_ms=0.029 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case split-odd: gemm M=1537 N=23 K=4099 op=TT bf16->bf16 lda=1543 ldb=4105 ldc=29 batch=1 alpha=0.5 beta=0.25 tol=0.03
+run 1: 0.026 ms, max err 1.254e-04 at (0,1459,3)
+run 2: 0.027 ms, max err 1.254e-04 at (0,1459,3)
+run 3: 0.027 ms, max err 1.254e-04 at (0,1459,3)
+time: 0.026 0.027 0.027 ms, median 0.027 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=split-odd status=AC err=1.254e-04 at=(0,1459,3) time_ms=0.027 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case split-odd: gemm M=1537 N=23 K=4099 op=TT bf16->bf16 lda=1543 ldb=4105 ldc=29 batch=1 alpha=0.5 beta=0.25 tol=0.03
+PP_GEMM path=r2_direct_split split=14
+PP_GEMM path=r2_direct_split split=14
+PP_GEMM path=r2_direct_split split=14
+PP_GEMM path=r2_direct_split split=14
+run 1: 0.030 ms, max err 1.254e-04 at (0,1459,3)
+run 2: 0.032 ms, max err 1.254e-04 at (0,1459,3)
+run 3: 0.033 ms, max err 1.254e-04 at (0,1459,3)
+time: 0.030 0.032 0.033 ms, median 0.032 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=split-odd status=AC err=1.254e-04 at=(0,1459,3) time_ms=0.032 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case split-odd: gemm M=1537 N=23 K=4099 op=TT bf16->bf16 lda=1543 ldb=4105 ldc=29 batch=1 alpha=0.5 beta=0.25 tol=0.03
+PP_GEMM path=r6_split32 split=28
+PP_GEMM path=r6_split32 split=28
+PP_GEMM path=r6_split32 split=28
+PP_GEMM path=r6_split32 split=28
+run 1: 0.029 ms, max err 1.254e-04 at (0,1459,3)
+run 2: 0.031 ms, max err 1.254e-04 at (0,1459,3)
+run 3: 0.031 ms, max err 1.254e-04 at (0,1459,3)
+time: 0.029 0.031 0.031 ms, median 0.031 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=split-odd status=AC err=1.254e-04 at=(0,1459,3) time_ms=0.031 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0

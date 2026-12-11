@@ -1,0 +1,49 @@
+srun: job 336663 queued and waiting for resources
+srun: job 336663 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 195 MHz, 405 MHz, 38, 20.74 W
+@@RUN TIMING new
+case a21: gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 0.974 ms, max err 1.387e-09 at (0,8300,0)
+run 2: 0.973 ms, max err 1.387e-09 at (0,8300,0)
+run 3: 0.972 ms, max err 1.387e-09 at (0,8300,0)
+time: 0.974 0.973 0.972 ms, median 0.973 ms, limit 5.100 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a21 status=AC err=1.387e-09 at=(0,8300,0) time_ms=0.973 limit_ms=5.100 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING base
+case a21: gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 0.974 ms, max err 1.387e-09 at (0,8300,0)
+run 2: 0.974 ms, max err 1.387e-09 at (0,8300,0)
+run 3: 0.972 ms, max err 1.387e-09 at (0,8300,0)
+time: 0.974 0.974 0.972 ms, median 0.974 ms, limit 5.100 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a21 status=AC err=1.387e-09 at=(0,8300,0) time_ms=0.974 limit_ms=5.100 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a21: gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+run 1: 0.978 ms, max err 1.387e-09 at (0,8300,0)
+run 2: 0.976 ms, max err 1.387e-09 at (0,8300,0)
+run 3: 0.976 ms, max err 1.387e-09 at (0,8300,0)
+time: 0.978 0.976 0.976 ms, median 0.976 ms, limit 5.100 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a21 status=AC err=1.387e-09 at=(0,8300,0) time_ms=0.976 limit_ms=5.100 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a21: gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+PP_GEMM path=v4_gemv_vec split=1
+run 1: 0.977 ms, max err 1.387e-09 at (0,8300,0)
+run 2: 0.977 ms, max err 1.387e-09 at (0,8300,0)
+run 3: 0.975 ms, max err 1.387e-09 at (0,8300,0)
+time: 0.977 0.977 0.975 ms, median 0.977 ms, limit 5.100 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a21 status=AC err=1.387e-09 at=(0,8300,0) time_ms=0.977 limit_ms=5.100 workspace_mib=32.0
+@@EXIT 0

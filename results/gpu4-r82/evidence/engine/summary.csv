@@ -1,0 +1,4 @@
+case,trials,baseline_ac,candidate_ac,candidate_trace_ok,paired_ac,expected_path,candidate_paths,base_statuses,new_statuses,base_ms,new_ms,paired_ratio
+a14,3,True,True,True,True,,r8_tma_sync,AC|AC|AC,AC|AC|AC,40.701,40.73,0.9995577504238224
+a17,3,True,True,True,True,,r8_tma_sync,AC|AC|AC,AC|AC|AC,40.719,40.907,1.000171998624011
+a20,3,True,True,True,True,,r8_tma_sync,AC|AC|AC,AC|AC|AC,20.932,20.915,0.9959858549173277

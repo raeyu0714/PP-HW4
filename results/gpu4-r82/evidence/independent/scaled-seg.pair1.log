@@ -1,0 +1,53 @@
+srun: job 336796 queued and waiting for resources
+srun: job 336796 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 652 MHz, 810 MHz, 41, 57.96 W
+@@RUN TIMING base
+case scaled-seg: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+run 1: 1.486 ms, max err 6.076e-05 at (0,479,450)
+run 2: 0.609 ms, max err 6.076e-05 at (0,479,450)
+run 3: 0.323 ms, max err 6.076e-05 at (0,479,450)
+time: 1.486 0.609 0.323 ms, median 0.609 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=scaled-seg status=AC err=6.076e-05 at=(0,479,450) time_ms=0.609 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case scaled-seg: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+run 1: 0.257 ms, max err 6.076e-05 at (0,479,450)
+run 2: 0.261 ms, max err 6.076e-05 at (0,479,450)
+run 3: 0.266 ms, max err 6.076e-05 at (0,479,450)
+time: 0.257 0.261 0.266 ms, median 0.261 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=scaled-seg status=AC err=6.076e-05 at=(0,479,450) time_ms=0.261 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case scaled-seg: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+PP_GEMM r2_pack_guard flags=1
+PP_GEMM path=r2_pack_once_seg256 split=1
+PP_GEMM r2_pack_guard flags=1
+PP_GEMM path=r2_pack_once_seg256 split=1
+PP_GEMM r2_pack_guard flags=1
+PP_GEMM path=r2_pack_once_seg256 split=1
+PP_GEMM r2_pack_guard flags=1
+PP_GEMM path=r2_pack_once_seg256 split=1
+run 1: 0.268 ms, max err 6.076e-05 at (0,479,450)
+run 2: 0.278 ms, max err 6.076e-05 at (0,479,450)
+run 3: 0.271 ms, max err 6.076e-05 at (0,479,450)
+time: 0.268 0.278 0.271 ms, median 0.271 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=scaled-seg status=AC err=6.076e-05 at=(0,479,450) time_ms=0.271 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case scaled-seg: gemm M=640 N=576 K=576 op=NT fp32->fp32 lda=576 ldb=583 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+run 1: 0.314 ms, max err 6.076e-05 at (0,479,450)
+run 2: 0.302 ms, max err 6.076e-05 at (0,479,450)
+run 3: 0.295 ms, max err 6.076e-05 at (0,479,450)
+time: 0.314 0.302 0.295 ms, median 0.302 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=scaled-seg status=AC err=6.076e-05 at=(0,479,450) time_ms=0.302 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

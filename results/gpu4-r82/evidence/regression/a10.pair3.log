@@ -1,0 +1,47 @@
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2910 MHz, 14001 MHz, 61, 119.04 W
+@@RUN TIMING base
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 13.620 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 13.698 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.599 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.620 13.698 13.599 ms, median 13.620 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.620 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 13.627 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 13.786 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.577 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.627 13.786 13.577 ms, median 13.627 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.627 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 13.607 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 13.762 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.587 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.607 13.762 13.587 ms, median 13.607 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.607 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 13.640 ms, max err 2.470e-07 at (0,159,3859)
+run 2: 13.802 ms, max err 2.470e-07 at (0,159,3859)
+run 3: 13.680 ms, max err 2.470e-07 at (0,159,3859)
+time: 13.640 13.802 13.680 ms, median 13.680 ms, limit 33.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.470e-07 at=(0,159,3859) time_ms=13.680 limit_ms=33.000 workspace_mib=32.0
+@@EXIT 0

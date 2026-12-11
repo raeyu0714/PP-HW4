@@ -52,6 +52,8 @@ case "$stage" in
    for c in a09 a10 a11 a12; do
      for m in r10_mixed_pipe r10_mixed_balanced r10_mixed_seg128; do pair "$c" "$m"; done
    done
+   # Compare the original judge route against R92 for irregular FP64; no promotion.
+   pair a27 judge
    ;;
  full)
    for i in $(seq -w 1 32); do pair "a$i" "${CANDIDATE:-r10_keep}"; done

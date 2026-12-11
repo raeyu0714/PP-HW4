@@ -1,0 +1,18 @@
+srun: job 339160 queued and waiting for resources
+srun: job 339160 has been allocated resources
+case a07: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+run 1: 2.257 ms, max err 2.333e-05 at (0,1668,1363)
+run 2: 2.286 ms, max err 2.333e-05 at (0,1668,1363)
+run 3: 2.259 ms, max err 2.333e-05 at (0,1668,1363)
+time: 2.257 2.286 2.259 ms, median 2.259 ms, limit 7.400 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a07 status=AC err=2.333e-05 at=(0,1668,1363) time_ms=2.259 limit_ms=7.400 workspace_mib=128.0
+Collecting data...
+Generating '/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/tmp/nsys-report-243a.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [=17%                        ] capture.nsys-rep[1/1] [======33%                   ] capture.nsys-rep[1/1] [============56%             ] capture.nsys-rep[1/1] [===================79%      ] capture.nsys-rep[1/1] [=====================88%    ] capture.nsys-rep[1/1] [=======================96%  ] capture.nsys-rep[1/1] [========================97% ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/nsys/capture.nsys-rep

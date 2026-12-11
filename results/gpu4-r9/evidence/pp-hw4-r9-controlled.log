@@ -1,0 +1,454 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+RUN screen r9_reuse_full a05
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a05/screen/r9_reuse_full/a05/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a05/screen/r9_reuse_full/a05/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a05/screen/r9_reuse_full/a05/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a05/screen/r9_reuse_full/a05/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_reuse_full a06
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a06/screen/r9_reuse_full/a06/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a06/screen/r9_reuse_full/a06/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a06/screen/r9_reuse_full/a06/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a06/screen/r9_reuse_full/a06/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_reuse_full a07
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a07/screen/r9_reuse_full/a07/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a07/screen/r9_reuse_full/a07/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a07/screen/r9_reuse_full/a07/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_full-a07/screen/r9_reuse_full/a07/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_reuse_seg a08
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_seg-a08/screen/r9_reuse_seg/a08/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_seg-a08/screen/r9_reuse_seg/a08/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_seg-a08/screen/r9_reuse_seg/a08/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_reuse_seg-a08/screen/r9_reuse_seg/a08/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_direct_full a05
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_direct_full a06
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a06/screen/r9_direct_full/a06/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_direct_full a07
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a07/screen/r9_direct_full/a07/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a07/screen/r9_direct_full/a07/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a07/screen/r9_direct_full/a07/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a07/screen/r9_direct_full/a07/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_direct_seg a08
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_seg-a08/screen/r9_direct_seg/a08/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_seg-a08/screen/r9_direct_seg/a08/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_seg-a08/screen/r9_direct_seg/a08/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_seg-a08/screen/r9_direct_seg/a08/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt64 a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt64 a10
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a10/screen/r9_crt64/a10/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a10/screen/r9_crt64/a10/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a10/screen/r9_crt64/a10/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a10/screen/r9_crt64/a10/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt64 a11
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a11/screen/r9_crt64/a11/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a11/screen/r9_crt64/a11/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a11/screen/r9_crt64/a11/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a11/screen/r9_crt64/a11/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt64 a12
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a12/screen/r9_crt64/a12/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact64 a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact64-a09/screen/r9_crt_exact64/a09/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact64 a10
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact64-a10/screen/r9_crt_exact64/a10/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact64 a11
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact64-a11/screen/r9_crt_exact64/a11/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact64 a12
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact64-a12/screen/r9_crt_exact64/a12/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed64 a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed64-a09/screen/r9_mixed64/a09/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed64 a10
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed64-a10/screen/r9_mixed64/a10/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed64 a11
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed64-a11/screen/r9_mixed64/a11/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed64 a12
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed64-a12/screen/r9_mixed64/a12/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed_kahan a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a09/screen/r9_mixed_kahan/a09/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a09/screen/r9_mixed_kahan/a09/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a09/screen/r9_mixed_kahan/a09/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a09/screen/r9_mixed_kahan/a09/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed_kahan a10
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a10/screen/r9_mixed_kahan/a10/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a10/screen/r9_mixed_kahan/a10/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a10/screen/r9_mixed_kahan/a10/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a10/screen/r9_mixed_kahan/a10/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed_kahan a11
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a11/screen/r9_mixed_kahan/a11/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a11/screen/r9_mixed_kahan/a11/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a11/screen/r9_mixed_kahan/a11/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a11/screen/r9_mixed_kahan/a11/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_mixed_kahan a12
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a12/screen/r9_mixed_kahan/a12/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a12/screen/r9_mixed_kahan/a12/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a12/screen/r9_mixed_kahan/a12/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed_kahan-a12/screen/r9_mixed_kahan/a12/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a13
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a13/screen/r9_crt_bound/a13/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a13/screen/r9_crt_bound/a13/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a13/screen/r9_crt_bound/a13/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a13/screen/r9_crt_bound/a13/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a14
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a14/screen/r9_crt_bound/a14/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a15
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a15/screen/r9_crt_bound/a15/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a15/screen/r9_crt_bound/a15/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a15/screen/r9_crt_bound/a15/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a15/screen/r9_crt_bound/a15/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a16
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a16/screen/r9_crt_bound/a16/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a17/screen/r9_crt_bound/a17/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a18
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a18/screen/r9_crt_bound/a18/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a19
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a19/screen/r9_crt_bound/a19/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_bound a20
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_bound-a20/screen/r9_crt_bound/a20/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a13
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a13/screen/r9_crt_exact/a13/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a14
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a14/screen/r9_crt_exact/a14/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a15
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a15/screen/r9_crt_exact/a15/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a16
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a16/screen/r9_crt_exact/a16/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a17/screen/r9_crt_exact/a17/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a18
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a18/screen/r9_crt_exact/a18/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a19
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a19/screen/r9_crt_exact/a19/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_crt_exact a20
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a20/screen/r9_crt_exact/a20/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_pairk a14
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_pairk-a14/screen/r9_pairk/a14/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_pairk a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_pairk-a17/screen/r9_pairk/a17/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_pairk-a17/screen/r9_pairk/a17/repeat/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_pairk-a17/screen/r9_pairk/a17/repeat/pair2.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_pairk-a17/screen/r9_pairk/a17/repeat/pair3.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN screen r9_pairk a20
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_pairk-a20/screen/r9_pairk/a20/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN stability r9_reuse_full a07
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a07/stability/a07/r9_reuse_full/1/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a07/stability/a07/r9_reuse_full/2/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a07/stability/a07/r9_reuse_full/3/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a07/stability/a07/r9_reuse_full/4/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a07/stability/a07/r9_reuse_full/5/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN stability r9_direct_full a07
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_direct_full-a07/stability/a07/r9_direct_full/1/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_direct_full-a07/stability/a07/r9_direct_full/2/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_direct_full-a07/stability/a07/r9_direct_full/3/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_direct_full-a07/stability/a07/r9_direct_full/4/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_direct_full-a07/stability/a07/r9_direct_full/5/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN stability r9_reuse_full a05
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/1/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/2/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/3/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/4/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/5/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a01
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a01/regression/a01.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a02
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a02/regression/a02.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a03
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a03/regression/a03.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a04
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a04/regression/a04.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a05
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a05/regression/a05.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a06
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a06/regression/a06.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a07
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a07/regression/a07.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a08
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a08/regression/a08.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a09/regression/a09.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a10
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a10/regression/a10.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a11
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a11/regression/a11.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a12
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a12/regression/a12.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a13
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a13/regression/a13.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a14
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a14/regression/a14.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a15
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a15/regression/a15.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a16
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a16/regression/a16.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a17/regression/a17.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a18
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a18/regression/a18.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a19
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a19/regression/a19.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a20
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a20/regression/a20.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a21
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a21/regression/a21.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a22
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a22/regression/a22.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a23
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a23/regression/a23.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a24
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a24/regression/a24.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a25
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a25/regression/a25.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a26
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a26/regression/a26.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a27
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a27/regression/a27.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a28
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a28/regression/a28.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a29
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a29/regression/a29.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a30
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a30/regression/a30.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a31
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a31/regression/a31.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN regression r82_keep a32
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a32/regression/a32.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r82_keep a05
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a05/trace/r82_keep/a05/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a05/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a05/profile/a05/r82_keep/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a05/profile/a05/r82_keep/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a05/profile/a05/r82_keep/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a05/profile/a05/r82_keep/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a05/profile/a05/r82_keep/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r82_keep a07
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/trace/r82_keep/a07/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r82_keep a08
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a08/trace/r82_keep/a08/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a08/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a08/profile/a08/r82_keep/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a08/profile/a08/r82_keep/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a08/profile/a08/r82_keep/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a08/profile/a08/r82_keep/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a08/profile/a08/r82_keep/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r82_keep a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/trace/r82_keep/a09/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/profile/a09/r82_keep/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/profile/a09/r82_keep/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/profile/a09/r82_keep/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/profile/a09/r82_keep/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/profile/a09/r82_keep/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r82_keep a11
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a11/trace/r82_keep/a11/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a11/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a11/profile/a11/r82_keep/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a11/profile/a11/r82_keep/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a11/profile/a11/r82_keep/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a11/profile/a11/r82_keep/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a11/profile/a11/r82_keep/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r82_keep a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a17/trace/r82_keep/a17/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a17/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a17/profile/a17/r82_keep/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a17/profile/a17/r82_keep/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a17/profile/a17/r82_keep/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a17/profile/a17/r82_keep/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a17/profile/a17/r82_keep/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_reuse_full a05
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a05/trace/r9_reuse_full/a05/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a05/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a05/profile/a05/r9_reuse_full/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a05/profile/a05/r9_reuse_full/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a05/profile/a05/r9_reuse_full/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a05/profile/a05/r9_reuse_full/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a05/profile/a05/r9_reuse_full/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_reuse_full a07
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a07/trace/r9_reuse_full/a07/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a07/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a07/profile/a07/r9_reuse_full/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a07/profile/a07/r9_reuse_full/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a07/profile/a07/r9_reuse_full/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a07/profile/a07/r9_reuse_full/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_reuse_full-a07/profile/a07/r9_reuse_full/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_direct_full a05
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_full-a05/trace/r9_direct_full/a05/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_full-a05/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_full-a05/profile/a05/r9_direct_full/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_full-a05/profile/a05/r9_direct_full/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_full-a05/profile/a05/r9_direct_full/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_full-a05/profile/a05/r9_direct_full/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_full-a05/profile/a05/r9_direct_full/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_direct_seg a08
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/trace/r9_direct_seg/a08/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/profile/a08/r9_direct_seg/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/profile/a08/r9_direct_seg/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/profile/a08/r9_direct_seg/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/profile/a08/r9_direct_seg/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/profile/a08/r9_direct_seg/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_crt64 a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/trace/r9_crt64/a09/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/profile/a09/r9_crt64/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/profile/a09/r9_crt64/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/profile/a09/r9_crt64/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/profile/a09/r9_crt64/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/profile/a09/r9_crt64/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_crt_exact64 a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact64-a09/trace/r9_crt_exact64/a09/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact64-a09/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact64-a09/profile/a09/r9_crt_exact64/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact64-a09/profile/a09/r9_crt_exact64/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact64-a09/profile/a09/r9_crt_exact64/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact64-a09/profile/a09/r9_crt_exact64/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact64-a09/profile/a09/r9_crt_exact64/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_mixed64 a11
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/trace/r9_mixed64/a11/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/profile/a11/r9_mixed64/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/profile/a11/r9_mixed64/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/profile/a11/r9_mixed64/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/profile/a11/r9_mixed64/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/profile/a11/r9_mixed64/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_mixed_kahan a09
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/trace/r9_mixed_kahan/a09/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_crt_bound a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_bound-a17/trace/r9_crt_bound/a17/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_bound-a17/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_bound-a17/profile/a17/r9_crt_bound/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_bound-a17/profile/a17/r9_crt_bound/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_bound-a17/profile/a17/r9_crt_bound/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_bound-a17/profile/a17/r9_crt_bound/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_bound-a17/profile/a17/r9_crt_bound/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_crt_exact a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact-a17/trace/r9_crt_exact/a17/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact-a17/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact-a17/profile/a17/r9_crt_exact/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact-a17/profile/a17/r9_crt_exact/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact-a17/profile/a17/r9_crt_exact/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact-a17/profile/a17/r9_crt_exact/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt_exact-a17/profile/a17/r9_crt_exact/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+RUN profile r9_pairk a17
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/trace/r9_pairk/a17/trace.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/nvtx-build/build.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/profile/a17/r9_pairk/nsys/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/profile/a17/r9_pairk/nsys/stats.csv
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/profile/a17/r9_pairk/nsys/analysis.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/profile/a17/r9_pairk/ncu/capture.log
+RUN /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/profile/a17/r9_pairk/ncu/metrics.csv
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.
+FINISHED []

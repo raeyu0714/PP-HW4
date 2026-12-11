@@ -1,0 +1,146 @@
+[
+  {
+    "mode": "r9_direct_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/screen/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.503,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 7.135,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_direct_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_direct_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/repeat/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.533,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 7.174,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_direct_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_direct_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 2,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/repeat/pair2.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.513,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 7.129,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_direct_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_direct_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 3,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_direct_full-a05/screen/r9_direct_full/a05/repeat/pair3.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.493,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 7.104,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_direct_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

@@ -1,0 +1,49 @@
+srun: job 337988 queued and waiting for resources
+srun: job 337988 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 442 MHz, 810 MHz, 46, 53.74 W
+@@RUN TIMING base
+case reuse-full-wide: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+run 1: 0.400 ms, max err 7.128e-05 at (0,152,516)
+run 2: 0.345 ms, max err 7.128e-05 at (0,152,516)
+run 3: 0.523 ms, max err 7.128e-05 at (0,152,516)
+time: 0.400 0.345 0.523 ms, median 0.400 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=reuse-full-wide status=AC err=7.128e-05 at=(0,152,516) time_ms=0.400 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case reuse-full-wide: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+run 1: 0.075 ms, max err 7.128e-05 at (0,152,516)
+run 2: 0.075 ms, max err 7.128e-05 at (0,152,516)
+run 3: 0.074 ms, max err 7.128e-05 at (0,152,516)
+time: 0.075 0.075 0.074 ms, median 0.075 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=reuse-full-wide status=AC err=7.128e-05 at=(0,152,516) time_ms=0.075 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case reuse-full-wide: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+run 1: 1.151 ms, max err 7.128e-05 at (0,152,516)
+run 2: 1.518 ms, max err 7.128e-05 at (0,152,516)
+run 3: 1.516 ms, max err 7.128e-05 at (0,152,516)
+time: 1.151 1.518 1.516 ms, median 1.516 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=reuse-full-wide status=AC err=7.128e-05 at=(0,152,516) time_ms=1.516 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case reuse-full-wide: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=0.01
+PP_GEMM path=r9_reuse_full split=1
+PP_GEMM path=r9_reuse_full split=1
+PP_GEMM path=r9_reuse_full split=1
+PP_GEMM path=r9_reuse_full split=1
+run 1: 0.079 ms, max err 7.128e-05 at (0,152,516)
+run 2: 0.080 ms, max err 7.128e-05 at (0,152,516)
+run 3: 0.078 ms, max err 7.128e-05 at (0,152,516)
+time: 0.079 0.080 0.078 ms, median 0.079 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=reuse-full-wide status=AC err=7.128e-05 at=(0,152,516) time_ms=0.079 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

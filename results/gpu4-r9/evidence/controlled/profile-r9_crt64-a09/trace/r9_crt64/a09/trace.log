@@ -1,0 +1,17 @@
+srun: job 339487 queued and waiting for resources
+srun: job 339487 has been allocated resources
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+run 1: 23.438 ms, max err 1.205e-08 at (0,2365,1682)
+run 2: 23.350 ms, max err 1.205e-08 at (0,2365,1682)
+run 3: 23.330 ms, max err 1.205e-08 at (0,2365,1682)
+time: 23.438 23.350 23.330 ms, median 23.350 ms, limit 59.000 ms
+workspace: 1344.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=1.205e-08 at=(0,2365,1682) time_ms=23.350 limit_ms=59.000 workspace_mib=1344.0

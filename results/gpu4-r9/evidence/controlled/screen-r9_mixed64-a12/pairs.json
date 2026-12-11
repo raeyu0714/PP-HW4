@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "r9_mixed64",
+    "control": "r82_keep",
+    "case": "a12",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_mixed64-a12/screen/r9_mixed64/a12/screen/pair1.log",
+    "case_sha256": "88b455ada729a433622e1e4875ff83ca6b897cf6099e9d9e0d38ed0679fdc992",
+    "base": {
+      "case": "a12",
+      "status": "AC",
+      "error": 2.672e-07,
+      "ms": 10.806,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "new": {
+      "case": "a12",
+      "status": "AC",
+      "error": 1.112e-08,
+      "ms": 21.091,
+      "limit": 25.0,
+      "memory": 352.0,
+      "exit": 0,
+      "paths": [
+        "r9_mixed64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

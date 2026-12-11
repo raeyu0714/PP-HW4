@@ -1,0 +1,21 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a08,PP_R1_CALL_1,"<unnamed>::r9::check_direct(const float2 *, int, int, int *, double)",other_kernel,2,20160,9856,10304
+a08,PP_R1_CALL_1,memcpy,memcpy,1,1184,1184,1184
+a08,PP_R1_CALL_1,memset,memset,1,608,608,608
+a08,PP_R1_CALL_1,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)256>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,7098585,7098585,7098585
+a08,PP_R1_CALL_1,"void <unnamed>::r9::pack_direct<(bool)0>(pp_gemm_desc, const void *, __half *, float2 *, int *, bool)",packing,2,967679,482816,484863
+a08,PP_R1_CALL_2,"<unnamed>::r9::check_direct(const float2 *, int, int, int *, double)",other_kernel,2,20096,9920,10176
+a08,PP_R1_CALL_2,memcpy,memcpy,1,544,544,544
+a08,PP_R1_CALL_2,memset,memset,1,288,288,288
+a08,PP_R1_CALL_2,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)256>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,7128728,7128728,7128728
+a08,PP_R1_CALL_2,"void <unnamed>::r9::pack_direct<(bool)0>(pp_gemm_desc, const void *, __half *, float2 *, int *, bool)",packing,2,967583,483744,483839
+a08,PP_R1_CALL_3,"<unnamed>::r9::check_direct(const float2 *, int, int, int *, double)",other_kernel,2,20288,9824,10464
+a08,PP_R1_CALL_3,memcpy,memcpy,1,544,544,544
+a08,PP_R1_CALL_3,memset,memset,1,256,256,256
+a08,PP_R1_CALL_3,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)256>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,7124121,7124121,7124121
+a08,PP_R1_CALL_3,"void <unnamed>::r9::pack_direct<(bool)0>(pp_gemm_desc, const void *, __half *, float2 *, int *, bool)",packing,2,963743,481792,481951
+a08,PP_R1_CALL_4,"<unnamed>::r9::check_direct(const float2 *, int, int, int *, double)",other_kernel,2,19968,9856,10112
+a08,PP_R1_CALL_4,memcpy,memcpy,1,576,576,576
+a08,PP_R1_CALL_4,memset,memset,1,288,288,288
+a08,PP_R1_CALL_4,"void <unnamed>::r8::tma_tiles<(int)1, (bool)1, (int)2, (int)256>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,1,7115257,7115257,7115257
+a08,PP_R1_CALL_4,"void <unnamed>::r9::pack_direct<(bool)0>(pp_gemm_desc, const void *, __half *, float2 *, int *, bool)",packing,2,963903,481663,482240

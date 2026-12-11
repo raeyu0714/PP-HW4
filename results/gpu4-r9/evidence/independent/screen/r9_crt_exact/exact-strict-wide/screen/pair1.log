@@ -1,0 +1,57 @@
+srun: job 338001 queued and waiting for resources
+srun: job 338001 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 510 MHz, 7001 MHz, 51, 61.42 W
+@@RUN TIMING base
+case exact-strict-wide: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 7.558 ms, max err 2.644e-16 at (0,484,357)
+run 2: 0.518 ms, max err 2.644e-16 at (0,484,357)
+run 3: 37.123 ms, max err 2.644e-16 at (0,484,357)
+time: 7.558 0.518 37.123 ms, median 7.558 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact-strict-wide status=AC err=2.644e-16 at=(0,484,357) time_ms=7.558 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case exact-strict-wide: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 0.173 ms, max err 2.504e-14 at (0,286,10)
+run 2: 0.172 ms, max err 2.504e-14 at (0,286,10)
+run 3: 0.169 ms, max err 2.504e-14 at (0,286,10)
+time: 0.173 0.172 0.169 ms, median 0.172 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact-strict-wide status=AC err=2.504e-14 at=(0,286,10) time_ms=0.172 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case exact-strict-wide: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 0.483 ms, max err 2.644e-16 at (0,484,357)
+run 2: 0.491 ms, max err 2.644e-16 at (0,484,357)
+run 3: 0.544 ms, max err 2.644e-16 at (0,484,357)
+time: 0.483 0.491 0.544 ms, median 0.491 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact-strict-wide status=AC err=2.644e-16 at=(0,484,357) time_ms=0.491 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case exact-strict-wide: gemm M=640 N=576 K=577 op=NN fp64->fp64 lda=577 ldb=576 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM path=r9_crt_exact split=1
+PP_GEMM r9 q=45 moduli=13 slab_rows=640 policy=2 pairk=0 fast64=0
+PP_GEMM path=r9_crt_exact split=1
+PP_GEMM r9 q=45 moduli=13 slab_rows=640 policy=2 pairk=0 fast64=0
+PP_GEMM path=r9_crt_exact split=1
+PP_GEMM r9 q=45 moduli=13 slab_rows=640 policy=2 pairk=0 fast64=0
+PP_GEMM path=r9_crt_exact split=1
+PP_GEMM r9 q=45 moduli=13 slab_rows=640 policy=2 pairk=0 fast64=0
+run 1: 0.170 ms, max err 2.504e-14 at (0,286,10)
+run 2: 0.175 ms, max err 2.504e-14 at (0,286,10)
+run 3: 0.172 ms, max err 2.504e-14 at (0,286,10)
+time: 0.170 0.175 0.172 ms, median 0.172 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact-strict-wide status=AC err=2.504e-14 at=(0,286,10) time_ms=0.172 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

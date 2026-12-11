@@ -1,0 +1,57 @@
+srun: job 338020 queued and waiting for resources
+srun: job 338020 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 47, 94.14 W
+@@RUN TIMING base
+case pairk-odd-k: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 0.537 ms, max err 1.841e-16 at (0,543,104)
+run 2: 0.490 ms, max err 1.841e-16 at (0,543,104)
+run 3: 1.178 ms, max err 1.841e-16 at (0,543,104)
+time: 0.537 0.490 1.178 ms, median 0.537 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=pairk-odd-k status=AC err=1.841e-16 at=(0,543,104) time_ms=0.537 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case pairk-odd-k: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+run 1: 0.114 ms, max err 6.356e-15 at (0,126,2)
+run 2: 0.110 ms, max err 6.356e-15 at (0,126,2)
+run 3: 0.109 ms, max err 6.356e-15 at (0,126,2)
+time: 0.114 0.110 0.109 ms, median 0.110 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=pairk-odd-k status=AC err=6.356e-15 at=(0,126,2) time_ms=0.110 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case pairk-odd-k: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+PP_GEMM adaptive digits=8
+PP_GEMM path=r1_int_stream_p8 split=1
+run 1: 0.490 ms, max err 1.841e-16 at (0,543,104)
+run 2: 0.479 ms, max err 1.841e-16 at (0,543,104)
+run 3: 0.477 ms, max err 1.841e-16 at (0,543,104)
+time: 0.490 0.479 0.477 ms, median 0.479 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=pairk-odd-k status=AC err=1.841e-16 at=(0,543,104) time_ms=0.479 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case pairk-odd-k: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-12
+PP_GEMM path=r9_pairk split=1
+PP_GEMM r9 q=46 moduli=14 slab_rows=640 policy=0 pairk=1 fast64=0
+PP_GEMM path=r9_pairk split=1
+PP_GEMM r9 q=46 moduli=14 slab_rows=640 policy=0 pairk=1 fast64=0
+PP_GEMM path=r9_pairk split=1
+PP_GEMM r9 q=46 moduli=14 slab_rows=640 policy=0 pairk=1 fast64=0
+PP_GEMM path=r9_pairk split=1
+PP_GEMM r9 q=46 moduli=14 slab_rows=640 policy=0 pairk=1 fast64=0
+run 1: 0.115 ms, max err 6.356e-15 at (0,126,2)
+run 2: 0.157 ms, max err 6.356e-15 at (0,126,2)
+run 3: 0.113 ms, max err 6.356e-15 at (0,126,2)
+time: 0.115 0.157 0.113 ms, median 0.115 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=pairk-odd-k status=AC err=6.356e-15 at=(0,126,2) time_ms=0.115 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

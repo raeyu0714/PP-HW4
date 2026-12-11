@@ -1,0 +1,28 @@
+{
+  "baseline_sha": "b9c6542f780ff1ed17a43a080b8096266948b258",
+  "candidate_sha": "f213ef2ad2fa5d4bdc55011a4e3454015bcd1419",
+  "argv": [
+    "/home/pp26s108/hw4-r9-f213ef2/scripts/r9_bench.py",
+    "--stage",
+    "regression",
+    "--baseline",
+    "/home/pp26s108/hw4-r82-b9c6542/build/hw4a",
+    "--candidate",
+    "/home/pp26s108/hw4-r9-f213ef2/build/hw4a",
+    "--candidate-sha",
+    "f213ef2ad2fa5d4bdc55011a4e3454015bcd1419",
+    "--case-dir",
+    "/home/pp26s108/hw4-r9-f213ef2/build/testcases",
+    "--out",
+    "/home/pp26s108/hw4-r9-f213ef2/controlled/regression-r82_keep-a31",
+    "--mode",
+    "r82_keep",
+    "--case",
+    "a31",
+    "--repeat",
+    "1"
+  ],
+  "stage": "regression",
+  "baseline_sha256": "647f7e28ab4f9bca4f7f95141201315c176817dceb803ffdafa6604d50a7be79",
+  "candidate_sha256": "e70e48a30c5a14c3589a088113a7d3cdfc5028a57c31d0d423ead65b7e7f9186"
+}

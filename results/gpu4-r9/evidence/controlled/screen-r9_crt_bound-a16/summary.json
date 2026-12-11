@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "r9_crt_bound",
+    "case": "a16",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 1.17,
+      "new_ms": 1.167,
+      "ratio": 0.9974358974358976
+    },
+    "decision": "no_gain"
+  }
+]

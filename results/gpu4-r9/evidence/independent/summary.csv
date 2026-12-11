@@ -1,0 +1,11 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio
+r9_direct_full,direct-full-nt,ordinary_ac,True,0.263,0.054,0.2053231939163498
+r9_direct_seg,direct-seg-tn,ordinary_ac,True,3.441,0.057,0.01656495204882302
+r9_reuse_full,reuse-full-wide,ordinary_ac,True,0.4,0.075,0.18749999999999997
+r9_crt64,crt64-odd-k,ordinary_ac,True,0.099,0.085,0.8585858585858586
+r9_crt_exact64,exact64-wide,ordinary_ac,True,1.801,0.144,0.07995558023320377
+r9_crt_exact,exact-strict-wide,ordinary_ac,True,7.558,0.172,0.022757343212490077
+r9_crt_bound,bound-strict-tn,ordinary_ac,True,11.063,0.111,0.010033444816053512
+r9_pairk,pairk-odd-k,ordinary_ac,True,0.537,0.11,0.20484171322160147
+r9_mixed64,mixed-fp64,ordinary_ac,True,0.265,0.1,0.37735849056603776
+r9_mixed_kahan,mixed-kahan-fp32,ordinary_ac,True,0.061,0.084,1.377049180327869

@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r9_mixed_kahan",
+    "case": "a11",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 26.865,
+      "new_ms": 23.095,
+      "ratio": 0.8596687139400707
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 26.648,
+      "new_ms": 22.842,
+      "ratio": 0.8570785336385126
+    }
+  }
+]

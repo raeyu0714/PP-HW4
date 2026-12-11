@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "r9_mixed64",
+    "case": "a09",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 24.432,
+      "new_ms": 48.634,
+      "ratio": 1.9905861165684349
+    },
+    "decision": "no_gain"
+  }
+]

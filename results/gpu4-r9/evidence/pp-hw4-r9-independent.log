@@ -1,0 +1,14 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_direct_full/direct-full-nt/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_direct_seg/direct-seg-tn/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_reuse_full/reuse-full-wide/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_crt64/crt64-odd-k/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_crt_exact64/exact64-wide/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_crt_exact/exact-strict-wide/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_crt_bound/bound-strict-tn/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_pairk/pairk-odd-k/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_mixed64/mixed-fp64/screen/pair1.log
+RUN /home/pp26s108/hw4-r9-f213ef2/independent/screen/r9_mixed_kahan/mixed-kahan-fp32/screen/pair1.log
+R9 experiments finished. Inspect individual results; exit is not an AC or promotion verdict.

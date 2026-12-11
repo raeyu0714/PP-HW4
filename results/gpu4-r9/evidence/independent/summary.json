@@ -1,0 +1,112 @@
+[
+  {
+    "mode": "r9_direct_full",
+    "case": "direct-full-nt",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.263,
+      "new_ms": 0.054,
+      "ratio": 0.2053231939163498
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_direct_seg",
+    "case": "direct-seg-tn",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 3.441,
+      "new_ms": 0.057,
+      "ratio": 0.01656495204882302
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_reuse_full",
+    "case": "reuse-full-wide",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.4,
+      "new_ms": 0.075,
+      "ratio": 0.18749999999999997
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_crt64",
+    "case": "crt64-odd-k",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.099,
+      "new_ms": 0.085,
+      "ratio": 0.8585858585858586
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_crt_exact64",
+    "case": "exact64-wide",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 1.801,
+      "new_ms": 0.144,
+      "ratio": 0.07995558023320377
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_crt_exact",
+    "case": "exact-strict-wide",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 7.558,
+      "new_ms": 0.172,
+      "ratio": 0.022757343212490077
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_crt_bound",
+    "case": "bound-strict-tn",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 11.063,
+      "new_ms": 0.111,
+      "ratio": 0.010033444816053512
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_pairk",
+    "case": "pairk-odd-k",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.537,
+      "new_ms": 0.11,
+      "ratio": 0.20484171322160147
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_mixed64",
+    "case": "mixed-fp64",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.265,
+      "new_ms": 0.1,
+      "ratio": 0.37735849056603776
+    },
+    "decision": "ordinary_ac"
+  },
+  {
+    "mode": "r9_mixed_kahan",
+    "case": "mixed-kahan-fp32",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 0.061,
+      "new_ms": 0.084,
+      "ratio": 1.377049180327869
+    },
+    "decision": "ordinary_ac"
+  }
+]

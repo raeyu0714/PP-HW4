@@ -1,0 +1,6 @@
+case,mode,repeat,all_ac,base_ms,new_ms,ratio
+a07,r9_direct_full,1,True,2.37,1.018,0.42953586497890295
+a07,r9_direct_full,2,True,2.223,1.015,0.4565901934322987
+a07,r9_direct_full,3,True,2.298,1.012,0.44038294168842473
+a07,r9_direct_full,4,True,2.21,1.009,0.45656108597285067
+a07,r9_direct_full,5,True,2.222,1.005,0.45229522952295226

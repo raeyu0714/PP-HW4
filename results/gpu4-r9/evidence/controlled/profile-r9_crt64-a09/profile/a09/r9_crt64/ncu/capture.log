@@ -1,0 +1,21 @@
+srun: job 339533 queued and waiting for resources
+srun: job 339533 has been allocated resources
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 3566359 (/home/pp26s108/hw4-r9-f213ef2/build/hw4a)
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+==PROF== Profiling "reconstruct64": 0%....50%....100% - 21 passes
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+PP_GEMM path=r9_crt64 split=1
+PP_GEMM r9 q=22 moduli=8 slab_rows=1024 policy=0 pairk=0 fast64=1
+run 1: 24.149 ms, max err 1.205e-08 at (0,2365,1682)
+run 2: 23.600 ms, max err 1.205e-08 at (0,2365,1682)
+run 3: 23.385 ms, max err 1.205e-08 at (0,2365,1682)
+time: 24.149 23.600 23.385 ms, median 23.600 ms, limit 59.000 ms
+workspace: 5396.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=WA err=1.205e-08 at=(0,2365,1682) time_ms=23.600 limit_ms=59.000 workspace_mib=5396.0 reason="workspace exceeded"
+==PROF== Disconnected from process 3566359
+==PROF== Report: /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_crt64-a09/profile/a09/r9_crt64/ncu/capture.ncu-repz

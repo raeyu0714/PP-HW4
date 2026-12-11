@@ -1,0 +1,49 @@
+srun: job 338034 queued and waiting for resources
+srun: job 338034 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 367 MHz, 810 MHz, 42, 38.12 W
+@@RUN TIMING base
+case mixed-fp64: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.259 ms, max err 8.859e-08 at (0,465,358)
+run 2: 0.285 ms, max err 8.859e-08 at (0,465,358)
+run 3: 0.265 ms, max err 8.859e-08 at (0,465,358)
+time: 0.259 0.285 0.265 ms, median 0.265 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=mixed-fp64 status=AC err=8.859e-08 at=(0,465,358) time_ms=0.265 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case mixed-fp64: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.102 ms, max err 2.956e-08 at (0,391,200)
+run 2: 0.100 ms, max err 2.956e-08 at (0,391,200)
+run 3: 0.099 ms, max err 2.956e-08 at (0,391,200)
+time: 0.102 0.100 0.099 ms, median 0.100 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-fp64 status=AC err=2.956e-08 at=(0,391,200) time_ms=0.100 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case mixed-fp64: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+run 1: 0.290 ms, max err 8.859e-08 at (0,465,358)
+run 2: 0.281 ms, max err 8.859e-08 at (0,465,358)
+run 3: 0.279 ms, max err 8.859e-08 at (0,465,358)
+time: 0.290 0.281 0.279 ms, median 0.281 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-fp64 status=AC err=8.859e-08 at=(0,465,358) time_ms=0.281 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case mixed-fp64: gemm M=640 N=576 K=576 op=NT fp64->fp64 lda=576 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r9_mixed64 split=1
+PP_GEMM path=r9_mixed64 split=1
+PP_GEMM path=r9_mixed64 split=1
+PP_GEMM path=r9_mixed64 split=1
+run 1: 0.107 ms, max err 2.956e-08 at (0,391,200)
+run 2: 0.106 ms, max err 2.956e-08 at (0,391,200)
+run 3: 0.104 ms, max err 2.956e-08 at (0,391,200)
+time: 0.107 0.106 0.104 ms, median 0.106 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-fp64 status=AC err=2.956e-08 at=(0,391,200) time_ms=0.106 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

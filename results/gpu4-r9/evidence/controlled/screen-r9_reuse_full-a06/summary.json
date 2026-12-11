@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r9_reuse_full",
+    "case": "a06",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 11.625,
+      "new_ms": 8.9,
+      "ratio": 0.7655913978494624
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 11.607,
+      "new_ms": 8.856,
+      "ratio": 0.7608339794951322
+    }
+  }
+]

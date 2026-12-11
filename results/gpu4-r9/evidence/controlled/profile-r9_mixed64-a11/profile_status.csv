@@ -1,0 +1,3 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a11,r9_mixed64,nsys,mixed_tma,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/profile/a11/r9_mixed64/nsys/capture.nsys-rep,0,0,
+a11,r9_mixed64,ncu,mixed_tma,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed64-a11/profile/a11/r9_mixed64/ncu/capture.ncu-repz,,,0

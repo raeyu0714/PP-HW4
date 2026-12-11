@@ -1,0 +1,3 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a17,r9_pairk,nsys,pairk,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/profile/a17/r9_pairk/nsys/capture.nsys-rep,0,0,
+a17,r9_pairk,ncu,pairk,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_pairk-a17/profile/a17/r9_pairk/ncu/capture.ncu-repz,,,0

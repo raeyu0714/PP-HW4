@@ -1,0 +1,10 @@
+[
+  {
+    "mode": "r9_direct_full",
+    "case": "a06",
+    "screen": {
+      "all_ac": false
+    },
+    "decision": "failed_or_guard_fallback"
+  }
+]

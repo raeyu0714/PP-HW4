@@ -1,0 +1,19 @@
+[
+  {
+    "mode": "r9_crt_bound",
+    "case": "a13",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 6.405,
+      "new_ms": 6.053,
+      "ratio": 0.9450429352068695
+    },
+    "decision": "confirmed",
+    "repeat": {
+      "all_ac": true,
+      "base_ms": 6.412,
+      "new_ms": 6.052,
+      "ratio": 0.9429728887503894
+    }
+  }
+]

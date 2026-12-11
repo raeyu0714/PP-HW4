@@ -1,0 +1,41 @@
+Generating SQLite file /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/capture.sqlite from /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/capture.nsys-rep
+Processing [/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+87.0,691115679,1,691115679.0,691115679.0,691115679,691115679,0.0,"void ppd::k_ref_gemm<float>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+10.0,79312224,4,19828056.0,19818304.0,19756992,19918624,75242.5,"void <unnamed>::r9::mixed_tma<(int)64, (bool)1>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)"
+1.6,12983402,8,1622925.3,1629949.5,1587550,1666333,30534.6,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)"
+0.5,4269561,3,1423187.0,1419677.0,1417118,1432766,8393.8,"void ppd::k_gemm_err<float>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.5,3750107,12,312508.9,384687.5,159456,396000,112186.6,"void ppd::k_generate<float>(T1 *, ppd::GenSpec, ppd::GenKey)"
+0.1,785471,2,392735.5,392735.5,182912,602559,296735.2,"void ppd::k_norms<float>(const T1 *, double *, int, long, long, long, int)"
+0.1,725854,2,362927.0,362927.0,362911,362943,22.6,"void ppd::k_negate<float>(T1 *, ppd::Geo)"
+0.1,684575,1,684575.0,684575.0,684575,684575,0.0,"void ppd::k_ref_combine<float>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+0.1,500959,2,250479.5,250479.5,247103,253856,4775.1,"void ppd::k_scan_values<float>(const T1 *, ppd::Geo, unsigned long long *)"
+0.0,217024,3,72341.3,72096.0,71904,73024,599.0,"void ppd::k_check_padding<float>(const T1 *, ppd::Geo, unsigned long long *)"
+
+Processing [/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+83.5,774545357,10,77454535.7,10516724.5,4440,692626806,216362795.3,cudaDeviceSynchronize
+6.5,60194828,78,771728.6,19950.0,12540,38289903,4344428.8,cudaMemGetInfo
+3.3,31004356,4,7751089.0,490144.0,16410,30007658,14844337.7,cudaFree
+3.0,27512242,2,13756121.0,13756121.0,1026887,26485355,18001855.4,cuLibraryLoadData
+1.4,12978775,4,3244693.8,3235436.0,3223991,3283912,26778.4,cudaMemcpyAsync
+1.0,9625334,1,9625334.0,9625334.0,9625334,9625334,0.0,cudaMallocAsync
+0.7,6860015,11,623637.7,83621.0,8480,2075393,783695.1,cudaMemcpy
+0.3,2679838,14,191417.0,92560.5,1520,1215868,311037.8,cudaMalloc
+0.2,1534160,1,1534160.0,1534160.0,1534160,1534160,0.0,cudaStreamCreateWithFlags
+0.0,441584,38,11620.6,6005.0,3070,60230,12628.3,cudaLaunchKernel
+0.0,89520,4,22380.0,21225.0,12400,34670,10536.8,cudaMemsetAsync
+0.0,81041,271,299.0,280.0,130,730,98.8,cuLibraryGetKernel
+0.0,25020,38,658.4,250.0,90,3730,847.0,cuKernelGetName
+0.0,24200,5,4840.0,3610.0,3110,10210,3017.5,cudaStreamSynchronize
+0.0,21451,2,10725.5,10725.5,3231,18220,10598.8,cudaMemset
+0.0,15110,8,1888.8,1475.0,250,4540,1739.4,cudaGetDriverEntryPointByVersion
+0.0,10780,8,1347.5,935.0,120,4100,1370.7,cuTensorMapEncodeTiled
+0.0,1760,1,1760.0,1760.0,1760,1760,0.0,cuModuleGetLoadingMode
+
+Processing [/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_mixed_kahan-a09/profile/a09/r9_mixed_kahan/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+82.9,13216,12,1101.3,544.0,512,2880,821.9,[CUDA memcpy Device-to-Host]
+12.0,1920,6,320.0,256.0,256,608,141.7,[CUDA memset]
+5.0,800,3,266.7,256.0,256,288,18.5,[CUDA memcpy Host-to-Device]
+

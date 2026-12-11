@@ -1,0 +1,21 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a05,PP_R1_CALL_1,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,467,1513661933,1514848235,1186302,
+a05,PP_R1_CALL_1,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,469,1514848491,1516274345,1425854,
+a05,PP_R1_CALL_1,"void <unnamed>::r8::tma_tiles<(int)1, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,480,1516353737,1522676866,6323129,
+a05,PP_R1_CALL_2,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,502,1524540863,1525725118,1184255,
+a05,PP_R1_CALL_2,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,504,1525725694,1527151068,1425374,
+a05,PP_R1_CALL_2,"void <unnamed>::r8::tma_tiles<(int)1, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,515,1527193212,1533507156,6313944,
+a05,PP_R1_CALL_3,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,559,1538183535,1539368909,1185374,
+a05,PP_R1_CALL_3,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,561,1539369165,1540794507,1425342,
+a05,PP_R1_CALL_3,"void <unnamed>::r8::tma_tiles<(int)1, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,573,1540832651,1547165604,6332953,
+a05,PP_R1_CALL_4,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,617,1551807678,1552992156,1184478,
+a05,PP_R1_CALL_4,"void <unnamed>::r2_a2::pack_dual_guard<(int)1>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double, double)",packing,619,1552992412,1554420251,1427839,
+a05,PP_R1_CALL_4,"void <unnamed>::r8::tma_tiles<(int)1, (bool)0, (int)2, (int)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *, void *, const int *, const int *)",gemm,631,1554452411,1560818355,6365944,
+a05,PP_R1_CALL_1,memcpy,memcpy,471,1516275433,1516276521,1088,4
+a05,PP_R1_CALL_2,memcpy,memcpy,506,1527151932,1527153052,1120,4
+a05,PP_R1_CALL_3,memcpy,memcpy,563,1540800203,1540801547,1344,4
+a05,PP_R1_CALL_4,memcpy,memcpy,621,1554421435,1554422555,1120,4
+a05,PP_R1_CALL_1,memset,memset,465,1513590157,1513590733,576,4
+a05,PP_R1_CALL_2,memset,memset,500,1524522847,1524523455,608,4
+a05,PP_R1_CALL_3,memset,memset,557,1538172591,1538173199,608,4
+a05,PP_R1_CALL_4,memset,memset,615,1551796894,1551797470,576,4

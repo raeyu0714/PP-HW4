@@ -1,0 +1,6 @@
+case,mode,repeat,all_ac,base_ms,new_ms,ratio
+a05,r9_reuse_full,1,True,10.591,8.85,0.8356151449343783
+a05,r9_reuse_full,2,True,10.507,8.838,0.8411535167031502
+a05,r9_reuse_full,3,True,10.51,8.85,0.8420551855375832
+a05,r9_reuse_full,4,True,10.5,8.862,0.844
+a05,r9_reuse_full,5,True,10.726,8.888,0.8286406861831064

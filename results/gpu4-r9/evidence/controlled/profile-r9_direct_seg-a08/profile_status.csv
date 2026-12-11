@@ -1,0 +1,3 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a08,r9_direct_seg,nsys,tma_tiles,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/profile/a08/r9_direct_seg/nsys/capture.nsys-rep,0,0,
+a08,r9_direct_seg,ncu,tma_tiles,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r9_direct_seg-a08/profile/a08/r9_direct_seg/ncu/capture.ncu-repz,,,0

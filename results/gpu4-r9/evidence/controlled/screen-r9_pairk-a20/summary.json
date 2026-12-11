@@ -1,0 +1,13 @@
+[
+  {
+    "mode": "r9_pairk",
+    "case": "a20",
+    "screen": {
+      "all_ac": true,
+      "base_ms": 21.051,
+      "new_ms": 20.705,
+      "ratio": 0.9835637261887796
+    },
+    "decision": "no_gain"
+  }
+]

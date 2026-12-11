@@ -1,0 +1,16 @@
+stage,case,mode,repeat,all_ac,base_ms,new_ms,ratio
+controlled_stability,a07,r9_direct_full,1,True,2.37,1.018,0.42953586497890295
+controlled_stability,a07,r9_direct_full,2,True,2.223,1.015,0.4565901934322987
+controlled_stability,a07,r9_direct_full,3,True,2.298,1.012,0.44038294168842473
+controlled_stability,a07,r9_direct_full,4,True,2.21,1.009,0.45656108597285067
+controlled_stability,a07,r9_direct_full,5,True,2.222,1.005,0.45229522952295226
+controlled_stability,a05,r9_reuse_full,1,True,10.591,8.85,0.8356151449343783
+controlled_stability,a05,r9_reuse_full,2,True,10.507,8.838,0.8411535167031502
+controlled_stability,a05,r9_reuse_full,3,True,10.51,8.85,0.8420551855375832
+controlled_stability,a05,r9_reuse_full,4,True,10.5,8.862,0.844
+controlled_stability,a05,r9_reuse_full,5,True,10.726,8.888,0.8286406861831064
+controlled_stability,a07,r9_reuse_full,1,True,2.215,1.66,0.7494356659142213
+controlled_stability,a07,r9_reuse_full,2,True,2.217,1.667,0.7519170049616599
+controlled_stability,a07,r9_reuse_full,3,True,2.219,1.662,0.7489860297431276
+controlled_stability,a07,r9_reuse_full,4,True,2.222,1.662,0.7479747974797479
+controlled_stability,a07,r9_reuse_full,5,True,2.22,1.66,0.7477477477477477

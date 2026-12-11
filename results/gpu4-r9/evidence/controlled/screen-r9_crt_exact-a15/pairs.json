@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "r9_crt_exact",
+    "control": "r82_keep",
+    "case": "a15",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt_exact-a15/screen/r9_crt_exact/a15/screen/pair1.log",
+    "case_sha256": "ffbcf977ee84811141f99b1e1a7890f6f8df56265f7cc3000d6da3757b58d74e",
+    "base": {
+      "case": "a15",
+      "status": "AC",
+      "error": 4.183e-14,
+      "ms": 13.84,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0,
+      "paths": [
+        "r8_tma_sw64"
+      ]
+    },
+    "new": {
+      "case": "a15",
+      "status": "AC",
+      "error": 3.284e-13,
+      "ms": 14.989,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0,
+      "paths": [
+        "r9_crt_exact"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

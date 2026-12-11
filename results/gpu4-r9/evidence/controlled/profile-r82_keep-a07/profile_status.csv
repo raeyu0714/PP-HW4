@@ -1,0 +1,3 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit,export_exit
+a07,r82_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/nsys/capture.nsys-rep,0,0,
+a07,r82_keep,ncu,tma_tiles,0,/home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a07/profile/a07/r82_keep/ncu/capture.ncu-repz,,,0

@@ -1,0 +1,146 @@
+[
+  {
+    "mode": "r9_crt64",
+    "control": "r82_keep",
+    "case": "a09",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/screen/pair1.log",
+    "case_sha256": "454a8cbc00fc60c25705c9346ced7dd5ff3eff0a820ea91d635fd9c9297e45b3",
+    "base": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 24.746,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r8_crt_medium"
+      ]
+    },
+    "new": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 23.366,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r9_crt64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_crt64",
+    "control": "r82_keep",
+    "case": "a09",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/repeat/pair1.log",
+    "case_sha256": "454a8cbc00fc60c25705c9346ced7dd5ff3eff0a820ea91d635fd9c9297e45b3",
+    "base": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 24.655,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r8_crt_medium"
+      ]
+    },
+    "new": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 23.448,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r9_crt64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_crt64",
+    "control": "r82_keep",
+    "case": "a09",
+    "trial": 2,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/repeat/pair2.log",
+    "case_sha256": "454a8cbc00fc60c25705c9346ced7dd5ff3eff0a820ea91d635fd9c9297e45b3",
+    "base": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 24.52,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r8_crt_medium"
+      ]
+    },
+    "new": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 23.435,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r9_crt64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_crt64",
+    "control": "r82_keep",
+    "case": "a09",
+    "trial": 3,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a09/screen/r9_crt64/a09/repeat/pair3.log",
+    "case_sha256": "454a8cbc00fc60c25705c9346ced7dd5ff3eff0a820ea91d635fd9c9297e45b3",
+    "base": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 24.455,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r8_crt_medium"
+      ]
+    },
+    "new": {
+      "case": "a09",
+      "status": "AC",
+      "error": 1.205e-08,
+      "ms": 23.344,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0,
+      "paths": [
+        "r9_crt64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

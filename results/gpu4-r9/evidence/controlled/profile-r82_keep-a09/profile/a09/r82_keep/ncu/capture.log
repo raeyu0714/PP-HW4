@@ -1,0 +1,21 @@
+srun: job 339246 queued and waiting for resources
+srun: job 339246 has been allocated resources
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 3480279 (/home/pp26s108/hw4-r9-f213ef2/build/hw4a)
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+==PROF== Profiling "tma_tiles": 0%....50%....100% - 21 passes
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+run 1: 25.416 ms, max err 1.205e-08 at (0,2365,1682)
+run 2: 25.179 ms, max err 1.205e-08 at (0,2365,1682)
+run 3: 25.368 ms, max err 1.205e-08 at (0,2365,1682)
+time: 25.416 25.179 25.368 ms, median 25.368 ms, limit 59.000 ms
+workspace: 5268.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=WA err=1.205e-08 at=(0,2365,1682) time_ms=25.368 limit_ms=59.000 workspace_mib=5268.0 reason="workspace exceeded"
+==PROF== Disconnected from process 3480279
+==PROF== Report: /home/pp26s108/hw4-r9-f213ef2/controlled/profile-r82_keep-a09/profile/a09/r82_keep/ncu/capture.ncu-repz

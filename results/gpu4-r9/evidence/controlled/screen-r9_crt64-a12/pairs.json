@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "r9_crt64",
+    "control": "r82_keep",
+    "case": "a12",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_crt64-a12/screen/r9_crt64/a12/screen/pair1.log",
+    "case_sha256": "88b455ada729a433622e1e4875ff83ca6b897cf6099e9d9e0d38ed0679fdc992",
+    "base": {
+      "case": "a12",
+      "status": "AC",
+      "error": 2.672e-07,
+      "ms": 10.857,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0,
+      "paths": [
+        "r1_simt128"
+      ]
+    },
+    "new": {
+      "case": "a12",
+      "status": "AC",
+      "error": 1.3e-08,
+      "ms": 11.662,
+      "limit": 25.0,
+      "memory": 864.0,
+      "exit": 0,
+      "paths": [
+        "r9_crt64"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

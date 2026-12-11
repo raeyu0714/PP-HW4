@@ -1,0 +1,182 @@
+[
+  {
+    "mode": "r9_reuse_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/1/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.591,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 8.85,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_reuse_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_reuse_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/2/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.507,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 8.838,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_reuse_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_reuse_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/3/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.51,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 8.85,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_reuse_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_reuse_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/4/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.5,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 8.862,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_reuse_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  },
+  {
+    "mode": "r9_reuse_full",
+    "control": "r82_keep",
+    "case": "a05",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/stability-r9_reuse_full-a05/stability/a05/r9_reuse_full/5/pair1.log",
+    "case_sha256": "8c0b5323620b1a57293938d9f06768976cc94b953701263ad59ba5e3f84b2c7e",
+    "base": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 10.726,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r81_scaled_full_linear"
+      ]
+    },
+    "new": {
+      "case": "a05",
+      "status": "AC",
+      "error": 1.841e-05,
+      "ms": 8.888,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0,
+      "paths": [
+        "r9_reuse_full"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

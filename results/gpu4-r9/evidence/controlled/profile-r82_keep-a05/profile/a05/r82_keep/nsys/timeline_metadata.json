@@ -1,0 +1,12 @@
+{
+  "case": "a05",
+  "activity_tables": [
+    "kernel",
+    "memcpy",
+    "memset"
+  ],
+  "calls": 4,
+  "linked_gpu_events": 20,
+  "linked_runtime_events": 84,
+  "warning": "Host NVTX call ends at enqueue/return, not driver cudaDeviceSynchronize. GPU gap is within linked activity span, not whole-device idle. Kernel sums can overlap. No warmup/timed call identity inferred; retain every ordinal. Unlinked activities excluded."
+}

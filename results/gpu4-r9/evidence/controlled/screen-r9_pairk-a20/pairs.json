@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "r9_pairk",
+    "control": "r82_keep",
+    "case": "a20",
+    "trial": 1,
+    "valid": true,
+    "exit": 0,
+    "log": "/home/pp26s108/hw4-r9-f213ef2/controlled/screen-r9_pairk-a20/screen/r9_pairk/a20/screen/pair1.log",
+    "case_sha256": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228",
+    "base": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 21.051,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r8_tma_sw64"
+      ]
+    },
+    "new": {
+      "case": "a20",
+      "status": "AC",
+      "error": 2.246e-15,
+      "ms": 20.705,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0,
+      "paths": [
+        "r9_pairk"
+      ]
+    },
+    "expected_path": true,
+    "guard_fallback": false
+  }
+]

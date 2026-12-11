@@ -1,0 +1,2 @@
+mode,case,decision,screen_all_ac,screen_base_ms,screen_new_ms,screen_ratio,repeat_all_ac,repeat_base_ms,repeat_new_ms,repeat_ratio
+r9_mixed_kahan,a11,confirmed,True,26.865,23.095,0.8596687139400707,True,26.648,22.842,0.8570785336385126

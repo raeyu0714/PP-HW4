@@ -1,0 +1,21 @@
+case,call,name,category,correlation_id,start_ns,end_ns,duration_ns,bytes
+a11,PP_R1_CALL_1,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,467,1481716385,1483483137,1766752,
+a11,PP_R1_CALL_1,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,469,1483483361,1485145921,1662560,
+a11,PP_R1_CALL_1,"void <unnamed>::r9::mixed_tma<(int)64, (bool)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,477,1485211361,1530743490,45532129,
+a11,PP_R1_CALL_2,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,530,1530841282,1532599394,1758112,
+a11,PP_R1_CALL_2,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,532,1532599938,1534264706,1664768,
+a11,PP_R1_CALL_2,"void <unnamed>::r9::mixed_tma<(int)64, (bool)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,540,1534294146,1579822371,45528225,
+a11,PP_R1_CALL_3,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,619,1587228899,1588988995,1760096,
+a11,PP_R1_CALL_3,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,621,1588989251,1590654787,1665536,
+a11,PP_R1_CALL_3,"void <unnamed>::r9::mixed_tma<(int)64, (bool)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,629,1590691811,1636228419,45536608,
+a11,PP_R1_CALL_4,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,706,1640346339,1642106019,1759680,
+a11,PP_R1_CALL_4,"void <unnamed>::r1_a2::pack_fast<(int)2>(pp_gemm_desc, const void *, __half *, int *, int *, bool, double)",packing,708,1642106275,1643771011,1664736,
+a11,PP_R1_CALL_4,"void <unnamed>::r9::mixed_tma<(int)64, (bool)0>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, void *, const int *, const int *)",gemm,716,1643804995,1689336004,45531009,
+a11,PP_R1_CALL_1,memcpy,memcpy,471,1485154785,1485155937,1152,4
+a11,PP_R1_CALL_2,memcpy,memcpy,534,1534265410,1534265954,544,4
+a11,PP_R1_CALL_3,memcpy,memcpy,623,1590661603,1590662115,512,4
+a11,PP_R1_CALL_4,memcpy,memcpy,710,1643778531,1643779075,544,4
+a11,PP_R1_CALL_1,memset,memset,465,1481659105,1481659713,608,4
+a11,PP_R1_CALL_2,memset,memset,528,1530813986,1530814242,256,4
+a11,PP_R1_CALL_3,memset,memset,617,1587218531,1587218819,288,4
+a11,PP_R1_CALL_4,memset,memset,704,1640336675,1640336931,256,4

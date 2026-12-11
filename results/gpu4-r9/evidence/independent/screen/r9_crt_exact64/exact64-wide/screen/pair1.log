@@ -1,0 +1,53 @@
+srun: job 337997 queued and waiting for resources
+srun: job 337997 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2415 MHz, 14001 MHz, 46, 79.13 W
+@@RUN TIMING base
+case exact64-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 2.883 ms, max err 1.330e-07 at (0,450,468)
+run 2: 1.801 ms, max err 1.330e-07 at (0,450,468)
+run 3: 1.124 ms, max err 1.330e-07 at (0,450,468)
+time: 2.883 1.801 1.124 ms, median 1.801 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact64-wide status=AC err=1.330e-07 at=(0,450,468) time_ms=1.801 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case exact64-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+run 1: 0.144 ms, max err 2.865e-07 at (0,637,215)
+run 2: 0.147 ms, max err 2.865e-07 at (0,637,215)
+run 3: 0.143 ms, max err 2.865e-07 at (0,637,215)
+time: 0.144 0.147 0.143 ms, median 0.144 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact64-wide status=AC err=2.865e-07 at=(0,637,215) time_ms=0.144 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case exact64-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+PP_GEMM path=r1_mixed3_seg split=1
+run 1: 0.819 ms, max err 1.330e-07 at (0,450,468)
+run 2: 1.994 ms, max err 1.330e-07 at (0,450,468)
+run 3: 2.127 ms, max err 1.330e-07 at (0,450,468)
+time: 0.819 1.994 2.127 ms, median 1.994 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact64-wide status=AC err=1.330e-07 at=(0,450,468) time_ms=1.994 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case exact64-wide: gemm M=640 N=576 K=577 op=NT fp64->fp64 lda=577 ldb=583 ldc=576 batch=1 alpha=-0.75 beta=0.25 tol=1e-05
+PP_GEMM path=r9_crt_exact64 split=1
+PP_GEMM r9 q=22 moduli=7 slab_rows=640 policy=2 pairk=0 fast64=1
+PP_GEMM path=r9_crt_exact64 split=1
+PP_GEMM r9 q=22 moduli=7 slab_rows=640 policy=2 pairk=0 fast64=1
+PP_GEMM path=r9_crt_exact64 split=1
+PP_GEMM r9 q=22 moduli=7 slab_rows=640 policy=2 pairk=0 fast64=1
+PP_GEMM path=r9_crt_exact64 split=1
+PP_GEMM r9 q=22 moduli=7 slab_rows=640 policy=2 pairk=0 fast64=1
+run 1: 0.140 ms, max err 2.865e-07 at (0,637,215)
+run 2: 0.145 ms, max err 2.865e-07 at (0,637,215)
+run 3: 0.140 ms, max err 2.865e-07 at (0,637,215)
+time: 0.140 0.145 0.140 ms, median 0.140 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=exact64-wide status=AC err=2.865e-07 at=(0,637,215) time_ms=0.140 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

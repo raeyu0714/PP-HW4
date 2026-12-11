@@ -1,0 +1,49 @@
+srun: job 338041 queued and waiting for resources
+srun: job 338041 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 945 MHz, 7001 MHz, 51, 77.42 W
+@@RUN TIMING base
+case mixed-kahan-fp32: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=1e-05
+run 1: 0.061 ms, max err 2.186e-07 at (0,408,153)
+run 2: 0.061 ms, max err 2.186e-07 at (0,408,153)
+run 3: 0.061 ms, max err 2.186e-07 at (0,408,153)
+time: 0.061 0.061 0.061 ms, median 0.061 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=mixed-kahan-fp32 status=AC err=2.186e-07 at=(0,408,153) time_ms=0.061 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case mixed-kahan-fp32: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=1e-05
+run 1: 0.085 ms, max err 3.496e-08 at (0,82,95)
+run 2: 0.084 ms, max err 3.496e-08 at (0,82,95)
+run 3: 0.082 ms, max err 3.496e-08 at (0,82,95)
+time: 0.085 0.084 0.082 ms, median 0.084 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-kahan-fp32 status=AC err=3.496e-08 at=(0,82,95) time_ms=0.084 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case mixed-kahan-fp32: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=1e-05
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+PP_GEMM path=r1_simt128 split=1
+run 1: 0.064 ms, max err 2.186e-07 at (0,408,153)
+run 2: 0.064 ms, max err 2.186e-07 at (0,408,153)
+run 3: 0.064 ms, max err 2.186e-07 at (0,408,153)
+time: 0.064 0.064 0.064 ms, median 0.064 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=mixed-kahan-fp32 status=AC err=2.186e-07 at=(0,408,153) time_ms=0.064 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case mixed-kahan-fp32: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=1e-05
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+run 1: 0.089 ms, max err 3.496e-08 at (0,82,95)
+run 2: 0.092 ms, max err 3.496e-08 at (0,82,95)
+run 3: 0.088 ms, max err 3.496e-08 at (0,82,95)
+time: 0.089 0.092 0.088 ms, median 0.089 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=mixed-kahan-fp32 status=AC err=3.496e-08 at=(0,82,95) time_ms=0.089 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

@@ -4810,6 +4810,48 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
+    // R9.1 integration, opt-in; keep the previously tested R82 control.
+    // Retry direct quantization with scaled packing in the same retained arena.
+    // No input-dependent values, guard decisions or outputs cached across calls.
+    if(same(mode,"r91_keep")||same(mode,"r91_safe")||same(mode,"r91_pairk")){
+        const bool safe=same(mode,"r91_safe"),pairk=same(mode,"r91_pairk");
+        const bool fp=d.typeAB==PP_FP32||d.typeAB==PP_FP64;
+        const bool outfp=d.typeC==PP_FP32||d.typeC==PP_FP64;
+        const bool valid=fp&&outfp&&d.batch==1&&d.M>0&&d.N>0&&d.K>0&&
+            std::isfinite(d.alpha)&&std::isfinite(d.beta)&&std::isfinite(d.tol);
+        const double work=2.0*d.M*d.N*d.K;
+        const bool aligned=d.M%128==0&&d.N%64==0;
+        if(valid&&aligned&&work>=2e8&&d.K%32==0&&d.K<=16384&&d.tol>=.001&&d.tol<.1){
+            const bool segmented=d.tol<.005;
+            // Direct conversion is guarded on actual data, not case identity.
+            if(!safe&&r9::dispatch(segmented?"r9_direct_seg":"r9_direct_full",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+            // Guard rejection cannot have written C. Reuse capacity, repack
+            // at most once with the existing scaled guard, then fall back.
+            if(r9::dispatch(segmented?"r9_reuse_seg":"r9_reuse_full",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        if(valid&&work>=2e9&&d.tol>=1e-5&&d.tol<.001&&d.M%128==0&&d.N%32==0){
+            if(!safe&&r9::dispatch("r9_mixed_kahan",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+            // Exact 64-bit reconstruction is a secondary candidate; the
+            // existing plan guard rejects >8 moduli and invalid layouts.
+            if(aligned&&work>=1e11&&r9::dispatch("r9_crt64",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        if(valid&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&aligned&&
+            std::min(d.M,d.N)>=1024&&d.K>=512&&work>=1e10&&
+            d.tol>=1e-13&&d.tol<1e-5){
+            // Moderate strict workloads showed a small bound-planner gain.
+            if(!safe&&work<3e11&&r9::dispatch("r9_crt_bound",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+            // BK128 gain is small; isolate it in a separate opt-in policy.
+            if(pairk&&work>=3e11&&r9::dispatch("r9_pairk",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        if(!r5::release())return 1;
+        mode="r82_keep";
+    }
     // R9 independent research modes. Retained capacity is never cached data.
     if(std::strncmp(mode,"r9_",3)==0){
         if(r9::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;

@@ -230,6 +230,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_r6.cuh"
 #include "gemm_r7.cuh"
 #include "gemm_r8.cuh"
+#include "gemm_r9.cuh"
 
 // Integrated R4 candidate: generic work, shape, type and tolerance routing.
 // Kernels unchanged; combined policy requires full regression.
@@ -281,6 +282,12 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
     // R5 modes are opt-in. Retained workspace must not coexist with
     // fallback or a different backend's temporary buffers.
+    // R9 independent research modes. Retained capacity is never cached data.
+    if(std::strncmp(mode,"r9_",3)==0){
+        if(r9::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(!r5::release())return 1;
+        mode="r82_keep";
+    }
     // R8.2: integrate measured R8.1 winners only. Keep R81 intact.
     // Shape/work/tolerance heuristics are independent of case names and seeds.
     if(same(mode,"r82_keep")||same(mode,"r82_sync")){

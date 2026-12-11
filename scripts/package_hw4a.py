@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODULES = {
     "gemm_v2.cuh", "gemm_int8.cuh", "gemm_dispatch_v2.cuh",
     "gemm_ptx_v3.cuh", "gemm_dispatch_v3.cuh", "gemm_w45_int.cuh",
-    "gemm_w123_float.cuh", "gemm_w689_shape.cuh", "gemm_dispatch_v4.cuh", "gemm_r1_integration.cuh", "gemm_r2.cuh", "gemm_r3.cuh", "gemm_r4.cuh", "gemm_r5.cuh", "gemm_r6.cuh", "gemm_r7.cuh", "gemm_r8.cuh",
+    "gemm_w123_float.cuh", "gemm_w689_shape.cuh", "gemm_dispatch_v4.cuh", "gemm_r1_integration.cuh", "gemm_r2.cuh", "gemm_r3.cuh", "gemm_r4.cuh", "gemm_r5.cuh", "gemm_r6.cuh", "gemm_r7.cuh", "gemm_r8.cuh", "gemm_r9.cuh",
 }
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"[ \t]*(?://[^\n]*)?$',
                      re.MULTILINE)

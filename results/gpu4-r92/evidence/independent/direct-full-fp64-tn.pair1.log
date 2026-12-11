@@ -1,0 +1,49 @@
+srun: job 347249 queued and waiting for resources
+srun: job 347249 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 195 MHz, 405 MHz, 44, 33.13 W
+@@RUN TIMING base
+case direct-full-fp64-tn: gemm M=640 N=576 K=576 op=TN fp64->fp64 lda=649 ldb=576 ldc=576 batch=1 alpha=-0.5 beta=0.25 tol=0.01
+run 1: 2.331 ms, max err 5.598e-05 at (0,392,384)
+run 2: 1.755 ms, max err 5.598e-05 at (0,392,384)
+run 3: 3.187 ms, max err 5.598e-05 at (0,392,384)
+time: 2.331 1.755 3.187 ms, median 2.331 ms, limit 10000.000 ms
+workspace: 64.1 MiB (limit 4096 MiB)
+RESULT case=direct-full-fp64-tn status=AC err=5.598e-05 at=(0,392,384) time_ms=2.331 limit_ms=10000.000 workspace_mib=64.1
+@@EXIT 0
+@@RUN TIMING new
+case direct-full-fp64-tn: gemm M=640 N=576 K=576 op=TN fp64->fp64 lda=649 ldb=576 ldc=576 batch=1 alpha=-0.5 beta=0.25 tol=0.01
+run 1: 0.054 ms, max err 5.598e-05 at (0,392,384)
+run 2: 0.052 ms, max err 5.598e-05 at (0,392,384)
+run 3: 0.054 ms, max err 5.598e-05 at (0,392,384)
+time: 0.054 0.052 0.054 ms, median 0.054 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=direct-full-fp64-tn status=AC err=5.598e-05 at=(0,392,384) time_ms=0.054 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE base
+case direct-full-fp64-tn: gemm M=640 N=576 K=576 op=TN fp64->fp64 lda=649 ldb=576 ldc=576 batch=1 alpha=-0.5 beta=0.25 tol=0.01
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+PP_GEMM path=r81_scaled_full_linear split=1
+run 1: 0.278 ms, max err 5.598e-05 at (0,392,384)
+run 2: 0.282 ms, max err 5.598e-05 at (0,392,384)
+run 3: 0.284 ms, max err 5.598e-05 at (0,392,384)
+time: 0.278 0.282 0.284 ms, median 0.282 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=direct-full-fp64-tn status=AC err=5.598e-05 at=(0,392,384) time_ms=0.282 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case direct-full-fp64-tn: gemm M=640 N=576 K=576 op=TN fp64->fp64 lda=649 ldb=576 ldc=576 batch=1 alpha=-0.5 beta=0.25 tol=0.01
+PP_GEMM path=r9_direct_full split=1
+PP_GEMM path=r9_direct_full split=1
+PP_GEMM path=r9_direct_full split=1
+PP_GEMM path=r9_direct_full split=1
+run 1: 0.062 ms, max err 5.598e-05 at (0,392,384)
+run 2: 0.059 ms, max err 5.598e-05 at (0,392,384)
+run 3: 0.056 ms, max err 5.598e-05 at (0,392,384)
+time: 0.062 0.059 0.056 ms, median 0.059 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=direct-full-fp64-tn status=AC err=5.598e-05 at=(0,392,384) time_ms=0.059 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

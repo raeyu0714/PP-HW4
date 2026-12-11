@@ -1,0 +1,53 @@
+srun: job 349368 queued and waiting for resources
+srun: job 349368 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 1335 MHz, 7001 MHz, 52, 59.88 W
+@@RUN TIMING base
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 2.964 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 3.088 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 2.997 ms, max err 2.940e-05 at (0,4421,1737)
+time: 2.964 3.088 2.997 ms, median 2.997 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=2.997 limit_ms=12.000 workspace_mib=128.0
+@@EXIT 0
+@@RUN TIMING new
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 3.478 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 4.648 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 2.979 ms, max err 2.940e-05 at (0,4421,1737)
+time: 3.478 4.648 2.979 ms, median 3.478 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=3.478 limit_ms=12.000 workspace_mib=128.0
+@@EXIT 0
+@@RUN TRACE base
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=r8_native_sw64 split=1
+PP_GEMM path=r8_native_sw64 split=1
+PP_GEMM path=r8_native_sw64 split=1
+PP_GEMM path=r8_native_sw64 split=1
+run 1: 12.829 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 2.881 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 2.897 ms, max err 2.940e-05 at (0,4421,1737)
+time: 12.829 2.881 2.897 ms, median 2.897 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=2.897 limit_ms=12.000 workspace_mib=128.0
+@@EXIT 0
+@@RUN TRACE new
+case a03: gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r8_native_sw64 split=1
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r8_native_sw64 split=1
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r8_native_sw64 split=1
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r8_native_sw64 split=1
+run 1: 7.410 ms, max err 2.940e-05 at (0,4421,1737)
+run 2: 2.942 ms, max err 2.940e-05 at (0,4421,1737)
+run 3: 2.904 ms, max err 2.940e-05 at (0,4421,1737)
+time: 7.410 2.942 2.904 ms, median 2.942 ms, limit 12.000 ms
+workspace: 128.0 MiB (limit 4096 MiB)
+RESULT case=a03 status=AC err=2.940e-05 at=(0,4421,1737) time_ms=2.942 limit_ms=12.000 workspace_mib=128.0
+@@EXIT 0

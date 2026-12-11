@@ -1,0 +1,4 @@
+case,trials,baseline_ac,candidate_ac,candidate_trace_ok,paired_ac,expected_path,candidate_paths,max_candidate_sample_ms,above_limit_samples,base_statuses,new_statuses,base_ms,new_ms,paired_ratio,baseline_paths,baseline_trace_ok
+a14,5,True,True,True,True,r9_pairk,r9_pairk,41.33,0,AC|AC|AC|AC|AC,AC|AC|AC|AC|AC,41.277,40.578,0.9781290917026334,r8_tma_sw64,True
+a17,5,True,True,True,True,r9_pairk,r9_pairk,44.086,0,AC|AC|AC|AC|AC,AC|AC|AC|AC|AC,41.548,40.461,0.9808682495912541,r8_tma_sw64,True
+a20,5,True,True,True,True,r9_pairk,r9_pairk,20.968,0,AC|AC|AC|AC|AC,AC|AC|AC|AC|AC,21.107,20.781,0.9845548870043114,r8_tma_sw64,True

@@ -1,0 +1,9 @@
+case,call,name,category,count,sum_ns,min_ns,max_ns
+a01,PP_R1_CALL_1,"void <unnamed>::r1_a1::native128<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,1,763008,763008,763008
+a01,PP_R1_CALL_1,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,1,55937,55937,55937
+a01,PP_R1_CALL_2,"void <unnamed>::r1_a1::native128<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,1,760513,760513,760513
+a01,PP_R1_CALL_2,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,1,45088,45088,45088
+a01,PP_R1_CALL_3,"void <unnamed>::r1_a1::native128<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,1,757793,757793,757793
+a01,PP_R1_CALL_3,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,1,52960,52960,52960
+a01,PP_R1_CALL_4,"void <unnamed>::r1_a1::native128<(bool)1>(pp_gemm_desc, const unsigned short *, const unsigned short *, void *, long, long, long, long)",gemm,1,758592,758592,758592
+a01,PP_R1_CALL_4,"void <unnamed>::v3::pack_native16<(bool)1>(const unsigned short *, unsigned short *, int, int, long, long)",packing,1,44640,44640,44640

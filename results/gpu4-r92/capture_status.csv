@@ -1,0 +1,14 @@
+case,mode,in_quantitative_focus,kind,kernel,stats_exit_recorded,analysis_exit_recorded,report_exists,sqlite_exists,capture_log_has_generated_report,trace_log_exists,trace_exit_file,trace_verdict,runs_ms,run_median_ms,max_error,capture_exit_file,stats_exit_file,analysis_exit_file,status_csv_nsys_exit
+a14,r91_keep,True,nsys,tma_tiles,0,0,True,True,True,True,0,AC,63.859;67.593;73.664,67.593,2.760e-15,0,0,0,0
+a14,r92_keep,True,nsys,tma_tiles,0,0,True,True,True,True,0,AC,42.007;41.810;48.795,42.007,2.760e-15,0,0,0,0
+a14,r92_pairk,True,nsys,pairk,0,0,True,True,True,True,0,AC,40.712;40.566;40.482,40.566,2.760e-15,0,0,0,0
+a17,r91_keep,True,nsys,tma_tiles,0,0,True,True,True,True,0,AC,79.127;52.991;52.969,52.991,2.667e-15,0,0,0,0
+a17,r92_keep,True,nsys,tma_tiles,0,0,True,True,True,True,0,AC,41.448;41.167;40.674,41.167,2.667e-15,0,0,0,0
+a17,r92_pairk,True,nsys,pairk,0,0,True,True,True,True,0,AC,40.391;40.749;40.345,40.391,2.667e-15,0,0,0,0
+a20,r91_keep,True,nsys,tma_tiles,0,0,True,True,True,True,0,AC,180.074;32.728;30.508,32.728,2.246e-15,0,0,0,0
+a20,r92_keep,True,nsys,tma_tiles,0,0,True,True,True,True,0,AC,21.081;20.930;20.833,20.930,2.246e-15,0,0,0,0
+a20,r92_pairk,True,nsys,pairk,0,0,True,True,True,True,0,AC,20.888;20.673;20.502,20.673,2.246e-15,0,0,0,0
+a01,r82_keep,False,nsys,native128,0,0,True,True,True,True,0,AC,1.033;1.025;1.015,1.025,4.287e-07,0,0,0,0
+a01,r92_keep,False,nsys,native128,0,0,True,True,True,True,0,AC,2.686;9.239;2.647,2.686,4.287e-07,0,0,0,0
+a06,r92_keep,False,nsys,tma_tiles,0,0,True,True,True,True,0,AC,9.788;9.787;9.910,9.788,1.650e-05,0,0,0,0
+a07,r92_keep,False,nsys,tma_tiles,0,0,True,True,True,True,0,AC,1.020;1.024;1.021,1.021,2.325e-05,0,0,0,0

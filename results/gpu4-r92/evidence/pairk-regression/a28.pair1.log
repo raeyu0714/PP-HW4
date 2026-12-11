@@ -1,0 +1,53 @@
+srun: job 350142 queued and waiting for resources
+srun: job 350142 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 780 MHz, 7001 MHz, 45, 70.48 W
+@@RUN TIMING base
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 0.052 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.050 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.059 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.052 0.050 0.059 ms, median 0.052 ms, limit 1.600 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.052 limit_ms=1.600 workspace_mib=32.0
+@@EXIT 0
+@@RUN TIMING new
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 0.052 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.051 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.049 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.052 0.051 0.049 ms, median 0.051 ms, limit 1.600 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.051 limit_ms=1.600 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+PP_GEMM path=r6_split32 split=21
+PP_GEMM path=r6_split32 split=21
+PP_GEMM path=r6_split32 split=21
+PP_GEMM path=r6_split32 split=21
+run 1: 0.056 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.054 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.054 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.056 0.054 0.054 ms, median 0.054 ms, limit 1.600 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.054 limit_ms=1.600 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE new
+case a28: gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r6_split32 split=21
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r6_split32 split=21
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r6_split32 split=21
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=r6_split32 split=21
+run 1: 0.055 ms, max err 9.190e-05 at (0,1846,8)
+run 2: 0.056 ms, max err 9.190e-05 at (0,1846,8)
+run 3: 0.055 ms, max err 9.190e-05 at (0,1846,8)
+time: 0.055 0.056 0.055 ms, median 0.055 ms, limit 1.600 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a28 status=AC err=9.190e-05 at=(0,1846,8) time_ms=0.055 limit_ms=1.600 workspace_mib=32.0
+@@EXIT 0

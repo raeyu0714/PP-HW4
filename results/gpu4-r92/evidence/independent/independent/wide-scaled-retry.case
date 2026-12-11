@@ -1,0 +1,17 @@
+kind=gemm
+distA=outer(normal(0,1),30)
+distB=inner(normal(0,1),10)
+distC=uniform(-1,1)
+M=640
+N=576
+K=576
+typeAB=fp64
+typeC=fp64
+tol=.01
+opB=T
+ldb=583
+alpha=-0.75
+beta=0.25
+seed=821704
+time_limit_ms=10000
+category=independent

@@ -1,0 +1,7007 @@
+[
+  {
+    "case": "a01",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a01.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.992,
+        1.008,
+        0.998
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 0.998,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.014,
+        1.01,
+        0.992
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.01,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        1.031,
+        1.012,
+        1.004
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.012,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        0.996,
+        1.013,
+        1.007
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 4.287e-07,
+      "ms": 1.007,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a01",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a01.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.069,
+        1.058,
+        1.037
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.058,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.078,
+        1.084,
+        1.098
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.084,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        1.005,
+        1.017,
+        1.014
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.014,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        1.015,
+        1.025,
+        1.016
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 4.287e-07,
+      "ms": 1.016,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a01",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a01.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.365,
+        1.103,
+        1.046
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.103,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.019,
+        1.021,
+        1.048
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.021,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        1.005,
+        1.018,
+        1.028
+      ],
+      "retained_bytes": [],
+      "error": 4.287e-07,
+      "ms": 1.018,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        1.244,
+        2.531,
+        1.152
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 4.287e-07,
+      "ms": 1.244,
+      "limit": 4.0,
+      "memory": 64.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a02",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a02.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        5.817,
+        5.781,
+        5.799
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.799,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        5.871,
+        5.787,
+        5.775
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.787,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        5.897,
+        5.807,
+        5.859
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.859,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        5.867,
+        5.801,
+        5.792
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 6.806e-07,
+      "ms": 5.801,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a02",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a02.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        5.834,
+        5.812,
+        5.812
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.812,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        5.843,
+        5.82,
+        5.822
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.822,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        5.882,
+        5.846,
+        5.858
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.858,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        5.874,
+        5.87,
+        5.883
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 6.806e-07,
+      "ms": 5.874,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a02",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a02.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        5.901,
+        5.91,
+        5.877
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.901,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        5.913,
+        5.892,
+        5.893
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.893,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        5.987,
+        5.958,
+        5.922
+      ],
+      "retained_bytes": [],
+      "error": 6.806e-07,
+      "ms": 5.958,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_native128"
+      ],
+      "samples_ms": [
+        5.911,
+        5.892,
+        5.897
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 6.806e-07,
+      "ms": 5.897,
+      "limit": 34.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a03",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a03.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.899,
+        2.906,
+        5.598
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.906,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        3.155,
+        3.318,
+        3.182
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 3.182,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_native_sw64"
+      ],
+      "samples_ms": [
+        2.879,
+        2.909,
+        2.91
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.909,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_native_sw64"
+      ],
+      "samples_ms": [
+        2.892,
+        2.935,
+        2.919
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 2.94e-05,
+      "ms": 2.919,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a03",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a03.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.878,
+        2.951,
+        2.914
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.914,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.889,
+        2.926,
+        2.884
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.889,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_native_sw64"
+      ],
+      "samples_ms": [
+        2.975,
+        2.962,
+        2.963
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.963,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_native_sw64"
+      ],
+      "samples_ms": [
+        3.081,
+        3.021,
+        3.04
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 2.94e-05,
+      "ms": 3.04,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a03",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a03.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.854,
+        2.894,
+        2.927
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.894,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.856,
+        2.905,
+        2.9
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.9,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_native_sw64"
+      ],
+      "samples_ms": [
+        2.925,
+        2.885,
+        2.943
+      ],
+      "retained_bytes": [],
+      "error": 2.94e-05,
+      "ms": 2.925,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_native_sw64"
+      ],
+      "samples_ms": [
+        2.858,
+        2.868,
+        2.89
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 2.94e-05,
+      "ms": 2.868,
+      "limit": 12.0,
+      "memory": 128.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a04",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a04.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.374,
+        0.302,
+        0.303
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.303,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.373,
+        0.302,
+        0.303
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.303,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.38,
+        0.306,
+        0.307
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.307,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.381,
+        0.308,
+        0.309
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 0.0002531,
+      "ms": 0.309,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a04",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a04.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.38,
+        0.305,
+        0.305
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.305,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.375,
+        0.307,
+        0.3
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.307,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.379,
+        0.306,
+        0.305
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.306,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.377,
+        0.308,
+        0.305
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 0.0002531,
+      "ms": 0.308,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a04",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a04.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.383,
+        0.299,
+        0.298
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.299,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.382,
+        0.298,
+        0.298
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.298,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.383,
+        0.305,
+        0.302
+      ],
+      "retained_bytes": [],
+      "error": 0.0002531,
+      "ms": 0.305,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.389,
+        0.303,
+        0.302
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 0.0002531,
+      "ms": 0.303,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a05",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a05.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        10.771,
+        25.916,
+        10.681
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 10.771,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        7.209,
+        7.232,
+        7.209
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 7.209,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        45.24,
+        10.752,
+        10.772
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 10.772,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_full"
+      ],
+      "samples_ms": [
+        7.22,
+        7.279,
+        7.255
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 7.255,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a05",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a05.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        7.136,
+        7.177,
+        7.105
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 7.136,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        17.947,
+        27.529,
+        48.6
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 27.529,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        10.595,
+        10.532,
+        10.703
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 10.595,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_full"
+      ],
+      "samples_ms": [
+        7.136,
+        7.143,
+        7.176
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 7.143,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a05",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a05.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        10.727,
+        10.69,
+        11.112
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 10.727,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        7.24,
+        7.207,
+        7.233
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 7.233,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        10.724,
+        10.749,
+        10.761
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 10.749,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_full"
+      ],
+      "samples_ms": [
+        7.239,
+        7.236,
+        7.218
+      ],
+      "retained_bytes": [],
+      "error": 1.841e-05,
+      "ms": 7.236,
+      "limit": 56.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a06",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a06.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        10.709,
+        10.759,
+        10.748
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 10.748,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        9.967,
+        9.959,
+        9.948
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 9.959,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        10.675,
+        10.701,
+        10.657
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 10.675,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_reuse_full"
+      ],
+      "samples_ms": [
+        10.004,
+        9.971,
+        10.02
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 10.004,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a06",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a06.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        9.979,
+        9.944,
+        9.959
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 9.959,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        10.713,
+        17.245,
+        10.726
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 10.726,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        10.728,
+        10.684,
+        10.69
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 10.69,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_reuse_full"
+      ],
+      "samples_ms": [
+        9.968,
+        9.959,
+        9.988
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 9.968,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a06",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a06.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.085,
+        10.57,
+        11.763
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 11.763,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        9.917,
+        9.854,
+        9.889
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 9.889,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        10.841,
+        13.555,
+        10.906
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 10.906,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_reuse_full"
+      ],
+      "samples_ms": [
+        9.888,
+        9.891,
+        9.897
+      ],
+      "retained_bytes": [],
+      "error": 1.65e-05,
+      "ms": 9.891,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a07",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a07.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.258,
+        2.283,
+        2.372
+      ],
+      "retained_bytes": [],
+      "error": 2.333e-05,
+      "ms": 2.283,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.021,
+        1.016,
+        1.016
+      ],
+      "retained_bytes": [],
+      "error": 2.325e-05,
+      "ms": 1.016,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        2.965,
+        2.905,
+        4.33
+      ],
+      "retained_bytes": [],
+      "error": 2.333e-05,
+      "ms": 2.965,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_full"
+      ],
+      "samples_ms": [
+        1.024,
+        1.02,
+        1.022
+      ],
+      "retained_bytes": [],
+      "error": 2.325e-05,
+      "ms": 1.022,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a07",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a07.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.014,
+        1.009,
+        1.014
+      ],
+      "retained_bytes": [],
+      "error": 2.325e-05,
+      "ms": 1.014,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        5.527,
+        2.298,
+        2.39
+      ],
+      "retained_bytes": [],
+      "error": 2.333e-05,
+      "ms": 2.39,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        8.124,
+        5.311,
+        4.637
+      ],
+      "retained_bytes": [],
+      "error": 2.333e-05,
+      "ms": 5.311,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_full"
+      ],
+      "samples_ms": [
+        1.024,
+        1.087,
+        1.019
+      ],
+      "retained_bytes": [],
+      "error": 2.325e-05,
+      "ms": 1.024,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a07",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a07.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.295,
+        2.308,
+        2.253
+      ],
+      "retained_bytes": [],
+      "error": 2.333e-05,
+      "ms": 2.295,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.02,
+        1.029,
+        1.025
+      ],
+      "retained_bytes": [],
+      "error": 2.325e-05,
+      "ms": 1.025,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_scaled_full_linear"
+      ],
+      "samples_ms": [
+        2.354,
+        2.264,
+        2.235
+      ],
+      "retained_bytes": [],
+      "error": 2.333e-05,
+      "ms": 2.264,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_full"
+      ],
+      "samples_ms": [
+        1.028,
+        1.022,
+        1.017
+      ],
+      "retained_bytes": [],
+      "error": 2.325e-05,
+      "ms": 1.022,
+      "limit": 7.4,
+      "memory": 128.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a08",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a08.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        20.981,
+        34.593,
+        48.165
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 34.593,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        8.089,
+        8.08,
+        8.076
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 8.08,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_scaled_seg256"
+      ],
+      "samples_ms": [
+        11.629,
+        11.656,
+        11.664
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 11.656,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_seg"
+      ],
+      "samples_ms": [
+        8.086,
+        8.088,
+        8.074
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 8.086,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a08",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a08.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        8.108,
+        8.094,
+        8.106
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 8.106,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        11.74,
+        24.552,
+        11.705
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 11.74,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_scaled_seg256"
+      ],
+      "samples_ms": [
+        12.58,
+        11.841,
+        12.787
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 12.58,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_seg"
+      ],
+      "samples_ms": [
+        8.115,
+        8.125,
+        8.136
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 8.125,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a08",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a08.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.903,
+        12.003,
+        11.919
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 12.003,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        8.09,
+        8.095,
+        8.112
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 8.095,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_scaled_seg256"
+      ],
+      "samples_ms": [
+        11.945,
+        14.806,
+        13.164
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 13.164,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_direct_seg"
+      ],
+      "samples_ms": [
+        8.159,
+        8.13,
+        8.114
+      ],
+      "retained_bytes": [],
+      "error": 1.767e-05,
+      "ms": 8.13,
+      "limit": 55.0,
+      "memory": 320.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a09",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a09.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        24.652,
+        24.478,
+        24.732
+      ],
+      "retained_bytes": [],
+      "error": 1.205e-08,
+      "ms": 24.652,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        22.479,
+        22.999,
+        22.506
+      ],
+      "retained_bytes": [],
+      "error": 1.02e-08,
+      "ms": 22.506,
+      "limit": 59.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_crt_medium"
+      ],
+      "samples_ms": [
+        24.457,
+        24.529,
+        24.871
+      ],
+      "retained_bytes": [],
+      "error": 1.205e-08,
+      "ms": 24.529,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        22.653,
+        22.852,
+        23.061
+      ],
+      "retained_bytes": [],
+      "error": 1.02e-08,
+      "ms": 22.852,
+      "limit": 59.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a09",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a09.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        22.475,
+        22.679,
+        22.945
+      ],
+      "retained_bytes": [],
+      "error": 1.02e-08,
+      "ms": 22.679,
+      "limit": 59.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        24.676,
+        24.401,
+        24.487
+      ],
+      "retained_bytes": [],
+      "error": 1.205e-08,
+      "ms": 24.487,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_crt_medium"
+      ],
+      "samples_ms": [
+        24.572,
+        24.4,
+        24.693
+      ],
+      "retained_bytes": [],
+      "error": 1.205e-08,
+      "ms": 24.572,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        22.784,
+        22.761,
+        22.53
+      ],
+      "retained_bytes": [],
+      "error": 1.02e-08,
+      "ms": 22.761,
+      "limit": 59.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a09",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a09.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        24.561,
+        24.445,
+        24.736
+      ],
+      "retained_bytes": [],
+      "error": 1.205e-08,
+      "ms": 24.561,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        22.609,
+        22.622,
+        22.353
+      ],
+      "retained_bytes": [],
+      "error": 1.02e-08,
+      "ms": 22.609,
+      "limit": 59.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_crt_medium"
+      ],
+      "samples_ms": [
+        24.523,
+        24.534,
+        24.617
+      ],
+      "retained_bytes": [],
+      "error": 1.205e-08,
+      "ms": 24.534,
+      "limit": 59.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        22.514,
+        22.595,
+        22.508
+      ],
+      "retained_bytes": [],
+      "error": 1.02e-08,
+      "ms": 22.514,
+      "limit": 59.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a10",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a10.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.478,
+        13.451,
+        13.443
+      ],
+      "retained_bytes": [],
+      "error": 2.47e-07,
+      "ms": 13.451,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        12.633,
+        12.647,
+        12.642
+      ],
+      "retained_bytes": [],
+      "error": 6.834e-09,
+      "ms": 12.642,
+      "limit": 33.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_simt128"
+      ],
+      "samples_ms": [
+        13.488,
+        13.571,
+        13.462
+      ],
+      "retained_bytes": [],
+      "error": 2.47e-07,
+      "ms": 13.488,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        12.65,
+        12.647,
+        12.647
+      ],
+      "retained_bytes": [],
+      "error": 6.834e-09,
+      "ms": 12.647,
+      "limit": 33.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a10",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a10.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        12.642,
+        12.648,
+        12.686
+      ],
+      "retained_bytes": [],
+      "error": 6.834e-09,
+      "ms": 12.648,
+      "limit": 33.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.509,
+        13.469,
+        13.453
+      ],
+      "retained_bytes": [],
+      "error": 2.47e-07,
+      "ms": 13.469,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_simt128"
+      ],
+      "samples_ms": [
+        13.521,
+        13.559,
+        13.454
+      ],
+      "retained_bytes": [],
+      "error": 2.47e-07,
+      "ms": 13.521,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        12.662,
+        12.65,
+        12.65
+      ],
+      "retained_bytes": [],
+      "error": 6.834e-09,
+      "ms": 12.65,
+      "limit": 33.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a10",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a10.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.577,
+        13.599,
+        13.542
+      ],
+      "retained_bytes": [],
+      "error": 2.47e-07,
+      "ms": 13.577,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        12.686,
+        12.68,
+        12.696
+      ],
+      "retained_bytes": [],
+      "error": 6.834e-09,
+      "ms": 12.686,
+      "limit": 33.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_simt128"
+      ],
+      "samples_ms": [
+        13.615,
+        13.698,
+        13.575
+      ],
+      "retained_bytes": [],
+      "error": 2.47e-07,
+      "ms": 13.615,
+      "limit": 33.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        12.72,
+        12.704,
+        12.717
+      ],
+      "retained_bytes": [],
+      "error": 6.834e-09,
+      "ms": 12.717,
+      "limit": 33.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a11",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a11.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        26.824,
+        26.859,
+        26.942
+      ],
+      "retained_bytes": [],
+      "error": 2.176e-08,
+      "ms": 26.859,
+      "limit": 67.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        22.993,
+        23.16,
+        23.611
+      ],
+      "retained_bytes": [],
+      "error": 9.111e-09,
+      "ms": 23.16,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_medium_linear"
+      ],
+      "samples_ms": [
+        26.893,
+        26.843,
+        27.049
+      ],
+      "retained_bytes": [],
+      "error": 2.176e-08,
+      "ms": 26.893,
+      "limit": 67.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        22.972,
+        23.297,
+        23.141
+      ],
+      "retained_bytes": [],
+      "error": 9.111e-09,
+      "ms": 23.141,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a11",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a11.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        23.304,
+        23.395,
+        22.876
+      ],
+      "retained_bytes": [],
+      "error": 9.111e-09,
+      "ms": 23.304,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        26.833,
+        26.876,
+        27.092
+      ],
+      "retained_bytes": [],
+      "error": 2.176e-08,
+      "ms": 26.876,
+      "limit": 67.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_medium_linear"
+      ],
+      "samples_ms": [
+        27.004,
+        26.92,
+        27.302
+      ],
+      "retained_bytes": [],
+      "error": 2.176e-08,
+      "ms": 27.004,
+      "limit": 67.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        23.205,
+        23.506,
+        23.061
+      ],
+      "retained_bytes": [],
+      "error": 9.111e-09,
+      "ms": 23.205,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a11",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a11.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        26.855,
+        26.818,
+        27.183
+      ],
+      "retained_bytes": [],
+      "error": 2.176e-08,
+      "ms": 26.855,
+      "limit": 67.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        23.141,
+        23.339,
+        23.017
+      ],
+      "retained_bytes": [],
+      "error": 9.111e-09,
+      "ms": 23.141,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r81_medium_linear"
+      ],
+      "samples_ms": [
+        26.878,
+        26.929,
+        27.111
+      ],
+      "retained_bytes": [],
+      "error": 2.176e-08,
+      "ms": 26.929,
+      "limit": 67.0,
+      "memory": 1344.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        22.941,
+        23.32,
+        23.153
+      ],
+      "retained_bytes": [],
+      "error": 9.111e-09,
+      "ms": 23.153,
+      "limit": 67.0,
+      "memory": 576.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a12",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a12.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        11.022,
+        11.098,
+        11.128
+      ],
+      "retained_bytes": [],
+      "error": 2.672e-07,
+      "ms": 11.098,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        9.856,
+        9.832,
+        9.818
+      ],
+      "retained_bytes": [],
+      "error": 1.046e-08,
+      "ms": 9.832,
+      "limit": 25.0,
+      "memory": 352.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_simt128"
+      ],
+      "samples_ms": [
+        11.03,
+        11.119,
+        11.304
+      ],
+      "retained_bytes": [],
+      "error": 2.672e-07,
+      "ms": 11.119,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        9.816,
+        9.821,
+        9.833
+      ],
+      "retained_bytes": [],
+      "error": 1.046e-08,
+      "ms": 9.821,
+      "limit": 25.0,
+      "memory": 352.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a12",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a12.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        9.708,
+        9.714,
+        9.725
+      ],
+      "retained_bytes": [],
+      "error": 1.046e-08,
+      "ms": 9.714,
+      "limit": 25.0,
+      "memory": 352.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        10.825,
+        10.793,
+        10.81
+      ],
+      "retained_bytes": [],
+      "error": 2.672e-07,
+      "ms": 10.81,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_simt128"
+      ],
+      "samples_ms": [
+        10.826,
+        10.865,
+        10.879
+      ],
+      "retained_bytes": [],
+      "error": 2.672e-07,
+      "ms": 10.865,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        9.748,
+        9.728,
+        9.73
+      ],
+      "retained_bytes": [],
+      "error": 1.046e-08,
+      "ms": 9.73,
+      "limit": 25.0,
+      "memory": 352.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a12",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a12.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        10.817,
+        10.801,
+        10.87
+      ],
+      "retained_bytes": [],
+      "error": 2.672e-07,
+      "ms": 10.817,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        9.712,
+        9.712,
+        9.712
+      ],
+      "retained_bytes": [],
+      "error": 1.046e-08,
+      "ms": 9.712,
+      "limit": 25.0,
+      "memory": 352.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_simt128"
+      ],
+      "samples_ms": [
+        10.827,
+        10.812,
+        10.91
+      ],
+      "retained_bytes": [],
+      "error": 2.672e-07,
+      "ms": 10.827,
+      "limit": 25.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_mixed_kahan"
+      ],
+      "samples_ms": [
+        9.722,
+        9.714,
+        9.727
+      ],
+      "retained_bytes": [],
+      "error": 1.046e-08,
+      "ms": 9.722,
+      "limit": 25.0,
+      "memory": 352.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a13",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a13.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.44,
+        6.439,
+        6.454
+      ],
+      "retained_bytes": [],
+      "error": 3.262e-15,
+      "ms": 6.44,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.073,
+        6.06,
+        6.049
+      ],
+      "retained_bytes": [],
+      "error": 7.331e-15,
+      "ms": 6.06,
+      "limit": 35.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.452,
+        6.436,
+        6.435
+      ],
+      "retained_bytes": [],
+      "error": 3.262e-15,
+      "ms": 6.436,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.084,
+        6.085,
+        6.084
+      ],
+      "retained_bytes": [],
+      "error": 7.331e-15,
+      "ms": 6.084,
+      "limit": 35.0,
+      "memory": 704.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a13",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a13.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.074,
+        6.074,
+        6.075
+      ],
+      "retained_bytes": [],
+      "error": 7.331e-15,
+      "ms": 6.074,
+      "limit": 35.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.452,
+        6.448,
+        6.436
+      ],
+      "retained_bytes": [],
+      "error": 3.262e-15,
+      "ms": 6.448,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.46,
+        6.44,
+        6.451
+      ],
+      "retained_bytes": [],
+      "error": 3.262e-15,
+      "ms": 6.451,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.063,
+        6.076,
+        6.119
+      ],
+      "retained_bytes": [],
+      "error": 7.331e-15,
+      "ms": 6.076,
+      "limit": 35.0,
+      "memory": 704.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a13",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a13.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.397,
+        6.378,
+        6.377
+      ],
+      "retained_bytes": [],
+      "error": 3.262e-15,
+      "ms": 6.378,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.058,
+        6.037,
+        6.029
+      ],
+      "retained_bytes": [],
+      "error": 7.331e-15,
+      "ms": 6.037,
+      "limit": 35.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.415,
+        6.414,
+        6.402
+      ],
+      "retained_bytes": [],
+      "error": 3.262e-15,
+      "ms": 6.414,
+      "limit": 35.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.046,
+        6.021,
+        6.031
+      ],
+      "retained_bytes": [],
+      "error": 7.331e-15,
+      "ms": 6.031,
+      "limit": 35.0,
+      "memory": 704.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a14",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a14.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.829,
+        41.188,
+        43.427
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.829,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.556,
+        41.062,
+        41.595
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.556,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.72,
+        41.811,
+        41.422
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.72,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        42.091,
+        41.248,
+        41.243
+      ],
+      "retained_bytes": [
+        0,
+        2113929216,
+        2113929216,
+        2113929216
+      ],
+      "error": 2.76e-15,
+      "ms": 41.248,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a14",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a14.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.546,
+        41.271,
+        41.204
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.271,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.51,
+        40.843,
+        41.052
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.052,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.42,
+        40.888,
+        41.253
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.253,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.351,
+        41.335,
+        41.179
+      ],
+      "retained_bytes": [
+        0,
+        2113929216,
+        2113929216,
+        2113929216
+      ],
+      "error": 2.76e-15,
+      "ms": 41.335,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a14",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a14.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.598,
+        41.214,
+        41.203
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.214,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.77,
+        41.705,
+        41.309
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.705,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.403,
+        41.247,
+        41.299
+      ],
+      "retained_bytes": [],
+      "error": 2.76e-15,
+      "ms": 41.299,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.237,
+        41.002,
+        40.783
+      ],
+      "retained_bytes": [
+        0,
+        2113929216,
+        2113929216,
+        2113929216
+      ],
+      "error": 2.76e-15,
+      "ms": 41.002,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a15",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a15.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        14.041,
+        13.912,
+        13.913
+      ],
+      "retained_bytes": [],
+      "error": 4.183e-14,
+      "ms": 13.913,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.505,
+        13.083,
+        13.003
+      ],
+      "retained_bytes": [],
+      "error": 8.237e-14,
+      "ms": 13.083,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        13.898,
+        13.81,
+        13.864
+      ],
+      "retained_bytes": [],
+      "error": 4.183e-14,
+      "ms": 13.864,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        12.984,
+        12.934,
+        12.903
+      ],
+      "retained_bytes": [],
+      "error": 8.237e-14,
+      "ms": 12.934,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a15",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a15.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        12.913,
+        12.907,
+        12.784
+      ],
+      "retained_bytes": [],
+      "error": 8.237e-14,
+      "ms": 12.907,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.815,
+        13.751,
+        13.738
+      ],
+      "retained_bytes": [],
+      "error": 4.183e-14,
+      "ms": 13.751,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        13.823,
+        13.8,
+        13.724
+      ],
+      "retained_bytes": [],
+      "error": 4.183e-14,
+      "ms": 13.8,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        12.914,
+        12.914,
+        12.883
+      ],
+      "retained_bytes": [],
+      "error": 8.237e-14,
+      "ms": 12.914,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a15",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a15.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        13.785,
+        13.753,
+        13.693
+      ],
+      "retained_bytes": [],
+      "error": 4.183e-14,
+      "ms": 13.753,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        12.896,
+        12.871,
+        12.828
+      ],
+      "retained_bytes": [],
+      "error": 8.237e-14,
+      "ms": 12.871,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        14.01,
+        13.79,
+        13.835
+      ],
+      "retained_bytes": [],
+      "error": 4.183e-14,
+      "ms": 13.835,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        12.912,
+        12.905,
+        12.866
+      ],
+      "retained_bytes": [],
+      "error": 8.237e-14,
+      "ms": 12.905,
+      "limit": 57.0,
+      "memory": 672.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a16",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a16.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.181,
+        1.17,
+        1.177
+      ],
+      "retained_bytes": [],
+      "error": 4.456e-15,
+      "ms": 1.177,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.174,
+        1.18,
+        1.17
+      ],
+      "retained_bytes": [],
+      "error": 9.508e-15,
+      "ms": 1.174,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        1.169,
+        1.169,
+        1.173
+      ],
+      "retained_bytes": [],
+      "error": 4.456e-15,
+      "ms": 1.169,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        1.24,
+        1.181,
+        1.195
+      ],
+      "retained_bytes": [],
+      "error": 9.508e-15,
+      "ms": 1.195,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a16",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a16.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.177,
+        1.167,
+        1.169
+      ],
+      "retained_bytes": [],
+      "error": 9.508e-15,
+      "ms": 1.169,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.205,
+        1.21,
+        1.17
+      ],
+      "retained_bytes": [],
+      "error": 4.456e-15,
+      "ms": 1.205,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        1.169,
+        1.169,
+        1.171
+      ],
+      "retained_bytes": [],
+      "error": 4.456e-15,
+      "ms": 1.169,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        1.169,
+        1.172,
+        1.168
+      ],
+      "retained_bytes": [],
+      "error": 9.508e-15,
+      "ms": 1.169,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a16",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a16.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.178,
+        1.173,
+        1.168
+      ],
+      "retained_bytes": [],
+      "error": 4.456e-15,
+      "ms": 1.173,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.253,
+        1.177,
+        1.174
+      ],
+      "retained_bytes": [],
+      "error": 9.508e-15,
+      "ms": 1.177,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        1.195,
+        1.171,
+        1.211
+      ],
+      "retained_bytes": [],
+      "error": 4.456e-15,
+      "ms": 1.195,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        1.181,
+        1.171,
+        1.17
+      ],
+      "retained_bytes": [],
+      "error": 9.508e-15,
+      "ms": 1.171,
+      "limit": 7.7,
+      "memory": 384.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a17",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a17.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.607,
+        40.713,
+        40.551
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 40.713,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.481,
+        40.805,
+        40.686
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 40.805,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.448,
+        40.762,
+        40.891
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 40.891,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.169,
+        40.945,
+        40.71
+      ],
+      "retained_bytes": [
+        0,
+        2113929216,
+        2113929216,
+        2113929216
+      ],
+      "error": 2.667e-15,
+      "ms": 40.945,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a17",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a17.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.596,
+        42.035,
+        41.371
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 41.596,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.977,
+        41.62,
+        41.134
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 41.62,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.992,
+        41.538,
+        40.975
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 41.538,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        42.021,
+        41.497,
+        41.214
+      ],
+      "retained_bytes": [
+        0,
+        2113929216,
+        2113929216,
+        2113929216
+      ],
+      "error": 2.667e-15,
+      "ms": 41.497,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a17",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a17.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.303,
+        41.165,
+        41.138
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 41.165,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        41.313,
+        40.921,
+        42.357
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 41.313,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.417,
+        41.09,
+        41.437
+      ],
+      "retained_bytes": [],
+      "error": 2.667e-15,
+      "ms": 41.417,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        41.582,
+        40.799,
+        40.826
+      ],
+      "retained_bytes": [
+        0,
+        2113929216,
+        2113929216,
+        2113929216
+      ],
+      "error": 2.667e-15,
+      "ms": 40.826,
+      "limit": 290.0,
+      "memory": 2080.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a18",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a18.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.439,
+        6.436,
+        6.432
+      ],
+      "retained_bytes": [],
+      "error": 2.831e-15,
+      "ms": 6.436,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.505,
+        6.481,
+        6.497
+      ],
+      "retained_bytes": [],
+      "error": 5.491e-15,
+      "ms": 6.497,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.44,
+        6.439,
+        6.441
+      ],
+      "retained_bytes": [],
+      "error": 2.831e-15,
+      "ms": 6.44,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.439,
+        6.44,
+        6.43
+      ],
+      "retained_bytes": [],
+      "error": 5.491e-15,
+      "ms": 6.439,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a18",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a18.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.435,
+        6.425,
+        6.441
+      ],
+      "retained_bytes": [],
+      "error": 5.491e-15,
+      "ms": 6.435,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.559,
+        6.495,
+        6.493
+      ],
+      "retained_bytes": [],
+      "error": 2.831e-15,
+      "ms": 6.495,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.616,
+        6.55,
+        6.526
+      ],
+      "retained_bytes": [],
+      "error": 2.831e-15,
+      "ms": 6.55,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.439,
+        6.431,
+        6.429
+      ],
+      "retained_bytes": [],
+      "error": 5.491e-15,
+      "ms": 6.431,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a18",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a18.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.518,
+        6.419,
+        6.447
+      ],
+      "retained_bytes": [],
+      "error": 2.831e-15,
+      "ms": 6.447,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.506,
+        6.483,
+        6.45
+      ],
+      "retained_bytes": [],
+      "error": 5.491e-15,
+      "ms": 6.483,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.564,
+        6.488,
+        6.527
+      ],
+      "retained_bytes": [],
+      "error": 2.831e-15,
+      "ms": 6.527,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.443,
+        6.43,
+        6.445
+      ],
+      "retained_bytes": [],
+      "error": 5.491e-15,
+      "ms": 6.443,
+      "limit": 43.0,
+      "memory": 736.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a19",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a19.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.052,
+        6.041,
+        6.056
+      ],
+      "retained_bytes": [],
+      "error": 3.839e-14,
+      "ms": 6.052,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.058,
+        6.049,
+        6.056
+      ],
+      "retained_bytes": [],
+      "error": 6.76e-14,
+      "ms": 6.056,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.054,
+        6.045,
+        6.07
+      ],
+      "retained_bytes": [],
+      "error": 3.839e-14,
+      "ms": 6.054,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.056,
+        6.057,
+        6.039
+      ],
+      "retained_bytes": [],
+      "error": 6.76e-14,
+      "ms": 6.056,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a19",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a19.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.06,
+        6.047,
+        6.056
+      ],
+      "retained_bytes": [],
+      "error": 6.76e-14,
+      "ms": 6.056,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.065,
+        6.056,
+        6.082
+      ],
+      "retained_bytes": [],
+      "error": 3.839e-14,
+      "ms": 6.065,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.129,
+        6.086,
+        6.087
+      ],
+      "retained_bytes": [],
+      "error": 3.839e-14,
+      "ms": 6.087,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.108,
+        6.115,
+        6.118
+      ],
+      "retained_bytes": [],
+      "error": 6.76e-14,
+      "ms": 6.115,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a19",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a19.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.039,
+        6.025,
+        6.028
+      ],
+      "retained_bytes": [],
+      "error": 3.839e-14,
+      "ms": 6.028,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.037,
+        6.025,
+        6.025
+      ],
+      "retained_bytes": [],
+      "error": 6.76e-14,
+      "ms": 6.025,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        6.039,
+        6.023,
+        6.028
+      ],
+      "retained_bytes": [],
+      "error": 3.839e-14,
+      "ms": 6.028,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r9_crt_bound"
+      ],
+      "samples_ms": [
+        6.033,
+        6.034,
+        6.041
+      ],
+      "retained_bytes": [],
+      "error": 6.76e-14,
+      "ms": 6.034,
+      "limit": 43.0,
+      "memory": 704.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a20",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a20.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        21.047,
+        21.015,
+        21.086
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.047,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        21.133,
+        21.04,
+        21.046
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.046,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        21.005,
+        20.869,
+        21.022
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.005,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        20.912,
+        20.914,
+        21.086
+      ],
+      "retained_bytes": [
+        0,
+        1673527296,
+        1673527296,
+        1673527296
+      ],
+      "error": 2.246e-15,
+      "ms": 20.914,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a20",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a20.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        21.243,
+        21.17,
+        20.857
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.17,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        21.191,
+        20.912,
+        21.141
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.141,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        21.019,
+        20.85,
+        20.914
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 20.914,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        21.257,
+        20.959,
+        21.093
+      ],
+      "retained_bytes": [
+        0,
+        1673527296,
+        1673527296,
+        1673527296
+      ],
+      "error": 2.246e-15,
+      "ms": 21.093,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a20",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a20.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        21.291,
+        21.266,
+        21.245
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.266,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        21.259,
+        20.959,
+        21.183
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.183,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        21.061,
+        20.914,
+        21.077
+      ],
+      "retained_bytes": [],
+      "error": 2.246e-15,
+      "ms": 21.061,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r8_tma_sw64"
+      ],
+      "samples_ms": [
+        21.221,
+        21.006,
+        21.131
+      ],
+      "retained_bytes": [
+        0,
+        1673527296,
+        1673527296,
+        1673527296
+      ],
+      "error": 2.246e-15,
+      "ms": 21.131,
+      "limit": 130.0,
+      "memory": 1632.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a21",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a21.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.976,
+        0.98,
+        0.978
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 0.978,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.974,
+        0.972,
+        0.976
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 0.974,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        1.013,
+        1.002,
+        0.996
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 1.002,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        1.043,
+        0.984,
+        0.99
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.387e-09,
+      "ms": 0.99,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a21",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a21.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.968,
+        0.977,
+        0.987
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 0.977,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.968,
+        0.967,
+        0.968
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 0.968,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.978,
+        0.978,
+        0.979
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 0.978,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        1.008,
+        0.988,
+        0.991
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.387e-09,
+      "ms": 0.991,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a21",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a21.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.972,
+        0.973,
+        0.975
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 0.973,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.968,
+        0.978,
+        0.974
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 0.974,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.993,
+        1.026,
+        1.007
+      ],
+      "retained_bytes": [],
+      "error": 1.387e-09,
+      "ms": 1.007,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.991,
+        0.988,
+        1.003
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.387e-09,
+      "ms": 0.991,
+      "limit": 5.1,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a22",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a22.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.299,
+        6.231,
+        6.222
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.231,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.188,
+        6.19,
+        6.264
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.19,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_fp64_32x16"
+      ],
+      "samples_ms": [
+        6.167,
+        6.222,
+        6.277
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.222,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_fp64_32x16"
+      ],
+      "samples_ms": [
+        6.665,
+        6.214,
+        6.357
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 3.494e-16,
+      "ms": 6.357,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a22",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a22.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.269,
+        6.062,
+        6.143
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.143,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.265,
+        6.127,
+        6.127
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.127,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_fp64_32x16"
+      ],
+      "samples_ms": [
+        6.204,
+        6.119,
+        6.161
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.161,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_fp64_32x16"
+      ],
+      "samples_ms": [
+        6.217,
+        6.162,
+        6.14
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 3.494e-16,
+      "ms": 6.162,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a22",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a22.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.109,
+        6.121,
+        6.187
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.121,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        6.116,
+        6.168,
+        6.126
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.126,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_fp64_32x16"
+      ],
+      "samples_ms": [
+        6.123,
+        6.228,
+        6.125
+      ],
+      "retained_bytes": [],
+      "error": 3.494e-16,
+      "ms": 6.125,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_fp64_32x16"
+      ],
+      "samples_ms": [
+        6.182,
+        6.194,
+        6.175
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 3.494e-16,
+      "ms": 6.182,
+      "limit": 64.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a23",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a23.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.962,
+        0.961,
+        0.959
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.961,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.959,
+        0.959,
+        0.961
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.959,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.967,
+        0.965,
+        0.965
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.965,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.964,
+        0.975,
+        0.969
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.047e-07,
+      "ms": 0.969,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a23",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a23.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.965,
+        0.967,
+        0.97
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.967,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.97,
+        0.968,
+        0.97
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.97,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.978,
+        0.976,
+        0.977
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.977,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.976,
+        0.979,
+        0.979
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.047e-07,
+      "ms": 0.979,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a23",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a23.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.963,
+        0.961,
+        0.961
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.961,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.962,
+        0.964,
+        0.964
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.964,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.966,
+        0.987,
+        0.966
+      ],
+      "retained_bytes": [],
+      "error": 1.047e-07,
+      "ms": 0.966,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_native64"
+      ],
+      "samples_ms": [
+        0.969,
+        0.968,
+        0.973
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.047e-07,
+      "ms": 0.969,
+      "limit": 2.7,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a24",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a24.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.59,
+        2.602,
+        2.595
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.595,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.597,
+        2.6,
+        2.597
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.597,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v2_tiled_split_fp32"
+      ],
+      "samples_ms": [
+        2.598,
+        2.614,
+        2.616
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.614,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v2_tiled_split_fp32"
+      ],
+      "samples_ms": [
+        2.597,
+        2.606,
+        2.611
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 4.663e-09,
+      "ms": 2.606,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a24",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a24.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.593,
+        2.597,
+        2.602
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.597,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.586,
+        2.595,
+        2.597
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.595,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v2_tiled_split_fp32"
+      ],
+      "samples_ms": [
+        2.589,
+        2.655,
+        2.607
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.607,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v2_tiled_split_fp32"
+      ],
+      "samples_ms": [
+        2.602,
+        2.607,
+        2.61
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 4.663e-09,
+      "ms": 2.607,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a24",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a24.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.575,
+        2.583,
+        2.586
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.583,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.583,
+        2.59,
+        2.596
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.59,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v2_tiled_split_fp32"
+      ],
+      "samples_ms": [
+        2.595,
+        2.596,
+        2.592
+      ],
+      "retained_bytes": [],
+      "error": 4.663e-09,
+      "ms": 2.595,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v2_tiled_split_fp32"
+      ],
+      "samples_ms": [
+        2.6,
+        2.597,
+        2.593
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 4.663e-09,
+      "ms": 2.597,
+      "limit": 18.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a25",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a25.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.008,
+        0.008,
+        0.007
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.008,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.008,
+        0.008,
+        0.007
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.008,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.01,
+        0.009,
+        0.008
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.009,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.011,
+        0.01,
+        0.008
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 9.901e-09,
+      "ms": 0.01,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a25",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a25.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.008,
+        0.008,
+        0.008
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.008,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.008,
+        0.008,
+        0.007
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.008,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.012,
+        0.012,
+        0.011
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.012,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.012,
+        0.012,
+        0.012
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 9.901e-09,
+      "ms": 0.012,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a25",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a25.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.009,
+        0.009,
+        0.008
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.009,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.009,
+        0.008,
+        0.008
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.008,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.011,
+        0.01,
+        0.01
+      ],
+      "retained_bytes": [],
+      "error": 9.901e-09,
+      "ms": 0.01,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_gemv_vec"
+      ],
+      "samples_ms": [
+        0.013,
+        0.012,
+        0.012
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 9.901e-09,
+      "ms": 0.012,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a26",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a26.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.389,
+        1.364,
+        1.344
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.364,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.386,
+        1.362,
+        1.345
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.362,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_native_group"
+      ],
+      "samples_ms": [
+        1.392,
+        1.368,
+        1.349
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.368,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_native_group"
+      ],
+      "samples_ms": [
+        1.4,
+        1.368,
+        1.35
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 5.789e-07,
+      "ms": 1.368,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a26",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a26.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.39,
+        1.366,
+        1.348
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.366,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.391,
+        1.367,
+        1.344
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.367,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_native_group"
+      ],
+      "samples_ms": [
+        1.4,
+        1.374,
+        1.349
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.374,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_native_group"
+      ],
+      "samples_ms": [
+        1.404,
+        1.377,
+        1.359
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 5.789e-07,
+      "ms": 1.377,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a26",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a26.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.388,
+        1.364,
+        1.342
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.364,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.397,
+        1.375,
+        1.348
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.375,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_native_group"
+      ],
+      "samples_ms": [
+        1.398,
+        1.369,
+        1.347
+      ],
+      "retained_bytes": [],
+      "error": 5.789e-07,
+      "ms": 1.369,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_native_group"
+      ],
+      "samples_ms": [
+        1.398,
+        1.37,
+        1.346
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 5.789e-07,
+      "ms": 1.37,
+      "limit": 4.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a27",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a27.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.765,
+        5.388,
+        5.958
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 5.388,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.745,
+        1.721,
+        1.716
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 1.721,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_int_stream_p8"
+      ],
+      "samples_ms": [
+        5.516,
+        1.752,
+        1.833
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 1.833,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_int_stream_p8"
+      ],
+      "samples_ms": [
+        3.452,
+        6.444,
+        2.394
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.654e-16,
+      "ms": 3.452,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a27",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a27.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.756,
+        1.859,
+        1.746
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 1.756,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.87,
+        1.981,
+        3.782
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 1.981,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_int_stream_p8"
+      ],
+      "samples_ms": [
+        1.761,
+        1.736,
+        1.744
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 1.744,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_int_stream_p8"
+      ],
+      "samples_ms": [
+        1.771,
+        1.752,
+        2.667
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.654e-16,
+      "ms": 1.771,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a27",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a27.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        1.758,
+        5.846,
+        15.539
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 5.846,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        2.639,
+        4.976,
+        3.926
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 3.926,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r1_int_stream_p8"
+      ],
+      "samples_ms": [
+        1.762,
+        1.733,
+        1.737
+      ],
+      "retained_bytes": [],
+      "error": 1.654e-16,
+      "ms": 1.737,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r1_int_stream_p8"
+      ],
+      "samples_ms": [
+        1.772,
+        3.171,
+        4.819
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.654e-16,
+      "ms": 3.171,
+      "limit": 7.2,
+      "memory": 64.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a28",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a28.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.052,
+        0.05,
+        0.052
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.052,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.052,
+        0.05,
+        0.05
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.05,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_split32"
+      ],
+      "samples_ms": [
+        0.054,
+        0.06,
+        0.053
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.054,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_split32"
+      ],
+      "samples_ms": [
+        0.055,
+        0.056,
+        0.053
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 9.19e-05,
+      "ms": 0.055,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a28",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a28.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.051,
+        0.05,
+        0.05
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.05,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.051,
+        0.05,
+        0.05
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.05,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_split32"
+      ],
+      "samples_ms": [
+        0.055,
+        0.054,
+        0.053
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.054,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_split32"
+      ],
+      "samples_ms": [
+        0.055,
+        0.065,
+        0.068
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 9.19e-05,
+      "ms": 0.065,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a28",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a28.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.052,
+        0.051,
+        0.05
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.051,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.052,
+        0.052,
+        0.05
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.052,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r6_split32"
+      ],
+      "samples_ms": [
+        0.055,
+        0.054,
+        0.054
+      ],
+      "retained_bytes": [],
+      "error": 9.19e-05,
+      "ms": 0.054,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r6_split32"
+      ],
+      "samples_ms": [
+        0.055,
+        0.056,
+        0.056
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 9.19e-05,
+      "ms": 0.056,
+      "limit": 1.6,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a29",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a29.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.102,
+        0.086,
+        0.085
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.086,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.103,
+        0.086,
+        0.085
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.086,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.107,
+        0.089,
+        0.089
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.089,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.106,
+        0.091,
+        0.089
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.55e-07,
+      "ms": 0.091,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a29",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a29.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.102,
+        0.085,
+        0.086
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.086,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.103,
+        0.085,
+        0.084
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.085,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.109,
+        0.089,
+        0.088
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.089,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.109,
+        0.104,
+        0.091
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.55e-07,
+      "ms": 0.104,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a29",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a29.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.102,
+        0.083,
+        0.082
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.083,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.102,
+        0.088,
+        0.082
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.088,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.106,
+        0.088,
+        0.091
+      ],
+      "retained_bytes": [],
+      "error": 1.55e-07,
+      "ms": 0.091,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.104,
+        0.088,
+        0.085
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.55e-07,
+      "ms": 0.088,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a30",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a30.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.093,
+        0.07,
+        0.068
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.07,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.092,
+        0.071,
+        0.068
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.071,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.096,
+        0.075,
+        0.073
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.075,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.095,
+        0.076,
+        0.09
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.051e-07,
+      "ms": 0.09,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a30",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a30.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.092,
+        0.077,
+        0.069
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.077,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.092,
+        0.07,
+        0.069
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.07,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.094,
+        0.075,
+        0.073
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.075,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.095,
+        0.075,
+        0.075
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.051e-07,
+      "ms": 0.075,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a30",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a30.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.093,
+        0.07,
+        0.069
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.07,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.092,
+        0.07,
+        0.069
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.07,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.096,
+        0.077,
+        0.073
+      ],
+      "retained_bytes": [],
+      "error": 1.051e-07,
+      "ms": 0.077,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.098,
+        0.075,
+        0.074
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 1.051e-07,
+      "ms": 0.075,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a31",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a31.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.14,
+        0.119,
+        0.118
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.119,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.14,
+        0.118,
+        0.118
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.118,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_batch_fp32"
+      ],
+      "samples_ms": [
+        0.144,
+        0.128,
+        0.123
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.128,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_batch_fp32"
+      ],
+      "samples_ms": [
+        0.144,
+        0.124,
+        0.124
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 2.446e-07,
+      "ms": 0.124,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a31",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a31.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.138,
+        0.118,
+        0.119
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.119,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.139,
+        0.121,
+        0.118
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.121,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_batch_fp32"
+      ],
+      "samples_ms": [
+        0.144,
+        0.123,
+        0.122
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.123,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_batch_fp32"
+      ],
+      "samples_ms": [
+        0.145,
+        0.127,
+        0.125
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 2.446e-07,
+      "ms": 0.127,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a31",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a31.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.139,
+        0.119,
+        0.118
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.119,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.141,
+        0.119,
+        0.118
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.119,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "v4_batch_fp32"
+      ],
+      "samples_ms": [
+        0.142,
+        0.123,
+        0.122
+      ],
+      "retained_bytes": [],
+      "error": 2.446e-07,
+      "ms": 0.123,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "v4_batch_fp32"
+      ],
+      "samples_ms": [
+        0.141,
+        0.128,
+        0.124
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 2.446e-07,
+      "ms": 0.128,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a32",
+    "trial": 1,
+    "slurm_exit": 0,
+    "log": "a32.pair1.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.225,
+        0.154,
+        0.153
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.154,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.229,
+        0.154,
+        0.153
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.154,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.231,
+        0.158,
+        0.158
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.158,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.238,
+        0.16,
+        0.158
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 0.000192,
+      "ms": 0.16,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a32",
+    "trial": 2,
+    "slurm_exit": 0,
+    "log": "a32.pair2.log",
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.231,
+        0.153,
+        0.152
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.153,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.235,
+        0.154,
+        0.153
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.154,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.235,
+        0.158,
+        0.168
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.168,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.233,
+        0.16,
+        0.158
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 0.000192,
+      "ms": 0.16,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  },
+  {
+    "case": "a32",
+    "trial": 3,
+    "slurm_exit": 0,
+    "log": "a32.pair3.log",
+    "timing_base": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.225,
+        0.151,
+        0.152
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.152,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "timing_new": {
+      "status": "AC",
+      "paths": [],
+      "samples_ms": [
+        0.226,
+        0.153,
+        0.153
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.153,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_base": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.229,
+        0.158,
+        0.156
+      ],
+      "retained_bytes": [],
+      "error": 0.000192,
+      "ms": 0.158,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    },
+    "trace_new": {
+      "status": "AC",
+      "paths": [
+        "r2_batch_vector"
+      ],
+      "samples_ms": [
+        0.235,
+        0.167,
+        0.157
+      ],
+      "retained_bytes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": 0.000192,
+      "ms": 0.167,
+      "limit": 1.0,
+      "memory": 32.0,
+      "exit": 0
+    }
+  }
+]

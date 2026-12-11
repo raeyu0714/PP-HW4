@@ -1,0 +1,49 @@
+srun: job 347253 queued and waiting for resources
+srun: job 347253 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 2370 MHz, 7001 MHz, 58, 88.56 W
+@@RUN TIMING base
+case direct-seg-tn: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+run 1: 0.272 ms, max err 6.410e-05 at (0,601,325)
+run 2: 0.273 ms, max err 6.410e-05 at (0,601,325)
+run 3: 0.286 ms, max err 6.410e-05 at (0,601,325)
+time: 0.272 0.273 0.286 ms, median 0.273 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=direct-seg-tn status=AC err=6.410e-05 at=(0,601,325) time_ms=0.273 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TIMING new
+case direct-seg-tn: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+run 1: 0.063 ms, max err 6.410e-05 at (0,601,325)
+run 2: 0.060 ms, max err 6.410e-05 at (0,601,325)
+run 3: 0.059 ms, max err 6.410e-05 at (0,601,325)
+time: 0.063 0.060 0.059 ms, median 0.060 ms, limit 10000.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=direct-seg-tn status=AC err=6.410e-05 at=(0,601,325) time_ms=0.060 limit_ms=10000.000 workspace_mib=32.0
+@@EXIT 0
+@@RUN TRACE base
+case direct-seg-tn: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+PP_GEMM path=r8_scaled_seg256 split=1
+run 1: 0.291 ms, max err 6.410e-05 at (0,601,325)
+run 2: 0.286 ms, max err 6.410e-05 at (0,601,325)
+run 3: 0.297 ms, max err 6.410e-05 at (0,601,325)
+time: 0.291 0.286 0.297 ms, median 0.291 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=direct-seg-tn status=AC err=6.410e-05 at=(0,601,325) time_ms=0.291 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0
+@@RUN TRACE new
+case direct-seg-tn: gemm M=640 N=576 K=576 op=TN fp32->fp32 lda=649 ldb=576 ldc=576 batch=1 alpha=0.5 beta=0 tol=0.001
+PP_GEMM path=r9_direct_seg split=1
+PP_GEMM path=r9_direct_seg split=1
+PP_GEMM path=r9_direct_seg split=1
+PP_GEMM path=r9_direct_seg split=1
+run 1: 0.069 ms, max err 6.410e-05 at (0,601,325)
+run 2: 0.064 ms, max err 6.410e-05 at (0,601,325)
+run 3: 0.062 ms, max err 6.410e-05 at (0,601,325)
+time: 0.069 0.064 0.062 ms, median 0.064 ms, limit 10000.000 ms
+workspace: 64.0 MiB (limit 4096 MiB)
+RESULT case=direct-seg-tn status=AC err=6.410e-05 at=(0,601,325) time_ms=0.064 limit_ms=10000.000 workspace_mib=64.0
+@@EXIT 0

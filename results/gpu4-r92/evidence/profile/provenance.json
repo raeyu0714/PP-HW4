@@ -1,0 +1,22 @@
+{
+  "baseline_sha": "b9c6542f780ff1ed17a43a080b8096266948b258",
+  "candidate_sha": "a09bceda680e02c2fc193247e11666acc56c9507",
+  "argv": [
+    "/home/pp26s108/hw4-r92-a09bced/scripts/r92_profile.py",
+    "--stage",
+    "profile",
+    "--baseline",
+    "/home/pp26s108/hw4-r82-b9c6542/build/hw4a",
+    "--candidate",
+    "/home/pp26s108/hw4-r92-a09bced/build/hw4a",
+    "--candidate-sha",
+    "a09bceda680e02c2fc193247e11666acc56c9507",
+    "--case-dir",
+    "/home/pp26s108/hw4-r92-a09bced/build/testcases",
+    "--out",
+    "/home/pp26s108/hw4-r92-a09bced/profile"
+  ],
+  "stage": "profile",
+  "baseline_sha256": "647f7e28ab4f9bca4f7f95141201315c176817dceb803ffdafa6604d50a7be79",
+  "candidate_sha256": "9991f28c051996dd532beb4f2eb568d7db369281a0cabadc84a3928bdb238617"
+}

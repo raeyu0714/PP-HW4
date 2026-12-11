@@ -1,0 +1,53 @@
+srun: job 347722 queued and waiting for resources
+srun: job 347722 has been allocated resources
+gpu4
+name, clocks.current.graphics [MHz], clocks.current.memory [MHz], temperature.gpu, power.draw [W]
+NVIDIA GeForce RTX 5090, 195 MHz, 405 MHz, 44, 24.63 W
+@@RUN TIMING base
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 24.561 ms, max err 1.205e-08 at (0,2365,1682)
+run 2: 24.445 ms, max err 1.205e-08 at (0,2365,1682)
+run 3: 24.736 ms, max err 1.205e-08 at (0,2365,1682)
+time: 24.561 24.445 24.736 ms, median 24.561 ms, limit 59.000 ms
+workspace: 1344.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=1.205e-08 at=(0,2365,1682) time_ms=24.561 limit_ms=59.000 workspace_mib=1344.0
+@@EXIT 0
+@@RUN TIMING new
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 22.609 ms, max err 1.020e-08 at (0,858,4545)
+run 2: 22.622 ms, max err 1.020e-08 at (0,858,4545)
+run 3: 22.353 ms, max err 1.020e-08 at (0,858,4545)
+time: 22.609 22.622 22.353 ms, median 22.609 ms, limit 59.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=1.020e-08 at=(0,858,4545) time_ms=22.609 limit_ms=59.000 workspace_mib=576.0
+@@EXIT 0
+@@RUN TRACE base
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+PP_GEMM path=r8_crt_medium split=1
+PP_GEMM r8 q=22 moduli=8 slab_rows=1024 swizzle=1 stages=2
+run 1: 24.523 ms, max err 1.205e-08 at (0,2365,1682)
+run 2: 24.534 ms, max err 1.205e-08 at (0,2365,1682)
+run 3: 24.617 ms, max err 1.205e-08 at (0,2365,1682)
+time: 24.523 24.534 24.617 ms, median 24.534 ms, limit 59.000 ms
+workspace: 1344.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=1.205e-08 at=(0,2365,1682) time_ms=24.534 limit_ms=59.000 workspace_mib=1344.0
+@@EXIT 0
+@@RUN TRACE new
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+PP_GEMM path=r9_mixed_kahan split=1
+run 1: 22.514 ms, max err 1.020e-08 at (0,858,4545)
+run 2: 22.595 ms, max err 1.020e-08 at (0,858,4545)
+run 3: 22.508 ms, max err 1.020e-08 at (0,858,4545)
+time: 22.514 22.595 22.508 ms, median 22.514 ms, limit 59.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=AC err=1.020e-08 at=(0,858,4545) time_ms=22.514 limit_ms=59.000 workspace_mib=576.0
+@@EXIT 0

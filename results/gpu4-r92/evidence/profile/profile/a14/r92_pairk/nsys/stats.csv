@@ -1,0 +1,44 @@
+Generating SQLite file /home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r92_pairk/nsys/capture.sqlite from /home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r92_pairk/nsys/capture.nsys-rep
+Processing [/home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r92_pairk/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+73.4,604523992,1,604523992.0,604523992.0,604523992,604523992,0.0,"void ppd::k_ref_gemm<double>(const T1 *, const T1 *, double *, ppd::RefGeo, int, long)"
+15.8,130475154,64,2038674.3,2032867.0,2004451,2091299,25367.6,"<unnamed>::r9::pairk(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, int *)"
+5.7,46941697,12,3911808.1,4966246.5,1118882,5692968,2056093.7,"void ppd::k_generate<double>(T1 *, ppd::GenSpec, ppd::GenKey)"
+1.9,15590900,64,243607.8,242880.5,240000,251904,2328.3,"<unnamed>::r3::crt_reconstruct(pp_gemm_desc, const int *, void *, const int *, const int *, <unnamed>::r3::Plan, int, int)"
+1.2,9979535,8,1247441.9,1268946.0,1070625,1399490,145500.9,"<unnamed>::r4::pack(pp_gemm_desc, const void *, signed char *, const int *, bool, int, int, int)"
+0.9,7777674,8,972209.3,982913.5,799265,1180481,143409.1,"<unnamed>::r4::analyze(pp_gemm_desc, const void *, int *, int *, bool, double)"
+0.5,4342182,3,1447394.0,1404386.0,1381442,1556354,95056.9,"void ppd::k_gemm_err<double>(const T1 *, const double *, const double *, const double *, const T1 *, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart *)"
+0.2,1439106,2,719553.0,719553.0,717921,721185,2308.0,"void ppd::k_negate<double>(T1 *, ppd::Geo)"
+0.1,980866,2,490433.0,490433.0,318849,662017,242656.4,"void ppd::k_norms<double>(const T1 *, double *, int, long, long, long, int)"
+0.1,685248,1,685248.0,685248.0,685248,685248,0.0,"void ppd::k_ref_combine<double>(double *, const double *, const T1 *, ppd::RefGeo, int, long, long, double, double)"
+0.1,682881,2,341440.5,341440.5,341185,341696,361.3,"void ppd::k_scan_values<double>(const T1 *, ppd::Geo, unsigned long long *)"
+0.0,228800,3,76266.7,73088.0,71520,84192,6908.2,"void ppd::k_check_padding<double>(const T1 *, ppd::Geo, unsigned long long *)"
+
+Processing [/home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r92_pairk/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_api_sum.py]... 
+Time (%),Total Time (ns),Num Calls,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+73.7,788007108,10,78800710.8,25886311.0,3100,606226393,186131626.5,cudaDeviceSynchronize
+12.3,131559202,135,974512.6,20590.0,11790,46021802,5057317.3,cudaMemGetInfo
+5.7,60720502,4,15180125.5,736625.0,19450,59227802,29372708.3,cudaFree
+2.6,27666707,2,13833353.5,13833353.5,1083897,26582810,18030454.3,cuLibraryLoadData
+2.6,27361504,11,2487409.5,94240.0,5610,22401192,6634608.0,cudaMemcpy
+1.4,14554509,9,1617167.7,4550.0,680,9652626,3416696.8,cudaMallocAsync
+0.9,9262943,14,661638.8,477513.5,2420,2232605,674224.8,cudaMalloc
+0.7,7758052,4,1939513.0,1916928.0,1843622,2080574,105788.7,cudaMemcpyAsync
+0.1,1162488,1,1162488.0,1162488.0,1162488,1162488,0.0,cudaStreamCreateWithFlags
+0.1,954108,170,5612.4,2990.0,2660,147241,12515.8,cudaLaunchKernel
+0.0,102970,4,25742.5,12520.0,9990,67940,28198.3,cudaMemsetAsync
+0.0,95521,170,561.9,110.0,100,36870,2974.2,cuKernelGetName
+0.0,85380,271,315.1,310.0,130,750,89.5,cuLibraryGetKernel
+0.0,56430,2,28215.0,28215.0,27010,29420,1704.1,cudaMemset
+0.0,26770,5,5354.0,2960.0,2690,14470,5115.5,cudaStreamSynchronize
+0.0,18240,8,2280.0,1685.0,830,5530,1662.0,cudaFreeAsync
+0.0,10200,8,1275.0,1110.0,210,3410,1208.5,cudaGetDriverEntryPointByVersion
+0.0,6430,8,803.8,500.0,260,2430,762.8,cuTensorMapEncodeTiled
+0.0,1970,1,1970.0,1970.0,1970,1970,0.0,cuModuleGetLoadingMode
+
+Processing [/home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r92_pairk/nsys/capture.sqlite] with [/opt/nvidia/nsight-systems/2026.1.3/target-linux-x64/reports/cuda_gpu_mem_time_sum.py]... 
+Time (%),Total Time (ns),Count,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Operation
+81.1,13024,12,1085.3,752.0,320,2848,826.3,[CUDA memcpy Device-to-Host]
+13.7,2208,6,368.0,256.0,256,608,173.8,[CUDA memset]
+5.2,832,3,277.3,288.0,256,288,18.5,[CUDA memcpy Host-to-Device]
+

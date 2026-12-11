@@ -1,0 +1,15 @@
+{
+  "stage": "arena",
+  "baseline_sha": "a09bceda680e02c2fc193247e11666acc56c9507",
+  "candidate_sha": "a09bceda680e02c2fc193247e11666acc56c9507",
+  "baseline_mode": "r91_keep",
+  "candidate_mode": "r92_keep",
+  "baseline_sha256": "9991f28c051996dd532beb4f2eb568d7db369281a0cabadc84a3928bdb238617",
+  "candidate_sha256": "9991f28c051996dd532beb4f2eb568d7db369281a0cabadc84a3928bdb238617",
+  "trials": 5,
+  "case_sha256": {
+    "a14": "550f18a1f4b25c2a64f2b42c5f3b1c88b23336b083c9a4d0e507f65fd6b2c291",
+    "a17": "dc491533c84d61fd3fbefa25e621a68b1ff43798496c19e0ed8e77b37fceda7b",
+    "a20": "e398af6e2d27bcf152606fdf5ec6a73ebb4081583b3809343f5dd3be62f00228"
+  }
+}

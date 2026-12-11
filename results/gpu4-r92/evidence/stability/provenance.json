@@ -1,0 +1,16 @@
+{
+  "stage": "stability",
+  "baseline_sha": "b9c6542f780ff1ed17a43a080b8096266948b258",
+  "candidate_sha": "a09bceda680e02c2fc193247e11666acc56c9507",
+  "baseline_mode": "r82_keep",
+  "candidate_mode": "r92_keep",
+  "baseline_sha256": "647f7e28ab4f9bca4f7f95141201315c176817dceb803ffdafa6604d50a7be79",
+  "candidate_sha256": "9991f28c051996dd532beb4f2eb568d7db369281a0cabadc84a3928bdb238617",
+  "trials": 10,
+  "case_sha256": {
+    "a01": "c6c7c6791bfe575b5f87d10d495c1d82a6ae5f89934d160243fddc5320c4fe17",
+    "a04": "0b3eaf36b921221a68f157b56166d54269b1dd6ecf55af9942172f5060d01afe",
+    "a07": "39b37f4c53abe30d8bda186aab6cb8dd890a94b30cfe843f5498774b9d7f3c93",
+    "a27": "230fd990af972a70dc3cad5b7991171269d7ed20542a66d66d987688047c6cc1"
+  }
+}

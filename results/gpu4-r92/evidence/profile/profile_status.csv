@@ -1,0 +1,14 @@
+case,mode,kind,kernel,exit,report,stats_exit,analysis_exit
+a14,r91_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r91_keep/nsys/capture.nsys-rep,0,0
+a14,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r92_keep/nsys/capture.nsys-rep,0,0
+a14,r92_pairk,nsys,pairk,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a14/r92_pairk/nsys/capture.nsys-rep,0,0
+a17,r91_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a17/r91_keep/nsys/capture.nsys-rep,0,0
+a17,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a17/r92_keep/nsys/capture.nsys-rep,0,0
+a17,r92_pairk,nsys,pairk,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a17/r92_pairk/nsys/capture.nsys-rep,0,0
+a20,r91_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a20/r91_keep/nsys/capture.nsys-rep,0,0
+a20,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a20/r92_keep/nsys/capture.nsys-rep,0,0
+a20,r92_pairk,nsys,pairk,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a20/r92_pairk/nsys/capture.nsys-rep,0,0
+a01,r82_keep,nsys,native128,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a01/r82_keep/nsys/capture.nsys-rep,0,0
+a01,r92_keep,nsys,native128,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a01/r92_keep/nsys/capture.nsys-rep,0,0
+a06,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a06/r92_keep/nsys/capture.nsys-rep,0,0
+a07,r92_keep,nsys,tma_tiles,0,/home/pp26s108/hw4-r92-a09bced/profile/profile/a07/r92_keep/nsys/capture.nsys-rep,0,0

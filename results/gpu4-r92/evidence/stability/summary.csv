@@ -1,0 +1,5 @@
+case,trials,baseline_ac,candidate_ac,candidate_trace_ok,paired_ac,expected_path,candidate_paths,max_candidate_sample_ms,above_limit_samples,base_statuses,new_statuses,baseline_paths,base_ms,new_ms,paired_ratio
+a01,10,False,False,True,False,,r1_native128,36.719,4,AC|AC|TLE|AC|AC|AC|AC|AC|AC|AC,AC|AC|AC|AC|AC|AC|TLE|AC|AC|AC,r1_native128,,,
+a04,10,True,True,True,True,,r6_native64,0.376,0,AC|AC|AC|AC|AC|AC|AC|AC|AC|AC,AC|AC|AC|AC|AC|AC|AC|AC|AC|AC,r6_native64,0.298,0.298,1.0
+a07,10,True,True,True,True,,r9_direct_full,1.021,0,AC|AC|AC|AC|AC|AC|AC|AC|AC|AC,AC|AC|AC|AC|AC|AC|AC|AC|AC|AC,r81_scaled_full_linear,2.2560000000000002,1.0105,0.447044011934574
+a27,10,True,True,True,True,,r1_int_stream_p8,6.02,0,AC|AC|AC|AC|AC|AC|AC|AC|AC|AC,AC|AC|AC|AC|AC|AC|AC|AC|AC|AC,r1_int_stream_p8,2.2925,1.731,0.9939592856454669

@@ -218,7 +218,110 @@ bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,c
     r8::tma_tiles<1,SW,2,SEG><<<dim3(d.N/64,d.M/128),256,0,st>>>(d,ma,mb,d.K*2,0,d.M,nullptr,C,DIRECT?nullptr:ea,DIRECT?nullptr:eb);
     return true;
 }
+
+// A3: fuse the three half products in a TMA-fed CTA, avoiding global
+// intermediate matrices. A = 2^ea (Ah+Al/1024), likewise B.
+// One stage, 128x32 output, 32x16 warp tiles. Compensated FP32 segment
+// summation versus FP64 accumulation as a separately measured control.
+template<int SEG,bool KAHAN>
+__global__ void mixed_tma(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
+                          const __grid_constant__ CUtensorMap mb,void* C,const int* ea,const int* eb){
+    constexpr int BM=128,BN=32,AS=BM*64,BS=BN*64;
+    __shared__ __align__(512) unsigned char As[2][AS],Bs[2][BS];
+    using Bar=r8::Bar;
+    #pragma nv_diag_suppress static_var_with_dynamic_init
+    __shared__ Bar bar;
+    if(threadIdx.x==0){init(&bar,blockDim.x);cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);}
+    __syncthreads();
+    int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*32,wc=w%2*16;
+    int row=blockIdx.y*BM,col=blockIdx.x*BN,ar=wr+(lane&15),ak=(lane>>4)*16;
+    int br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
+    unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
+    float hi[2][2][4]={},cross[2][2][4]={};
+    using Sum=typename std::conditional<KAHAN,float,double>::type;
+    Sum sum[2][2][4]={};float comp[KAHAN?2:1][KAHAN?2:1][KAHAN?4:1]={};
+    for(int k=0;k<d.K*2;k+=64){
+        Bar::arrival_token token;
+        if(threadIdx.x==0){
+            auto handle=cuda::device::barrier_native_handle(bar);
+            #pragma unroll
+            for(int p=0;p<2;p++){
+                int32_t ca[2]={k,row+p*d.M},cb[2]={k,col+p*d.N};
+                cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,As[p],&ma,ca,handle);
+                cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,Bs[p],&mb,cb,handle);
+            }
+            token=cuda::device::barrier_arrive_tx(bar,1,2*(AS+BS));
+        }else token=bar.arrive();
+        bar.wait(std::move(token));__syncthreads();
+        #pragma unroll
+        for(int kk=0;kk<2;kk++){
+            auto a0=r6::frag_a(r8::addr<true>(sa,ar,kk*32+ak));
+            auto a1=r6::frag_a(r8::addr<true>(sa,ar+16,kk*32+ak));
+            auto al0=r6::frag_a(r8::addr<true>(sa+AS,ar,kk*32+ak));
+            auto al1=r6::frag_a(r8::addr<true>(sa+AS,ar+16,kk*32+ak));
+            auto bh=r6::frag_a(r8::addr<true>(sb,br,kk*32+bk));
+            auto bl=r6::frag_a(r8::addr<true>(sb+BS,br,kk*32+bk));
+            v3::BRegs b0{{bh.x[0],bh.x[1]}},b1{{bh.x[2],bh.x[3]}};
+            v3::BRegs l0{{bl.x[0],bl.x[1]}},l1{{bl.x[2],bl.x[3]}};
+            v3::mma_f<false>(hi[0][0],a0,b0);v3::mma_f<false>(hi[1][0],a1,b0);
+            v3::mma_f<false>(hi[0][1],a0,b1);v3::mma_f<false>(hi[1][1],a1,b1);
+            v3::mma_f<false>(cross[0][0],a0,l0);v3::mma_f<false>(cross[1][0],a1,l0);
+            v3::mma_f<false>(cross[0][1],a0,l1);v3::mma_f<false>(cross[1][1],a1,l1);
+            v3::mma_f<false>(cross[0][0],al0,b0);v3::mma_f<false>(cross[1][0],al1,b0);
+            v3::mma_f<false>(cross[0][1],al0,b1);v3::mma_f<false>(cross[1][1],al1,b1);
+        }
+        if((k+64)%(SEG*2)==0||k+64==d.K*2){
+            #pragma unroll
+            for(int a=0;a<2;a++)for(int n=0;n<2;n++)for(int z=0;z<4;z++){
+                if constexpr(KAHAN){
+                    float v=fmaf(cross[a][n][z],0x1p-10f,hi[a][n][z]);
+                    float y=__fsub_rn(v,comp[a][n][z]);
+                    float t=__fadd_rn(sum[a][n][z],y);
+                    comp[a][n][z]=__fsub_rn(__fsub_rn(t,sum[a][n][z]),y);sum[a][n][z]=t;
+                }else sum[a][n][z]+=double(hi[a][n][z])+double(cross[a][n][z])*0x1p-10;
+                hi[a][n][z]=0;cross[a][n][z]=0;
+            }
+        }
+        __syncthreads();
+    }
+    if(threadIdx.x==0)bar.~Bar();
+    #pragma unroll
+    for(int a=0;a<2;a++)for(int n=0;n<2;n++)for(int z=0;z<4;z++){
+        int i=row+wr+16*a+lane/4+(z>=2?8:0),j=col+wc+8*n+(lane%4)*2+(z&1);
+        ppg::finish(d,C,0,i,j,scalbn(double(sum[a][n][z]),ea[i]+eb[j]));
+    }
+}
+template<int SEG,bool KAHAN>
+bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
+    if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%128||d.N%32||d.K%32||
+       d.K<64||d.K>16384||!std::isfinite(d.tol)||d.tol<1e-5||d.tol>=.001||
+       (d.typeC!=PP_FP32&&d.typeC!=PP_FP64)||!std::isfinite(d.alpha)||!std::isfinite(d.beta)||
+       2.0*d.M*d.N*d.K<2e8)return false;
+    double eps=std::min(1e-6,d.tol/32),u=0x1p-24;
+    double r=0x1p-11+sqrt(double(d.K))*0x1p-24+eps;
+    double g=SEG*u/(1-SEG*u),g2=2*SEG*u/(1-2*SEG*u);
+    // Conservative arithmetic-model margin, not a proof of all tensor/epilogue behaviors.
+    if(2*eps+eps*eps+r*r+2*g*(1+r)*(1+r)+4*g2*r*(1+r)+5e-7>=d.tol)return false;
+    size_t ra=d.M,rb=d.N,pa=r5::align256(ra*d.K*4),pb=r5::align256(rb*d.K*4),es=r5::align256((ra+rb)*4);
+    if(pa+pb+es+256>v2::MAX_TEMP||!r5::reserve(pa+pb+es+256,st))return false;
+    auto* a=static_cast<__half*>(r5::arena);auto* b=reinterpret_cast<__half*>(reinterpret_cast<char*>(a)+pa);
+    auto* ea=reinterpret_cast<int*>(reinterpret_cast<char*>(b)+pb);auto* eb=ea+d.M;
+    int* flag=reinterpret_cast<int*>(reinterpret_cast<char*>(ea)+es);int host=1;
+    CUtensorMap ma{},mb{};
+    if(!r8::map2d<true>(ma,a,uint64_t(d.K)*2,2ull*d.M,uint64_t(d.K)*2,128)||
+       !r8::map2d<true>(mb,b,uint64_t(d.K)*2,2ull*d.N,uint64_t(d.K)*2,32))return false;
+    if(cudaMemsetAsync(flag,0,4,st)!=cudaSuccess)return false;
+    r1_a2::pack_fast<2><<<d.M,256,0,st>>>(d,A,a,ea,flag,true,eps);
+    r1_a2::pack_fast<2><<<d.N,256,0,st>>>(d,B,b,eb,flag,false,eps);
+    if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+       cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
+    log_path(label);
+    mixed_tma<SEG,KAHAN><<<dim3(d.N/32,d.M/128),256,0,st>>>(d,ma,mb,C,ea,eb);
+    return true;
+}
 bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if(same(mode,"r9_mixed64"))return mixed<64,false>(d,A,B,C,st,mode);
+    if(same(mode,"r9_mixed_kahan"))return mixed<64,true>(d,A,B,C,st,mode);
     if(same(mode,"r9_reuse_full"))return scaled<0,false>(d,A,B,C,st,mode);
     if(same(mode,"r9_reuse_seg"))return scaled<256,false>(d,A,B,C,st,mode);
     if(same(mode,"r9_direct_full"))return scaled<0,true>(d,A,B,C,st,mode);

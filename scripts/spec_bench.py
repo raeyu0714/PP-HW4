@@ -13,6 +13,7 @@ P.add_argument('--starter',type=Path,default=Path('/work/share/pp26/hw4'))
 P.add_argument('--trials',type=int,default=1,help='driver already runs 3 timed calls per invocation')
 P.add_argument('--hip-src',type=Path,help='directory with the three student HIP files')
 P.add_argument('--hip-base',type=Path,help='optional pre-optimization HIP sources for comparison')
+P.add_argument('--amd-all',action='store_true',help='run all 60 AMD public cases instead of two per category')
 P.add_argument('--nvidia-results',type=Path,help='existing NVIDIA public_summary.csv, for separate AMD stage')
 P.add_argument('--skip-ncu',action='store_true')
 P.add_argument('--skip-nsys',action='store_true')
@@ -309,6 +310,9 @@ if A.stage in ('all','amd'):
     else:
         names=('gemm.hip','gemm_device_hip.h','attn.hip')
         rows=[];traces=[]
+        amd_cases=CASES if A.amd_all else [f'a{i:02}' for i in (1,2,5,8,9,10,13,14,17,20,21,22,25,27,29,32)]+[f'b{i:02}' for i in (1,4,6,8,13,15,17,18,21,24,25,27)]
+        (OUT/'amd_case_selection.txt').write_text(' '.join(amd_cases)+'\n')
+        shutil.copy2(ROOT/'SPEC_AMD_PREDICTIONS.md',OUT/'amd_predictions_before_run.md')
         for mode,src in [('amd_final',A.hip_src),('amd_base',A.hip_base)]:
             if not src:continue
             src=src.resolve();hip=COURSE/'hip'
@@ -320,8 +324,8 @@ if A.stage in ('all','amd'):
                 issues.append(mode+'_build');continue
             manifest([hip/'hw4a-amd',hip/'hw4b-amd'],OUT/(mode+'_binaries.sha256'))
             gpu(['bash','-c','hostname; rocminfo; hipcc --version; rocprofv3 --version'],OUT/(mode+'_environment.log'),True,hip)
-            # Full public set by default ensures every category is covered.
-            for c in CASES:
+            # Default: two public cases per category. --amd-all extends coverage.
+            for c in amd_cases:
                 for t in range(1,A.trials+1):
                     r=test(c,casefile(c),'amd',mode,t,amd=True,cwd=hip);rows.append(r)
                 traces.append(test(c,casefile(c),'amd',mode,trace=True,amd=True,cwd=hip))

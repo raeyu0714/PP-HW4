@@ -15,6 +15,7 @@ P.add_argument('--hip-src',type=Path,help='directory with the three student HIP 
 P.add_argument('--hip-base',type=Path,help='optional pre-optimization HIP sources for comparison')
 P.add_argument('--skip-ncu',action='store_true')
 P.add_argument('--skip-nsys',action='store_true')
+P.add_argument('--skip-phases',action='store_true',help='skip instrumented attention phase diagnostic')
 P.add_argument('--case-timeout',type=int,default=270)
 A=P.parse_args()
 if A.trials<1 or not 1<=A.case_timeout<=270: P.error('invalid trials/timeout')
@@ -112,6 +113,8 @@ def enrich(r):
 def group(case):
     if re.fullmatch(r'a\d\d',case):
         return 'A'+str((int(case[1:])-1)//4+1)
+    if re.fullmatch(r'b\d\d',case):
+        i=int(case[1:]);return 'B'+str(1 if i<=4 else 2 if i<=12 else 3 if i<=16 else 4 if i<=20 else 5 if i<=24 else 6)
     return ''
 def summary(rows,path):
     buckets={}
@@ -207,11 +210,12 @@ def profile(case,tool,amd=False,cwd=COURSE,mode='default'):
 (OUT/'revision.txt').write_text(subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True))
 capture(['git','-C',str(ROOT),'status','--short'],OUT/'git_status.txt')
 manifest([COURSE/x for x in ('pp_gemm.h','pp_attn.h','driver_gemm.cu','driver_attn.cu','driver_common.cuh','Makefile')]+[casefile(c) for c in CASES],OUT/'official_inputs.sha256')
-need(capture([sys.executable,ROOT/'scripts/package_hw4a.py','--out',COURSE,'--with-attn'],OUT/'package.log'),'package')
-need(capture([sys.executable,ROOT/'scripts/package_hw4a.py','--out',COURSE,'--with-attn','--check'],OUT/'package_check.log'),'package check')
-need(capture(['make','-B','hw4a','hw4b'],OUT/'build.log'),'CUDA build (load cuda/13.3 first)')
-manifest([COURSE/x for x in ('gemm.cu','gemm_device.cuh','attn.cu','hw4a','hw4b')],OUT/'nvidia_sources.sha256')
-gpu(['bash','-c','hostname; nvidia-smi -q; nvcc --version; ncu --version; nsys --version'],OUT/'nvidia_environment.log')
+if A.stage!='amd':
+    need(capture([sys.executable,ROOT/'scripts/package_hw4a.py','--out',COURSE,'--with-attn'],OUT/'package.log'),'package')
+    need(capture([sys.executable,ROOT/'scripts/package_hw4a.py','--out',COURSE,'--with-attn','--check'],OUT/'package_check.log'),'package check')
+    need(capture(['make','-B','hw4a','hw4b'],OUT/'build.log'),'CUDA build (load cuda/13.3 first)')
+    manifest([COURSE/x for x in ('gemm.cu','gemm_device.cuh','attn.cu','hw4a','hw4b')],OUT/'nvidia_sources.sha256')
+    gpu(['bash','-c','hostname; nvidia-smi -q; nvcc --version; ncu --version; nsys --version'],OUT/'nvidia_environment.log')
 if A.stage in ('all','public'):
     rows=[];traces=[]
     for c in CASES:
@@ -227,12 +231,13 @@ if A.stage in ('all','public'):
     writecsv(OUT/'public_summary.csv',ss)
     if any(not r['ok'] for r in traces):issues.append('public_trace')
     cat=[]
-    for g in [f'A{i}' for i in range(1,9)]+['Attention','GEMM']:
+    for g in [f'A{i}' for i in range(1,9)]+[f'B{i}' for i in range(1,7)]+['Attention','GEMM']:
         rr=[r for r in ss if (r['category']==g or (g=='Attention' and r['case'][0]=='b') or (g=='GEMM' and r['case'][0]=='a'))]
         passed=[r for r in rr if r['ms'] is not None]
         cat.append(dict(category=g,cases=len(rr),passed=len(passed),
             median_sum_ms=sum(r['ms'] for r in passed) if len(passed)==len(rr) else None))
     writecsv(OUT/'category_totals.csv',cat)
+    if capture([sys.executable,ROOT/'scripts/spec_plots.py',OUT],OUT/'plot_public.log'):issues.append('plots_public')
 if A.stage in ('all','sweeps'):
     rows=[];traces=[]
     for c,p,stage in sweep_files():
@@ -242,6 +247,7 @@ if A.stage in ('all','sweeps'):
     ss=save_stage('sweep',rows)
     for r in ss:r['paths']=next(x['paths'] for x in traces if x['case']==r['case'])
     writecsv(OUT/'sweep_summary.csv',ss)
+    if capture([sys.executable,ROOT/'scripts/spec_plots.py',OUT],OUT/'plot_sweep.log'):issues.append('plots_sweep')
 if A.stage in ('all','profile'):
     # Square low, FP32-level, strict/wide, skinny; large and few-query attention.
     # Override after inspecting public headers if the course changes cases.
@@ -249,6 +255,70 @@ if A.stage in ('all','profile'):
     for c in targets:
         if not A.skip_ncu:profile(c,'ncu')
         if not A.skip_nsys:profile(c,'nsys')
+    if not A.skip_phases:
+        diag=OUT/'phase_course';shutil.copytree(COURSE,diag)
+        (diag/'attn.cu').unlink()
+        rc=capture([sys.executable,ROOT/'scripts/spec_attn_phases.py',COURSE/'attn.cu',diag/'attn.cu'],OUT/'phase_generate.log')
+        if not rc:rc=capture(['make','-B','hw4b'],OUT/'phase_build.log',diag)
+        if rc:issues.append('phase_build')
+        else:
+            manifest([diag/'attn.cu',diag/'hw4b'],OUT/'phase_sources.sha256')
+            phase_rows=[]
+            for c in ('b13','b21'):
+                log=OUT/'raw'/'phases'/f'{c}.log'
+                rc=gpu(['./hw4b',str(casefile(c))],log,cwd=diag,env=mode_env('b','default',True))
+                check=parse(log,rc,c,'phase','default',1)
+                found=0
+                for m in re.findall(r'^SPEC_PHASE (.+)
+if A.stage in ('all','history'):
+    # Same corrected binary, explicit historical modes. This is a policy comparison,
+    # not a reconstruction of historical source binaries.
+    rows=[]
+    for c in ('b13','b14','b15','b16','b18','b19','b20','b27'):
+        for t in range(1,A.trials+1):
+            modes=['r3','r5','default']
+            for mode in modes if t%2 else reversed(modes):rows.append(test(c,casefile(c),'history',mode,t))
+        writecsv(OUT/'history_samples.csv',rows)
+    save_stage('history',rows)
+if A.stage in ('all','amd'):
+    if not A.hip_src:
+        (OUT/'amd_missing.txt').write_text('Supply --hip-src containing gemm.hip, gemm_device_hip.h, attn.hip. No CUDA-to-HIP performance is fabricated.\n')
+        issues.append('amd_sources_missing')
+    else:
+        names=('gemm.hip','gemm_device_hip.h','attn.hip')
+        rows=[];traces=[]
+        for mode,src in [('amd_final',A.hip_src),('amd_base',A.hip_base)]:
+            if not src:continue
+            src=src.resolve();hip=COURSE/'hip'
+            for name in names:
+                if not (src/name).is_file():raise SystemExit('missing HIP source '+str(src/name))
+                shutil.copy2(src/name,hip/name)
+            manifest([hip/name for name in names],OUT/(mode+'_sources.sha256'))
+            if gpu(['make','-B','hw4a-amd','hw4b-amd'],OUT/(mode+'_build.log'),True,hip):
+                issues.append(mode+'_build');continue
+            manifest([hip/'hw4a-amd',hip/'hw4b-amd'],OUT/(mode+'_binaries.sha256'))
+            gpu(['bash','-c','hostname; rocminfo; hipcc --version; rocprofv3 --version'],OUT/(mode+'_environment.log'),True,hip)
+            # Full public set by default ensures every category is covered.
+            for c in CASES:
+                for t in range(1,A.trials+1):
+                    r=test(c,casefile(c),'amd',mode,t,amd=True,cwd=hip);rows.append(r)
+                traces.append(test(c,casefile(c),'amd',mode,trace=True,amd=True,cwd=hip))
+                writecsv(OUT/'amd_samples.csv',rows);writecsv(OUT/'amd_trace.csv',traces)
+            if mode=='amd_final':
+                for c in ('a14','b13'):profile(c,'rocprofv3',True,hip)
+        ss=save_stage('amd',rows)
+        for r in ss:r['paths']=next(x['paths'] for x in traces if x['case']==r['case'] and x['mode']==r['mode'])
+        writecsv(OUT/'amd_summary.csv',ss)
+(OUT/'issues.json').write_text(json.dumps(issues,indent=2)+'\n')
+print('Evidence:',OUT,'issues:',issues,flush=True)
+sys.exit(bool(issues))
+,readtext(log),re.M):
+                    f=kv(m);total=int(f['total']);qk=int(f['qk']);pv=int(f['pv']);both=int(f['combined']);gemm=qk+pv+both
+                    if total<=0 or gemm>total:issues.append('phase_invalid:'+c);continue
+                    found+=1
+                    phase_rows.append(dict(case=c,kernel=f['kernel'],warp_leaders=int(f['warps']),total_cycles=total,qk_cycles=qk,pv_cycles=pv,combined_cycles=both,non_gemm_cycles=total-gemm,gemm_fraction=gemm/total,non_gemm_fraction=1-gemm/total,numerical_ok=check['numerical_ok'],instrumented_status=check['status'],path=check['paths'],log=str(log.relative_to(OUT))))
+                if not found or not check['numerical_ok']:issues.append('phase:'+c)
+            writecsv(OUT/'attention_phase_cycles.csv',phase_rows)
 if A.stage in ('all','history'):
     # Same corrected binary, explicit historical modes. This is a policy comparison,
     # not a reconstruction of historical source binaries.

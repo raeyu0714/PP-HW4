@@ -279,7 +279,13 @@ if A.stage in ('all','profile'):
                 rc=gpu(['./hw4b',str(casefile(c))],log,cwd=diag,env=mode_env('b','default',True))
                 check=parse(log,rc,c,'phase','default',1)
                 found=0
-                for m in re.findall(r'^SPEC_PHASE (.+)
+                for m in re.findall(r'^SPEC_PHASE (.+)$',readtext(log),re.M):
+                    f=kv(m);total=int(f['total']);qk=int(f['qk']);pv=int(f['pv']);both=int(f['combined']);gemm=qk+pv+both
+                    if total<=0 or gemm>total:issues.append('phase_invalid:'+c);continue
+                    found+=1
+                    phase_rows.append(dict(case=c,kernel=f['kernel'],warp_leaders=int(f['warps']),total_cycles=total,qk_cycles=qk,pv_cycles=pv,combined_cycles=both,non_gemm_cycles=total-gemm,gemm_fraction=gemm/total,non_gemm_fraction=1-gemm/total,numerical_ok=check['numerical_ok'],instrumented_status=check['status'],path=check['paths'],log=str(log.relative_to(OUT))))
+                if not found or not check['numerical_ok']:issues.append('phase:'+c)
+            writecsv(OUT/'attention_phase_cycles.csv',phase_rows)
 if A.stage in ('all','history'):
     # Same corrected binary, explicit historical modes. This is a policy comparison,
     # not a reconstruction of historical source binaries.
@@ -331,52 +337,6 @@ if A.stage in ('all','amd'):
                 n=other.get(r['case'],{});nt=finite(n.get('ms'));at=r['ms']
                 comparison.append(dict(case=r['case'],category=r['category'],amd_mode=r['mode'],nvidia_ms=nt,amd_ms=at,amd_over_nvidia=at/nt if at and nt else None,nvidia_path=n.get('paths'),amd_path=r['paths'],nvidia_err=n.get('err'),amd_err=r['err'],nvidia_effective_tflops=n.get('effective_tflops'),amd_effective_tflops=r.get('effective_tflops'),nvidia_logical_gbs=n.get('logical_gbs'),amd_logical_gbs=r.get('logical_gbs'),nvidia_logical_bw_fraction=finite(n.get('logical_gbs'))/1792 if finite(n.get('logical_gbs')) is not None else None,amd_logical_bw_fraction=r['logical_gbs']/640 if r.get('logical_gbs') is not None else None))
             writecsv(OUT/'cross_gpu.csv',comparison)
-(OUT/'issues.json').write_text(json.dumps(issues,indent=2)+'\n')
-print('Evidence:',OUT,'issues:',issues,flush=True)
-sys.exit(bool(issues))
-,readtext(log),re.M):
-                    f=kv(m);total=int(f['total']);qk=int(f['qk']);pv=int(f['pv']);both=int(f['combined']);gemm=qk+pv+both
-                    if total<=0 or gemm>total:issues.append('phase_invalid:'+c);continue
-                    found+=1
-                    phase_rows.append(dict(case=c,kernel=f['kernel'],warp_leaders=int(f['warps']),total_cycles=total,qk_cycles=qk,pv_cycles=pv,combined_cycles=both,non_gemm_cycles=total-gemm,gemm_fraction=gemm/total,non_gemm_fraction=1-gemm/total,numerical_ok=check['numerical_ok'],instrumented_status=check['status'],path=check['paths'],log=str(log.relative_to(OUT))))
-                if not found or not check['numerical_ok']:issues.append('phase:'+c)
-            writecsv(OUT/'attention_phase_cycles.csv',phase_rows)
-if A.stage in ('all','history'):
-    # Same corrected binary, explicit historical modes. This is a policy comparison,
-    # not a reconstruction of historical source binaries.
-    rows=[]
-    for c in ('b13','b14','b15','b16','b18','b19','b20','b27'):
-        for t in range(1,A.trials+1):
-            modes=['r3','r5','default']
-            for mode in modes if t%2 else reversed(modes):rows.append(test(c,casefile(c),'history',mode,t))
-        writecsv(OUT/'history_samples.csv',rows)
-    save_stage('history',rows)
-if A.stage in ('all','amd'):
-    if not A.hip_src:
-        (OUT/'amd_missing.txt').write_text('Supply --hip-src containing gemm.hip, gemm_device_hip.h, attn.hip. No CUDA-to-HIP performance is fabricated.\n')
-        issues.append('amd_sources_missing')
-    else:
-        names=('gemm.hip','gemm_device_hip.h','attn.hip')
-        rows=[]
-        for mode,src in [('amd_final',A.hip_src),('amd_base',A.hip_base)]:
-            if not src:continue
-            src=src.resolve();hip=COURSE/'hip'
-            for name in names:
-                if not (src/name).is_file():raise SystemExit('missing HIP source '+str(src/name))
-                shutil.copy2(src/name,hip/name)
-            manifest([hip/name for name in names],OUT/(mode+'_sources.sha256'))
-            if capture(['make','-B','hw4a-amd','hw4b-amd'],OUT/(mode+'_build.log'),hip):
-                issues.append(mode+'_build');continue
-            manifest([hip/'hw4a-amd',hip/'hw4b-amd'],OUT/(mode+'_binaries.sha256'))
-            gpu(['bash','-c','hostname; rocminfo; hipcc --version; rocprofv3 --version'],OUT/(mode+'_environment.log'),True,hip)
-            # Full public set by default ensures every category is covered.
-            for c in CASES:
-                for t in range(1,A.trials+1):
-                    r=test(c,casefile(c),'amd',mode,t,amd=True,cwd=hip);rows.append(r)
-                writecsv(OUT/'amd_samples.csv',rows)
-            if mode=='amd_final':
-                for c in ('a14','b13'):profile(c,'rocprofv3',True,hip)
-        save_stage('amd',rows)
 (OUT/'issues.json').write_text(json.dumps(issues,indent=2)+'\n')
 print('Evidence:',OUT,'issues:',issues,flush=True)
 sys.exit(bool(issues))

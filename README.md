@@ -1,6 +1,8 @@
 # PP-HW4 — attention R8 and GEMM R19
 
-See [R19_R8.md](R19_R8.md) for the 6b9adac benchmark analysis, new experimental defaults and GPU4 commands. With COURSE set to a disposable starter tree and the CUDA module loaded, run `bash scripts/run_r19_gpu4.sh`. Earlier branch notes follow.
+[Issue #1](https://github.com/raeyu0714/PP-HW4/issues/1) tracks the R8 judge rejection. The original 29.2870 ms was a local result. The [source fix and verification plan](R19_R8.md) await GPU4 and official confirmation. Run `python3 scripts/test_attn_rules.py` for the local packaging regression check.
+
+With COURSE set to a disposable starter tree and the CUDA module loaded, run `bash scripts/run_r19_gpu4.sh`. Earlier branch notes follow.
 
 # PP-HW4 — GEMM R18 and attention R7
 

@@ -1,5 +1,8 @@
 #pragma once
 #include "pp_gemm.h"
+#include <cuda.h>
+#include <cuda/barrier>
+#include <cuda/ptx>
 #include <cuda_fp16.h>
 #include <cuda_bf16.h>
 #include <mma.h>
@@ -102,6 +105,21 @@ template<class T> __device__ __forceinline__ T warp_sum(T v) {
 
 // Shared register fragments, tensor operations and staging for both drivers.
 namespace ppg::tile {
+// A shared copy stage for 2D tensor maps. The caller accounts for
+// all bytes in a stage with one barrier arrival after the final copy.
+struct BulkCopy2D {
+    using Barrier=cuda::barrier<cuda::thread_scope_block>;
+    __device__ static __forceinline__ void publish_barrier(){
+        cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);
+    }
+    __device__ static __forceinline__ void load(Barrier& bar,void* dst,
+            const CUtensorMap* map,int x,int y){
+        int32_t coord[2]={x,y};
+        cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,
+            dst,map,coord,cuda::device::barrier_native_handle(bar));
+    }
+};
+
 struct ARegs { unsigned x[4]; };
 struct BRegs { unsigned x[2]; };
 template<bool SW> __device__ __forceinline__ int slot(int r,int word){
@@ -449,6 +467,101 @@ struct PipelinedTile : PairTile<T,D,64,true,true> {
                 mma_f<Base::bf>(o.x[2*j],prob[i],BRegs{{v.x[0],v.x[1]}});
                 mma_f<Base::bf>(o.x[2*j+1],prob[i],BRegs{{v.x[2],v.x[3]}});
             }
+        }
+    }
+};
+
+// Three-term FP32 tile. Each logical row stores the leading half
+// vector followed by its residual scaled by 1024. Like ResidualTile,
+// this implements both A*B^T and A*B with FP32 accumulation.
+template<int D,int N>
+struct SplitTile {
+    static_assert(D%16==0&&N%16==0);
+    using F=float;
+    using Tile=PairTile<__half,D,N,false,true>;
+    static constexpr int pitch=D;
+    Tile qh,ql;
+    __device__ void load(const float* src,int rows){
+        int lane=threadIdx.x&31;
+        auto p=reinterpret_cast<const __half*>(src);
+        #pragma unroll
+        for(int k=0;k<D/16;k++)for(int j=0;j<4;j++){
+            int r=lane/4+8*(j&1),c=16*k+8*(j>>1)+2*(lane&3);
+            qh.q[k].x[j]=r<rows?*reinterpret_cast<const unsigned*>(p+2*r*D+c):0;
+            ql.q[k].x[j]=r<rows?*reinterpret_cast<const unsigned*>(p+(2*r+1)*D+c):0;
+        }
+    }
+    __device__ static void stage(float* buf,const float* src,int rows){
+        auto p=reinterpret_cast<const __half*>(src);
+        auto sm=reinterpret_cast<__half*>(buf);
+        for(int i=threadIdx.x;i<N*(D/8);i+=blockDim.x){
+            int r=i/(D/8),c=(i%(D/8))*8;
+            auto dst=sm+Tile::index(r,c);
+            if(r<rows){
+                async16(reinterpret_cast<unsigned*>(dst),p+2*r*D+c);
+                async16(reinterpret_cast<unsigned*>(dst+N*D),p+(2*r+1)*D+c);
+            }else{
+                *reinterpret_cast<uint4*>(dst)=make_uint4(0,0,0,0);
+                *reinterpret_cast<uint4*>(dst+N*D)=make_uint4(0,0,0,0);
+            }
+        }
+        commit_copy();
+    }
+    __device__ static void ready(){Tile::ready();}
+    // Load each high fragment just once. Share it between the main
+    // and cross terms and keep only 16 columns of partial PV sums.
+    __device__ static __forceinline__ void product(float (&main)[2][4],float (&cross)[2][4],
+            ARegs ah,ARegs al,ARegs bh,ARegs bl){
+        #pragma unroll
+        for(int t=0;t<2;t++){
+            BRegs h{{bh.x[2*t],bh.x[2*t+1]}},l{{bl.x[2*t],bl.x[2*t+1]}};
+            mma_f<false>(main[t],ah,h);
+            mma_f<false>(cross[t],al,h);
+            mma_f<false>(cross[t],ah,l);
+        }
+    }
+    __device__ void abt(Acc<float,N>& scores,const float* buf) const {
+        auto k=reinterpret_cast<const __half*>(buf);
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int n=0;n<N/16;n++){
+            float main[2][4]={},cross[2][4]={};
+            #pragma unroll
+            for(int i=0;i<D/16;i++){
+                int pos=Tile::index(16*n+(lane&7)+8*(lane>>4),16*i+8*((lane>>3)&1));
+                auto hi=frag_a(static_cast<unsigned>(__cvta_generic_to_shared(k+pos)));
+                auto lo=frag_a(static_cast<unsigned>(__cvta_generic_to_shared(k+pos+N*D)));
+                product(main,cross,qh.q[i],ql.q[i],hi,lo);
+            }
+            #pragma unroll
+            for(int t=0;t<2;t++)for(int j=0;j<4;j++)
+                scores.x[2*n+t][j]=fmaf(cross[t][j],0x1p-10f,main[t][j]);
+        }
+    }
+    __device__ static void ab(Acc<float,D>& out,const Acc<float,N>& p,const float* buf){
+        auto v=reinterpret_cast<const __half*>(buf);
+        ARegs hi[N/16],lo[N/16];
+        #pragma unroll
+        for(int i=0;i<N/16;i++)for(int j=0;j<4;j++){
+            const float* x=p.x[2*i+(j>>1)]+2*(j&1);
+            hi[i].x[j]=Tile::weights(x[0],x[1]);
+            float a=(x[0]-__half2float(__float2half_rn(x[0])))*1024.f;
+            float b=(x[1]-__half2float(__float2half_rn(x[1])))*1024.f;
+            lo[i].x[j]=Tile::weights(a,b);
+        }
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int n=0;n<D/16;n++){
+            float main[2][4]={},cross[2][4]={};
+            #pragma unroll
+            for(int i=0;i<N/16;i++){
+                auto vh=Tile::load_value(v,i,n,lane);
+                auto vl=Tile::load_value(v+N*D,i,n,lane);
+                product(main,cross,hi[i],lo[i],vh,vl);
+            }
+            #pragma unroll
+            for(int t=0;t<2;t++)for(int j=0;j<4;j++)
+                out.x[2*n+t][j]+=fmaf(cross[t][j],0x1p-10f,main[t][j]);
         }
     }
 };

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate exactly the two HW4-a student sources accepted by the judge.
+"""Package the HW4-a sources and optionally the HW4-b driver.
 
 Run from any directory: python3 scripts/package_hw4a.py --out /path/to/course-copy
 The repository's modular sources remain unchanged. Official headers/drivers
@@ -19,6 +19,22 @@ MODULES = {
 INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*"([^"]+)"[ \t]*(?://[^\n]*)?$',
                      re.MULTILINE)
 ALLOWED = {"gemm_device.cuh", "pp_gemm.h"}
+
+# Local regression guard for issue #1. Scan the original source, including
+# inactive branches and comments. Only the shared tile API belongs here.
+ATTN_LOW_LEVEL = re.compile(
+    rb"\b(?:__)?asm(?:__)?\b|\b(?:wgmma|wmma|mma|hmma|imma|bmma|ldmatrix|tcgen05)\b"
+    rb"|\b(?:mma_[a-z0-9_]+|__mma[a-z0-9_]*|__hmma[a-z0-9_]*)\b"
+    rb"|\bcuda\s*::\s*ptx\b|[<\"](?:cuda/ptx|mma\.h)[>\"]", re.I)
+
+
+def check_attention(data):
+    match = ATTN_LOW_LEVEL.search(data)
+    if match:
+        line = data.count(b"\n", 0, match.start()) + 1
+        token = match.group().decode("ascii", errors="replace")
+        raise ValueError(f"attn.cu:{line} contains a low-level operation ({token}). "
+                         "Use CUDA math and the shared GEMM tile API.")
 
 
 def build_sources():
@@ -68,6 +84,10 @@ def main():
     outputs = build_sources()
     if args.with_attn:
         outputs["attn.cu"] = (ROOT / "attn.cu").read_bytes()
+        try:
+            check_attention(outputs["attn.cu"])
+        except ValueError as error:
+            parser.error(str(error))
     if not args.check:
         out.mkdir(parents=True, exist_ok=True)
     for name, data in outputs.items():
@@ -80,7 +100,7 @@ def main():
         else:
             dest.write_bytes(data)
         print(hashlib.sha256(data).hexdigest(), str(dest))
-    print("Source package OK. Compile and test on GPU4.")
+    print("Local package checks passed. Compile and test on GPU4.")
 
 
 if __name__ == "__main__":

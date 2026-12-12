@@ -30,10 +30,8 @@ template<int BM,int BN,int Bytes=64>
 __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,void* a,void* b,
         const CUtensorMap* ma,const CUtensorMap* mb,int k,int ra,int rb){
     if(threadIdx.x==0){
-        int32_t ca[2]={k,ra},cb[2]={k,rb};
-        auto handle=cuda::device::barrier_native_handle(bar);
-        cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,a,ma,ca,handle);
-        cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,b,mb,cb,handle);
+        ppg::tile::BulkCopy2D::load(bar,a,ma,k,ra);
+        ppg::tile::BulkCopy2D::load(bar,b,mb,k,rb);
         return cuda::device::barrier_arrive_tx(bar,1,(BM+BN)*Bytes);
     }
     return bar.arrive();
@@ -53,7 +51,7 @@ __global__ void tma_tiles(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     __shared__ Bar bars[S];
     if(threadIdx.x==0){
         for(int j=0;j<S;j++)init(&bars[j],blockDim.x);
-        cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);
+        ppg::tile::BulkCopy2D::publish_barrier();
     }
     __syncthreads();
     int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=(w/2)*32,wc=(w%2)*32;

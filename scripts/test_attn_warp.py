@@ -85,7 +85,8 @@ code=code.replace('if constexpr(Fast){','''if constexpr(Fixed){
         }else if constexpr(Fast){''')
 # Replay the R7 FP32 kernel with real binary16 rounding and simulated
 # ldmatrix and MMA collectives. Host addresses must keep all pointer bits.
-split=a[a.index('template<int D>\n__global__ void pack'):a.index('template<int D>\nint residual')]
+pack_kernel=a[a.index('template<int D>\n__global__ void pack'):a.index('template<int D>\nint residual')]
+split=s[s.index('template<int D,int N>\nstruct SplitTile'):s.index('// FP32 input, split')]
 split=split.replace('static_cast<unsigned>(__cvta_generic_to_shared(', '((')
 panel=s[s.index('template<int D,bool HalfPV>'):s.index('// Interleave QK')]
 panel=panel.replace('static_cast<unsigned>(__cvta_generic_to_shared(', '((')
@@ -152,7 +153,7 @@ void mma_h(unsigned (&z)[2],ARegs a,BRegs b){
     mma_f<false>(v,a,b);
     for(int j=0;j<2;j++)z[j]=pair16(__half(v[2*j]),__half(v[2*j+1]));
 }
-''' + panel + '\n}\n' + split
+''' + panel + split + '\n}\n' + pack_kernel
 code+=r'''
 template<class Body>void run(int threads, Body f){
     std::barrier sync(threads);block=&sync;blockDim.x=threads;
@@ -182,7 +183,7 @@ template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Nati
     for(int a=0;a<nq;a+=16)for(int z=0;z<splits;z++){
         blockIdx={a/16,0,z};
         using Regular=std::conditional_t<TF,ppg::tile::ResidualTile<D,N>,ppg::tile::SimtTile<float,D,N,F,Fast>>;
-        using Tile=std::conditional_t<Split,SplitTile<D,N>,Regular>;
+        using Tile=std::conditional_t<Split,ppg::tile::SplitTile<D,N>,Regular>;
         run(32,[&]{forward<float,D,N,1,Causal,Tile,Fast,(Fast&&!Split),Native,Lazy,Fixed>(d,q0.data(),k0.data(),v0.data(),o.data(),splits==1?nullptr:tmp.data());});
     }
     if(splits>1)for(int i=0;i<nq;i++){

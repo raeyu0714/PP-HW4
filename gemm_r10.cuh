@@ -57,7 +57,8 @@ struct WideSum {
     }
 };
 
-__global__ void reconstruct_lazy(pp_gemm_desc d,const int* raw,void* C,const int* ea,const int* eb,r3::Plan plan,int row0,int rows){
+template<class Scale>
+__global__ void reconstruct_lazy(pp_gemm_desc d,const int* raw,void* C,const Scale* ea,const Scale* eb,r3::Plan plan,int row0,int rows){
     int64_t plane=int64_t(rows)*d.N;
     for(int64_t idx=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;idx<plane;idx+=int64_t(gridDim.x)*blockDim.x){
         WideSum sum{};
@@ -81,7 +82,9 @@ __global__ void reconstruct_lazy(pp_gemm_desc d,const int* raw,void* C,const int
         bool neg=r3::compare(x,plan.half)>0;
         if(neg)x=r3::sub(plan.modulus,x);
         int i=row0+int(idx/d.N),j=int(idx%d.N);
-        double v=scalbn(r3::to_double(x),ea[i]+eb[j]-2*plan.q);
+        double v=r3::to_double(x);
+        if constexpr(sizeof(Scale)==sizeof(double))v=(v*ea[i])*eb[j];
+        else v=scalbn(v,ea[i]+eb[j]-2*plan.q);
         ppg::finish(d,C,0,i,j,neg?-v:v);
     }
 }
@@ -141,7 +144,7 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     }
 }
 
-template<bool FAST64=false,bool LEADER=false,bool LAZY=false>
+template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||
        (d.typeC!=PP_FP64&&d.typeC!=PP_FP32)||d.batch!=1||d.M%128||d.N%64||
@@ -152,16 +155,29 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     constexpr int BK=128;
     int kp=divup(d.K,BK)*BK;
     if(int64_t(d.K)*127*127>2147483647ll)return false;
-    size_t es=r5::align256(size_t(d.M+d.N)*4);
+    using Scale=typename std::conditional<RADIUS,double,int>::type;
+    static_assert(!RADIUS||(LAZY&&!FAST64));
+    size_t es=r5::align256((size_t(d.M)+d.N)*sizeof(Scale));
     v2::Temp scales(st),info(st);
     if(!scales.get(es)||!info.get(16))return false;
-    int* ea=static_cast<int*>(scales.p),*eb=ea+d.M,*dev=static_cast<int*>(info.p);int host[4]={0,1,0,0};
+    auto* ea=static_cast<Scale*>(scales.p);auto* eb=ea+d.M;
+    int* dev=static_cast<int*>(info.p);int host[4]={0,1,0,0};
     if(cudaMemsetAsync(dev,0,16,st)!=cudaSuccess)return false;
-    r4::analyze<<<d.M,256,0,st>>>(d,A,ea,dev,true,d.tol/8);
-    r4::analyze<<<d.N,256,0,st>>>(d,B,eb,dev,false,d.tol/8);
-    if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(host,dev,16,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
-        cudaStreamSynchronize(st)!=cudaSuccess||host[1]||host[0]>52)return false;
-    int q=std::max(8,host[0]);r3::Plan plan{};if(!r3::choose_plan(d.K,q,plan))return false;
+    int q=0;r3::Plan plan{};double radius=0;
+    if constexpr(RADIUS){
+        if(!r12::radius_plan(d.K,d.tol,radius,plan,COMPACT))return false;
+        if constexpr(COMPACT){
+            r3::Plan conservative{};double unused=0;
+            if(d.K<4096||d.tol<1e-12||!r12::radius_plan(d.K,d.tol,unused,conservative)||
+               plan.n>=conservative.n)return false;
+        }
+    }else{
+        r4::analyze<<<d.M,256,0,st>>>(d,A,ea,dev,true,d.tol/8);
+        r4::analyze<<<d.N,256,0,st>>>(d,B,eb,dev,false,d.tol/8);
+        if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(host,dev,16,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+            cudaStreamSynchronize(st)!=cudaSuccess||host[1]||host[0]>52)return false;
+        q=std::max(8,host[0]);if(!r3::choose_plan(d.K,q,plan))return false;
+    }
     if constexpr(FAST64){if(plan.n>8)return false;}
     size_t pa=size_t(plan.n)*d.M*kp,pb=size_t(plan.n)*d.N*kp,rb=size_t(plan.n)*d.N*4;
     if(pa>BUDGET||pb>BUDGET-pa||es+256>BUDGET-pa-pb)return false;
@@ -176,9 +192,16 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     // 48 KiB operand storage plus static barriers needs explicit opt-in.
     constexpr int SHMEM=4*(128+64)*64;
     if(cudaFuncSetAttribute(crt_pipe<LEADER>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
-    r4::pack<<<d.M,256,0,st>>>(d,A,a,ea,true,plan.n,q,kp);
-    r4::pack<<<d.N,256,0,st>>>(d,B,b,eb,false,plan.n,q,kp);
-    if(cudaGetLastError()!=cudaSuccess)return false;
+    if constexpr(RADIUS){
+        r12::pack_radius<<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,COMPACT);
+        r12::pack_radius<<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,COMPACT);
+        if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(host,dev,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+           cudaStreamSynchronize(st)!=cudaSuccess||host[0])return false;
+    }else{
+        r4::pack<<<d.M,256,0,st>>>(d,A,a,ea,true,plan.n,q,kp);
+        r4::pack<<<d.N,256,0,st>>>(d,B,b,eb,false,plan.n,q,kp);
+        if(cudaGetLastError()!=cudaSuccess)return false;
+    }
     log_path(label);
     if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=2 fast64=%d\n",q,plan.n,rows,int(FAST64));
     for(int r=0;r<d.M;r+=rows){
@@ -193,7 +216,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
 }
 
 
-template<int SEG,bool BALANCED,bool LEADER=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false>
 __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                           const __grid_constant__ CUtensorMap mb,void* C,const int* ea,const int* eb){
     constexpr int BM=BALANCED?64:128,BN=BALANCED?64:32,WA=BALANCED?1:2,WN=BALANCED?4:2,AS=BM*64,BS=BN*64;
@@ -212,14 +235,18 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
     // rendezvous publishes completed loads and protects buffer reuse.
     const bool participant=!LEADER||threadIdx.x==0;
     if(participant){
-        auto first=issue_pair<BM,BN>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,row,col,d.M,d.N,true);
+        auto first=JOIN
+            ? r8::issue<2*BM,2*BN>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,2*row,2*col)
+            : issue_pair<BM,BN>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,row,col,d.M,d.N,true);
         bars[0].wait(std::move(first));
     }
     __syncthreads();
     for(int k=0;k<d.K*2;k+=64){
         int buf=(k/64)&1,next=buf^1;
         Bar::arrival_token token;
-        if(participant&&k+64<d.K*2)token=issue_pair<BM,BN>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+64,row,col,d.M,d.N,true);
+        if(participant&&k+64<d.K*2)token=JOIN
+            ? r8::issue<2*BM,2*BN>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+64,2*row,2*col)
+            : issue_pair<BM,BN>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+64,row,col,d.M,d.N,true);
         #pragma unroll
         for(int kk=0;kk<2;kk++){
             v3::ARegs ah[WA],al[WA];
@@ -265,7 +292,7 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
     }
 }
 
-template<int SEG,bool BALANCED,bool LEADER=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false>
 bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     constexpr int BM=BALANCED?64:128,BN=BALANCED?64:32;
     if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%BM||d.N%BN||d.K%32||
@@ -283,20 +310,23 @@ bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,co
     auto* ea=reinterpret_cast<int*>(reinterpret_cast<char*>(b)+pb);auto* eb=ea+d.M;
     int* flag=reinterpret_cast<int*>(reinterpret_cast<char*>(ea)+es);int host=1;
     CUtensorMap ma{},mb{};
-    if(!r8::map2d<true>(ma,a,uint64_t(d.K)*2,2ull*d.M,uint64_t(d.K)*2,BM)||
-       !r8::map2d<true>(mb,b,uint64_t(d.K)*2,2ull*d.N,uint64_t(d.K)*2,BN))return false;
+    if(!r8::map2d<true>(ma,a,uint64_t(d.K)*2,2ull*d.M,uint64_t(d.K)*2,JOIN?2*BM:BM)||
+       !r8::map2d<true>(mb,b,uint64_t(d.K)*2,2ull*d.N,uint64_t(d.K)*2,JOIN?2*BN:BN))return false;
     if(cudaMemsetAsync(flag,0,4,st)!=cudaSuccess)return false;
-    r1_a2::pack_fast<2><<<d.M,256,0,st>>>(d,A,a,ea,flag,true,eps);
-    r1_a2::pack_fast<2><<<d.N,256,0,st>>>(d,B,b,eb,flag,false,eps);
+    r1_a2::pack_fast<2,(JOIN?BM:0)><<<d.M,256,0,st>>>(d,A,a,ea,flag,true,eps);
+    r1_a2::pack_fast<2,(JOIN?BN:0)><<<d.N,256,0,st>>>(d,B,b,eb,flag,false,eps);
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
        cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
     log_path(label);
-    mixed_pipe<SEG,BALANCED,LEADER><<<dim3(d.N/BN,d.M/BM),256,0,st>>>(d,ma,mb,C,ea,eb);
+    mixed_pipe<SEG,BALANCED,LEADER,JOIN><<<dim3(d.N/BN,d.M/BM),256,0,st>>>(d,ma,mb,C,ea,eb);
     return true;
 }
 
 bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     if(d.M<=0||d.N<=0||d.K<=0)return false;
+    if(same(mode,"r12_compact"))return crt<false,true,true,true,true>(d,A,B,C,st,mode);
+    if(same(mode,"r12_radius"))return crt<false,true,true,true>(d,A,B,C,st,mode);
+    if(same(mode,"r12_join"))return mixed<64,false,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r11_crt"))return crt<false,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r11_leader"))return crt<false,true,false>(d,A,B,C,st,mode);
     if(same(mode,"r11_lazy"))return crt<false,false,true>(d,A,B,C,st,mode);

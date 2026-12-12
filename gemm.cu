@@ -11,6 +11,7 @@
 #include <cuda/barrier>
 #include <cuda/ptx>
 #include <utility>
+#include <type_traits>
 
 namespace {
 constexpr size_t WORKSPACE=32ull<<20;
@@ -231,6 +232,7 @@ void launch_skinny(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream
 #include "gemm_r7.cuh"
 #include "gemm_r8.cuh"
 #include "gemm_r9.cuh"
+#include "gemm_r12.cuh"
 #include "gemm_r10.cuh"
 
 // Integrated R4 candidate: generic work, shape, type and tolerance routing.
@@ -280,9 +282,10 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
-    // R10 and R11 share workload guards and the R9.2 fallback.
-    if(same(mode,"r11_keep")||same(mode,"r10_keep")||same(mode,"r10_balanced")){
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r12_keep";
+    // R12 is the branch default. Explicit historical policies remain available.
+    if(same(mode,"r12_keep")||same(mode,"r11_keep")||same(mode,"r10_keep")||same(mode,"r10_balanced")){
+        const bool r12mode=same(mode,"r12_keep");
         const bool r11=same(mode,"r11_keep");
         const bool balanced=same(mode,"r10_balanced");
         const bool fp=d.typeAB==PP_FP32||d.typeAB==PP_FP64;
@@ -294,14 +297,20 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
         if(valid&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
            d.M%128==0&&d.N%64==0&&std::min(d.M,d.N)>=1024&&
            d.K>=512&&work>=3e11&&d.tol>=1e-13&&d.tol<1e-5)
-            backend=r11?"r11_crt":"r10_crt_pipe";
+            backend=r12mode?"r12_radius":r11?"r11_crt":"r10_crt_pipe";
         else if(valid&&work>=2e9&&d.tol>=1e-5&&d.tol<.001&&
                 d.M%128==0&&d.N%32==0&&d.K%32==0)
-            backend=r11?"r11_mixed":balanced&&d.N%64==0?"r10_mixed_balanced":"r10_mixed_pipe";
+            backend=r12mode?"r12_join":r11?"r11_mixed":balanced&&d.N%64==0?"r10_mixed_balanced":"r10_mixed_pipe";
+        if(r12mode&&backend&&same(backend,"r12_radius")&&
+           r10::dispatch("r12_compact",d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         if(backend&&r10::dispatch(backend,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        if(r12mode&&backend){
+            const char* backup=same(backend,"r12_radius")?"r11_crt":"r11_mixed";
+            if(r10::dispatch(backup,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+        }
         mode="r92_keep";
     }
-    if(std::strncmp(mode,"r10_",4)==0||std::strncmp(mode,"r11_",4)==0){
+    if(std::strncmp(mode,"r12_",4)==0||std::strncmp(mode,"r10_",4)==0||std::strncmp(mode,"r11_",4)==0){
         if(r10::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         mode="r92_keep";
     }

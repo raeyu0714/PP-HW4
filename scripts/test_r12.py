@@ -1,0 +1,123 @@
+"""Serial arithmetic check. No GPU timing, parallel reduction or TMA emulation."""
+from pathlib import Path
+import subprocess
+import tempfile
+
+root = Path(__file__).resolve().parents[1]
+r3 = (root / 'gemm_r3.cuh').read_text()
+r10 = (root / 'gemm_r10.cuh').read_text()
+r12 = (root / 'gemm_r12.cuh').read_text()
+# Serialize one vector, leaving the other seven warp partials at zero.
+r12 = r12.replace('k+=256', 'k++').replace('sums[8],peaks[8]', 'sums[8]{},peaks[8]{}')
+src = r'''
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <random>
+#include <vector>
+using std::isfinite;
+#define __device__
+#define __global__
+#define __shared__
+#define __forceinline__ inline
+#define __syncthreads()
+#define __shfl_down_sync(mask,x,s) (x)
+#define __double2ll_rn(x) llrint(x)
+#define atomicOr(p,v) (*(p)|=(v))
+struct pp_gemm_desc {int M,N,K; double tol;};
+struct Dim {int x;};
+Dim threadIdx{0},blockIdx{0},blockDim{1},gridDim{1};
+namespace ppg {
+double warp_sum(double x){return x;}
+void finish(pp_gemm_desc,void* p,int,int,int,double x){*static_cast<double*>(p)=x;}
+}
+namespace v2 {
+double operand(pp_gemm_desc,const void* src,bool,int,int,int k){return static_cast<const double*>(src)[k];}
+}
+''' + r3[r3.index('namespace r3 {'):r3.index('template<bool DIRECT>')] + r3[r3.index('bool choose_plan'):r3.index('template<bool ASYNC,bool DIRECT>',r3.index('bool choose_plan'))] + '}\n' + r12 + r10[r10.index('struct WideSum'):r10.index('template<bool LEADER>')] + r'''
+int main(){
+    std::mt19937 rng(1234);
+    int checked=0,rejected=0,fewer=0,equal=0,more=0;
+    for(bool compact:{false,true})
+    for(int k:{64,127,512,1025,4096,8192,16384,65536})
+    for(double tol:{1e-6,1e-8,1e-10,1e-12,1e-13})
+    for(int shape=0;shape<8;shape++){
+        if(compact&&(k<4096||tol<1e-12))continue;
+        int kp=(k+127)/128*128;
+        pp_gemm_desc d{1,1,k,tol};
+        r3::Plan plan{},old{};
+        double radius=0;
+        assert(r12::radius_plan(k,tol,radius,plan,compact));
+        if(k==8192&&tol==1e-12)assert(plan.n==(compact?12:13));
+        std::vector<double> a(k),b(k);
+        long double dot=0,aa=0,bb=0;
+        for(int i=0;i<k;i++){
+            double x=int(rng())*0x1p-31,y=int(rng())*0x1p-31;
+            if(shape==0)x=y=0;
+            if(shape==1)x=y=i==0?1:0;
+            if(shape==2)y=-x;
+            if(shape==3){x=ldexp(x,440);y=ldexp(y,-440);}
+            if(shape==4){x=ldexp(x,-440);y=ldexp(y,-440);}
+            if(shape==5){x=ldexp(x,440);y=ldexp(y,440);}
+            if(shape==6){x=1;y=i%2?-1:1;}
+            a[i]=x;b[i]=y;
+            dot+=(long double)x*y;aa+=(long double)x*x;bb+=(long double)y*y;
+        }
+        std::vector<signed char> u(plan.n*kp),v(plan.n*kp);
+        double ia,ib,out=0;int bad=0;
+        r12::pack_radius(d,a.data(),u.data(),&ia,&bad,true,plan.n,kp,radius,compact);
+        r12::pack_radius(d,b.data(),v.data(),&ib,&bad,false,plan.n,kp,radius,compact);
+        if(bad){assert(compact);rejected++;continue;}
+        int raw[16]={};
+        for(int j=0;j<plan.n;j++)for(int i=j*kp;i<(j+1)*kp;i++)
+            raw[j]+=int(u[i])*int(v[i]);
+        reconstruct_lazy(d,raw,&out,&ia,&ib,plan,0,1);
+        assert(fabsl(out-dot)<=tol*sqrtl(aa*bb));
+        checked++;
+        if(shape==7&&!compact){
+            // R4 analyzer for the two generated dense vectors.
+            auto bits=[&](const std::vector<double>& z,long double norm){
+                double mx=0;for(auto value:z)mx=fmax(mx,fabs(value));
+                int e;frexp(mx,&e);
+                return int(ceil(log2(4*sqrt(k/ldexp(double(norm),-2*e))/tol)))+1;
+            };
+            int q=std::max(bits(a,aa),bits(b,bb));
+            if(r3::choose_plan(k,q,old)){
+                if(plan.n<old.n)fewer++;else if(plan.n==old.n)equal++;else more++;
+            }
+        }
+        if(compact){
+            // Almost every scaled entry lies just below a rounding midpoint.
+            a.assign(k,0.49/radius);a[0]=1;bad=0;
+            r12::pack_radius(d,a.data(),u.data(),&ia,&bad,true,plan.n,kp,radius,true);
+            assert(bad);
+        }
+        for(double invalid:{0x1p-480,0x1p480,double(NAN),double(INFINITY)}){
+            a.assign(k,invalid);bad=0;
+            r12::pack_radius(d,a.data(),u.data(),&ia,&bad,true,plan.n,kp,radius,compact);
+            assert(bad);
+        }
+    }
+    assert(checked>=400);
+    printf("Serial dot checks %d, guard rejections %d, dense plans fewer/equal/more %d/%d/%d\n",
+           checked,rejected,fewer,equal,more);
+}
+'''
+with tempfile.TemporaryDirectory() as tmp:
+    exe = Path(tmp) / 'verify'
+    subprocess.run(['g++','-std=c++17','-O2','-fsanitize=undefined',
+                    '-fno-sanitize-recover=all','-x','c++','-','-o',exe],
+                   input=src,text=True,check=True)
+    subprocess.run([exe], check=True)
+for tile in (32,128):
+    for tiles in (1,2,7,64):
+        rows = set()
+        for r in range(tile*tiles):
+            for digit in range(2):
+                packed = 2*(r//tile)*tile + r%tile + digit*tile
+                start = r-r%tile
+                assert packed == 2*start + digit*tile + (r-start)
+                rows.add(packed)
+        assert rows == set(range(2*tile*tiles))
+print('Joined high/low row coverage passed')

@@ -59,10 +59,16 @@ bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* 
 // R1 research candidate: warp-reduced pack with vector loads on contiguous logical rows.
 // Quantization formula, norm guard, and output planes are unchanged.
 namespace r1_a2 {
-template<int P>
+template<int P,int TILE=0>
 __global__ void pack_fast(pp_gemm_desc d,const void* src,__half* dst,int* exps,int* bad,bool isA,double budget){
     int nr=isA?d.M:d.N,b=blockIdx.x/nr,r=blockIdx.x%nr,t=threadIdx.x,lane=t%32,w=t/32;
     int64_t plane=int64_t(nr)*d.batch*d.K,base=int64_t(blockIdx.x)*d.K;
+    // R12 places both planes of a whole CTA tile in consecutive rows.
+    if constexpr(TILE>0){
+        static_assert(P==2);
+        base=int64_t(2*(r/TILE)*TILE+r%TILE)*d.K;
+        plane=int64_t(TILE)*d.K;
+    }
     bool cont=isA?d.opA==PP_OP_N:d.opB!=PP_OP_N;
     int64_t off=isA?ppg::ai(d,b,r,0):ppg::bi(d,b,0,r);
     bool fp32=d.typeAB==PP_FP32;

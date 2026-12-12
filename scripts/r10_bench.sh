@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run on a GPU allocation, inside an isolated course build directory.
-# Usage: bash /repo/scripts/r10_bench.sh focus|full|stability|r11-focus|r11-full|r11-stability /absolute/output
+# Usage: bash /repo/scripts/r10_bench.sh focus|full|stability|r11-focus|r11-full|r11-stability|r12-focus|r12-full|r12-stability /absolute/output
 set -euo pipefail
 stage=${1:?stage required}; out=${2:?output directory required}
 [[ -x ./hw4a ]] || { echo "Build isolated hw4a first" >&2; exit 2; }
@@ -8,14 +8,18 @@ stage=${1:?stage required}; out=${2:?output directory required}
 mkdir -p "$out"; out=$(realpath "$out")
 base=r92_keep
 candidate=${CANDIDATE:-r10_keep}
+if [[ $stage == r12-* ]]; then
+ base=${BASE:-r10_keep}
+ candidate=${CANDIDATE:-r12_keep}
+fi
 if [[ $stage == r11-* ]]; then
  base=r10_keep
  candidate=${CANDIDATE:-r11_keep}
 fi
 case "$stage" in
- focus|r11-focus) trials=${TRIALS:-5};;
- full|r11-full) trials=${TRIALS:-3};;
- stability|r11-stability) trials=${TRIALS:-10};;
+ focus|r11-focus|r12-focus) trials=${TRIALS:-5};;
+ full|r11-full|r12-full) trials=${TRIALS:-3};;
+ stability|r11-stability|r12-stability) trials=${TRIALS:-10};;
  *) exit 2;;
 esac
 [[ "$trials" =~ ^[1-9][0-9]*$ ]] || exit 2
@@ -61,16 +65,20 @@ case "$stage" in
    # Compare the original judge route against R92 for irregular FP64; no promotion.
    pair a27 judge
    ;;
+ r12-focus)
+   for c in a14 a17 a20; do pair "$c" r12_radius; pair "$c" r12_compact; done
+   for c in a09 a10 a11 a12; do pair "$c" r12_join; done
+   ;;
  r11-focus)
    for c in a14 a17 a20; do
      for m in r11_leader r11_lazy r11_crt; do pair "$c" "$m"; done
    done
    for c in a09 a10 a11 a12; do pair "$c" r11_mixed; done
    ;;
- full|r11-full)
+ full|r11-full|r12-full)
    for i in $(seq -w 1 32); do pair "a$i" "$candidate"; done
    ;;
- stability|r11-stability)
+ stability|r11-stability|r12-stability)
    for c in a01 a04 a07 a14 a17 a20 a27; do pair "$c" "$candidate"; done
    ;;
 esac
@@ -100,9 +108,9 @@ with (out/'summary.csv').open('w',newline='') as f:
         nm=[float(r['ms']) for r in n if r['status']=='AC']
         # A forced experiment that falls back is not evidence for its kernel.
         selected=(m in t['paths'].split('|')) if m.startswith(('r10_crt_','r10_mixed_')) else (('r9_pairk' in t['paths'].split('|')) if m=='r92_pairk' else 'policy')
-        if m in ('r11_crt','r11_leader','r11_lazy','r11_mixed'):
+        if m in ('r12_compact','r12_radius','r12_join','r11_crt','r11_leader','r11_lazy','r11_mixed'):
             selected=m in t['paths'].split('|')
-        ok=all(r['status']=='AC' for r in rr) and (not m.startswith('r11_') or selected is not False)
+        ok=all(r['status']=='AC' for r in rr) and (not m.startswith(('r11_','r12_')) or selected is not False)
         bad |= not ok
         bv=statistics.median(bm) if bm else None; nv=statistics.median(nm) if nm else None
         ratio=nv/bv if ok and bv and nv is not None else ''

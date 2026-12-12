@@ -14,7 +14,7 @@ src = """
 #define __forceinline__ inline
 """ + old[old.index("namespace r3 {"):old.index("// Each addend")] + """
 }
-""" + new[new.index("struct WideSum"):new.index("__global__ void reconstruct_lazy")] + """
+""" + new[new.index("struct WideSum"):new.index("template<class Scale>")] + """
 using U = unsigned __int128;
 U unpack(r3::U128 a) {
     U x=0;

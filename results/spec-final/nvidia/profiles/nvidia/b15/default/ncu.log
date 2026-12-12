@@ -1,0 +1,21 @@
+srun: job 390367 queued and waiting for resources
+srun: job 390367 has been allocated resources
+case b15: attention B=16 Nq=32768 Nkv=32768 D=64 bf16 causal=1 scale=0.125 tol=0.02
+==PROF== Connected to process 3263788 (/home/pp26s108/hw4-spec-nvidia-619f349/course/hw4b)
+==PROF== Profiling "void <unnamed>::bulk::attend<__half, (int)64, (bool)1, (bool)1, (bool)0, (bool)0, (int)64, (int)1, __nv_bfloat16>(pp_attn_desc, const T1 *, CUtensorMap_st, CUtensorMap_st, T9 *)": 0%....50%....100% - 13 passes
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=6 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=6 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=6 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=6 range_reject=0
+run 1: 10.330 ms, max err 1.585e-03 at (12,1,46)
+run 2: 10.235 ms, max err 1.585e-03 at (12,1,46)
+run 3: 10.326 ms, max err 1.585e-03 at (12,1,46)
+time: 10.330 10.235 10.326 ms, median 10.326 ms, limit 56.000 ms
+workspace: 1044.0 MiB (limit 1024 MiB)
+RESULT case=b15 status=WA err=1.585e-03 at=(12,1,46) time_ms=10.326 limit_ms=56.000 workspace_mib=1044.0 reason="workspace exceeded"
+==PROF== Disconnected from process 3263788
+==PROF== Report: /home/pp26s108/hw4-spec-nvidia-619f349/profiles/nvidia/b15/default/capture.ncu-repz

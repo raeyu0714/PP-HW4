@@ -1,0 +1,9 @@
+srun: job 390107 queued and waiting for resources
+srun: job 390107 has been allocated resources
+case b05: attention B=4 Nq=256 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005
+run 1: 0.216 ms, max err 6.460e-08 at (2,234,44)
+run 2: 0.246 ms, max err 6.460e-08 at (2,234,44)
+run 3: 0.206 ms, max err 6.460e-08 at (2,234,44)
+time: 0.216 0.246 0.206 ms, median 0.216 ms, limit 20.000 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b05 status=AC err=6.460e-08 at=(2,234,44) time_ms=0.216 limit_ms=20.000 workspace_mib=128.0

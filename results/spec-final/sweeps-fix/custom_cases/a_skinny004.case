@@ -1,0 +1,14 @@
+kind=gemm
+M=16384
+N=4
+K=16384
+typeAB=fp64
+typeC=fp64
+tol=1e-12
+distA=normal(0,1)
+distB=normal(0,1)
+seed=4509667592649198931
+time_limit_ms=64
+category=A6
+ldb=4
+ldc=4

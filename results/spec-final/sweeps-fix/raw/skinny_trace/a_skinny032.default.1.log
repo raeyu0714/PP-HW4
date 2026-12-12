@@ -1,0 +1,17 @@
+srun: job 390904 queued and waiting for resources
+srun: job 390904 has been allocated resources
+case a_skinny032: gemm M=16384 N=32 K=16384 op=NN fp64->fp64 lda=16384 ldb=32 ldc=32 batch=1 alpha=1 beta=0 tol=1e-12
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=v3_fallback_fp64 split=1
+PP_R92 handoff retained_bytes=0
+PP_GEMM path=v3_fallback_fp64 split=1
+run 1: 12.837 ms, max err 3.677e-16 at (0,3457,18)
+run 2: 12.717 ms, max err 3.677e-16 at (0,3457,18)
+run 3: 12.670 ms, max err 3.677e-16 at (0,3457,18)
+time: 12.837 12.717 12.670 ms, median 12.717 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a_skinny032 status=AC err=3.677e-16 at=(0,3457,18) time_ms=12.717 limit_ms=64.000 workspace_mib=32.0

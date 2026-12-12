@@ -1,0 +1,13 @@
+srun: job 390150 queued and waiting for resources
+srun: job 390150 has been allocated resources
+case b12: attention B=8 Nq=8192 Nkv=8192 D=128 bf16 causal=1 scale=0.0883883 tol=0.02
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+run 1: 0.826 ms, max err 1.791e-03 at (0,2,64)
+run 2: 0.815 ms, max err 1.791e-03 at (0,2,64)
+run 3: 0.816 ms, max err 1.791e-03 at (0,2,64)
+time: 0.826 0.815 0.816 ms, median 0.816 ms, limit 10.000 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b12 status=AC err=1.791e-03 at=(0,2,64) time_ms=0.816 limit_ms=10.000 workspace_mib=128.0

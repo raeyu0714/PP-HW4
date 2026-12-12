@@ -1,0 +1,13 @@
+srun: job 390234 queued and waiting for resources
+srun: job 390234 has been allocated resources
+case b24: attention B=8 Nq=64 Nkv=65536 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001
+PP_ATTN path=r8_tf32
+PP_ATTN path=r8_tf32
+PP_ATTN path=r8_tf32
+PP_ATTN path=r8_tf32
+run 1: 0.837 ms, max err 5.020e-09 at (6,15,97)
+run 2: 0.909 ms, max err 5.020e-09 at (6,15,97)
+run 3: 0.892 ms, max err 5.020e-09 at (6,15,97)
+time: 0.837 0.909 0.892 ms, median 0.892 ms, limit 2.600 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b24 status=AC err=5.020e-09 at=(6,15,97) time_ms=0.892 limit_ms=2.600 workspace_mib=128.0

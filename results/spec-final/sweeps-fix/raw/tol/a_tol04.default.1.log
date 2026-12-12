@@ -1,0 +1,9 @@
+srun: job 390845 queued and waiting for resources
+srun: job 390845 has been allocated resources
+case a_tol04: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.0001
+run 1: 11.203 ms, max err 2.977e-06 at (0,2968,1232)
+run 2: 11.219 ms, max err 2.977e-06 at (0,2968,1232)
+run 3: 11.233 ms, max err 2.977e-06 at (0,2968,1232)
+time: 11.203 11.219 11.233 ms, median 11.219 ms, limit 290.000 ms
+workspace: 1216.0 MiB (limit 4096 MiB)
+RESULT case=a_tol04 status=AC err=2.977e-06 at=(0,2968,1232) time_ms=11.219 limit_ms=290.000 workspace_mib=1216.0

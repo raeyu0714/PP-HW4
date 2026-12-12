@@ -1,0 +1,10 @@
+git_status.txt
+package.log
+package_check.log
+build.log
+nvidia_environment.log
+phase_generate.log
+phase_build.log
+raw/phases/b13.log
+raw/phases/b21.log
+Evidence: /home/pp26s108/hw4-spec-phase-fix2-619f349 issues: []

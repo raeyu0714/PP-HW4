@@ -1,0 +1,9 @@
+srun: job 389968 queued and waiting for resources
+srun: job 389968 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 20.255 ms, max err 3.033e-14 at (0,3785,5838)
+run 2: 20.229 ms, max err 3.038e-14 at (0,3785,5838)
+run 3: 20.228 ms, max err 3.038e-14 at (0,3785,5838)
+time: 20.255 20.229 20.228 ms, median 20.229 ms, limit 290.000 ms
+workspace: 2368.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=AC err=3.038e-14 at=(0,3785,5838) time_ms=20.229 limit_ms=290.000 workspace_mib=2368.0

@@ -1,0 +1,5 @@
+5b0d378dbedec4bb4de36d7078f0d425e629f9c7031b2921fcde132431315591  /home/pp26s108/hw4-spec-phase-fix-619f349/course/gemm.cu
+4934e189f414d962d802aa193fc287520fa96d8062c55df401481f9dae209ef4  /home/pp26s108/hw4-spec-phase-fix-619f349/course/gemm_device.cuh
+8c5747c2d9e6dad8af0487cb1d18e3b40f5ee1e6d1dd42fc1513b8d38e7c623c  /home/pp26s108/hw4-spec-phase-fix-619f349/course/attn.cu
+7edf4cdf409e50a167405b2708a8a39789383f3eb09472d8668aec9ef98b76aa  /home/pp26s108/hw4-spec-phase-fix-619f349/course/hw4a
+ac78d9cd5e4f1660c23ace38a703bb971f6ea3a4d51715c63d1b8b88f7ad1dab  /home/pp26s108/hw4-spec-phase-fix-619f349/course/hw4b

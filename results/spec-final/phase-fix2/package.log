@@ -1,0 +1,4 @@
+5b0d378dbedec4bb4de36d7078f0d425e629f9c7031b2921fcde132431315591 /home/pp26s108/hw4-spec-phase-fix2-619f349/course/gemm.cu
+4934e189f414d962d802aa193fc287520fa96d8062c55df401481f9dae209ef4 /home/pp26s108/hw4-spec-phase-fix2-619f349/course/gemm_device.cuh
+8c5747c2d9e6dad8af0487cb1d18e3b40f5ee1e6d1dd42fc1513b8d38e7c623c /home/pp26s108/hw4-spec-phase-fix2-619f349/course/attn.cu
+Local package checks passed. Compile and test on GPU4.

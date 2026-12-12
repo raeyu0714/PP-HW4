@@ -1,0 +1,13 @@
+srun: job 390386 queued and waiting for resources
+srun: job 390386 has been allocated resources
+case b21: attention B=32 Nq=1 Nkv=32768 D=128 fp16 causal=1 scale=0.0883883 tol=0.02
+==PROF== Connected to process 3268232 (/home/pp26s108/hw4-spec-nvidia-619f349/course/hw4b)
+==PROF== Profiling "void <unnamed>::forward<__half, (int)128, (int)32, (int)1, (bool)1, ppg::tile::TensorTile<__half, (int)128, (int)32>, (bool)0, (bool)0>(pp_attn_desc, const T1 *, const T1 *, const T1 *, T1 *, T6::F *)": 0%....50%....100% - 13 passes
+run 1: 0.402 ms, max err 2.711e-06 at (4,0,20)
+run 2: 0.531 ms, max err 2.711e-06 at (4,0,20)
+run 3: 1.068 ms, max err 2.711e-06 at (4,0,20)
+time: 0.402 0.531 1.068 ms, median 0.531 ms, limit 4.500 ms
+workspace: 1428.0 MiB (limit 1024 MiB)
+RESULT case=b21 status=WA err=2.711e-06 at=(4,0,20) time_ms=0.531 limit_ms=4.500 workspace_mib=1428.0 reason="workspace exceeded"
+==PROF== Disconnected from process 3268232
+==PROF== Report: /home/pp26s108/hw4-spec-nvidia-619f349/profiles/nvidia/b21/default/capture.ncu-repz

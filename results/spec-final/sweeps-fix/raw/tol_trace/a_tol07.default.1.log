@@ -1,0 +1,17 @@
+srun: job 390868 queued and waiting for resources
+srun: job 390868 has been allocated resources
+case a_tol07: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-08
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=9 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=9 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=9 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=9 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+run 1: 15.663 ms, max err 3.405e-10 at (0,5806,7734)
+run 2: 15.732 ms, max err 3.405e-10 at (0,5806,7734)
+run 3: 15.957 ms, max err 3.405e-10 at (0,5806,7734)
+time: 15.663 15.732 15.957 ms, median 15.732 ms, limit 290.000 ms
+workspace: 1792.0 MiB (limit 4096 MiB)
+RESULT case=a_tol07 status=AC err=3.405e-10 at=(0,5806,7734) time_ms=15.732 limit_ms=290.000 workspace_mib=1792.0

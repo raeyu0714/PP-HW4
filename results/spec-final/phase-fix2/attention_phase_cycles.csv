@@ -1,0 +1,3 @@
+case,kernel,warp_leaders,total_cycles,qk_cycles,pv_cycles,combined_cycles,non_gemm_cycles,gemm_fraction,non_gemm_fraction,numerical_ok,instrumented_status,path,log
+b13,bulk,131072,90146672132,33826214897,0,0,56320457235,0.3752353148152706,0.6247646851847294,1,AC,r8_half,raw/phases/b13.log
+b21,forward,8192,2795904248,140535343,147877051,0,2507491854,0.10315531878686855,0.8968446812131314,1,AC,,raw/phases/b21.log

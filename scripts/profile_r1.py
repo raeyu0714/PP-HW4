@@ -11,6 +11,7 @@ import re
 import statistics
 import subprocess
 import sys
+from report_paths import find_ncu_report
 
 CASES={"a02":"native128","a03":"native128","a05":"rectangular_tiles",
        "a08":"rectangular_tiles","a09":"simt_fp32","a11":"rectangular_tiles",
@@ -180,7 +181,7 @@ def main():
                                 "ComputeWorkloadAnalysis","MemoryWorkloadAnalysis","InstructionStats"):
                         cmd+=["--section",sec]
                     rc=gpu(cmd+["-o",str(prefix),str(binaries[key]),str(f)],d/"capture.log")
-                    report=Path(str(prefix)+".ncu-rep");ok=rc==0 and report.is_file()
+                    report=find_ncu_report(prefix);ok=rc==0 and report is not None
                     if ok:
                         rc2=run(["ncu","--import",str(report),"--csv","--page","raw"],d/"metrics.csv",180)
                         raw=(d/"metrics.csv").read_text(errors="replace")

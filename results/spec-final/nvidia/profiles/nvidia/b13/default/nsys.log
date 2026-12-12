@@ -1,0 +1,30 @@
+srun: job 390359 queued and waiting for resources
+srun: job 390359 has been allocated resources
+case b13: attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+run 1: 7.813 ms, max err 2.082e-03 at (30,1,104)
+run 2: 7.850 ms, max err 2.082e-03 at (30,1,104)
+run 3: 7.844 ms, max err 2.082e-03 at (30,1,104)
+time: 7.813 7.850 7.844 ms, median 7.844 ms, limit 59.000 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b13 status=AC err=2.082e-03 at=(30,1,104) time_ms=7.844 limit_ms=59.000 workspace_mib=128.0
+Collecting data...
+Generating '/tmp/nsys-report-780b.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [7%                          ] capture.nsys-rep[1/1] [=========46%                ] capture.nsys-rep[1/1] [====================84%     ] capture.nsys-rep[1/1] [====================85%     ] capture.nsys-rep[1/1] [=====================86%    ] capture.nsys-rep[1/1] [=====================87%    ] capture.nsys-rep[1/1] [=====================88%    ] capture.nsys-rep[1/1] [=====================89%    ] capture.nsys-rep[1/1] [======================90%   ] capture.nsys-rep[1/1] [======================91%   ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-spec-nvidia-619f349/profiles/nvidia/b13/default/capture.nsys-rep

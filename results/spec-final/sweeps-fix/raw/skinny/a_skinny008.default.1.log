@@ -1,0 +1,9 @@
+srun: job 390896 queued and waiting for resources
+srun: job 390896 has been allocated resources
+case a_skinny008: gemm M=16384 N=8 K=16384 op=NN fp64->fp64 lda=16384 ldb=8 ldc=8 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 6.267 ms, max err 3.268e-16 at (0,10690,0)
+run 2: 6.255 ms, max err 3.268e-16 at (0,10690,0)
+run 3: 6.260 ms, max err 3.268e-16 at (0,10690,0)
+time: 6.267 6.255 6.260 ms, median 6.260 ms, limit 64.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a_skinny008 status=AC err=3.268e-16 at=(0,10690,0) time_ms=6.260 limit_ms=64.000 workspace_mib=32.0

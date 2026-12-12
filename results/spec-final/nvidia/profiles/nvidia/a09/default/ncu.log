@@ -1,0 +1,21 @@
+srun: job 390318 queued and waiting for resources
+srun: job 390318 has been allocated resources
+case a09: gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05
+==PROF== Connected to process 3253010 (/home/pp26s108/hw4-spec-nvidia-619f349/course/hw4a)
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+==PROF== Profiling "void <unnamed>::r10::crt_pipe<(bool)1, (bool)1, (bool)1, <unnamed>::r10::Reducers, (bool)1, (bool)0, (int)0, (int)2, (bool)1>(pp_gemm_desc, CUtensorMap_st, CUtensorMap_st, int, int, int, void *, T4)": 0%....50%....100% - 13 passes
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=8192 bk=128 stages=2 fast64=0 project=1 tighter=0
+run 1: 15.537 ms, max err 2.953e-07 at (0,6370,5478)
+run 2: 12.872 ms, max err 2.953e-07 at (0,6370,5478)
+run 3: 13.393 ms, max err 2.953e-07 at (0,6370,5478)
+time: 15.537 12.872 13.393 ms, median 13.393 ms, limit 59.000 ms
+workspace: 5140.0 MiB (limit 4096 MiB)
+RESULT case=a09 status=WA err=2.953e-07 at=(0,6370,5478) time_ms=13.393 limit_ms=59.000 workspace_mib=5140.0 reason="workspace exceeded"
+==PROF== Disconnected from process 3253010
+==PROF== Report: /home/pp26s108/hw4-spec-nvidia-619f349/profiles/nvidia/a09/default/capture.ncu-repz

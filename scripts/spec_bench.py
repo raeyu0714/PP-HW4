@@ -5,6 +5,8 @@ No official judge, no changes to official inputs/headers, no production kernel e
 """
 import argparse, csv, hashlib, json, math, os, pathlib, re, shutil, statistics, subprocess, sys, time
 from pathlib import Path
+from report_paths import find_ncu_report
+from case_fields import set_optional_field
 
 P=argparse.ArgumentParser(description=__doc__)
 P.add_argument('--out',required=True,type=Path)
@@ -184,7 +186,8 @@ def sweep_files():
         skinny=readtext(casefile('a22'))
         for n in (1,2,4,8,16,32,64,128,256):
             c=f'a_skinny{n:03}';s=skinny
-            for k,v in [('N',n),('ldb',n),('ldc',n)]:s=replace_field(s,k,v)
+            s=replace_field(s,'N',n)
+            for k in ('ldb','ldc'):s=set_optional_field(s,k,n)
             s=rename_case(s,'a22',c);p=dest/(c+'.case');p.write_text(s);yield c,p,'skinny'
     except ValueError as e:
         (OUT/'sweep_format_error.txt').write_text(str(e)+'\n')
@@ -212,7 +215,11 @@ def profile(case,tool,amd=False,cwd=COURSE,mode='default'):
     rc=gpu(cmd,folder/(tool+'.log'),amd,cwd,e)
     if rc:issues.append(f'{tool}:{case}');return
     if tool=='ncu':
-        rc=capture(['ncu','--import',str(folder/'capture.ncu-rep'),'--page','raw','--csv'],folder/'ncu_metrics.csv')
+        report=find_ncu_report(folder/'capture')
+        if report is None:
+            issues.append(f'ncu:report:{case}')
+            return
+        rc=capture(['ncu','--import',str(report),'--page','raw','--csv'],folder/'ncu_metrics.csv')
     elif tool=='nsys':
         rc=capture(['nsys','stats','--report','cuda_gpu_kern_sum,cuda_gpu_mem_time_sum,cuda_api_sum','--format','csv',
                     str(folder/'capture.nsys-rep')],folder/'nsys_stats.csv')
@@ -284,7 +291,7 @@ if A.stage in ('all','nvidia','profile'):
                 found=0
                 for m in re.findall(r'^SPEC_PHASE (.+)$',readtext(log),re.M):
                     f=kv(m);total=int(f['total']);qk=int(f['qk']);pv=int(f['pv']);both=int(f['combined']);gemm=qk+pv+both
-                    if total<=0 or gemm>total:issues.append('phase_invalid:'+c);continue
+                    if int(f.get('bad_clock','0')) or total<=0 or gemm>total:issues.append('phase_invalid:'+c);continue
                     found+=1
                     phase_rows.append(dict(case=c,kernel=f['kernel'],warp_leaders=int(f['warps']),total_cycles=total,qk_cycles=qk,pv_cycles=pv,combined_cycles=both,non_gemm_cycles=total-gemm,gemm_fraction=gemm/total,non_gemm_fraction=1-gemm/total,numerical_ok=check['numerical_ok'],instrumented_status=check['status'],path=check['paths'],log=str(log.relative_to(OUT))))
                 if not found or not check['numerical_ok']:issues.append('phase:'+c)

@@ -1,0 +1,9 @@
+srun: job 390084 queued and waiting for resources
+srun: job 390084 has been allocated resources
+case b01: attention B=1 Nq=128 Nkv=128 D=64 fp32 causal=0 scale=0.125 tol=0.005
+run 1: 0.040 ms, max err 1.444e-07 at (0,41,48)
+run 2: 0.037 ms, max err 1.444e-07 at (0,41,48)
+run 3: 0.038 ms, max err 1.444e-07 at (0,41,48)
+time: 0.040 0.037 0.038 ms, median 0.038 ms, limit 20.000 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b01 status=AC err=1.444e-07 at=(0,41,48) time_ms=0.038 limit_ms=20.000 workspace_mib=128.0

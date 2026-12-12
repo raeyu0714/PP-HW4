@@ -15,6 +15,7 @@ import re
 import statistics
 import subprocess
 import sys
+from report_paths import find_ncu_report
 
 RESULT = re.compile(r"RESULT case=(\S+) status=(\S+) err=(\S+).*?time_ms=(\S+) limit_ms=(\S+).*?workspace_mib=(\S+)")
 PATH = re.compile(r"PP_GEMM path=([^\s]+)")
@@ -222,8 +223,8 @@ def main():
         cmd+=["-o",str(prof),str(new),str(f)]
         with (out/"candidate-ncu.log").open("w") as dst:
             rc=subprocess.run(cmd,stdin=subprocess.DEVNULL,stdout=dst,stderr=subprocess.STDOUT).returncode
-        report=Path(str(prof)+".ncu-rep")
-        if rc or not report.is_file():
+        report=find_ncu_report(prof)
+        if rc or report is None:
             print("NCU failed or no matched report; retain logs, stop profiling",file=sys.stderr)
             return 1
         # Export on the login node; this does not execute a GPU kernel.

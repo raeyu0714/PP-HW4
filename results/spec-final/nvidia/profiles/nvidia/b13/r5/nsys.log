@@ -1,0 +1,18 @@
+srun: job 390572 queued and waiting for resources
+srun: job 390572 has been allocated resources
+case b13: attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+run 1: 10.272 ms, max err 2.055e-03 at (7,2,26)
+run 2: 10.244 ms, max err 2.055e-03 at (7,2,26)
+run 3: 10.620 ms, max err 2.055e-03 at (7,2,26)
+time: 10.272 10.244 10.620 ms, median 10.272 ms, limit 59.000 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b13 status=AC err=2.055e-03 at=(7,2,26) time_ms=10.272 limit_ms=59.000 workspace_mib=40.0
+Collecting data...
+Generating '/tmp/nsys-report-8d7c.qdstrm'
+[1/1] [0%                          ] capture.nsys-rep[1/1] [0%                          ] capture.nsys-rep[1/1] [7%                          ] capture.nsys-rep[1/1] [=15%                        ] capture.nsys-rep[1/1] [===22%                      ] capture.nsys-rep[1/1] [====28%                     ] capture.nsys-rep[1/1] [======34%                   ] capture.nsys-rep[1/1] [=========46%                ] capture.nsys-rep[1/1] [============57%             ] capture.nsys-rep[1/1] [===============67%          ] capture.nsys-rep[1/1] [==================77%       ] capture.nsys-rep[1/1] [===================82%      ] capture.nsys-rep[1/1] [=====================87%    ] capture.nsys-rep[1/1] [=====================88%    ] capture.nsys-rep[1/1] [=====================89%    ] capture.nsys-rep[1/1] [======================90%   ] capture.nsys-rep[1/1] [======================91%   ] capture.nsys-rep[1/1] [======================92%   ] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep[1/1] [========================100%] capture.nsys-rep
+Generated:
+	/home/pp26s108/hw4-spec-nvidia-619f349/profiles/nvidia/b13/r5/capture.nsys-rep

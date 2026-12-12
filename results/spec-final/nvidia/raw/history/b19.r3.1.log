@@ -1,0 +1,9 @@
+srun: job 390554 queued and waiting for resources
+srun: job 390554 has been allocated resources
+case b19: attention B=2 Nq=8192 Nkv=8192 D=64 fp32 causal=1 scale=0.125 tol=0.0001
+run 1: 0.923 ms, max err 1.193e-07 at (0,41,9)
+run 2: 0.919 ms, max err 1.193e-07 at (0,41,9)
+run 3: 0.917 ms, max err 1.193e-07 at (0,41,9)
+time: 0.923 0.919 0.917 ms, median 0.919 ms, limit 7.500 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b19 status=AC err=1.193e-07 at=(0,41,9) time_ms=0.919 limit_ms=7.500 workspace_mib=40.0

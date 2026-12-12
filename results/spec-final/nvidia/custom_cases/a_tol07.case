@@ -1,0 +1,12 @@
+kind=gemm
+M=8192
+N=8192
+K=8192
+typeAB=fp64
+typeC=fp64
+tol=1e-8
+distA=normal(0,1)
+distB=normal(0,1)
+seed=5433105686257080329
+time_limit_ms=290
+category=A4

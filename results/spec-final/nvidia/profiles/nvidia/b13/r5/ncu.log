@@ -1,0 +1,17 @@
+srun: job 390569 queued and waiting for resources
+srun: job 390569 has been allocated resources
+case b13: attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02
+==PROF== Connected to process 3301515 (/home/pp26s108/hw4-spec-nvidia-619f349/course/hw4b)
+==PROF== Profiling "void <unnamed>::bulk::attend<__nv_bfloat16, (int)128, (bool)1, (bool)1, (bool)0, (bool)0, (int)64, (int)0, __nv_bfloat16>(pp_attn_desc, const T1 *, CUtensorMap_st, CUtensorMap_st, T9 *)": 0%....50%....100% - 13 passes
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+PP_ATTN path=r5_bulk
+run 1: 10.279 ms, max err 2.055e-03 at (7,2,26)
+run 2: 11.024 ms, max err 2.055e-03 at (7,2,26)
+run 3: 10.263 ms, max err 2.055e-03 at (7,2,26)
+time: 10.279 11.024 10.263 ms, median 10.279 ms, limit 59.000 ms
+workspace: 1636.0 MiB (limit 1024 MiB)
+RESULT case=b13 status=WA err=2.055e-03 at=(7,2,26) time_ms=10.279 limit_ms=59.000 workspace_mib=1636.0 reason="workspace exceeded"
+==PROF== Disconnected from process 3301515
+==PROF== Report: /home/pp26s108/hw4-spec-nvidia-619f349/profiles/nvidia/b13/r5/capture.ncu-repz

@@ -1,0 +1,26 @@
+srun: job 391255 queued and waiting for resources
+srun: job 391255 has been allocated resources
+case b13: attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=10 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=20 count=10 range_reject=0
+PP_ATTN path=r8_half batch_start=30 count=2 range_reject=0
+SPEC_PHASE kernel=bulk total=90146672132 qk=33826214897 pv=0 combined=0 warps=131072 bad_clock=16842752
+run 1: 7.497 ms, max err 2.082e-03 at (30,1,104)
+run 2: 7.509 ms, max err 2.082e-03 at (30,1,104)
+run 3: 7.523 ms, max err 2.082e-03 at (30,1,104)
+time: 7.497 7.509 7.523 ms, median 7.509 ms, limit 59.000 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b13 status=AC err=2.082e-03 at=(30,1,104) time_ms=7.509 limit_ms=59.000 workspace_mib=128.0

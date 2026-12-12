@@ -1,0 +1,14 @@
+case,candidate,base_AC,new_AC,trials,base_median_ms,new_median_ms,new_over_base,trace_status,trace_paths,selected
+a09,r11_mixed,5,5,5,21.207,21.634,1.0201348611307588,AC,r11_mixed,True
+a10,r11_mixed,5,5,5,12.106,12.116,1.0008260366760284,AC,r11_mixed,True
+a11,r11_mixed,5,5,5,21.596,21.275,0.985136136321541,AC,r11_mixed,True
+a12,r11_mixed,5,5,5,9.606,9.378,0.976264834478451,AC,r11_mixed,True
+a14,r11_crt,5,5,5,40.525,39.061,0.963874151758174,AC,r11_crt,True
+a14,r11_lazy,5,5,5,40.329,39.515,0.9798160132906841,AC,r11_lazy,True
+a14,r11_leader,5,5,5,40.04,39.515,0.9868881118881119,AC,r11_leader,True
+a17,r11_crt,5,5,5,40.513,39.043,0.9637153506281935,AC,r11_crt,True
+a17,r11_lazy,5,5,5,40.224,39.457,0.9809317820206843,AC,r11_lazy,True
+a17,r11_leader,5,5,5,40.099,39.636,0.9884535773959452,AC,r11_leader,True
+a20,r11_crt,5,5,5,20.28,19.511,0.9620808678500985,AC,r11_crt,True
+a20,r11_lazy,5,5,5,20.46,19.955,0.9753176930596285,AC,r11_lazy,True
+a20,r11_leader,5,5,5,20.342,20.081,0.9871694032051913,AC,r11_leader,True

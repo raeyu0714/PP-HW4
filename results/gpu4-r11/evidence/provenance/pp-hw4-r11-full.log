@@ -1,0 +1,4 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+Terminated                 bash "$r/r11_bench_slurm.sh" r11-full "$r/full"

@@ -1,0 +1,4 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+Terminated                 TRIALS=2 bash "$r/r11_two_trials_a04.sh" r11-full "$r/full-two-a04-on"

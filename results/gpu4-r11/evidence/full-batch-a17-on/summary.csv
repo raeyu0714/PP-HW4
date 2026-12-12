@@ -1,0 +1,17 @@
+case,candidate,base_AC,new_AC,trials,base_median_ms,new_median_ms,new_over_base,trace_status,trace_paths,selected
+a17,r11_keep,2,2,2,40.384,38.8655,0.9623984746434231,AC,r11_crt,policy
+a18,r11_keep,2,2,2,6.4245,6.4195,0.9992217293174567,AC,r9_crt_bound,policy
+a19,r11_keep,2,2,2,6.057,6.047000000000001,0.998349017665511,AC,r9_crt_bound,policy
+a20,r11_keep,2,2,2,20.4055,19.639,0.9624365979760359,AC,r11_crt,policy
+a21,r11_keep,2,2,2,0.972,0.971,0.9989711934156379,AC,v4_gemv_vec,policy
+a22,r11_keep,2,2,2,6.128,6.161,1.0053851174934725,AC,r1_fp64_32x16,policy
+a23,r11_keep,2,2,2,0.9675,0.966,0.9984496124031007,AC,r6_native64,policy
+a24,r11_keep,2,2,2,2.5965,2.5985,1.0007702676680148,AC,v2_tiled_split_fp32,policy
+a25,r11_keep,2,2,2,0.008,0.0085,1.0625,AC,v4_gemv_vec,policy
+a26,r11_keep,2,2,2,1.3655,1.3690000000000002,1.0025631636763093,AC,v4_native_group,policy
+a27,r11_keep,2,2,2,1.751,1.7165,0.9802969731581953,AC,r1_int_stream_p8,policy
+a28,r11_keep,2,2,2,0.0515,0.0515,1.0,AC,r6_split32,policy
+a29,r11_keep,2,2,2,0.0845,0.0865,1.0236686390532543,AC,r2_batch_vector,policy
+a30,r11_keep,2,2,2,0.07,0.07100000000000001,1.0142857142857142,AC,r2_batch_vector,policy
+a31,r11_keep,2,2,2,0.12,0.119,0.9916666666666667,AC,v4_batch_fp32,policy
+a32,r11_keep,2,2,2,0.153,0.1535,1.0032679738562091,AC,r2_batch_vector,policy

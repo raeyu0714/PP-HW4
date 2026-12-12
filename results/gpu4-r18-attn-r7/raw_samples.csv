@@ -1,0 +1,241 @@
+case,case_desc,mode,trial,exit,status,time_ms,limit_ms,error,workspace_mib,run_times_ms,runs_median_ms,log
+b01,attention B=1 Nq=128 Nkv=128 D=64 fp32 causal=0 scale=0.125 tol=0.005,r5,1,0,AC,0.036,20.0,1.444e-07,40.0,0.036|0.036|0.035,0.036,b01.r5.1.log
+b01,attention B=1 Nq=128 Nkv=128 D=64 fp32 causal=0 scale=0.125 tol=0.005,r7,1,0,AC,0.036,20.0,1.444e-07,40.0,0.036|0.036|0.035,0.036,b01.r7.1.log
+b01,attention B=1 Nq=128 Nkv=128 D=64 fp32 causal=0 scale=0.125 tol=0.005,r7,2,0,AC,0.036,20.0,1.444e-07,40.0,0.036|0.036|0.035,0.036,b01.r7.2.log
+b01,attention B=1 Nq=128 Nkv=128 D=64 fp32 causal=0 scale=0.125 tol=0.005,r5,2,0,AC,0.036,20.0,1.444e-07,40.0,0.036|0.036|0.035,0.036,b01.r5.2.log
+b02,attention B=2 Nq=512 Nkv=512 D=64 fp32 causal=1 scale=0.125 tol=0.005,r5,1,0,AC,0.038,20.0,2.409e-07,40.0,0.038|0.038|0.038,0.038,b02.r5.1.log
+b02,attention B=2 Nq=512 Nkv=512 D=64 fp32 causal=1 scale=0.125 tol=0.005,r7,1,0,AC,0.038,20.0,2.409e-07,40.0,0.038|0.038|0.038,0.038,b02.r7.1.log
+b02,attention B=2 Nq=512 Nkv=512 D=64 fp32 causal=1 scale=0.125 tol=0.005,r7,2,0,AC,0.038,20.0,2.409e-07,40.0,0.038|0.038|0.038,0.038,b02.r7.2.log
+b02,attention B=2 Nq=512 Nkv=512 D=64 fp32 causal=1 scale=0.125 tol=0.005,r5,2,0,AC,0.038,20.0,2.409e-07,40.0,0.038|0.038|0.038,0.038,b02.r5.2.log
+b03,attention B=4 Nq=1024 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r5,1,0,AC,0.206,20.0,1.128e-07,40.0,0.206|0.206|0.206,0.206,b03.r5.1.log
+b03,attention B=4 Nq=1024 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r7,1,0,AC,0.206,20.0,1.128e-07,40.0,0.206|0.206|0.206,0.206,b03.r7.1.log
+b03,attention B=4 Nq=1024 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r7,2,0,AC,0.208,20.0,1.128e-07,40.0,0.211|0.208|0.208,0.208,b03.r7.2.log
+b03,attention B=4 Nq=1024 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r5,2,0,AC,0.208,20.0,1.128e-07,40.0,0.208|0.215|0.207,0.208,b03.r5.2.log
+b04,attention B=1 Nq=1000 Nkv=1000 D=64 fp32 causal=1 scale=0.125 tol=0.005,r5,1,0,AC,0.049,20.0,1.428e-07,40.0,0.048|0.049|0.049,0.049,b04.r5.1.log
+b04,attention B=1 Nq=1000 Nkv=1000 D=64 fp32 causal=1 scale=0.125 tol=0.005,r7,1,0,AC,0.048,20.0,1.428e-07,40.0,0.048|0.048|0.048,0.048,b04.r7.1.log
+b04,attention B=1 Nq=1000 Nkv=1000 D=64 fp32 causal=1 scale=0.125 tol=0.005,r7,2,0,AC,0.048,20.0,1.428e-07,40.0,0.047|0.048|0.048,0.048,b04.r7.2.log
+b04,attention B=1 Nq=1000 Nkv=1000 D=64 fp32 causal=1 scale=0.125 tol=0.005,r5,2,0,AC,0.048,20.0,1.428e-07,40.0,0.048|0.048|0.048,0.048,b04.r5.2.log
+b05,attention B=4 Nq=256 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r5,1,0,AC,0.206,20.0,6.46e-08,40.0,0.206|0.206|0.206,0.206,b05.r5.1.log
+b05,attention B=4 Nq=256 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r7,1,0,AC,0.206,20.0,6.46e-08,40.0,0.206|0.206|0.206,0.206,b05.r7.1.log
+b05,attention B=4 Nq=256 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r7,2,0,AC,0.206,20.0,6.46e-08,40.0,0.206|0.205|0.206,0.206,b05.r7.2.log
+b05,attention B=4 Nq=256 Nkv=1024 D=128 fp32 causal=0 scale=0.0883883 tol=0.005,r5,2,0,AC,0.206,20.0,6.46e-08,40.0,0.207|0.206|0.206,0.206,b05.r5.2.log
+b06,attention B=2 Nq=1024 Nkv=1024 D=64 fp32 causal=1 scale=0.125 tol=0.005,r5,1,0,AC,0.117,20.0,2.289e-07,40.0,0.117|0.12|0.114,0.117,b06.r5.1.log
+b06,attention B=2 Nq=1024 Nkv=1024 D=64 fp32 causal=1 scale=0.125 tol=0.005,r7,1,0,AC,0.114,20.0,2.289e-07,40.0,0.113|0.114|0.114,0.114,b06.r7.1.log
+b06,attention B=2 Nq=1024 Nkv=1024 D=64 fp32 causal=1 scale=0.125 tol=0.005,r7,2,0,AC,0.114,20.0,2.289e-07,40.0,0.114|0.114|0.114,0.114,b06.r7.2.log
+b06,attention B=2 Nq=1024 Nkv=1024 D=64 fp32 causal=1 scale=0.125 tol=0.005,r5,2,0,AC,0.114,20.0,2.289e-07,40.0,0.114|0.114|0.113,0.114,b06.r5.2.log
+b07,attention B=8 Nq=2048 Nkv=2048 D=64 fp16 causal=0 scale=0.125 tol=0.02,r5,1,0,AC,0.07,1.3,2.343e-05,40.0,0.071|0.07|0.069,0.07,b07.r5.1.log
+b07,attention B=8 Nq=2048 Nkv=2048 D=64 fp16 causal=0 scale=0.125 tol=0.02,r7,1,0,AC,0.069,1.3,2.343e-05,40.0,0.071|0.069|0.068,0.069,b07.r7.1.log
+b07,attention B=8 Nq=2048 Nkv=2048 D=64 fp16 causal=0 scale=0.125 tol=0.02,r7,2,0,AC,0.07,1.3,2.343e-05,40.0,0.071|0.069|0.07,0.07,b07.r7.2.log
+b07,attention B=8 Nq=2048 Nkv=2048 D=64 fp16 causal=0 scale=0.125 tol=0.02,r5,2,0,AC,0.07,1.3,2.343e-05,40.0,0.071|0.07|0.069,0.07,b07.r5.2.log
+b08,attention B=8 Nq=4096 Nkv=4096 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r5,1,0,AC,0.306,3.0,0.002309,40.0,0.305|0.306|0.312,0.306,b08.r5.1.log
+b08,attention B=8 Nq=4096 Nkv=4096 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r7,1,0,AC,0.303,3.0,0.002309,40.0,0.305|0.303|0.303,0.303,b08.r7.1.log
+b08,attention B=8 Nq=4096 Nkv=4096 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r7,2,0,AC,0.305,3.0,0.002309,40.0,0.306|0.303|0.305,0.305,b08.r7.2.log
+b08,attention B=8 Nq=4096 Nkv=4096 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r5,2,0,AC,0.303,3.0,0.002309,40.0,0.306|0.303|0.303,0.303,b08.r5.2.log
+b09,attention B=16 Nq=2048 Nkv=2048 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r5,1,0,AC,0.163,1.4,0.0003085,40.0,0.163|0.164|0.161,0.163,b09.r5.1.log
+b09,attention B=16 Nq=2048 Nkv=2048 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r7,1,0,AC,0.164,1.4,0.0003085,40.0,0.164|0.165|0.163,0.164,b09.r7.1.log
+b09,attention B=16 Nq=2048 Nkv=2048 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r7,2,0,AC,0.163,1.4,0.0003085,40.0,0.163|0.164|0.162,0.163,b09.r7.2.log
+b09,attention B=16 Nq=2048 Nkv=2048 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r5,2,0,AC,0.162,1.4,0.0003085,40.0,0.16|0.164|0.162,0.162,b09.r5.2.log
+b10,attention B=4 Nq=8192 Nkv=8192 D=64 bf16 causal=0 scale=0.125 tol=0.02,r5,1,0,AC,0.45,11.0,9.977e-05,40.0,0.458|0.45|0.449,0.45,b10.r5.1.log
+b10,attention B=4 Nq=8192 Nkv=8192 D=64 bf16 causal=0 scale=0.125 tol=0.02,r7,1,0,AC,0.454,11.0,9.977e-05,40.0,0.456|0.454|0.453,0.454,b10.r7.1.log
+b10,attention B=4 Nq=8192 Nkv=8192 D=64 bf16 causal=0 scale=0.125 tol=0.02,r7,2,0,AC,0.453,11.0,9.977e-05,40.0,0.455|0.453|0.453,0.453,b10.r7.2.log
+b10,attention B=4 Nq=8192 Nkv=8192 D=64 bf16 causal=0 scale=0.125 tol=0.02,r5,2,0,AC,0.453,11.0,9.977e-05,40.0,0.453|0.45|0.453,0.453,b10.r5.2.log
+b11,attention B=16 Nq=4096 Nkv=4096 D=64 fp16 causal=0 scale=0.125 tol=0.02,r5,1,0,AC,0.414,8.6,2.909e-05,40.0,0.417|0.414|0.411,0.414,b11.r5.1.log
+b11,attention B=16 Nq=4096 Nkv=4096 D=64 fp16 causal=0 scale=0.125 tol=0.02,r7,1,0,AC,0.514,8.6,2.909e-05,40.0,0.517|0.513|0.514,0.514,b11.r7.1.log
+b11,attention B=16 Nq=4096 Nkv=4096 D=64 fp16 causal=0 scale=0.125 tol=0.02,r7,2,0,AC,0.514,8.6,2.909e-05,40.0,0.512|0.514|0.514,0.514,b11.r7.2.log
+b11,attention B=16 Nq=4096 Nkv=4096 D=64 fp16 causal=0 scale=0.125 tol=0.02,r5,2,0,AC,0.414,8.6,2.909e-05,40.0,0.418|0.414|0.413,0.414,b11.r5.2.log
+b12,attention B=8 Nq=8192 Nkv=8192 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r5,1,0,AC,0.852,10.0,0.001791,40.0,0.858|0.852|0.851,0.852,b12.r5.1.log
+b12,attention B=8 Nq=8192 Nkv=8192 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r7,1,0,AC,0.963,10.0,0.002684,40.0,0.968|0.963|0.96,0.963,b12.r7.1.log
+b12,attention B=8 Nq=8192 Nkv=8192 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r7,2,0,AC,0.964,10.0,0.002684,40.0,0.968|0.964|0.961,0.964,b12.r7.2.log
+b12,attention B=8 Nq=8192 Nkv=8192 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r5,2,0,AC,0.852,10.0,0.001791,40.0,0.862|0.851|0.852,0.852,b12.r5.2.log
+b13,attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r5,1,0,AC,10.41,59.0,0.002055,40.0,10.387|10.419|10.41,10.41,b13.r5.1.log
+b13,attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r7,1,0,AC,11.298,59.0,0.004255,40.0,11.268|11.298|11.31,11.298,b13.r7.1.log
+b13,attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r7,2,0,AC,11.316,59.0,0.004255,40.0,11.273|11.316|11.336,11.316,b13.r7.2.log
+b13,attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02,r5,2,0,AC,10.454,59.0,0.002055,40.0,10.429|10.461|10.454,10.454,b13.r5.2.log
+b14,attention B=64 Nq=8192 Nkv=8192 D=64 fp16 causal=0 scale=0.125 tol=0.02,r5,1,0,AC,4.905,28.0,2.072e-05,40.0,4.911|4.901|4.905,4.905,b14.r5.1.log
+b14,attention B=64 Nq=8192 Nkv=8192 D=64 fp16 causal=0 scale=0.125 tol=0.02,r7,1,0,AC,5.616,28.0,2.072e-05,40.0,5.609|5.619|5.616,5.616,b14.r7.1.log
+b14,attention B=64 Nq=8192 Nkv=8192 D=64 fp16 causal=0 scale=0.125 tol=0.02,r7,2,0,AC,5.613,28.0,2.072e-05,40.0,5.612|5.626|5.613,5.613,b14.r7.2.log
+b14,attention B=64 Nq=8192 Nkv=8192 D=64 fp16 causal=0 scale=0.125 tol=0.02,r5,2,0,AC,4.91,28.0,2.072e-05,40.0,4.91|4.904|4.929,4.91,b14.r5.2.log
+b15,attention B=16 Nq=32768 Nkv=32768 D=64 bf16 causal=1 scale=0.125 tol=0.02,r5,1,0,AC,10.224,56.0,0.001585,40.0,10.224|10.218|10.272,10.224,b15.r5.1.log
+b15,attention B=16 Nq=32768 Nkv=32768 D=64 bf16 causal=1 scale=0.125 tol=0.02,r7,1,0,AC,10.626,56.0,0.003612,40.0,10.589|10.626|10.651,10.626,b15.r7.1.log
+b15,attention B=16 Nq=32768 Nkv=32768 D=64 bf16 causal=1 scale=0.125 tol=0.02,r7,2,0,AC,10.601,56.0,0.003612,40.0,10.586|10.656|10.601,10.601,b15.r7.2.log
+b15,attention B=16 Nq=32768 Nkv=32768 D=64 bf16 causal=1 scale=0.125 tol=0.02,r5,2,0,AC,10.264,56.0,0.001585,40.0,10.221|10.264|10.281,10.264,b15.r5.2.log
+b16,attention B=128 Nq=4096 Nkv=4096 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r5,1,0,AC,2.747,16.0,0.0002874,40.0,2.756|2.747|2.742,2.747,b16.r5.1.log
+b16,attention B=128 Nq=4096 Nkv=4096 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r7,1,0,AC,3.508,16.0,0.0002874,40.0,3.496|3.508|3.514,3.508,b16.r7.1.log
+b16,attention B=128 Nq=4096 Nkv=4096 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r7,2,0,AC,3.516,16.0,0.0002874,40.0,3.498|3.523|3.516,3.516,b16.r7.2.log
+b16,attention B=128 Nq=4096 Nkv=4096 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r5,2,0,AC,2.754,16.0,0.0002874,40.0,2.758|2.744|2.754,2.754,b16.r5.2.log
+b17,attention B=4 Nq=2048 Nkv=2048 D=64 fp32 causal=0 scale=0.125 tol=0.0001,r5,1,0,AC,0.185,1.0,6.776e-08,40.0,0.184|0.185|0.186,0.185,b17.r5.1.log
+b17,attention B=4 Nq=2048 Nkv=2048 D=64 fp32 causal=0 scale=0.125 tol=0.0001,r7,1,0,AC,0.185,1.0,6.776e-08,40.0,0.184|0.185|0.185,0.185,b17.r7.1.log
+b17,attention B=4 Nq=2048 Nkv=2048 D=64 fp32 causal=0 scale=0.125 tol=0.0001,r7,2,0,AC,0.184,1.0,6.776e-08,40.0,0.183|0.184|0.184,0.184,b17.r7.2.log
+b17,attention B=4 Nq=2048 Nkv=2048 D=64 fp32 causal=0 scale=0.125 tol=0.0001,r5,2,0,AC,0.184,1.0,6.776e-08,40.0,0.183|0.186|0.184,0.184,b17.r5.2.log
+b18,attention B=8 Nq=4096 Nkv=4096 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r5,1,0,AC,2.046,15.0,4.098e-07,40.0,2.046|2.069|2.044,2.046,b18.r5.1.log
+b18,attention B=8 Nq=4096 Nkv=4096 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r7,1,0,AC,1.165,15.0,3.743e-07,104.0,1.178|1.151|1.165,1.165,b18.r7.1.log
+b18,attention B=8 Nq=4096 Nkv=4096 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r7,2,0,AC,1.17,15.0,3.743e-07,104.0,1.18|1.17|1.17,1.17,b18.r7.2.log
+b18,attention B=8 Nq=4096 Nkv=4096 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r5,2,0,AC,2.054,15.0,4.098e-07,40.0,2.054|2.025|2.076,2.054,b18.r5.2.log
+b19,attention B=2 Nq=8192 Nkv=8192 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r5,1,0,AC,0.925,7.5,1.193e-07,40.0,0.925|0.924|0.926,0.925,b19.r5.1.log
+b19,attention B=2 Nq=8192 Nkv=8192 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r7,1,0,AC,0.687,7.5,1.184e-07,72.0,0.687|0.687|0.686,0.687,b19.r7.1.log
+b19,attention B=2 Nq=8192 Nkv=8192 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r7,2,0,AC,1.766,7.5,1.184e-07,72.0,1.306|1.766|2.067,1.766,b19.r7.2.log
+b19,attention B=2 Nq=8192 Nkv=8192 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r5,2,0,AC,0.926,7.5,1.193e-07,40.0,0.926|0.928|0.925,0.926,b19.r5.2.log
+b20,attention B=16 Nq=1024 Nkv=4096 D=128 fp32 causal=0 scale=0.0883883 tol=0.0001,r5,1,0,AC,1.613,7.5,2.136e-06,40.0,1.614|1.613|1.612,1.613,b20.r5.1.log
+b20,attention B=16 Nq=1024 Nkv=4096 D=128 fp32 causal=0 scale=0.0883883 tol=0.0001,r7,1,0,AC,1.296,7.5,1.39e-06,136.0,1.318|1.296|1.278,1.296,b20.r7.1.log
+b20,attention B=16 Nq=1024 Nkv=4096 D=128 fp32 causal=0 scale=0.0883883 tol=0.0001,r7,2,0,AC,1.315,7.5,1.39e-06,136.0,1.387|1.315|1.276,1.315,b20.r7.2.log
+b20,attention B=16 Nq=1024 Nkv=4096 D=128 fp32 causal=0 scale=0.0883883 tol=0.0001,r5,2,0,AC,1.615,7.5,2.136e-06,40.0,1.62|1.612|1.615,1.615,b20.r5.2.log
+b21,attention B=32 Nq=1 Nkv=32768 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r5,1,0,AC,0.334,4.5,2.711e-06,40.0,0.331|0.334|0.335,0.334,b21.r5.1.log
+b21,attention B=32 Nq=1 Nkv=32768 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r7,1,0,AC,0.333,4.5,2.711e-06,40.0,0.332|0.335|0.333,0.333,b21.r7.1.log
+b21,attention B=32 Nq=1 Nkv=32768 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r7,2,0,AC,0.336,4.5,2.711e-06,40.0,0.331|0.336|0.34,0.336,b21.r7.2.log
+b21,attention B=32 Nq=1 Nkv=32768 D=128 fp16 causal=1 scale=0.0883883 tol=0.02,r5,2,0,AC,0.334,4.5,2.711e-06,40.0,0.331|0.334|0.336,0.334,b21.r5.2.log
+b22,attention B=4 Nq=16 Nkv=131072 D=64 bf16 causal=1 scale=0.125 tol=0.02,r5,1,0,AC,0.065,1.0,1.248e-05,40.0,0.096|0.065|0.065,0.065,b22.r5.1.log
+b22,attention B=4 Nq=16 Nkv=131072 D=64 bf16 causal=1 scale=0.125 tol=0.02,r7,1,0,AC,0.066,1.0,1.248e-05,40.0,0.095|0.065|0.066,0.066,b22.r7.1.log
+b22,attention B=4 Nq=16 Nkv=131072 D=64 bf16 causal=1 scale=0.125 tol=0.02,r7,2,0,AC,0.068,1.0,1.248e-05,40.0,0.095|0.068|0.065,0.068,b22.r7.2.log
+b22,attention B=4 Nq=16 Nkv=131072 D=64 bf16 causal=1 scale=0.125 tol=0.02,r5,2,0,AC,0.065,1.0,1.248e-05,40.0,0.095|0.065|0.064,0.065,b22.r5.2.log
+b23,attention B=64 Nq=4 Nkv=16384 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r5,1,0,AC,0.342,4.5,3.799e-05,40.0,0.334|0.348|0.342,0.342,b23.r5.1.log
+b23,attention B=64 Nq=4 Nkv=16384 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r7,1,0,AC,0.338,4.5,3.799e-05,40.0,0.334|0.338|0.341,0.338,b23.r7.1.log
+b23,attention B=64 Nq=4 Nkv=16384 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r7,2,0,AC,0.335,4.5,3.799e-05,40.0,0.334|0.335|0.339,0.335,b23.r7.2.log
+b23,attention B=64 Nq=4 Nkv=16384 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r5,2,0,AC,0.339,4.5,3.799e-05,40.0,0.335|0.339|0.339,0.339,b23.r5.2.log
+b24,attention B=8 Nq=64 Nkv=65536 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r5,1,0,AC,0.842,2.6,5.02e-09,40.0,0.842|0.853|0.841,0.842,b24.r5.1.log
+b24,attention B=8 Nq=64 Nkv=65536 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r7,1,0,AC,0.841,2.6,5.02e-09,40.0,0.84|0.841|0.842,0.841,b24.r7.1.log
+b24,attention B=8 Nq=64 Nkv=65536 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r7,2,0,AC,0.841,2.6,5.02e-09,40.0,0.841|0.84|0.841,0.841,b24.r7.2.log
+b24,attention B=8 Nq=64 Nkv=65536 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001,r5,2,0,AC,0.842,2.6,5.02e-09,40.0,0.838|0.845|0.842,0.842,b24.r5.2.log
+b25,attention B=4 Nq=3000 Nkv=5001 D=64 fp16 causal=1 scale=0.125 tol=0.02,r5,1,0,AC,0.136,1.1,1.961e-05,40.0,0.136|0.135|0.136,0.136,b25.r5.1.log
+b25,attention B=4 Nq=3000 Nkv=5001 D=64 fp16 causal=1 scale=0.125 tol=0.02,r7,1,0,AC,0.136,1.1,1.961e-05,40.0,0.136|0.135|0.144,0.136,b25.r7.1.log
+b25,attention B=4 Nq=3000 Nkv=5001 D=64 fp16 causal=1 scale=0.125 tol=0.02,r7,2,0,AC,0.135,1.1,1.961e-05,40.0,0.134|0.135|0.137,0.135,b25.r7.2.log
+b25,attention B=4 Nq=3000 Nkv=5001 D=64 fp16 causal=1 scale=0.125 tol=0.02,r5,2,0,AC,0.135,1.1,1.961e-05,40.0,0.135|0.135|0.135,0.135,b25.r5.2.log
+b26,attention B=2 Nq=4097 Nkv=4097 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r5,1,0,AC,0.191,3.1,0.003424,40.0,0.191|0.191|0.19,0.191,b26.r5.1.log
+b26,attention B=2 Nq=4097 Nkv=4097 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r7,1,0,AC,0.192,3.1,0.003424,40.0,0.192|0.191|0.192,0.192,b26.r7.1.log
+b26,attention B=2 Nq=4097 Nkv=4097 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r7,2,0,AC,0.19,3.1,0.003424,40.0,0.19|0.191|0.19,0.19,b26.r7.2.log
+b26,attention B=2 Nq=4097 Nkv=4097 D=128 bf16 causal=0 scale=0.0883883 tol=0.02,r5,2,0,AC,0.19,3.1,0.003424,40.0,0.19|0.189|0.191,0.19,b26.r5.2.log
+b27,attention B=8 Nq=777 Nkv=12345 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r5,1,0,AC,0.811,5.9,2.891e-06,40.0,0.815|0.804|0.811,0.811,b27.r5.1.log
+b27,attention B=8 Nq=777 Nkv=12345 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r7,1,0,AC,0.839,5.9,2.389e-06,104.0,0.841|0.824|0.839,0.839,b27.r7.1.log
+b27,attention B=8 Nq=777 Nkv=12345 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r7,2,0,AC,2.269,5.9,2.389e-06,104.0,2.269|15.81|0.854,2.269,b27.r7.2.log
+b27,attention B=8 Nq=777 Nkv=12345 D=64 fp32 causal=1 scale=0.125 tol=0.0001,r5,2,0,AC,0.811,5.9,2.891e-06,40.0,0.819|0.808|0.811,0.811,b27.r5.2.log
+b28,attention B=1 Nq=1 Nkv=1 D=64 fp32 causal=0 scale=0.125 tol=0.005,r5,1,0,AC,0.012,1.0,0.0,40.0,0.012|0.012|0.012,0.012,b28.r5.1.log
+b28,attention B=1 Nq=1 Nkv=1 D=64 fp32 causal=0 scale=0.125 tol=0.005,r7,1,0,AC,0.012,1.0,0.0,40.0,0.013|0.012|0.012,0.012,b28.r7.1.log
+b28,attention B=1 Nq=1 Nkv=1 D=64 fp32 causal=0 scale=0.125 tol=0.005,r7,2,0,AC,0.012,1.0,0.0,40.0,0.013|0.012|0.012,0.012,b28.r7.2.log
+b28,attention B=1 Nq=1 Nkv=1 D=64 fp32 causal=0 scale=0.125 tol=0.005,r5,2,0,AC,0.012,1.0,0.0,40.0,0.012|0.013|0.012,0.012,b28.r5.2.log
+a01,gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,1.025,4.0,4.287e-07,64.0,1.237|1.025|1.021,1.025,a01.r17_keep.1.log
+a01,gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,1.025,4.0,4.287e-07,64.0,1.033|1.025|1.016,1.025,a01.r18_keep.1.log
+a01,gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,1.017,4.0,4.287e-07,64.0,1.012|1.021|1.017,1.017,a01.r18_keep.2.log
+a01,gemm M=4096 N=4096 K=4096 op=NN bf16->fp32 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,2.847,4.0,4.287e-07,64.0,35.202|2.847|1.9,2.847,a01.r17_keep.2.log
+a02,gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,5.261,34.0,6.806e-07,32.0,5.263|5.261|5.254,5.261,a02.r17_keep.1.log
+a02,gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,5.258,34.0,6.806e-07,32.0,5.262|5.258|5.249,5.258,a02.r18_keep.1.log
+a02,gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,5.294,34.0,6.806e-07,32.0,5.274|8.636|5.294,5.294,a02.r18_keep.2.log
+a02,gemm M=8192 N=8192 K=8192 op=NT fp16->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,5.258,34.0,6.806e-07,32.0,5.263|5.256|5.258,5.258,a02.r17_keep.2.log
+a03,gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03,r17_keep,1,0,AC,2.955,12.0,2.94e-05,128.0,2.881|2.955|5.458,2.955,a03.r17_keep.1.log
+a03,gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03,r18_keep,1,0,AC,2.947,12.0,2.94e-05,128.0,2.922|2.947|3.031,2.947,a03.r18_keep.1.log
+a03,gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03,r18_keep,2,0,AC,7.043,12.0,2.94e-05,128.0,9.21|7.043|6.769,7.043,a03.r18_keep.2.log
+a03,gemm M=6144 N=6144 K=6144 op=NN fp16->fp16 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=0.03,r17_keep,2,0,AC,2.89,12.0,2.94e-05,128.0,2.886|2.89|3.866,2.89,a03.r17_keep.2.log
+a04,gemm M=2048 N=2048 K=2048 op=TN bf16->bf16 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=0.03,r17_keep,1,0,AC,0.304,1.0,0.0002531,32.0,0.379|0.303|0.304,0.304,a04.r17_keep.1.log
+a04,gemm M=2048 N=2048 K=2048 op=TN bf16->bf16 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=0.03,r18_keep,1,0,AC,0.303,1.0,0.0002531,32.0,0.381|0.302|0.303,0.303,a04.r18_keep.1.log
+a04,gemm M=2048 N=2048 K=2048 op=TN bf16->bf16 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=0.03,r18_keep,2,0,AC,0.305,1.0,0.0002531,32.0,0.38|0.303|0.305,0.305,a04.r18_keep.2.log
+a04,gemm M=2048 N=2048 K=2048 op=TN bf16->bf16 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=0.03,r17_keep,2,0,AC,0.312,1.0,0.0002531,32.0,0.377|0.312|0.304,0.312,a04.r17_keep.2.log
+a05,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,6.262,56.0,1.841e-05,320.0,6.26|6.262|6.265,6.262,a05.r17_keep.1.log
+a05,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,8.541,56.0,0.0003642,448.0,8.541|8.547|8.52,8.541,a05.r18_keep.1.log
+a05,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,8.515,56.0,0.0003642,448.0,8.514|8.52|8.515,8.515,a05.r18_keep.2.log
+a05,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,6.258,56.0,1.841e-05,320.0,6.259|6.258|6.245,6.258,a05.r17_keep.2.log
+a06,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,9.255,55.0,1.65e-05,320.0,9.255|9.246|9.258,9.255,a06.r17_keep.1.log
+a06,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,8.52,55.0,0.0003411,448.0,8.53|8.52|8.511,8.52,a06.r18_keep.1.log
+a06,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,8.517,55.0,0.0003411,448.0,8.512|8.517|8.525,8.517,a06.r18_keep.2.log
+a06,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,9.252,55.0,1.65e-05,320.0,9.262|9.243|9.252,9.252,a06.r17_keep.2.log
+a07,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,1.027,7.4,2.325e-05,128.0,1.027|1.028|1.027,1.027,a07.r17_keep.1.log
+a07,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,1.031,7.4,2.325e-05,128.0,1.04|1.031|1.031,1.031,a07.r18_keep.1.log
+a07,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,1.033,7.4,2.325e-05,128.0,1.027|1.034|1.033,1.033,a07.r18_keep.2.log
+a07,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,1.032,7.4,2.325e-05,128.0,1.032|1.032|1.031,1.032,a07.r17_keep.2.log
+a08,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001,r17_keep,1,0,AC,6.361,55.0,1.767e-05,320.0,6.365|6.361|6.355,6.361,a08.r17_keep.1.log
+a08,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001,r18_keep,1,0,AC,6.361,55.0,1.767e-05,320.0,6.361|6.364|6.356,6.361,a08.r18_keep.1.log
+a08,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001,r18_keep,2,0,AC,6.358,55.0,1.767e-05,320.0,6.357|6.364|6.358,6.358,a08.r18_keep.2.log
+a08,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=0.001,r17_keep,2,0,AC,6.352,55.0,1.767e-05,320.0,6.356|6.352|6.351,6.352,a08.r17_keep.2.log
+a09,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,1,0,AC,12.26,59.0,2.953e-07,1216.0,12.238|12.307|12.26,12.26,a09.r17_keep.1.log
+a09,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,1,0,AC,11.201,59.0,2.953e-07,1216.0,11.202|11.201|11.18,11.201,a09.r18_keep.1.log
+a09,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,2,0,AC,11.2,59.0,2.953e-07,1216.0,11.198|11.2|11.22,11.2,a09.r18_keep.2.log
+a09,gemm M=8192 N=8192 K=8192 op=NN fp32->fp32 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,2,0,AC,12.243,59.0,2.953e-07,1216.0,12.23|12.26|12.243,12.243,a09.r17_keep.2.log
+a10,gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,1,0,AC,7.107,33.0,2.493e-07,928.0,7.107|7.108|7.102,7.107,a10.r17_keep.1.log
+a10,gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,1,0,AC,6.656,33.0,2.493e-07,928.0,6.657|6.646|6.656,6.656,a10.r18_keep.1.log
+a10,gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,2,0,AC,6.657,33.0,2.493e-07,928.0,6.656|6.657|6.669,6.657,a10.r18_keep.2.log
+a10,gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,2,0,AC,7.091,33.0,2.493e-07,928.0,7.091|7.087|7.11,7.091,a10.r17_keep.2.log
+a11,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,1,0,AC,12.284,67.0,3.135e-07,1216.0,12.316|12.282|12.284,12.284,a11.r17_keep.1.log
+a11,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,1,0,AC,11.218,67.0,3.135e-07,1216.0,11.227|11.214|11.218,11.218,a11.r18_keep.1.log
+a11,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,2,0,AC,11.223,67.0,3.135e-07,1216.0,11.22|11.238|11.223,11.223,a11.r18_keep.2.log
+a11,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,2,0,AC,12.29,67.0,3.135e-07,1216.0,12.255|12.29|12.351,12.29,a11.r17_keep.2.log
+a12,gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,1,0,AC,5.698,25.0,3.509e-07,704.0,5.698|5.693|5.698,5.698,a12.r17_keep.1.log
+a12,gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,1,0,AC,5.269,25.0,3.509e-07,704.0,5.269|5.25|5.269,5.269,a12.r18_keep.1.log
+a12,gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,2,0,AC,5.256,25.0,3.509e-07,704.0,5.253|5.256|5.26,5.256,a12.r18_keep.2.log
+a12,gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,2,0,AC,5.694,25.0,3.509e-07,704.0,5.698|5.684|5.694,5.694,a12.r17_keep.2.log
+a13,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,1,0,AC,3.283,35.0,4.048e-14,640.0,3.273|3.283|3.288,3.283,a13.r17_keep.1.log
+a13,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,1,0,AC,3.038,35.0,4.048e-14,640.0,3.038|3.042|3.037,3.038,a13.r18_keep.1.log
+a13,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,2,0,AC,3.037,35.0,4.048e-14,640.0,3.034|3.037|3.042,3.037,a13.r18_keep.2.log
+a13,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,2,0,AC,3.296,35.0,4.048e-14,640.0,3.284|3.296|3.302,3.296,a13.r17_keep.2.log
+a14,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,1,0,AC,22.457,290.0,3.11e-14,2368.0,22.506|22.457|22.368,22.457,a14.r17_keep.1.log
+a14,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,1,0,AC,20.227,290.0,3.11e-14,2368.0,20.218|20.228|20.227,20.227,a14.r18_keep.1.log
+a14,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,2,0,AC,20.227,290.0,3.11e-14,2368.0,20.227|20.244|20.197,20.227,a14.r18_keep.2.log
+a14,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,2,0,AC,22.384,290.0,3.11e-14,2368.0,22.384|22.373|22.393,22.384,a14.r17_keep.2.log
+a15,gemm M=8192 N=8192 K=2048 op=NN fp64->fp64 lda=2048 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-11,r17_keep,1,0,AC,6.331,57.0,6.272e-13,1120.0,6.321|6.341|6.331,6.331,a15.r17_keep.1.log
+a15,gemm M=8192 N=8192 K=2048 op=NN fp64->fp64 lda=2048 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-11,r18_keep,1,0,AC,5.804,57.0,6.272e-13,1120.0,5.803|5.804|5.812,5.804,a15.r18_keep.1.log
+a15,gemm M=8192 N=8192 K=2048 op=NN fp64->fp64 lda=2048 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-11,r18_keep,2,0,AC,5.8,57.0,6.272e-13,1120.0,5.8|5.795|5.802,5.8,a15.r18_keep.2.log
+a15,gemm M=8192 N=8192 K=2048 op=NN fp64->fp64 lda=2048 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-11,r17_keep,2,0,AC,6.328,57.0,6.272e-13,1120.0,6.323|6.33|6.328,6.328,a15.r17_keep.2.log
+a16,gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,1,0,AC,1.176,7.7,9.508e-15,384.0,1.186|1.175|1.176,1.176,a16.r17_keep.1.log
+a16,gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,1,0,AC,1.183,7.7,9.508e-15,384.0,1.183|1.176|1.183,1.183,a16.r18_keep.1.log
+a16,gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,2,0,AC,1.183,7.7,9.508e-15,384.0,1.183|1.171|1.184,1.183,a16.r18_keep.2.log
+a16,gemm M=2048 N=2048 K=2048 op=TT fp64->fp64 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,2,0,AC,1.184,7.7,9.508e-15,384.0,1.186|1.178|1.184,1.184,a16.r17_keep.2.log
+a17,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,1,0,AC,22.362,290.0,3.038e-14,2368.0,22.381|22.347|22.362,22.362,a17.r17_keep.1.log
+a17,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,1,0,AC,20.225,290.0,3.038e-14,2368.0,20.226|20.21|20.225,20.225,a17.r18_keep.1.log
+a17,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,2,0,AC,20.278,290.0,3.038e-14,2368.0,20.284|20.278|20.271,20.278,a17.r18_keep.2.log
+a17,gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,2,0,AC,22.433,290.0,3.038e-14,2368.0,22.433|22.403|22.434,22.433,a17.r17_keep.2.log
+a18,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,1,0,AC,3.295,43.0,4.032e-14,640.0,3.282|3.295|3.311,3.295,a18.r17_keep.1.log
+a18,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,1,0,AC,3.047,43.0,4.032e-14,640.0,3.047|3.044|3.048,3.047,a18.r18_keep.1.log
+a18,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,2,0,AC,3.047,43.0,4.032e-14,640.0,3.041|3.047|3.053,3.047,a18.r18_keep.2.log
+a18,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,2,0,AC,3.288,43.0,4.032e-14,640.0,3.275|3.292|3.288,3.288,a18.r17_keep.2.log
+a19,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11,r17_keep,1,0,AC,3.09,43.0,4.43e-13,576.0,3.094|3.09|3.088,3.09,a19.r17_keep.1.log
+a19,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11,r18_keep,1,0,AC,2.865,43.0,4.43e-13,576.0,2.868|2.865|2.857,2.865,a19.r18_keep.1.log
+a19,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11,r18_keep,2,0,AC,2.859,43.0,4.43e-13,576.0,2.861|2.855|2.859,2.859,a19.r18_keep.2.log
+a19,gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11,r17_keep,2,0,AC,3.087,43.0,4.43e-13,576.0,3.087|3.089|3.085,3.087,a19.r17_keep.2.log
+a20,gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,1,0,AC,11.545,130.0,2.941e-14,1600.0,11.513|11.55|11.545,11.545,a20.r17_keep.1.log
+a20,gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,1,0,AC,10.483,130.0,2.941e-14,1600.0,10.483|10.483|10.475,10.483,a20.r18_keep.1.log
+a20,gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,2,0,AC,10.475,130.0,2.941e-14,1600.0,10.496|10.472|10.475,10.475,a20.r18_keep.2.log
+a20,gemm M=8192 N=4096 K=8192 op=NT fp64->fp64 lda=8192 ldb=8192 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,2,0,AC,11.556,130.0,2.941e-14,1600.0,11.556|11.576|11.543,11.556,a20.r17_keep.2.log
+a21,gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,1,0,AC,0.983,5.1,1.387e-09,32.0,0.979|0.983|0.986,0.983,a21.r17_keep.1.log
+a21,gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,1,0,AC,0.979,5.1,1.387e-09,32.0,0.98|0.979|0.978,0.979,a21.r18_keep.1.log
+a21,gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,2,0,AC,0.98,5.1,1.387e-09,32.0,0.979|0.98|0.981,0.98,a21.r18_keep.2.log
+a21,gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,2,0,AC,0.98,5.1,1.387e-09,32.0,0.98|0.98|0.983,0.98,a21.r17_keep.2.log
+a22,gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,1,0,AC,5.504,64.0,3.479e-17,32.0,5.487|5.504|5.513,5.504,a22.r17_keep.1.log
+a22,gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,1,0,AC,5.504,64.0,3.479e-17,32.0,5.496|5.512|5.504,5.504,a22.r18_keep.1.log
+a22,gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12,r18_keep,2,0,AC,5.504,64.0,3.479e-17,32.0,5.491|5.506|5.504,5.504,a22.r18_keep.2.log
+a22,gemm M=16384 N=16 K=16384 op=NN fp64->fp64 lda=16384 ldb=16 ldc=16 batch=1 alpha=1 beta=0 tol=1e-12,r17_keep,2,0,AC,5.5,64.0,3.479e-17,32.0,5.494|5.516|5.5,5.5,a22.r17_keep.2.log
+a23,gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,0.972,2.7,1.047e-07,32.0,0.97|0.972|0.975,0.972,a23.r17_keep.1.log
+a23,gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,0.973,2.7,1.047e-07,32.0,0.972|0.973|0.973,0.973,a23.r18_keep.1.log
+a23,gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,0.972,2.7,1.047e-07,32.0,0.972|0.973|0.972,0.972,a23.r18_keep.2.log
+a23,gemm M=16384 N=16384 K=32 op=NN bf16->fp32 lda=32 ldb=16384 ldc=16384 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,0.973,2.7,1.047e-07,32.0,0.973|0.972|0.973,0.973,a23.r17_keep.2.log
+a24,gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,1,0,AC,2.606,18.0,4.663e-09,32.0,2.605|2.611|2.606,2.606,a24.r17_keep.1.log
+a24,gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,1,0,AC,2.608,18.0,4.663e-09,32.0,2.607|2.608|2.608,2.608,a24.r18_keep.1.log
+a24,gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05,r18_keep,2,0,AC,2.604,18.0,4.663e-09,32.0,2.601|2.604|2.605,2.604,a24.r18_keep.2.log
+a24,gemm M=128 N=128 K=1048576 op=NN fp32->fp32 lda=1048576 ldb=128 ldc=128 batch=1 alpha=1 beta=0 tol=1e-05,r17_keep,2,0,AC,2.603,18.0,4.663e-09,32.0,2.603|2.603|2.604,2.603,a24.r17_keep.2.log
+a25,gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05,r17_keep,1,0,AC,0.007,1.0,9.901e-09,32.0,0.008|0.007|0.007,0.007,a25.r17_keep.1.log
+a25,gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05,r18_keep,1,0,AC,0.008,1.0,9.901e-09,32.0,0.008|0.008|0.007,0.008,a25.r18_keep.1.log
+a25,gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05,r18_keep,2,0,AC,0.007,1.0,9.901e-09,32.0,0.008|0.007|0.007,0.007,a25.r18_keep.2.log
+a25,gemm M=1 N=1 K=1 op=NN fp32->fp32 lda=1 ldb=1 ldc=1 batch=1 alpha=-2.5 beta=0.5 tol=1e-05,r17_keep,2,0,AC,0.007,1.0,9.901e-09,32.0,0.008|0.007|0.007,0.007,a25.r17_keep.2.log
+a26,gemm M=4097 N=4095 K=4099 op=NT fp16->fp32 lda=4104 ldb=4099 ldc=4095 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,1.365,4.0,5.789e-07,32.0,1.397|1.365|1.358,1.365,a26.r17_keep.1.log
+a26,gemm M=4097 N=4095 K=4099 op=NT fp16->fp32 lda=4104 ldb=4099 ldc=4095 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,1.368,4.0,5.789e-07,32.0,1.395|1.368|1.354,1.368,a26.r18_keep.1.log
+a26,gemm M=4097 N=4095 K=4099 op=NT fp16->fp32 lda=4104 ldb=4099 ldc=4095 batch=1 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,1.367,4.0,5.789e-07,32.0,1.396|1.367|1.352,1.367,a26.r18_keep.2.log
+a26,gemm M=4097 N=4095 K=4099 op=NT fp16->fp32 lda=4104 ldb=4099 ldc=4095 batch=1 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,1.366,4.0,5.789e-07,32.0,1.393|1.366|1.36,1.366,a26.r17_keep.2.log
+a27,gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12,r17_keep,1,0,AC,1.749,7.2,1.654e-16,64.0,1.77|1.741|1.749,1.749,a27.r17_keep.1.log
+a27,gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12,r18_keep,1,0,AC,0.339,7.2,1.928e-14,128.0,0.341|0.337|0.339,0.339,a27.r18_keep.1.log
+a27,gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12,r18_keep,2,0,AC,0.339,7.2,1.928e-14,128.0,0.339|0.339|0.335,0.339,a27.r18_keep.2.log
+a27,gemm M=1000 N=3000 K=777 op=TN fp64->fp64 lda=1000 ldb=3000 ldc=3000 batch=1 alpha=1 beta=1 tol=1e-12,r17_keep,2,0,AC,1.744,7.2,1.654e-16,64.0,1.763|1.74|1.744,1.744,a27.r17_keep.2.log
+a28,gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03,r17_keep,1,0,AC,0.051,1.6,9.19e-05,32.0,0.052|0.051|0.05,0.051,a28.r17_keep.1.log
+a28,gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03,r18_keep,1,0,AC,0.051,1.6,9.19e-05,32.0,0.052|0.051|0.05,0.051,a28.r18_keep.1.log
+a28,gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03,r18_keep,2,0,AC,0.051,1.6,9.19e-05,32.0,0.052|0.051|0.051,0.051,a28.r18_keep.2.log
+a28,gemm M=2049 N=31 K=8191 op=TT bf16->bf16 lda=2049 ldb=8191 ldc=40 batch=1 alpha=1 beta=0 tol=0.03,r17_keep,2,0,AC,0.051,1.6,9.19e-05,32.0,0.052|0.051|0.05,0.051,a28.r17_keep.2.log
+a29,gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01,r17_keep,1,0,AC,0.085,1.0,1.55e-07,32.0,0.102|0.085|0.085,0.085,a29.r17_keep.1.log
+a29,gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01,r18_keep,1,0,AC,0.084,1.0,1.55e-07,32.0,0.103|0.084|0.084,0.084,a29.r18_keep.1.log
+a29,gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01,r18_keep,2,0,AC,0.084,1.0,1.55e-07,32.0,0.103|0.084|0.084,0.084,a29.r18_keep.2.log
+a29,gemm M=128 N=128 K=64 op=NT fp16->fp32 lda=64 ldb=64 ldc=128 batch=1024 alpha=0.125 beta=0 tol=0.01,r17_keep,2,0,AC,0.085,1.0,1.55e-07,32.0,0.103|0.084|0.085,0.085,a29.r17_keep.2.log
+a30,gemm M=128 N=64 K=128 op=NN bf16->fp32 lda=128 ldb=64 ldc=64 batch=1024 alpha=1 beta=0 tol=0.01,r17_keep,1,0,AC,0.072,1.0,1.051e-07,32.0,0.093|0.072|0.07,0.072,a30.r17_keep.1.log
+a30,gemm M=128 N=64 K=128 op=NN bf16->fp32 lda=128 ldb=64 ldc=64 batch=1024 alpha=1 beta=0 tol=0.01,r18_keep,1,0,AC,0.071,1.0,1.051e-07,32.0,0.092|0.071|0.07,0.071,a30.r18_keep.1.log
+a30,gemm M=128 N=64 K=128 op=NN bf16->fp32 lda=128 ldb=64 ldc=64 batch=1024 alpha=1 beta=0 tol=0.01,r18_keep,2,0,AC,0.071,1.0,1.051e-07,32.0,0.092|0.071|0.07,0.071,a30.r18_keep.2.log
+a30,gemm M=128 N=64 K=128 op=NN bf16->fp32 lda=128 ldb=64 ldc=64 batch=1024 alpha=1 beta=0 tol=0.01,r17_keep,2,0,AC,0.072,1.0,1.051e-07,32.0,0.094|0.072|0.071,0.072,a30.r17_keep.2.log
+a31,gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05,r17_keep,1,0,AC,0.119,1.0,2.446e-07,32.0,0.139|0.119|0.118,0.119,a31.r17_keep.1.log
+a31,gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05,r18_keep,1,0,AC,0.118,1.0,2.446e-07,32.0,0.137|0.118|0.118,0.118,a31.r18_keep.1.log
+a31,gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05,r18_keep,2,0,AC,0.118,1.0,2.446e-07,32.0,0.138|0.118|0.118,0.118,a31.r18_keep.2.log
+a31,gemm M=64 N=64 K=64 op=NN fp32->fp32 lda=64 ldb=64 ldc=64 batch=4096 alpha=1 beta=0 tol=1e-05,r17_keep,2,0,AC,0.119,1.0,2.446e-07,32.0,0.137|0.119|0.118,0.119,a31.r17_keep.2.log
+a32,gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03,r17_keep,1,0,AC,0.154,1.0,0.000192,32.0,0.229|0.154|0.153,0.154,a32.r17_keep.1.log
+a32,gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03,r18_keep,1,0,AC,0.155,1.0,0.000192,32.0,0.231|0.155|0.154,0.155,a32.r18_keep.1.log
+a32,gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03,r18_keep,2,0,AC,0.154,1.0,0.000192,32.0,0.228|0.154|0.154,0.154,a32.r18_keep.2.log
+a32,gemm M=512 N=512 K=128 op=NN fp16->fp16 lda=128 ldb=512 ldc=512 batch=64 alpha=1 beta=1 tol=0.03,r17_keep,2,0,AC,0.155,1.0,0.000192,32.0,0.226|0.155|0.155,0.155,a32.r17_keep.2.log

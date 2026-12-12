@@ -1,0 +1,11 @@
+case b19: attention B=2 Nq=8192 Nkv=8192 D=64 fp32 causal=1 scale=0.125 tol=0.0001
+PP_ATTN path=r7_split16
+PP_ATTN path=r7_split16
+PP_ATTN path=r7_split16
+PP_ATTN path=r7_split16
+run 1: 0.686 ms, max err 1.184e-07 at (1,38,19)
+run 2: 0.687 ms, max err 1.184e-07 at (1,38,19)
+run 3: 0.686 ms, max err 1.184e-07 at (1,38,19)
+time: 0.686 0.687 0.686 ms, median 0.686 ms, limit 7.500 ms
+workspace: 72.0 MiB (limit 1024 MiB)
+RESULT case=b19 status=AC err=1.184e-07 at=(1,38,19) time_ms=0.686 limit_ms=7.500 workspace_mib=72.0

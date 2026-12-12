@@ -1,0 +1,15 @@
+case a19: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=11 slab_rows=4096 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=11 slab_rows=4096 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=11 slab_rows=4096 bk=128 stages=2 fast64=0 project=1 tighter=0
+PP_GEMM path=r18_wide split=1
+PP_GEMM r10 q=0 moduli=11 slab_rows=4096 bk=128 stages=2 fast64=0 project=1 tighter=0
+run 1: 2.869 ms, max err 4.430e-13 at (0,134,3997)
+run 2: 2.885 ms, max err 4.430e-13 at (0,134,3997)
+run 3: 2.891 ms, max err 4.430e-13 at (0,134,3997)
+time: 2.869 2.885 2.891 ms, median 2.885 ms, limit 43.000 ms
+workspace: 576.0 MiB (limit 4096 MiB)
+RESULT case=a19 status=AC err=4.430e-13 at=(0,134,3997) time_ms=2.885 limit_ms=43.000 workspace_mib=576.0

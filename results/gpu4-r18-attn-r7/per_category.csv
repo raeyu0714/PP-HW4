@@ -1,0 +1,3 @@
+category,cases,raw_rows,all_samples_ac,r17_keep_sum_case_medians_ms,r17_keep_raw_individual_ms_sum,r17_keep_case_count,r18_keep_sum_case_medians_ms,r18_keep_raw_individual_ms_sum,r18_keep_case_count,delta_pct,r5_sum_case_medians_ms,r5_raw_individual_ms_sum,r5_case_count,r7_sum_case_medians_ms,r7_raw_individual_ms_sum,r7_case_count
+gemm,32,128,True,157.8675,315.735,32,149.5175,299.035,32,-5.289245728221448,,,,,,
+attention,28,112,True,,,,,,,7.1636898616560085,38.744,77.488,28,41.5195,83.039,28

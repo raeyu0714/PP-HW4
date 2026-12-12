@@ -1,0 +1,57 @@
+Looking for gemm.cu: [32mOK[0m
+Looking for gemm_device.cuh: [32mOK[0m
+Looking for Makefile: [32mOK[0m
+Looking for driver_gemm.cu: [32mOK[0m
+Looking for driver_common.cuh: [32mOK[0m
+Looking for pp_attn.h: [32mOK[0m
+Looking for pp_gemm.h: [32mOK[0m
+Running: /usr/bin/make -C /home/pp26s108/.judge/.judge-1853052860 hw4a
+make: Entering directory '/home/pp26s108/.judge/.judge-1853052860'
+/usr/local/cuda-13.3/bin/nvcc -O3 -std=c++17 -arch=sm_120 -o hw4a driver_gemm.cu gemm.cu
+gemm.cu(3619): warning #177-D: variable "j" was declared but never referenced
+      if constexpr(P>0){int i=0,j=0;for(int a=0;a<P;a++)for(int b=0;b<P-a;b++){if(i++==term){ap=a;bp=b;}}}
+                                ^
+          detected during instantiation of "__nv_bool <unnamed>::r6::crt<S,X4,REUSE,SLAB_MIB>(pp_gemm_desc, const void *, const void *, void *, cudaStream_t, const char *) [with S=2, X4=false, REUSE=true, SLAB_MIB=256]" at line 3865
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+gemm.cu(4128): warning #177-D: variable "BF" was declared but never referenced
+      constexpr int BM=128,BN=32,P=2,S=2,J=2,DEG=2;constexpr bool ASYNC=true,BF=false;
+                                                                             ^
+          detected during instantiation of "__nv_bool <unnamed>::r7::mixed<SEG>(pp_gemm_desc, const void *, const void *, void *, cudaStream_t, const char *) [with SEG=64]" at line 4205
+
+make: Leaving directory '/home/pp26s108/.judge/.judge-1853052860'
+a02    5.76   [32maccepted[0m: 5.765 ms (limit 34 ms), max error 6.806e-07
+a01    1.19   [32maccepted[0m: 1.188 ms (limit 4 ms), max error 4.287e-07
+a04    0.30   [32maccepted[0m: 0.298 ms (limit 1 ms), max error 2.531e-04
+a03    3.11   [32maccepted[0m: 3.113 ms (limit 12 ms), max error 2.940e-05
+a06    9.95   [32maccepted[0m: 9.945 ms (limit 55 ms), max error 1.650e-05
+a05    7.13   [32maccepted[0m: 7.134 ms (limit 56 ms), max error 1.841e-05
+a08    7.90   [32maccepted[0m: 7.898 ms (limit 55 ms), max error 1.767e-05
+a07    1.05   [32maccepted[0m: 1.048 ms (limit 7.4 ms), max error 2.325e-05
+a09   20.41   [32maccepted[0m: 20.411 ms (limit 59 ms), max error 1.020e-08
+a10   11.90   [32maccepted[0m: 11.903 ms (limit 33 ms), max error 6.834e-09
+a12    9.39   [32maccepted[0m: 9.393 ms (limit 25 ms), max error 1.046e-08
+a11   20.38   [32maccepted[0m: 20.382 ms (limit 67 ms), max error 9.111e-09
+a14   31.95   [32maccepted[0m: 31.953 ms (limit 290 ms), max error 3.107e-14
+a13    6.02   [32maccepted[0m: 6.020 ms (limit 35 ms), max error 7.331e-15
+a16    1.18   [32maccepted[0m: 1.180 ms (limit 7.7 ms), max error 9.508e-15
+a15   12.91   [32maccepted[0m: 12.912 ms (limit 57 ms), max error 8.237e-14
+a17   31.80   [32maccepted[0m: 31.805 ms (limit 290 ms), max error 3.036e-14
+a18    6.40   [32maccepted[0m: 6.399 ms (limit 43 ms), max error 5.491e-15
+a19    6.04   [32maccepted[0m: 6.043 ms (limit 43 ms), max error 6.760e-14
+a20   16.16   [32maccepted[0m: 16.156 ms (limit 130 ms), max error 2.939e-14
+a22    6.38   [32maccepted[0m: 6.379 ms (limit 64 ms), max error 3.494e-16
+a21    0.98   [32maccepted[0m: 0.983 ms (limit 5.1 ms), max error 1.387e-09
+a23    0.98   [32maccepted[0m: 0.977 ms (limit 2.7 ms), max error 1.047e-07
+a24    2.59   [32maccepted[0m: 2.592 ms (limit 18 ms), max error 4.663e-09
+a25    0.01   [32maccepted[0m: 0.008 ms (limit 1 ms), max error 9.901e-09
+a26    1.35   [32maccepted[0m: 1.355 ms (limit 4 ms), max error 5.789e-07
+a27    1.78   [32maccepted[0m: 1.783 ms (limit 7.2 ms), max error 1.654e-16
+a28    0.05   [32maccepted[0m: 0.051 ms (limit 1.6 ms), max error 9.190e-05
+a30    0.08   [32maccepted[0m: 0.076 ms (limit 1 ms), max error 1.051e-07
+a29    0.09   [32maccepted[0m: 0.092 ms (limit 1 ms), max error 1.550e-07
+a31    0.13   [32maccepted[0m: 0.130 ms (limit 1 ms), max error 2.446e-07
+a32    0.17   [32maccepted[0m: 0.165 ms (limit 1 ms), max error 1.920e-04
+Removing temporary directory /home/pp26s108/.judge/.judge-1853052860
+Scoreboard: updated {32 256.18} --> {32 225.54}

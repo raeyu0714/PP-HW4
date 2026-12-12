@@ -76,8 +76,8 @@ code=code[:kernel]+code[section:]+code[kernel:section]
 code=code.replace('bool Cache=false>\n__global__ void forward','bool Cache=false,bool Native=false,bool Lazy=false>\n__global__ void forward')
 code=code.replace('if constexpr(Fast){','''if constexpr(Native){
             if(key+N<=d.Nkv&&(!Causal||key+N<=q0+shift+1))
-                native_step<D,N,false,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,float(d.scale)*1.44269504f);
-            else native_step<D,N,true,Lazy>(s,out,mx,den,row,key,d.Nkv,Causal?shift:d.Nkv,float(d.scale)*1.44269504f);
+                native_step<D,N,false,Lazy,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,float(d.scale)*1.44269504f);
+            else native_step<D,N,true,Lazy,Lazy>(s,out,mx,den,row,key,d.Nkv,Causal?shift:d.Nkv,float(d.scale)*1.44269504f);
         }else if constexpr(Fast){''')
 code+=r'''
 template<class Body>void run(int threads, Body f){

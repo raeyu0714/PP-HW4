@@ -1,12 +1,12 @@
 // Scale each logical vector to a common L2 radius. This makes the number
 // of modular products independent of outlier rows and exponent range.
 namespace r12 {
-bool radius_plan(int k,double tol,double& radius,r3::Plan& plan,bool compact=false,bool medium=false){
+bool radius_plan(int k,double tol,double& radius,r3::Plan& plan,bool compact=false,bool medium=false,bool tighter=false){
     if(k<64||k>65536||!std::isfinite(tol)||tol<1e-13||tol>=(medium?.001:1e-5))return false;
     double root=std::sqrt(double(k));
     // Compact packing trades the worst-case rounding guarantee for a
     // measured per-vector test. Never use it when the guard rejects.
-    radius=(compact?0.84:4.25)*root/tol;
+    radius=(tighter?0.728:compact?0.84:4.25)*root/tol;
     // Bound on the rounded integer norm, with slack for FP64 reductions.
     double limit=(radius+0.5*root)*1.000001;
     double required=2.0*limit*limit;
@@ -18,8 +18,26 @@ bool radius_plan(int k,double tol,double& radius,r3::Plan& plan,bool compact=fal
     return false;
 }
 
+// Reduce a bounded signed integer using just one 32-bit remainder.
+// For 48 bits, add 2^47, fold the three limbs, then remove the bias.
+template<int Bits,int P>
+__device__ __forceinline__ signed char centered(long long v){
+    if constexpr(Bits==0)return r3::residue<P>(v);
+    unsigned x;
+    if constexpr(Bits==32){
+        constexpr unsigned bias=(1u<<30)/P*P;
+        x=unsigned(v)+bias;
+    }else{
+        auto u=static_cast<unsigned long long>(v)+(1ull<<47);
+        x=(unsigned(u)&65535u)+((unsigned(u)>>16)*(65536u%P))+
+          unsigned(u>>32)*unsigned((1ull<<32)%P)+P-unsigned((1ull<<47)%P);
+    }
+    return static_cast<signed char>(int((x+P/2)%P)-P/2);
+}
+
+template<int Bits=0>
 __global__ void pack_radius(pp_gemm_desc d,const void* src,signed char* dst,
-                            double* inverse,int* bad,bool isA,int n,int kp,double radius,bool compact=false){
+                            double* inverse,int* bad,bool isA,int n,int kp,double radius,bool compact=false,bool tighter=false){
     int r=blockIdx.x,t=threadIdx.x,lane=t&31,w=t>>5;
     int64_t plane=int64_t(isA?d.M:d.N)*kp;
     __shared__ double sums[8],peaks[8],scale,undo,norm_total;
@@ -55,22 +73,22 @@ __global__ void pack_radius(pp_gemm_desc d,const void* src,signed char* dst,
         loss=fma(error,error,loss);
         qn=fma(double(v),double(v),qn);
         int64_t off=int64_t(r)*kp+k;
-        if(n>0)dst[int64_t(0)*plane+off]=r3::residue<251>(v);
-        if(n>1)dst[int64_t(1)*plane+off]=r3::residue<241>(v);
-        if(n>2)dst[int64_t(2)*plane+off]=r3::residue<239>(v);
-        if(n>3)dst[int64_t(3)*plane+off]=r3::residue<233>(v);
-        if(n>4)dst[int64_t(4)*plane+off]=r3::residue<229>(v);
-        if(n>5)dst[int64_t(5)*plane+off]=r3::residue<227>(v);
-        if(n>6)dst[int64_t(6)*plane+off]=r3::residue<223>(v);
-        if(n>7)dst[int64_t(7)*plane+off]=r3::residue<211>(v);
-        if(n>8)dst[int64_t(8)*plane+off]=r3::residue<199>(v);
-        if(n>9)dst[int64_t(9)*plane+off]=r3::residue<197>(v);
-        if(n>10)dst[int64_t(10)*plane+off]=r3::residue<193>(v);
-        if(n>11)dst[int64_t(11)*plane+off]=r3::residue<191>(v);
-        if(n>12)dst[int64_t(12)*plane+off]=r3::residue<181>(v);
-        if(n>13)dst[int64_t(13)*plane+off]=r3::residue<179>(v);
-        if(n>14)dst[int64_t(14)*plane+off]=r3::residue<173>(v);
-        if(n>15)dst[int64_t(15)*plane+off]=r3::residue<167>(v);
+        if(n>0)dst[int64_t(0)*plane+off]=centered<Bits,251>(v);
+        if(n>1)dst[int64_t(1)*plane+off]=centered<Bits,241>(v);
+        if(n>2)dst[int64_t(2)*plane+off]=centered<Bits,239>(v);
+        if(n>3)dst[int64_t(3)*plane+off]=centered<Bits,233>(v);
+        if(n>4)dst[int64_t(4)*plane+off]=centered<Bits,229>(v);
+        if(n>5)dst[int64_t(5)*plane+off]=centered<Bits,227>(v);
+        if(n>6)dst[int64_t(6)*plane+off]=centered<Bits,223>(v);
+        if(n>7)dst[int64_t(7)*plane+off]=centered<Bits,211>(v);
+        if(n>8)dst[int64_t(8)*plane+off]=centered<Bits,199>(v);
+        if(n>9)dst[int64_t(9)*plane+off]=centered<Bits,197>(v);
+        if(n>10)dst[int64_t(10)*plane+off]=centered<Bits,193>(v);
+        if(n>11)dst[int64_t(11)*plane+off]=centered<Bits,191>(v);
+        if(n>12)dst[int64_t(12)*plane+off]=centered<Bits,181>(v);
+        if(n>13)dst[int64_t(13)*plane+off]=centered<Bits,179>(v);
+        if(n>14)dst[int64_t(14)*plane+off]=centered<Bits,173>(v);
+        if(n>15)dst[int64_t(15)*plane+off]=centered<Bits,167>(v);
     }
     loss=ppg::warp_sum(loss);
     qn=ppg::warp_sum(qn);
@@ -81,7 +99,7 @@ __global__ void pack_radius(pp_gemm_desc d,const void* src,signed char* dst,
         for(int j=0;j<8;j++){e+=sums[j];q2+=peaks[j];}
         // Cauchy-Schwarz bounds the dot perturbation by (2 eps + eps^2)
         // times the product of input norms, before the FP64 epilogue.
-        double eps=d.tol*(compact?0.39:0.125),limit=(radius+0.5*sqrt(double(d.K)))*1.000001;
+        double eps=d.tol*(tighter?0.42:compact?0.39:0.125),limit=(radius+0.5*sqrt(double(d.K)))*1.000001;
         if(!(e<=eps*eps*norm_total && q2<=limit*limit))atomicOr(bad,1);
     }
 }

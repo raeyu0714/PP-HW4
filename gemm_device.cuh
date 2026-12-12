@@ -319,6 +319,61 @@ struct PairTile : TensorTile<T,D,N> {
     }
 };
 
+// Interleave QK(t) and P(t-1)V(t-1) without changing either sum's K order.
+// The retained probabilities only cost 16 packed registers per thread.
+template<class T,int D>
+struct PipelinedTile : PairTile<T,D,64,true,true> {
+    using Base=PairTile<T,D,64,true,true>;
+    ARegs prob[4];
+
+    __device__ __forceinline__ void retain(const Acc<float,64>& s){
+        #pragma unroll
+        for(int k=0;k<4;k++)for(int j=0;j<4;j++){
+            const float* x=s.x[2*k+(j>>1)]+2*(j&1);
+            prob[k].x[j]=Base::weights(x[0],x[1]);
+        }
+    }
+    __device__ static __forceinline__ ARegs load_value(const T* value,int i,int j,int lane){
+        int va=Base::index(16*i+(lane&15),16*j+8*(lane>>4));
+        unsigned ptr=static_cast<unsigned>(__cvta_generic_to_shared(value+va));
+        ARegs v;
+        asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0,%1,%2,%3}, [%4];"
+            :"=r"(v.x[0]),"=r"(v.x[1]),"=r"(v.x[2]),"=r"(v.x[3]):"r"(ptr));
+        return v;
+    }
+    __device__ __forceinline__ void products(Acc<float,64>& s,Acc<float,D>& o,
+                                            const T* key,const T* value) const {
+        constexpr int stripes=D/16;
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int k=0;k<stripes;k++){
+            #pragma unroll
+            for(int n=0;n<4;n++){
+                int t=k*4+n,i=t/stripes,j=t%stripes;
+                int ka=Base::index(16*n+(lane&7)+8*(lane>>4),16*k+8*((lane>>3)&1));
+                auto b=frag_a(static_cast<unsigned>(__cvta_generic_to_shared(key+ka)));
+                auto v=load_value(value,i,j,lane);
+                mma_f<Base::bf>(s.x[2*n],this->q[k],BRegs{{b.x[0],b.x[1]}});
+                mma_f<Base::bf>(o.x[2*j],prob[i],BRegs{{v.x[0],v.x[1]}});
+                mma_f<Base::bf>(s.x[2*n+1],this->q[k],BRegs{{b.x[2],b.x[3]}});
+                mma_f<Base::bf>(o.x[2*j+1],prob[i],BRegs{{v.x[2],v.x[3]}});
+            }
+        }
+    }
+    __device__ __forceinline__ void drain(Acc<float,D>& o,const T* value) const {
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int i=0;i<4;i++){
+            #pragma unroll
+            for(int j=0;j<D/16;j++){
+                auto v=load_value(value,i,j,lane);
+                mma_f<Base::bf>(o.x[2*j],prob[i],BRegs{{v.x[0],v.x[1]}});
+                mma_f<Base::bf>(o.x[2*j+1],prob[i],BRegs{{v.x[2],v.x[3]}});
+            }
+        }
+    }
+};
+
 // FP32 input, split each operand into two TF32 terms. Keep the correction
 // products separate from the large product until the end of the tile.
 template<int D,int N>

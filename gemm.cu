@@ -282,7 +282,11 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r16_keep";
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r17_keep";
+    bool r17=same(mode,"r17_keep")||same(mode,"r17_two");
+    bool triple=same(mode,"r17_keep");
+    bool separate=r17||same(mode,"r17_scale");
+    if(separate)mode="r16_keep";
     if(same(mode,"r16_keep")||same(mode,"r16_medium")||same(mode,"r16_strict")||same(mode,"r16_half")){
         bool all=same(mode,"r16_keep");
         if(d.batch==1&&d.M>=1024&&d.N>=1024&&d.M%128==0&&d.N%128==0&&
@@ -290,6 +294,14 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
             bool medium=d.tol>=1e-5&&d.tol<.001&&(all||same(mode,"r16_medium"));
             bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.tol>=1e-12&&d.tol<1e-5&&
                         (all||same(mode,"r16_strict"));
+            if(r17&&(medium||strict)){
+                if(triple&&r10::crt<false,true,true,true,true,true,false,true,true,true,3>(
+                        d,A,B,C,st,"r17_three"))
+                    return cudaGetLastError()==cudaSuccess?0:1;
+                if(!triple&&r10::crt<false,true,true,true,true,true,false,true,true,true,2>(
+                        d,A,B,C,st,"r17_two"))
+                    return cudaGetLastError()==cudaSuccess?0:1;
+            }
             if((medium||strict)&&r10::crt<false,true,true,true,true,true,false,true,true>(
                     d,A,B,C,st,medium?"r16_medium":"r16_strict"))
                 return cudaGetLastError()==cudaSuccess?0:1;
@@ -308,6 +320,10 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
                 bool ok=d.tol<.005?r9::scaled<256,true,true>(d,A,B,C,st,"r16_half_seg"):
                                    r9::scaled<0,true,true>(d,A,B,C,st,"r16_half");
                 if(ok)return cudaGetLastError()==cudaSuccess?0:1;
+                if(separate&&d.tol>=.005&&d.typeAB==PP_FP32&&d.typeC==PP_FP32&&
+                   d.alpha==1&&d.beta==0&&d.M<=65535&&
+                   r9::scaled<0,false,true,true>(d,A,B,C,st,"r17_scaled"))
+                    return cudaGetLastError()==cudaSuccess?0:1;
                 // Keep the wide tile when direct conversion rejects the range.
                 if(d.tol>=.005&&r9::scaled<0,false,true>(d,A,B,C,st,"r16_scaled"))
                     return cudaGetLastError()==cudaSuccess?0:1;

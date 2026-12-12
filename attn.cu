@@ -212,7 +212,7 @@ __device__ __forceinline__ float fast_pow2(float x){
 #endif
 }
 
-template<int D,int N,bool Mask,bool Lazy=false>
+template<int D,int N,bool Mask,bool Lazy=false,bool Fused=false>
 __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
         float (&mx)[2],float (&den)[2],int row,int key,int nk,int shift,float logscale){
     int lane=threadIdx.x&31;
@@ -251,13 +251,17 @@ __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
                 out.x[j][2*h+1]*=alpha;
             }
         }
+        // For moderate scores a row-common shift allows one FMA per
+        // logit. Keep the original subtraction for large near-ties.
+        float bias=-top*logscale;
+        bool fuse=Fused&&!__any_sync(0xffffffff,fabsf(bias)>64.f);
         float l=0,r=0,u=0,v=0;
         #pragma unroll
         for(int n=0;n<N/8;n++){
             float* x=s.x[n]+2*h;
             if constexpr(Lazy){
-                x[0]=fast_pow2((x[0]-top)*logscale);
-                x[1]=fast_pow2((x[1]-top)*logscale);
+                x[0]=fast_pow2(fuse?fmaf(x[0],logscale,bias):(x[0]-top)*logscale);
+                x[1]=fast_pow2(fuse?fmaf(x[1],logscale,bias):(x[1]-top)*logscale);
                 if(n&1){u+=x[0];v+=x[1];}
                 else {l+=x[0];r+=x[1];}
             }else{
@@ -351,26 +355,31 @@ bool encode(CUtensorMap& map,const void* src,int rows){
               CU_TENSOR_MAP_L2_PROMOTION_NONE,CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE)==CUDA_SUCCESS;
 }
 
-template<class T,int D>
+template<class T,int D,bool Stagger=false>
 __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,T* dst,
-        const CUtensorMap* km,const CUtensorMap* vm,int start){
+        const CUtensorMap* km,const CUtensorMap* vm,int start,bool has_k=true,bool has_v=true){
     auto handle=cuda::device::barrier_native_handle(bar);
     #pragma unroll
     for(int s=0;s<D/64;s++){
         int32_t coord[]={128*s,start};
-        cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,
-            dst+s*4096,km,coord,handle);
-        cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,
-            dst+64*D+s*4096,vm,coord,handle);
+        if(!Stagger||has_k)
+            cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,
+                dst+s*4096,km,coord,handle);
+        if constexpr(Stagger)coord[1]-=64;
+        if(!Stagger||has_v)
+            cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,
+                dst+64*D+s*4096,vm,coord,handle);
     }
-    return cuda::device::barrier_arrive_tx(bar,1,4*64*D);
+    int panels=Stagger?int(has_k)+int(has_v):2;
+    return cuda::device::barrier_arrive_tx(bar,1,panels*2*64*D);
 }
 
-template<class T,int D,bool Causal,bool Lazy>
+template<class T,int D,bool Causal,bool Lazy,bool Stagger=false>
 __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtensorMap km,
                        const __grid_constant__ CUtensorMap vm,T* O){
     constexpr int N=64,Rows=128;
-    using Tile=ppg::tile::PairTile<T,D,N,true,Lazy>;
+    using Tile=std::conditional_t<Stagger,ppg::tile::PipelinedTile<T,D>,
+                                  ppg::tile::PairTile<T,D,N,true,Lazy>>;
     extern __shared__ __align__(128) unsigned char scratch[];
     unsigned offset=(-unsigned(__cvta_generic_to_shared(scratch)))&1023u;
     T* buf=reinterpret_cast<T*>(scratch+offset);
@@ -384,28 +393,43 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
     if(!tid){
         init(&bars[0],1);init(&bars[1],1);
         cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);
-        token=issue<T,D>(bars[0],buf,&km,&vm,b*d.Nkv);
+        token=issue<T,D,Stagger>(bars[0],buf,&km,&vm,b*d.Nkv,true,!Stagger);
     }
     Tile tile;
     tile.load(Q+(int64_t(b)*d.Nq+q0)*D,16);
     Acc<float,D> out{};
     float mx[2]={-INFINITY,-INFINITY},den[2]={};
     float logscale=float(d.scale)*1.4426950408889634f;
-    for(int key=0;key<end;key+=N){
+    // The staggered schedule begins with just K0 and ends with just
+    // the last V. Masked warps still participate in every rendezvous.
+    int stop=end+(Stagger?N:0);
+    for(int key=0;key<stop;key+=N){
         int slot=(key/N)&1;
         if(!tid)bars[slot].wait(std::move(token));
         // Publish this pair and retire the previous one in the same barrier.
         __syncthreads();
-        if(!tid&&key+N<end)
-            token=issue<T,D>(bars[slot^1],buf+(slot^1)*2*N*D,&km,&vm,b*d.Nkv+key+N);
-        if(Causal&&key>=q0+16+shift)continue;
+        if(!tid&&key+N<stop)
+            token=issue<T,D,Stagger>(bars[slot^1],buf+(slot^1)*2*N*D,&km,&vm,
+                                     b*d.Nkv+key+N,key+N<end,true);
         const T* p=buf+slot*2*N*D;
         Acc<float,N> s{};
-        tile.abt(s,p);
+        if constexpr(Stagger){
+            int visible=Causal?q0+16+shift:end;
+            if(key>=visible){
+                if(key-N<visible)tile.drain(out,p+N*D);
+                continue;
+            }
+            if(key)tile.products(s,out,p,p+N*D);
+            else tile.abt(s,p);
+        }else{
+            if(Causal&&key>=q0+16+shift)continue;
+            tile.abt(s,p);
+        }
         if(!Causal||key+N<=q0+shift+1)
-            native_step<D,N,false,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
-        else native_step<D,N,true,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
-        Tile::ab(out,s,p+N*D);
+            native_step<D,N,false,Lazy,Stagger>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
+        else native_step<D,N,true,Lazy,Stagger>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
+        if constexpr(Stagger)tile.retain(s);
+        else Tile::ab(out,s,p+N*D);
     }
     if(!tid){bars[0].~Bar();bars[1].~Bar();}
     #pragma unroll
@@ -420,17 +444,17 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
 }
 
 // A negative result means there was no launch and R3 can safely take over.
-template<class T,int D,bool Causal,bool Lazy>
+template<class T,int D,bool Causal,bool Lazy,bool Stagger=false>
 int run(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
     CUtensorMap km{},vm{};
     if(!encode<D>(km,k,d.B*d.Nkv)||!encode<D>(vm,v,d.B*d.Nkv))return -1;
     constexpr int bytes=4*64*D*sizeof(T)+1024;
     if constexpr(bytes>48*1024){
-        if(cudaFuncSetAttribute(attend<T,D,Causal,Lazy>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
+        if(cudaFuncSetAttribute(attend<T,D,Causal,Lazy,Stagger>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
             cudaGetLastError();return -1;
         }
     }
-    attend<T,D,Causal,Lazy><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<T*>(o));
+    attend<T,D,Causal,Lazy,Stagger><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<T*>(o));
     return cudaGetLastError()==cudaSuccess?0:1;
 }
 } // namespace bulk
@@ -443,7 +467,7 @@ cudaStream_t owner{};
 bool bound=false;
 bool use_r3(){
     const char* m=std::getenv("PP_ATTN_MODE");
-    return !m||!std::strcmp(m,"r5")||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
+    return !m||!std::strcmp(m,"r6")||!std::strcmp(m,"r5")||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
 }
 
 template<class T,int D,int N,int W,class Tile,bool Fast=false,bool Cache=false>
@@ -491,12 +515,15 @@ int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaS
         bool pipeline=!mode||std::strcmp(mode,"r3_alloc")!=0;
         if constexpr(!std::is_same_v<T,float>){
             if(pipeline&&d.Nq>=256&&d.Nkv>=1024&&float(d.scale)>0&&float(d.scale)<1e30f){
-                if((!mode||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4"))&&d.Nq%128==0&&d.Nkv%64==0&&
+                if((!mode||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4"))&&d.Nq%128==0&&d.Nkv%64==0&&
                    d.Nkv>=2048&&d.B*(d.Nq/128)>=512){
-                    bool lazy=(!mode||!std::strcmp(mode,"r5"))&&d.tol>=.01&&float(d.scale)>=0x1p-30f;
-                    int rc=lazy?(d.causal?bulk::run<T,D,true,true>(d,q,k,v,o,st):bulk::run<T,D,false,true>(d,q,k,v,o,st)):
+                    bool lazy=(!mode||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5"))&&d.tol>=.01&&float(d.scale)>=0x1p-30f;
+                    bool stagger=lazy&&(!mode||!std::strcmp(mode,"r6"))&&d.Nkv>=4096;
+                    int rc=stagger?(d.causal?bulk::run<T,D,true,true,true>(d,q,k,v,o,st):
+                                              bulk::run<T,D,false,true,true>(d,q,k,v,o,st)):
+                           lazy?(d.causal?bulk::run<T,D,true,true>(d,q,k,v,o,st):bulk::run<T,D,false,true>(d,q,k,v,o,st)):
                                 (d.causal?bulk::run<T,D,true,false>(d,q,k,v,o,st):bulk::run<T,D,false,false>(d,q,k,v,o,st));
-                    if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=%s\n",rc<0?"r3_fallback":lazy?"r5_bulk":"r4_bulk");
+                    if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=%s\n",rc<0?"r3_fallback":stagger?"r6_stagger":lazy?"r5_bulk":"r4_bulk");
                     if(rc>=0)return rc;
                 }
                 if constexpr(D==64){
@@ -506,7 +533,7 @@ int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaS
             }
             if(d.Nq<=16)old=true;
         }else{
-            if((!mode||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4")||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
+            if((!mode||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4")||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
                 // 48 KiB at D=128 and 32 KiB at D=64, including Q.
                 constexpr int W=D==128?2:4;
                 return launch<T,D,32,W,ppg::tile::ResidualTile<D,32>,true,true>(d,q,k,v,o,st);

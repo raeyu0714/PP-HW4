@@ -216,10 +216,59 @@ __device__ __forceinline__ void grouped_tile(int& y,int& x,int ny,int nx){
     x=linear/h;
 }
 
+// A dot x modulo M satisfies x/M = sum_i residue_i * inv_i / p_i (mod 1).
+// Round each inv_i / p_i once to Q64. Unsigned wrap does the reduction.
+// Check the maximum projection error AND the distance to the sign boundary.
+struct Projection {
+    uint64_t weight[16];
+    double unit;
+    int n;
+};
+inline bool project_plan(const r3::Plan& plan,int k,double radius,double tol,Projection& out){
+    double m=0,mag=0;
+    for(int j=3;j>=0;j--)m=m*4294967296.0+plan.modulus.w[j];
+    out.n=plan.n;
+    out.unit=m*0x1p-64;
+    for(int j=0;j<plan.n;j++){
+        unsigned p=plan.mod[j];
+        uint64_t a=uint64_t(plan.inv[j])<<32;
+        uint64_t b=((a%p)<<32)+p/2;
+        out.weight[j]=((a/p)<<32)+(b/p);
+        mag+=p-1;
+    }
+    double bound=0.5*mag*out.unit;
+    double limit=(radius+0.5*std::sqrt(double(k)))*1.000001;
+    return bound<=0.04*tol*radius*radius && limit*limit+bound<m*0.499999;
+}
+template<int Count>
+__device__ __forceinline__ double projected_dot(const Projection& p,const unsigned char* r,int64_t stride){
+    uint64_t a=0,b=0;
+    #pragma unroll
+    for(int j=0;j<(Count?Count:16);j++){
+        if(Count||j<p.n){
+            uint64_t t=p.weight[j]*r[j*stride];
+            if(j&1)b+=t;else a+=t;
+        }
+    }
+    uint64_t x=a+b;
+    return ((x>>63)?-double(0ull-x):double(x))*p.unit;
+}
+template<int Count>
+__global__ void project_rows(pp_gemm_desc d,const unsigned char* raw,void* C,const double* ea,
+                            const double* eb,const __grid_constant__ Projection p,int start,int rows){
+    int j=blockIdx.x*128+threadIdx.x;
+    int64_t plane=int64_t(rows)*d.N;
+    for(int i=blockIdx.y;i<rows;i+=gridDim.y){
+        double x=projected_dot<Count>(p,raw+int64_t(i)*d.N+j,plane);
+        ppg::finish(d,C,0,start+i,j,(x*ea[start+i])*eb[j]);
+    }
+}
+
 template<bool LEADER,bool Wide=false,bool Byte=false,class Meta=int,
-         bool SW128=false,bool Half=false,int SEG=0>
+         bool SW128=false,bool Half=false,int SEG=0,int Stages=2>
 __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                     const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,void* dst,const __grid_constant__ Meta meta){
+    static_assert(Stages==2||(Stages==3&&SW128&&Byte));
     static_assert(!SW128||(LEADER&&Wide));
     static_assert(!Half||(SW128&&!Byte));
     using Acc=std::conditional_t<Half,float,int>;
@@ -228,11 +277,11 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     constexpr int BM=128,BN=Wide?128:64,AS=BM*64,BS=BN*64,WN=BN/16;
     extern __shared__ __align__(512) unsigned char smem[];
     auto* As=reinterpret_cast<unsigned char (*)[2][AS]>(smem);
-    auto* Bs=reinterpret_cast<unsigned char (*)[2][BS]>(smem+4*AS);
+    auto* Bs=reinterpret_cast<unsigned char (*)[2][BS]>(smem+2*Stages*AS);
     using Bar=r8::Bar;
     #pragma nv_diag_suppress static_var_with_dynamic_init
-    __shared__ Bar bars[2];
-    if(threadIdx.x==0){init(&bars[0],LEADER?1:blockDim.x);init(&bars[1],LEADER?1:blockDim.x);cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);}
+    __shared__ Bar bars[Stages];
+    if(threadIdx.x==0){init(&bars[0],LEADER?1:blockDim.x);init(&bars[1],LEADER?1:blockDim.x);if constexpr(Stages==3)init(&bars[2],1);cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);}
     __syncthreads();
     int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*32,wc=w%2*(BN/2);
     int ty=blockIdx.y,tx=blockIdx.x;
@@ -250,16 +299,24 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     // With one participant, only the issuer needs a token. The CTA
     // rendezvous publishes completed loads and protects buffer reuse.
     const bool participant=!LEADER||threadIdx.x==0;
+    Bar::arrival_token pending;
     if(participant){
         auto first=SW128?r8::issue<BM,BN,128>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,ra,rb)
                         :issue_pair<BM,BN>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,ra,rb,0,0,false);
+        if constexpr(Stages==3)if(kp>128)
+            pending=r8::issue<BM,BN,128>(bars[1],As[1][0],Bs[1][0],&ma,&mb,128,ra,rb);
         bars[0].wait(std::move(first));
     }
     __syncthreads();
     for(int k=0;k<kp;k+=128){
-        int buf=(k/128)&1,next=buf^1;
+        int buf=(k/128)%Stages,next=(buf+1)%Stages;
         Bar::arrival_token token;
-        if(participant&&k+128<kp)token=SW128?
+        if constexpr(Stages==3){
+            // Slot k-1 is reusable after the preceding CTA rendezvous.
+            int ahead=(buf+2)%3;
+            if(participant&&k+256<kp)
+                token=r8::issue<BM,BN,128>(bars[ahead],As[ahead][0],Bs[ahead][0],&ma,&mb,k+256,ra,rb);
+        }else if(participant&&k+128<kp)token=SW128?
             r8::issue<BM,BN,128>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+128,ra,rb)
             :issue_pair<BM,BN>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+128,ra,rb,0,0,false);
         #pragma unroll
@@ -293,10 +350,15 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                 }
             }
         }
-        if(participant&&k+128<kp)bars[next].wait(std::move(token));
+        if(participant&&k+128<kp){
+            if constexpr(Stages==3){
+                bars[next].wait(std::move(pending));
+                if(k+256<kp)pending=std::move(token);
+            }else bars[next].wait(std::move(token));
+        }
         __syncthreads();
     }
-    if(threadIdx.x==0){bars[0].~Bar();bars[1].~Bar();}
+    if(threadIdx.x==0){bars[0].~Bar();bars[1].~Bar();if constexpr(Stages==3)bars[2].~Bar();}
     #pragma unroll
     for(int a=0;a<2;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z+=(Wide?2:1)){
         int i=local+wr+16*a+lane/4+(z>=2?8:0),j=col+wc+8*n+(lane%4)*2+(z&1);
@@ -338,8 +400,9 @@ bool half128(pp_gemm_desc d,const CUtensorMap& ma,const CUtensorMap& mb,void* C,
     return true;
 }
 
-template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false,bool R15=false,bool SW128=false>
+template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false,bool R15=false,bool SW128=false,bool Project=false,int Stages=2>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
+    static_assert(!Project||(SW128&&R15&&RADIUS&&COMPACT));
     if constexpr(Wide)if(d.N%128)return false;
     if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||
        (d.typeC!=PP_FP64&&d.typeC!=PP_FP32)||d.batch!=1||d.M%128||d.N%64||
@@ -373,6 +436,17 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
             cudaStreamSynchronize(st)!=cudaSuccess||host[1]||host[0]>52)return false;
         q=std::max(8,host[0]);if(!r3::choose_plan(d.K,q,plan))return false;
     }
+    bool tighter=false;
+    Projection proj{};
+    if constexpr(Project){
+        if(d.tol>=1e-5&&plan.n>6){
+            r3::Plan trial{};double candidate=0;
+            if(r12::radius_plan(d.K,d.tol,candidate,trial,true,true,true)&&trial.n<plan.n){
+                plan=trial;radius=candidate;tighter=true;
+            }
+        }
+        if(radius>=0.999*0x1p47||!project_plan(plan,d.K,radius,d.tol,proj))return false;
+    }
     if constexpr(FAST64){if(plan.n>8)return false;}
     size_t pa=size_t(plan.n)*d.M*kp,pb=size_t(plan.n)*d.N*kp,rb=size_t(plan.n)*d.N*(R15?1:4);
     if(pa>BUDGET||pb>BUDGET-pa||es+256>BUDGET-pa-pb)return false;
@@ -385,19 +459,29 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(!r8::map2d<true,(SW128?128:64)>(ma,a,kp,uint64_t(plan.n)*d.M,kp,128)||
        !r8::map2d<true,(SW128?128:64)>(mb,b,kp,uint64_t(plan.n)*d.N,kp,Wide?128:64))return false;
     // 48 KiB operand storage plus static barriers needs explicit opt-in.
-    constexpr int BN=Wide?128:64,SHMEM=4*(128+BN)*64;
+    constexpr int BN=Wide?128:64,SHMEM=2*Stages*(128+BN)*64;
     using Meta=std::conditional_t<R15,Reducers,int>;
     Meta meta{};
     if constexpr(R15)meta=make_reducers(plan);
-    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide,R15,Meta,SW128>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
+    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide,R15,Meta,SW128,false,0,Stages>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
     if constexpr(R14){
         // The raw CRT slab is unused until both packing launches finish.
         if(d.opB==PP_OP_N&&d.K%32==0&&size_t(rows)*rb>=size_t(d.N)*d.K*sizeof(double))
             if(!r14::stage_b<double>(d,B,partial,st))return false;
     }
     if constexpr(RADIUS){
-        r12::pack_radius<<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,COMPACT);
-        r12::pack_radius<<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,COMPACT);
+        if constexpr(Project){
+            if(radius<0x1p29){
+                r12::pack_radius<32><<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,true,tighter);
+                r12::pack_radius<32><<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,true,tighter);
+            }else{
+                r12::pack_radius<48><<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,true);
+                r12::pack_radius<48><<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,true);
+            }
+        }else{
+            r12::pack_radius<0><<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,COMPACT);
+            r12::pack_radius<0><<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,COMPACT);
+        }
         if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(host,dev,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
            cudaStreamSynchronize(st)!=cudaSuccess||host[0])return false;
     }else{
@@ -406,12 +490,18 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
         if(cudaGetLastError()!=cudaSuccess)return false;
     }
     log_path(label);
-    if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=2 fast64=%d\n",q,plan.n,rows,int(FAST64));
+    if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=%d fast64=%d project=%d tighter=%d\n",q,plan.n,rows,Stages,int(FAST64),int(Project),int(tighter));
     for(int r=0;r<d.M;r+=rows){
         int n=std::min(rows,d.M-r);
-        crt_pipe<LEADER,Wide,R15,Meta,SW128><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial,meta);
+        crt_pipe<LEADER,Wide,R15,Meta,SW128,false,0,Stages><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial,meta);
         int64_t count=int64_t(n)*d.N;
-        if constexpr(R15){
+        if constexpr(Project){
+            dim3 grid(d.N/128,std::min(n,65535));
+            auto* bytes=reinterpret_cast<const unsigned char*>(partial);
+            if(plan.n==12)project_rows<12><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n);
+            else if(plan.n==6)project_rows<6><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n);
+            else project_rows<0><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n);
+        }else if constexpr(R15){
             int blocks=int(std::min<int64_t>(65535,(count+255)/256));
             auto* bytes=reinterpret_cast<const unsigned char*>(partial);
             if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3,true>><<<blocks,256,0,st>>>(d,bytes,C,ea,eb,plan,r,n);

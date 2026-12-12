@@ -180,7 +180,15 @@ __global__ void check_direct(const float2* stats,int tiles,int nr,int* bad,doubl
     double b=eps*.99-2e-7;
     if(b<=0||!isfinite(n)||!isfinite(e)||e>b*b*n)atomicOr(bad,1);
 }
-template<int SEG,bool DIRECT,bool Wide=false>
+// FP32 frexp exponents lie in [-148,128]. Their sum always gives
+// a normal double power of two. Keep scale loads out of the MMA kernel.
+__global__ void restore_scale(float* c,const int* exps,int m,int ldc){
+    int i=blockIdx.y,j=blockIdx.x*128+threadIdx.x;
+    int64_t off=int64_t(i)*ldc+j;
+    int e=exps[i]+exps[m+j];
+    c[off]=float(double(c[off])*__hiloint2double((1023+e)<<20,0));
+}
+template<int SEG,bool DIRECT,bool Wide=false,bool Separate=false>
 bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%128||d.N%64||
         d.K%32||d.K<32||d.K>16384||!std::isfinite(d.tol)||d.tol<.001||d.tol>=.1||
@@ -219,7 +227,16 @@ bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,c
     int host=1;
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
        cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
-    if constexpr(Wide){
+    if constexpr(Separate){
+        static_assert(Wide&&!DIRECT&&SEG==0);
+        if(d.typeAB!=PP_FP32||d.typeC!=PP_FP32||d.alpha!=1||d.beta!=0||d.M>65535)return false;
+        if(!r10::half128<0>(d,ma,mb,C,st))return false;
+        log_path(label);
+        // From here onward C is live. Never retry after a launch failure.
+        if(cudaPeekAtLastError()==cudaSuccess)
+            restore_scale<<<dim3(d.N/128,d.M),128,0,st>>>(static_cast<float*>(C),ea,d.M,d.ldc);
+        return true;
+    }else if constexpr(Wide){
         if(!r10::half128<SEG,!DIRECT>(d,ma,mb,C,st,ea))return false;
         log_path(label);
         return true;

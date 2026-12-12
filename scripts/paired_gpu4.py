@@ -17,10 +17,13 @@ parser.add_argument('--attention',choices=['r2','narrow'],default='r2')
 parser.add_argument('--gemm',choices=['r13_keep','r13_strict','r13_float'],default='r13_keep')
 compare=parser.add_mutually_exclusive_group()
 compare.add_argument('--arch',action='store_true',help='R13 vs R15 and R3 vs R4')
-compare.add_argument('--next',action='store_true',help='R15 vs default R16, R4 vs default R5')
+compare.add_argument('--next',action='store_true',help='R15 vs R16, R4 vs R5')
+compare.add_argument('--r17',action='store_true',help='R16 vs default R17, R5 vs default R6')
+compare.add_argument('--stages',action='store_true',help='R17 two vs three stages, CRT cases only')
 parser.add_argument('--trials',type=int,default=None)
 args = parser.parse_args()
-paired=args.arch or args.next
+current=args.r17 or args.stages
+paired=args.arch or args.next or current
 if args.trials is None:
     args.trials=6 if paired else 2
 if args.trials<2 or args.trials%2:
@@ -32,14 +35,20 @@ if args.arch:
     modes={'a':('r13_keep','r15_keep'),'b':('r3','r4')}
 if args.next:
     modes={'a':('r15_keep','r16_keep'),'b':('r4','r5')}
+if current:
+    modes={'a':('r17_two' if args.stages else 'r16_keep','r17_keep'),'b':('r5','r6')}
 cases = [f'{k}{i:02}' for k,n in [('b',28),('a',32)] if args.suite in (k,'both')
          for i in range(1,n+1)]
 if args.suite=='focus':
     cases = 'b03 b13 b14 b15 b16 b18 b20 b24 b27 a09 a10 a11 a12 a13 a14 a15 a17 a18 a19 a20'.split()
-    if args.next:
+    if args.next or current:
         cases.extend(['a02','a05','a06','a08'])
     if paired:
         cases.extend(['a16','a22','a27'])
+if args.stages:
+    if args.suite!='focus':
+        parser.error('--stages only supports the default focus suite')
+    cases=[f'a{i:02}' for i in range(9,21) if i!=16]
 files = ['gemm.cu','gemm_device.cuh']+(['attn.cu'] if 'b' in {c[0] for c in cases} else [])
 files += sorted({'hw4'+c[0] for c in cases})
 files += [f'testcases/{c}.case' for c in cases]
@@ -56,7 +65,7 @@ def run(case,mode,trial):
     env=os.environ.copy()
     for name in ['PP_GEMM_MODE','PP_ATTN_MODE','PP_GEMM_TRACE','PP_ATTN_TRACE']:
         env.pop(name,None)
-    if not args.next or mode!=modes[key][1]:
+    if not current or mode!=modes[key][1]:
         env['PP_GEMM_MODE' if key=='a' else 'PP_ATTN_MODE']=mode
     if trial=='trace':
         env['PP_GEMM_TRACE' if key=='a' else 'PP_ATTN_TRACE']='1'
@@ -96,7 +105,14 @@ for i in range(9,21):
         new_paths[f'a{i:02}']={'r16_medium' if i<=12 else 'r16_strict'}
 for i in range(13,17):
     new_paths[f'b{i:02}']={'r5_bulk'}
-if args.next:
+if current:
+    new_paths['a06']={'r17_scaled'}
+    for i in range(9,21):
+        if i!=16:
+            new_paths[f'a{i:02}']={'r17_three'}
+    for i in range(13,17):
+        new_paths[f'b{i:02}']={'r6_stagger'}
+if args.next or current:
     expected=set(new_paths)
 with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples.csv').open('w',newline='') as log:
     raw=csv.writer(log)
@@ -124,7 +140,9 @@ with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples
             paths=run(case,pair[1],'trace')
             allowed=({'r4_bulk'} if key=='b' else {'r14_skinny16'} if case=='a22' else
                      {'r15_mixed'} if int(case[1:])<=12 else {'r15_compact','r15_radius'})
-            if args.next: allowed=new_paths[case]
+            if args.next or current: allowed=new_paths[case]
+            if args.stages and run(case,pair[0],'trace')!={'r17_two'}:
+                route_errors.append(case+'-control')
             if not paths or not paths<=allowed:
                 route_errors.append(case)
             row.append('|'.join(sorted(paths)) or 'CHECK_LOG')

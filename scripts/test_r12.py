@@ -20,6 +20,7 @@ using std::isfinite;
 using std::min;
 unsigned __umulhi(unsigned x,unsigned y){return (uint64_t(x)*y)>>32;}
 #define __device__
+#define __grid_constant__
 #define __global__
 #define __shared__
 #define __forceinline__ inline
@@ -28,7 +29,7 @@ unsigned __umulhi(unsigned x,unsigned y){return (uint64_t(x)*y)>>32;}
 #define __double2ll_rn(x) llrint(x)
 #define atomicOr(p,v) (*(p)|=(v))
 struct pp_gemm_desc {int M,N,K; double tol;};
-struct Dim {int x;};
+struct Dim {int x;int y=0;};
 Dim threadIdx{0},blockIdx{0},blockDim{1},gridDim{1};
 namespace ppg {
 double warp_sum(double x){return x;}
@@ -57,6 +58,19 @@ int main(){
             grouped_tile(y,x,ny,nx);
             assert(x>=0&&x<nx&&y>=0&&y<ny&&++hits[y*nx+x]==1);
         }
+    }
+    rng.seed(1234);
+    int projected=0;
+    for(int j=0;j<100000;j++){
+        long long wide=(int64_t(rng())<<15)-int64_t(1ull<<46);
+        int small=int(rng()%(1u<<30))-(1<<29);
+        if(j<2){wide=(1ll<<47)-1;small=(1<<29)-1;if(j==1){wide=-wide;small=-small;}}
+#define VERIFY(P) assert((r12::centered<48,P>(wide)==r3::residue<P>(wide)));assert((r12::centered<32,P>(small)==r3::residue<P>(small)))
+        VERIFY(251); VERIFY(241); VERIFY(239); VERIFY(233);
+        VERIFY(229); VERIFY(227); VERIFY(223); VERIFY(211);
+        VERIFY(199); VERIFY(197); VERIFY(193); VERIFY(191);
+        VERIFY(181); VERIFY(179); VERIFY(173); VERIFY(167);
+#undef VERIFY
     }
     rng.seed(1234);
     int checked=0,rejected=0,fewer=0,equal=0,more=0;
@@ -107,6 +121,15 @@ int main(){
         if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3,true>>(d,bytes,&packed,&ia,&ib,plan,0,1);
         else reconstruct_lazy<double,QuotientSum<4,true>>(d,bytes,&packed,&ia,&ib,plan,0,1);
         assert(packed==out);
+        Projection proj{};
+        if(compact&&k<=16384&&project_plan(plan,k,radius,tol,proj)){
+            double v=projected_dot<0>(proj,bytes,1)*ia*ib;
+            if(plan.n==6)assert(projected_dot<6>(proj,bytes,1)==projected_dot<0>(proj,bytes,1));
+            if(plan.n==12)assert(projected_dot<12>(proj,bytes,1)==projected_dot<0>(proj,bytes,1));
+            assert(fabsl(v-out)<=.05*tol*sqrtl(aa*bb));
+            assert(fabsl(v-dot)<=tol*sqrtl(aa*bb));
+            projected++;
+        }
         assert(fabsl(out-dot)<=tol*sqrtl(aa*bb));
         checked++;
         if(shape==7&&!compact){
@@ -133,7 +156,37 @@ int main(){
             assert(bad);
         }
     }
-    assert(checked>=400);
+    assert(checked>=400 && projected>=100);
+    printf("Projected dot comparisons %d\n",projected);
+    const int k=16384;
+    pp_gemm_desc d{1,1,k,1e-5};
+    double radius;
+    r3::Plan plan{};
+    assert(r12::radius_plan(k,d.tol,radius,plan,true,true,true)&&plan.n==6);
+    Projection proj{};
+    assert(project_plan(plan,k,radius,d.tol,proj));
+    std::vector<double> a(k),b(k);
+    std::vector<signed char> u(k*6),v(k*6);
+    for(int t=0;t<96;t++){
+        long double ref=0,na=0,nb=0;
+        for(int j=0;j<k;j++){
+            a[j]=int(rng())*0x1p-31;
+            b[j]=t%2?int(rng())*0x1p-31:a[j];
+            ref+=a[j]*b[j];na+=a[j]*a[j];nb+=b[j]*b[j];
+        }
+        int bad=0;
+        double ia,ib;
+        r12::pack_radius<32>(d,a.data(),u.data(),&ia,&bad,true,6,k,radius,true,true);
+        r12::pack_radius<32>(d,b.data(),v.data(),&ib,&bad,false,6,k,radius,true,true);
+        assert(!bad);
+        unsigned char residues[6]={};
+        for(int j=0;j<6;j++){
+            int x=0;
+            for(int i=j*k;i<(j+1)*k;i++)x+=int(u[i])*int(v[i]);
+            residues[j]=residue_byte(x,make_reducers(plan).plane[j]);
+        }
+        assert(fabsl(projected_dot<6>(proj,residues,1)*ia*ib-ref)<d.tol*sqrtl(na*nb));
+    }
     printf("Serial dot checks %d, guard rejections %d, dense plans fewer/equal/more %d/%d/%d\n",
            checked,rejected,fewer,equal,more);
 }

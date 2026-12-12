@@ -1,0 +1,11 @@
+case b14: attention B=64 Nq=8192 Nkv=8192 D=64 fp16 causal=0 scale=0.125 tol=0.02
+PP_ATTN path=r8_half batch_start=0 count=64 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=64 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=64 range_reject=0
+PP_ATTN path=r8_half batch_start=0 count=64 range_reject=0
+run 1: 3.881 ms, max err 9.081e-05 at (55,4334,53)
+run 2: 3.878 ms, max err 9.081e-05 at (55,4334,53)
+run 3: 3.894 ms, max err 9.081e-05 at (55,4334,53)
+time: 3.881 3.878 3.894 ms, median 3.881 ms, limit 28.000 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b14 status=AC err=9.081e-05 at=(55,4334,53) time_ms=3.881 limit_ms=28.000 workspace_mib=128.0

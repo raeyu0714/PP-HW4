@@ -1,0 +1,5 @@
+case,category,role,mode,paths,status,time_ms,limit_ms,expected_path,fallback_or_route_mismatch,trace_file
+b13,Attention,control,r5,r5_bulk,AC,10.518,59.0,r5_bulk,False,b13.r5.trace.log
+b14,Attention,control,r5,r5_bulk,AC,5.029,28.0,r5_bulk,False,b14.r5.trace.log
+b15,Attention,control,r5,r5_bulk,AC,10.255,56.0,r5_bulk,False,b15.r5.trace.log
+b16,Attention,control,r5,r5_bulk,AC,2.766,16.0,r5_bulk,False,b16.r5.trace.log

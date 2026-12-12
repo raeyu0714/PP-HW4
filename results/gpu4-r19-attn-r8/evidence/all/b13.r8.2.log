@@ -1,0 +1,7 @@
+case b13: attention B=32 Nq=16384 Nkv=16384 D=128 bf16 causal=1 scale=0.0883883 tol=0.02
+run 1: 7.317 ms, max err 2.082e-03 at (30,1,104)
+run 2: 7.342 ms, max err 2.082e-03 at (30,1,104)
+run 3: 7.352 ms, max err 2.082e-03 at (30,1,104)
+time: 7.317 7.342 7.352 ms, median 7.342 ms, limit 59.000 ms
+workspace: 128.0 MiB (limit 1024 MiB)
+RESULT case=b13 status=AC err=2.082e-03 at=(30,1,104) time_ms=7.342 limit_ms=59.000 workspace_mib=128.0

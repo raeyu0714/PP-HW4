@@ -212,15 +212,18 @@ __device__ __forceinline__ float fast_pow2(float x){
 #endif
 }
 
-template<int D,int N,bool Mask,bool Lazy=false,bool Fused=false>
+template<int D,int N,bool Mask,bool Lazy=false,bool Fused=false,bool Packed=false>
 __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
-        float (&mx)[2],float (&den)[2],int row,int key,int nk,int shift,float logscale){
+        float (&mx)[2],float (&den)[2],int row,int key,int nk,int shift,float logscale,
+        const float* peaks=nullptr){
+    static_assert(!Packed||(!Mask&&Lazy));
     int lane=threadIdx.x&31;
     #pragma unroll
     for(int h=0;h<2;h++){
         float a=mx[h],b=mx[h];
+        if constexpr(Packed)b=peaks[h];
         #pragma unroll
-        for(int n=0;n<N/8;n++){
+        for(int n=0;n<(Packed?0:N/8);n++){
             float* x=s.x[n]+2*h;
             if constexpr(Mask){
                 int col=key+8*n+2*(lane&3),limit=min(nk,row+8*h+shift+1);
@@ -254,7 +257,7 @@ __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
         // For moderate scores a row-common shift allows one FMA per
         // logit. Keep the original subtraction for large near-ties.
         float bias=-top*logscale;
-        bool fuse=Fused&&!__any_sync(0xffffffff,fabsf(bias)>64.f);
+        bool fuse=Packed||(Fused&&!__any_sync(0xffffffff,fabsf(bias)>64.f));
         float l=0,r=0,u=0,v=0;
         #pragma unroll
         for(int n=0;n<N/8;n++){
@@ -396,13 +399,16 @@ __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,T* dst,
     return cuda::device::barrier_arrive_tx(bar,1,panels*2*N*D);
 }
 
-template<class T,int D,bool Causal,bool Lazy,bool Stagger=false,bool Fixed=false,int N=64>
+template<class T,int D,bool Causal,bool Lazy,bool Stagger=false,bool Fixed=false,int N=64,int Math=0,class Output=T>
 __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtensorMap km,
-                       const __grid_constant__ CUtensorMap vm,T* O){
+                       const __grid_constant__ CUtensorMap vm,Output* O){
     static_assert(N==64||(N==128&&Fixed&&D==64&&!Stagger));
     constexpr int Rows=128;
-    using Tile=std::conditional_t<Stagger,ppg::tile::PipelinedTile<T,D>,
+    static_assert(!Math||(N==64&&!Stagger&&!Fixed&&Lazy&&std::is_same_v<T,__half>));
+    using Regular=std::conditional_t<Stagger,ppg::tile::PipelinedTile<T,D>,
                                   ppg::tile::PairTile<T,D,N,true,Lazy>>;
+    using Tile=std::conditional_t<Math!=0,ppg::tile::HalfPanel<D,Math==1>,Regular>;
+    using Writer=ppg::tile::TensorTile<Output,D,N>;
     extern __shared__ __align__(128) unsigned char scratch[];
     unsigned offset=(-unsigned(__cvta_generic_to_shared(scratch)))&1023u;
     T* buf=reinterpret_cast<T*>(scratch+offset);
@@ -436,6 +442,7 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
                                      b*d.Nkv+key+N,key+N<end,true);
         const T* p=buf+slot*2*N*D;
         Acc<float,N> s{};
+        float peaks[2];
         if constexpr(Stagger){
             int visible=Causal?q0+16+shift:end;
             if(key>=visible){
@@ -446,9 +453,14 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
             else tile.abt(s,p);
         }else{
             if(Causal&&key>=q0+16+shift)continue;
-            tile.abt(s,p);
+            if constexpr(Math!=0)tile.abt(s,p,peaks);
+            else tile.abt(s,p);
         }
-        if constexpr(Fixed){
+        if constexpr(Math!=0){
+            if(!Causal||key+N<=q0+shift+1)
+                native_step<D,N,false,true,false,true>(s,out,mx,den,row,key,d.Nkv,shift,logscale,peaks);
+            else native_step<D,N,true,true>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
+        }else if constexpr(Fixed){
             if(!Causal||key+N<=q0+shift+1)fixed_step<N,false>(s,den,row,key,shift,logscale);
             else fixed_step<N,true>(s,den,row,key,shift,logscale);
         }else if(!Causal||key+N<=q0+shift+1)
@@ -464,30 +476,34 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
         #pragma unroll
         for(int n=0;n<D/8;n++){
             int64_t pos=(int64_t(b)*d.Nq+row+8*h)*D+8*n+2*(lane&3);
-            *reinterpret_cast<unsigned*>(O+pos)=Tile::pair(out.x[n][2*h]*inv,out.x[n][2*h+1]*inv);
+            *reinterpret_cast<unsigned*>(O+pos)=Writer::pair(out.x[n][2*h]*inv,out.x[n][2*h+1]*inv);
         }
     }
 }
 
 // A negative result means there was no launch and R3 can safely take over.
-template<class T,int D,bool Causal,bool Lazy,bool Stagger=false,bool Fixed=false,int N=64>
+template<class T,int D,bool Causal,bool Lazy,bool Stagger=false,bool Fixed=false,int N=64,int Math=0,class Output=T>
 int run(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
     CUtensorMap km{},vm{};
     if(!encode<D,N>(km,k,d.B*d.Nkv)||!encode<D,N>(vm,v,d.B*d.Nkv))return -1;
     constexpr int bytes=4*N*D*sizeof(T)+1024;
     if constexpr(bytes>48*1024){
-        if(cudaFuncSetAttribute(attend<T,D,Causal,Lazy,Stagger,Fixed,N>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
+        if(cudaFuncSetAttribute(attend<T,D,Causal,Lazy,Stagger,Fixed,N,Math,Output>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
             cudaGetLastError();return -1;
         }
     }
-    attend<T,D,Causal,Lazy,Stagger,Fixed,N><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<T*>(o));
+    attend<T,D,Causal,Lazy,Stagger,Fixed,N,Math,Output><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<Output*>(o));
     return cudaGetLastError()==cudaSuccess?0:1;
 }
 } // namespace bulk
 
 // A single stream owns the retained scratch slot. Calls on another
 // stream use independent stream-ordered storage. No input or result reuse.
-constexpr size_t slot_bytes=40ull<<20;
+size_t capacity=0;
+bool use_r8(){
+    const char* m=std::getenv("PP_ATTN_MODE");
+    return !m||!std::strcmp(m,"r8")||!std::strcmp(m,"r8_qk")||!std::strcmp(m,"r8_safe");
+}
 void* slot=nullptr;
 cudaStream_t owner{};
 bool bound=false;
@@ -542,11 +558,11 @@ int bounded(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cud
 
 bool use_r3(){
     const char* m=std::getenv("PP_ATTN_MODE");
-    return !m||!std::strcmp(m,"r7")||!std::strcmp(m,"r7_narrow")||!std::strcmp(m,"r6")||!std::strcmp(m,"r5")||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
+    return use_r8()||!std::strcmp(m,"r7")||!std::strcmp(m,"r7_narrow")||!std::strcmp(m,"r6")||!std::strcmp(m,"r5")||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
 }
 
 template<class T,int D,int N,int W,class Tile,bool Fast=false,bool Cache=false>
-int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cudaStream_t st){
+int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cudaStream_t st,size_t reserved=0){
     using F=typename Tile::F;
     int groups=(d.Nq+16*W-1)/(16*W);
     int active=d.B*groups;
@@ -556,11 +572,13 @@ int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cuda
     bool reuse=use_r3();
     if(reuse&&d.Nq<=16&&d.Nkv>=8192)
         splits=std::min({128,(2048+active-1)/active,d.Nkv/128});
+    bool retained=false;
     F* tmp=nullptr;
     if(splits>1){
         size_t bytes=size_t(d.B)*d.Nq*splits*(D+2)*sizeof(F);
-        if(reuse&&slot&&bytes<=slot_bytes&&(!bound||owner==st)){
-            owner=st;bound=true;tmp=static_cast<F*>(slot);
+        if(reuse&&slot&&reserved<=capacity&&bytes<=capacity-reserved&&(!bound||owner==st)){
+            owner=st;bound=true;retained=true;
+            tmp=reinterpret_cast<F*>(static_cast<char*>(slot)+reserved);
         }else if(bytes>(128ull<<20)||cudaMallocAsync(reinterpret_cast<void**>(&tmp),bytes,st)!=cudaSuccess){
             cudaGetLastError();
             tmp=nullptr;splits=1;
@@ -577,7 +595,7 @@ int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cuda
             merge_parts<T,D><<<d.B*d.Nq,D,0,st>>>(tmp,o,splits);
             rc=cudaGetLastError();
         }
-        if(tmp!=slot&&cudaFreeAsync(tmp,st)!=cudaSuccess)return 1;
+        if(!retained&&cudaFreeAsync(tmp,st)!=cudaSuccess)return 1;
     }
     return rc==cudaSuccess?0:1;
 }
@@ -697,8 +715,11 @@ int residual(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cu
     size_t nq=size_t(d.B)*d.Nq*D,nk=size_t(d.B)*d.Nkv*D;
     size_t bytes=(nq+2*nk)*sizeof(float);
     if(bytes>(80ull<<20))return -1;
-    void* storage=nullptr;
-    if(cudaMallocAsync(&storage,bytes+256,st)!=cudaSuccess){cudaGetLastError();return -1;}
+    // Keep packed inputs disjoint from split reduction storage.
+    const bool reuse=use_r8()&&slot&&bytes+256<=capacity&&(!bound||owner==st);
+    void* storage=reuse?slot:nullptr;
+    if(reuse){owner=st;bound=true;}
+    else if(cudaMallocAsync(&storage,bytes+256,st)!=cudaSuccess){cudaGetLastError();return -1;}
     auto* base=static_cast<__half*>(storage);
     auto* keys=base+2*nq;
     auto* values=keys+2*nk;
@@ -713,21 +734,103 @@ int residual(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cu
            cudaStreamSynchronize(st)==cudaSuccess){
             if(bad)rc=-1;
             else{
-                if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=r7_split16\n");
-                rc=launch<float,D,32,4,SplitTile<D,32>,true>(d,base,keys,values,o,st);
+                if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=%s\n",reuse?"r8_split16":"r7_split16");
+                rc=launch<float,D,32,4,SplitTile<D,32>,true>(d,base,keys,values,o,st,reuse?bytes+256:0);
             }
         }
     }
-    if(cudaFreeAsync(storage,st)!=cudaSuccess)return 1;
+    if(!reuse&&cudaFreeAsync(storage,st)!=cudaSuccess)return 1;
     return rc;
 }
 } // namespace r7
+
+namespace r8 {
+// Check four pairs per thread. For BF16 the same pass writes half panels.
+// No atomics on the normal path. Signed magnitudes also reject NaN/Inf.
+template<bool Convert>
+__global__ void prepare(const uint4* src,uint4* dst,int n,int* bad){
+    int i=blockIdx.x*256+threadIdx.x;
+    if(i>=n)return;
+    uint4 u=src[i];
+    unsigned x[4]={u.x,u.y,u.z,u.w};
+    constexpr unsigned limit=Convert?0x4100u:0x4800u; // 8 in BF16 or FP16
+    bool reject=false;
+    #pragma unroll
+    for(int j=0;j<4;j++){
+        unsigned v=x[j];
+        reject|=(v&0x7fffu)>limit||((v>>16)&0x7fffu)>limit;
+        if constexpr(Convert){
+            float a=__uint_as_float(v<<16),b=__uint_as_float(v&0xffff0000u);
+            x[j]=ppg::tile::PairTile<__half,64,64,true,true>::weights(a,b);
+        }
+    }
+    if constexpr(Convert)dst[i]=make_uint4(x[0],x[1],x[2],x[3]);
+    // D and both sequence lengths make n a multiple of 32.
+    if(__any_sync(0xffffffff,reject)&&(threadIdx.x&31)==0)atomicOr(bad,1);
+}
+
+template<class T,int D,int Math>
+int panels(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
+    constexpr bool convert=std::is_same_v<T,__nv_bfloat16>;
+    size_t nq=size_t(d.Nq)*D,nk=size_t(d.Nkv)*D;
+    if(!slot||(bound&&owner!=st)||((reinterpret_cast<uintptr_t>(q)|reinterpret_cast<uintptr_t>(k)|
+        reinterpret_cast<uintptr_t>(v)|reinterpret_cast<uintptr_t>(o))&15))return -1;
+    int chunk=convert?int((capacity-256)/(2*(nq+2*nk))):d.B;
+    if(chunk<1)return -1;
+    bound=true;owner=st;
+    auto* bad=static_cast<int*>(slot);
+    auto* buf=reinterpret_cast<__half*>(static_cast<char*>(slot)+256);
+    for(int start=0;start<d.B;start+=chunk){
+        pp_attn_desc part=d;
+        part.B=std::min(chunk,d.B-start);
+        const T* src[]={static_cast<const T*>(q)+start*nq,static_cast<const T*>(k)+start*nk,
+                        static_cast<const T*>(v)+start*nk};
+        T* output=static_cast<T*>(o)+start*nq;
+        const void* input[3];
+        if(cudaMemsetAsync(bad,0,4,st)!=cudaSuccess)return 1;
+        __half* dst=buf;
+        for(int j=0;j<3;j++){
+            size_t count=part.B*(j?nk:nq);
+            prepare<convert><<<unsigned((count/8+255)/256),256,0,st>>>(
+                reinterpret_cast<const uint4*>(src[j]),reinterpret_cast<uint4*>(dst),int(count/8),bad);
+            if constexpr(convert){input[j]=dst;dst+=count;}
+            else input[j]=src[j];
+        }
+        int reject=1;
+        if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&reject,bad,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+           cudaStreamSynchronize(st)!=cudaSuccess)return 1;
+        // QK <= 128*8*8, and R5's lazy shift caps weights at 64.
+        // PV <= 64*64*8 before widening to FP32. Fall back by chunk.
+        int rc=-1;
+        if(!reject){
+            rc=d.causal?bulk::run<__half,D,true,true,false,false,64,Math,T>(
+                    part,input[0],input[1],input[2],output,st):
+                bulk::run<__half,D,false,true,false,false,64,Math,T>(
+                    part,input[0],input[1],input[2],output,st);
+        }
+        bool fallback=rc<0;
+        if(fallback){
+            rc=d.causal?bulk::run<T,D,true,true>(part,src[0],src[1],src[2],output,st):
+                        bulk::run<T,D,false,true>(part,src[0],src[1],src[2],output,st);
+        }
+        if(std::getenv("PP_ATTN_TRACE"))
+            std::fprintf(stderr,"PP_ATTN path=%s batch_start=%d count=%d range_reject=%d\n",
+                         fallback?"r8_fallback":Math==1?"r8_half":"r8_qk",start,part.B,reject);
+        // Never rerun a chunk after an output launch. A failed setup
+        // on a later chunk may still use the standard native kernel.
+        if(rc<0)rc=run_native<T,D,4>(part,src[0],src[1],src[2],output,st);
+        if(rc)return 1;
+    }
+    return 0;
+}
+} // namespace r8
 
 template<class T,int D>
 int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
     const char* mode=std::getenv("PP_ATTN_MODE");
     bool narrow=mode&&!std::strcmp(mode,"r7_narrow");
-    bool latest=!mode||!std::strcmp(mode,"r7")||narrow;
+    bool next=use_r8();
+    bool latest=next||!std::strcmp(mode,"r7")||narrow;
     bool old=mode&&std::strcmp(mode,"r1")==0;
     if(use_r3()){
         bool pipeline=!mode||std::strcmp(mode,"r3_alloc")!=0;
@@ -736,7 +839,13 @@ int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaS
                 if((latest||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4"))&&d.Nq%128==0&&d.Nkv%64==0&&
                    d.Nkv>=2048&&d.B*(d.Nq/128)>=512){
                     bool lazy=(latest||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5"))&&d.tol>=.01&&float(d.scale)>=0x1p-30f;
-                    if(latest&&lazy&&d.Nkv>=4096){
+                    if(next&&d.tol>=.02&&d.scale>=0x1p-20&&d.scale<=.125&&d.Nkv>=4096&&
+                       d.B*d.Nq>=262144&&(!mode||std::strcmp(mode,"r8_safe"))){
+                        int rc=mode&&!std::strcmp(mode,"r8_qk")?
+                            r8::panels<T,D,2>(d,q,k,v,o,st):r8::panels<T,D,1>(d,q,k,v,o,st);
+                        if(rc>=0)return rc;
+                    }
+                    if(!next&&latest&&lazy&&d.Nkv>=4096){
                         int rc=r7::bounded<T,D>(d,q,k,v,o,st,narrow);
                         if(rc>=0)return rc;
                     }
@@ -756,12 +865,16 @@ int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaS
             if(d.Nq<=16)old=true;
         }else{
             if((latest||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4")||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
-                if(latest&&d.Nq>=512&&d.Nkv>=4096&&d.Nkv<=16384&&
+                // Keep the TF32 path for irregular D=64 shapes. Its
+                // packed alternative regressed on short, ragged queries.
+                bool aligned=d.Nq%64==0&&d.Nkv%32==0;
+                if(latest&&(!next||aligned)&&d.Nq>=512&&d.Nkv>=4096&&d.Nkv<=16384&&
                    d.scale>0&&d.scale<=.125&&d.tol>=1e-4){
                     int rc=r7::residual<D>(d,q,k,v,o,st);
                     if(rc>=0)return rc;
                     if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=r7_tf32_fallback\n");
                 }
+                else if(next&&std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=r8_tf32\n");
                 // 48 KiB at D=128 and 32 KiB at D=64, including Q.
                 constexpr int W=D==128?2:4;
                 return launch<T,D,32,W,ppg::tile::ResidualTile<D,32>,true,true>(d,q,k,v,o,st);
@@ -816,14 +929,17 @@ int dispatch(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cu
 } // namespace
 
 int pp_attn_init(){
-    if(use_r3()&&!slot&&cudaMalloc(&slot,slot_bytes)!=cudaSuccess){
-        slot=nullptr;cudaGetLastError();
+    if(use_r3()&&!slot){
+        capacity=(use_r8()?128ull:40ull)<<20;
+        if(cudaMalloc(&slot,capacity)!=cudaSuccess){
+            slot=nullptr;capacity=0;cudaGetLastError();
+        }
     }
     return 0;
 }
 void pp_attn_finalize(){
     if(slot)cudaFree(slot);
-    slot=nullptr;bound=false;
+    slot=nullptr;bound=false;capacity=0;
 }
 int pp_attention(const pp_attn_desc* desc,const void* q,const void* k,
                             const void* v,void* o,cudaStream_t stream){

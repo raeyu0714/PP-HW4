@@ -87,11 +87,20 @@ code=code.replace('if constexpr(Fast){','''if constexpr(Fixed){
 # ldmatrix and MMA collectives. Host addresses must keep all pointer bits.
 split=a[a.index('template<int D>\n__global__ void pack'):a.index('template<int D>\nint residual')]
 split=split.replace('static_cast<unsigned>(__cvta_generic_to_shared(', '((')
+panel=s[s.index('template<int D,bool HalfPV>'):s.index('// Interleave QK')]
+panel=panel.replace('static_cast<unsigned>(__cvta_generic_to_shared(', '((')
+panel=panel[:panel.index('        unsigned r;')]+r'''
+        return pair16(__half(fmaxf(unpack16(a,0),unpack16(b,0))),
+                      __half(fmaxf(unpack16(a,1),unpack16(b,1))));
+''' + panel[panel.index('    }\n    __device__ __forceinline__ void abt'):]
+pair=s[s.index('struct PairTile'):s.index('// A half accumulator')]
+ab=pair[pair.index('    __device__ static void ab('):pair.index('\n};')].replace('Base::bf','false')
 code+=r'''
 #include <cstring>
 using __half=_Float16;
 __half __float2half_rn(float x){return __half(x);}
 float __half2float(__half x){return x;}
+__half __ushort_as_half(unsigned short x){return std::bit_cast<__half>(x);}
 void atomicOr(int* x,int y){*x|=y;}
 struct uint4{unsigned a,b,c,d;};
 uint4 make_uint4(unsigned a,unsigned b,unsigned c,unsigned d){return {a,b,c,d};}
@@ -127,15 +136,23 @@ template<bool BF>void mma_f(float (&z)[4],ARegs a,BRegs b){
 }
 template<class T,int D,int N,bool S,bool P>struct PairTile {
     ARegs q[D/16];
-    static int index(int r,int c){return r*D+(c^((r&7)*8));}
+    static int index(int r,int c){
+        if constexpr(S)return c/64*N*64+r*64+((c%64)^((r&7)*8));
+        return r*D+(c^((r&7)*8));}
     static void ready(){__syncthreads();}
     static unsigned weights(float a,float b){return pair16(__half(a),__half(b));}
     static ARegs load_value(const T* v,int i,int j,int l){
         return frag_a(v+index(16*i+(l&15),16*j+8*(l>>4)),true);
     }
+''' + ab + r'''
 };
+void mma_h(unsigned (&z)[2],ARegs a,BRegs b){
+    float v[4];
+    for(int j=0;j<4;j++)v[j]=unpack16(z[j/2],j%2);
+    mma_f<false>(v,a,b);
+    for(int j=0;j<2;j++)z[j]=pair16(__half(v[2*j]),__half(v[2*j+1]));
 }
-''' + split
+''' + panel + '\n}\n' + split
 code+=r'''
 template<class Body>void run(int threads, Body f){
     std::barrier sync(threads);block=&sync;blockDim.x=threads;
@@ -189,7 +206,79 @@ template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Nati
     printf("D=%d nq=%d nk=%d splits=%d worst=%.3g\n",D,nq,nk,splits,worst);
     assert(worst<(Split?3e-6:TF?2e-6:1e-6));
 }
+template<int D,bool HalfPV>
+void panel_check(bool causal,int prefix=112){
+    using Tile=ppg::tile::HalfPanel<D,HalfPV>;
+    constexpr int NK=192;
+    std::mt19937 gen(44+D);
+    std::normal_distribution<float> dist;
+    __half q[16*D],k[NK*D],v[NK*D],ks[NK*D],vs[NK*D];
+    float result[16*D]={};
+    for(auto& x:q)x=__half(dist(gen));
+    for(int r=0;r<NK;r++)for(int c=0;c<D;c++){
+        int off=r/64*64*D+Tile::index(r%64,c);
+        ks[off]=k[r*D+c]=__half(dist(gen));
+        vs[off]=v[r*D+c]=__half(dist(gen));
+    }
+    int shift=causal?prefix:NK;
+    run(32,[&]{
+        Tile tile;
+        int lane=threadIdx.x;
+        for(int i=0;i<D/16;i++)for(int j=0;j<4;j++){
+            int r=lane/4+8*(j&1),c=i*16+8*(j>>1)+2*(lane%4);
+            tile.q[i].x[j]=ppg::tile::pair16(q[r*D+c],q[r*D+c+1]);
+        }
+        Acc<float,D> out{};
+        float mx[2]={-INFINITY,-INFINITY},den[2]={};
+        float scale=1.44269504f/sqrtf(D);
+        for(int key=0;key<NK;key+=64){
+            if(causal&&key>=shift+16)continue;
+            Acc<float,64> scores{};
+            float peaks[2];
+            tile.abt(scores,ks+key*D,peaks);
+            for(int h=0;h<2;h++){
+                float local=-INFINITY;
+                for(int n=0;n<8;n++)for(int j=0;j<2;j++)local=fmaxf(local,scores.x[n][2*h+j]);
+                assert(local==peaks[h]);
+            }
+            if(causal&&key+64>shift+1)
+                native_step<D,64,true,true>(scores,out,mx,den,lane/4,key,NK,shift,scale);
+            else native_step<D,64,false,true,false,true>(scores,out,mx,den,lane/4,key,NK,shift,scale,peaks);
+            Tile::ab(out,scores,vs+key*D);
+        }
+        for(int h=0;h<2;h++){
+            float inv=1.f/row_sum(den[h]);
+            for(int i=0;i<D/8;i++)for(int j=0;j<2;j++)
+                result[(lane/4+8*h)*D+i*8+2*(lane%4)+j]=out.x[i][2*h+j]*inv;
+        }
+    });
+    double worst=0;
+    for(int r=0;r<16;r++){
+        double ref[D]={},den=0;
+        for(int j=0;j<(causal?shift+r+1:NK);j++){
+            double x=0;
+            for(int c=0;c<D;c++)x+=double(q[r*D+c])*k[j*D+c];
+            double w=exp(x/sqrt(D));
+            den+=w;
+            for(int c=0;c<D;c++)ref[c]+=w*v[j*D+c];
+        }
+        for(int c=0;c<D;c++){
+            assert(std::isfinite(result[r*D+c]));
+            worst=max(worst,fabs(result[r*D+c]-ref[c]/den));
+        }
+    }
+    printf("Half panel D=%d, half PV=%d, causal=%d, worst=%.4g\n",D,int(HalfPV),int(causal),worst);
+    assert(worst<.005);
+}
 int main(){
+    panel_check<64,true>(true,0);
+    panel_check<128,true>(true,0);
+    panel_check<64,true>(true);
+    panel_check<128,true>(false);
+    panel_check<128,true>(true);
+    panel_check<64,true>(false);
+    panel_check<128,false>(true);
+    panel_check<64,false>(false);
     check<64,32,true,float,true,false,false,false,false,true>(17,67,2);
     check<128,32,false,float,true,false,false,false,false,true>(5,65,2);
     check<64,128,true,float,true,false,true,true,true>(17,256,1);

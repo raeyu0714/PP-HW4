@@ -323,6 +323,88 @@ struct PairTile : TensorTile<T,D,N> {
     }
 };
 
+// A half accumulator has the same four values as a float accumulator,
+// packed as two adjacent-column pairs. Never carry half sums across panels.
+__device__ __forceinline__ void mma_h(unsigned (&z)[2],ARegs a,BRegs b){
+    asm volatile("mma.sync.aligned.m16n8k16.row.col.f16.f16.f16.f16 "
+                 "{%0,%1}, {%2,%3,%4,%5}, {%6,%7}, {%0,%1};"
+                 :"+r"(z[0]),"+r"(z[1])
+                 :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
+}
+
+template<int D,bool HalfPV>
+struct HalfPanel : PairTile<__half,D,64,true,true> {
+    using Base=PairTile<__half,D,64,true,true>;
+    __device__ static __forceinline__ void expand(float (&v)[4],const unsigned (&p)[2],bool add){
+        #pragma unroll
+        for(int h=0;h<2;h++){
+            float x=__half2float(__ushort_as_half(static_cast<unsigned short>(p[h])));
+            float y=__half2float(__ushort_as_half(static_cast<unsigned short>(p[h]>>16)));
+            v[2*h]=add?v[2*h]+x:x;
+            v[2*h+1]=add?v[2*h+1]+y:y;
+        }
+    }
+    __device__ static __forceinline__ unsigned max_pair(unsigned a,unsigned b){
+        unsigned r;
+        asm("max.f16x2 %0, %1, %2;":"=r"(r):"r"(a),"r"(b));
+        return r;
+    }
+    __device__ __forceinline__ void abt(Acc<float,64>& s,const __half* k,float (&peaks)[2]) const {
+        int lane=threadIdx.x&31;
+        unsigned sums[8][2]={};
+        #pragma unroll
+        for(int i=0;i<D/16;i++){
+            #pragma unroll
+            for(int n=0;n<4;n++){
+                int pos=Base::index(16*n+(lane&7)+8*(lane>>4),16*i+8*((lane>>3)&1));
+                auto f=frag_a(static_cast<unsigned>(__cvta_generic_to_shared(k+pos)));
+                mma_h(sums[2*n],this->q[i],BRegs{{f.x[0],f.x[1]}});
+                mma_h(sums[2*n+1],this->q[i],BRegs{{f.x[2],f.x[3]}});
+            }
+        }
+        // Reduce adjacent pairs while still packed. The masked diagonal
+        // ignores this result and computes its maximum after masking.
+        #pragma unroll
+        for(int h=0;h<2;h++){
+            unsigned a=max_pair(sums[0][h],sums[1][h]);
+            unsigned b=max_pair(sums[2][h],sums[3][h]);
+            unsigned c=max_pair(sums[4][h],sums[5][h]);
+            unsigned d=max_pair(sums[6][h],sums[7][h]);
+            unsigned m=max_pair(max_pair(a,b),max_pair(c,d));
+            peaks[h]=fmaxf(__half2float(__ushort_as_half(static_cast<unsigned short>(m))),
+                           __half2float(__ushort_as_half(static_cast<unsigned short>(m>>16))));
+        }
+        #pragma unroll
+        for(int n=0;n<8;n++)expand(s.x[n],sums[n],false);
+    }
+    __device__ static __forceinline__ void ab(Acc<float,D>& out,const Acc<float,64>& p,const __half* v){
+        if constexpr(!HalfPV){
+            Base::ab(out,p,v);
+        }else{
+            ARegs prob[4];
+            #pragma unroll
+            for(int i=0;i<4;i++)for(int j=0;j<4;j++){
+                const float* x=p.x[2*i+(j>>1)]+2*(j&1);
+                prob[i].x[j]=Base::weights(x[0],x[1]);
+            }
+            // Sum 64 terms per output in half, then widen once for
+            // the long sequence reduction and future softmax rescales.
+            unsigned sums[D/8][2]={};
+            #pragma unroll
+            for(int i=0;i<4;i++){
+                #pragma unroll
+                for(int n=0;n<D/16;n++){
+                    auto f=Base::load_value(v,i,n,threadIdx.x&31);
+                    mma_h(sums[2*n],prob[i],BRegs{{f.x[0],f.x[1]}});
+                    mma_h(sums[2*n+1],prob[i],BRegs{{f.x[2],f.x[3]}});
+                }
+            }
+            #pragma unroll
+            for(int n=0;n<D/8;n++)expand(out.x[n],sums[n],true);
+        }
+    }
+};
+
 // Interleave QK(t) and P(t-1)V(t-1) without changing either sum's K order.
 // The retained probabilities only cost 16 packed registers per thread.
 template<class T,int D>

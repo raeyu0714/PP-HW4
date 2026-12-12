@@ -1,3 +1,7 @@
+# PP-HW4 — attention R8 and GEMM R19
+
+See [R19_R8.md](R19_R8.md) for the 6b9adac benchmark analysis, new experimental defaults and GPU4 commands. With COURSE set to a disposable starter tree and the CUDA module loaded, run `bash scripts/run_r19_gpu4.sh`. Earlier branch notes follow.
+
 # PP-HW4 — GEMM R18 and attention R7
 
 See [R18_R7.md](R18_R7.md) for the new defaults, CPU checks and GPU4 commands. Run `scripts/paired_gpu4.py OUT --r18 --suite both --trials 4` against R17 and R5. Earlier branch notes follow.

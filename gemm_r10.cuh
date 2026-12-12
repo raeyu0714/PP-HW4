@@ -272,7 +272,7 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                     const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,void* dst,const __grid_constant__ Meta meta){
     constexpr bool Single=std::is_same_v<Meta,const double*>;
     static_assert(Stages==2||(Stages==3&&SW128&&(Byte||Single)));
-    static_assert(!DoubleN||(Stages==2&&Byte&&SW128));
+    static_assert(!DoubleN||(Stages==2&&!Half&&SW128));
     static_assert(!SW128||(LEADER&&Wide));
     static_assert(!Half||(SW128&&!Byte));
     using Acc=std::conditional_t<Half,float,int>;
@@ -292,7 +292,7 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     __syncthreads();
     int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/cols*(16*WA),wc=w%cols*(8*WN);
     int ty=blockIdx.y,tx=blockIdx.x;
-    if constexpr(Byte||Half||Single)grouped_tile(ty,tx,gridDim.y,gridDim.x);
+    if constexpr(Byte||Half||Single||DoubleN)grouped_tile(ty,tx,gridDim.y,gridDim.x);
     int local=ty*BM,row=row0+local,col=tx*BN,mod=blockIdx.z;
     int ar=wr+(lane&15),ak=(lane>>4)*16,br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
@@ -403,14 +403,24 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     }
 }
 
+// Move the per-row/column FP64 undo scales out of the MMA kernel. The
+// dense int32 result aliases the B transpose once packing has finished.
+__global__ void undo_int8(const int* raw,float* out,const double* scale,int m,int n,int64_t ldc){
+    int i=blockIdx.y,j=blockIdx.x*256+threadIdx.x;
+    out[int64_t(i)*ldc+j]=float((double(raw[int64_t(i)*n+j])*scale[i])*scale[m+j]);
+}
+
 // Large loose-tolerance FP32 products. The caller checks aligned geometry.
 // Reject before any output write if even one vector exceeds its error budget.
+template<bool Split>
 bool single_byte(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     if(d.typeAB!=PP_FP32||d.typeC!=PP_FP32||d.tol<.01||d.tol>=.1||
        d.alpha!=1||d.beta!=0||d.opA!=PP_OP_N||d.K>16384)return false;
     size_t pa=size_t(d.M)*d.K,pb=size_t(d.N)*d.K;
     size_t es=r5::align256((size_t(d.M)+d.N)*sizeof(double));
-    size_t bytes=pa+pb+es+256+(d.opB==PP_OP_N?pb*sizeof(float):0);
+    size_t staging=d.opB==PP_OP_N?pb*sizeof(float):0;
+    if constexpr(Split)staging=std::max(staging,size_t(d.M)*d.N*sizeof(int));
+    size_t bytes=pa+pb+es+256+staging;
     if(bytes>v2::MAX_TEMP||!r5::reserve(bytes,st))return false;
     auto* a=static_cast<signed char*>(r5::arena);
     auto* b=a+pa;
@@ -418,9 +428,14 @@ bool single_byte(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t
     auto* flag=reinterpret_cast<int*>(b+pb+es);
     CUtensorMap ma{},mb{};
     if(!r8::map2d<true,128>(ma,a,d.K,d.M,d.K,128)||
-       !r8::map2d<true,128>(mb,b,d.K,d.N,d.K,128))return false;
+       !r8::map2d<true,128>(mb,b,d.K,d.N,d.K,Split?256:128))return false;
     constexpr int shared=96*1024;
-    if(cudaFuncSetAttribute(crt_pipe<true,true,false,const double*,true,false,0,3>,
+    if constexpr(Split){
+        if(cudaFuncSetAttribute(crt_pipe<true,true,false,int,true,false,0,2,true>,
+                cudaFuncAttributeMaxDynamicSharedMemorySize,shared)!=cudaSuccess){
+            cudaGetLastError();return false;
+        }
+    }else if(cudaFuncSetAttribute(crt_pipe<true,true,false,const double*,true,false,0,3>,
             cudaFuncAttributeMaxDynamicSharedMemorySize,shared)!=cudaSuccess){
         cudaGetLastError();return false;
     }
@@ -431,6 +446,15 @@ bool single_byte(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t
     int bad=1;
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&bad,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
        cudaStreamSynchronize(st)!=cudaSuccess||bad)return false;
+    if constexpr(Split){
+        log_path("r19_int8");
+        auto* raw=reinterpret_cast<int*>(b+pb+es+256);
+        crt_pipe<true,true,false,int,true,false,0,2,true><<<dim3(d.N/256,d.M/128),256,shared,st>>>(
+            d,ma,mb,d.K,0,d.M,raw,0);
+        if(cudaPeekAtLastError()==cudaSuccess)
+            undo_int8<<<dim3(d.N/256,d.M),256,0,st>>>(raw,static_cast<float*>(C),undo,d.M,d.N,d.ldc);
+        return true;
+    }
     log_path("r18_int8");
     crt_pipe<true,true,false,const double*,true,false,0,3><<<dim3(d.N/128,d.M/128),256,shared,st>>>(
         d,ma,mb,d.K,0,d.M,C,undo);

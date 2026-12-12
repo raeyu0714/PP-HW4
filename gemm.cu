@@ -282,7 +282,9 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r18_keep";
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r19_keep";
+    bool split19=same(mode,"r19_keep");
+    if(split19)mode="r18_keep";
     bool wide18=same(mode,"r18_keep")||same(mode,"r18_wide");
     bool guard18=same(mode,"r18_keep")||same(mode,"r18_guard");
     if(guard18&&d.batch==1&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
@@ -319,7 +321,8 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
                     d,A,B,C,st,medium?"r16_medium":"r16_strict"))
                 return cudaGetLastError()==cudaSuccess?0:1;
             if((all||same(mode,"r16_half"))&&d.tol>=.001&&d.tol<.1){
-                if(guard18&&r10::single_byte(d,A,B,C,st))
+                if(guard18&&(split19&&d.N%256==0&&d.M<=65535?
+                   r10::single_byte<true>(d,A,B,C,st):r10::single_byte<false>(d,A,B,C,st)))
                     return cudaGetLastError()==cudaSuccess?0:1;
                 if(d.typeAB==PP_FP16&&(d.typeC==PP_FP16||d.typeC==PP_FP32)&&
                    d.opA==PP_OP_N&&d.opB==PP_OP_T&&d.tol>=.005&&

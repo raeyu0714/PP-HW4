@@ -19,12 +19,16 @@ compare=parser.add_mutually_exclusive_group()
 compare.add_argument('--arch',action='store_true',help='R13 vs R15 and R3 vs R4')
 compare.add_argument('--next',action='store_true',help='R15 vs R16, R4 vs R5')
 compare.add_argument('--r17',action='store_true',help='R16 vs R17, R5 vs R6')
-compare.add_argument('--r18',action='store_true',help='R17 vs default R18, R5 vs default R7')
+compare.add_argument('--r18',action='store_true',help='R17 vs R18, R5 vs R7')
+compare.add_argument('--r19',action='store_true',help='R18 vs default R19, R5 vs default R8')
+compare.add_argument('--qk',action='store_true',help='R5 vs R8 with half QK and float PV on long sequences')
+compare.add_argument('--safe',action='store_true',help='R5 vs R8 with unchanged native math')
 compare.add_argument('--panels',action='store_true',help='R7 fixed softmax with 64 vs 128 keys on D=64')
 compare.add_argument('--stages',action='store_true',help='R17 two vs three stages, CRT cases only')
 parser.add_argument('--trials',type=int,default=None)
 args = parser.parse_args()
-current=args.r17 or args.stages or args.r18 or args.panels
+latest=args.r19 or args.qk or args.safe
+current=latest or args.r17 or args.stages or args.r18 or args.panels
 paired=args.arch or args.next or current
 if args.trials is None:
     args.trials=6 if paired else 2
@@ -39,8 +43,10 @@ if args.next:
     modes={'a':('r15_keep','r16_keep'),'b':('r4','r5')}
 if current:
     modes={'a':('r17_two' if args.stages else 'r16_keep','r17_keep'),'b':('r5','r6')}
-if args.r18 or args.panels:
+if latest or args.r18 or args.panels:
     modes={'a':('r17_keep','r18_keep'),'b':('r7_narrow' if args.panels else 'r5','r7')}
+if latest:
+    modes={'a':('r18_keep','r19_keep'),'b':('r5','r8_qk' if args.qk else 'r8_safe' if args.safe else 'r8')}
 cases = [f'{k}{i:02}' for k,n in [('b',28),('a',32)] if args.suite in (k,'both')
          for i in range(1,n+1)]
 if args.suite=='focus':
@@ -49,6 +55,12 @@ if args.suite=='focus':
         cases.extend(['a02','a05','a06','a08'])
     if paired:
         cases.extend(['a16','a22','a27'])
+if args.qk or args.safe:
+    if args.suite!='focus':
+        parser.error('Use --qk or --safe with the default focus suite')
+    cases=['b13','b14','b15','b16'] if args.qk else [f'b{i:02}' for i in range(1,29)]
+if args.r19 and args.suite=='focus':
+    cases.extend(['b11','b12','b19'])
 if args.panels:
     if args.suite!='focus':
         parser.error('--panels only supports the default focus suite')
@@ -73,7 +85,7 @@ def run(case,mode,trial):
     env=os.environ.copy()
     for name in ['PP_GEMM_MODE','PP_ATTN_MODE','PP_GEMM_TRACE','PP_ATTN_TRACE']:
         env.pop(name,None)
-    if not args.r18 or mode!=modes[key][1]:
+    if not args.r19 or mode!=modes[key][1]:
         env['PP_GEMM_MODE' if key=='a' else 'PP_ATTN_MODE']=mode
     if trial=='trace':
         env['PP_GEMM_TRACE' if key=='a' else 'PP_ATTN_TRACE']='1'
@@ -120,7 +132,7 @@ if current:
             new_paths[f'a{i:02}']={'r17_three'}
     for i in range(13,17):
         new_paths[f'b{i:02}']={'r6_stagger'}
-if args.r18 or args.panels:
+if latest or args.r18 or args.panels:
     for i in range(9,21):
         if i!=16:
             new_paths[f'a{i:02}']={'r18_wide'}
@@ -133,6 +145,16 @@ if args.r18 or args.panels:
     for i in (5,6):
         new_paths[f'a{i:02}'].add('r18_int8')
     new_paths['a27']={'r18_padded'}
+if latest:
+    for i in (5,6):
+        new_paths[f'a{i:02}']={'r19_int8'}
+    for i in (11,12):
+        new_paths[f'b{i:02}']={'r5_bulk'}
+    for i in range(13,17):
+        new_paths[f'b{i:02}']={'r8_qk' if args.qk else 'r5_bulk' if args.safe else 'r8_half'}
+    for i in (18,19,20):
+        new_paths[f'b{i:02}']={'r8_split16'}
+    new_paths['b27']={'r8_tf32'}
 if args.next or current:
     expected=set(new_paths)
 with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples.csv').open('w',newline='') as log:
@@ -162,6 +184,8 @@ with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples
             allowed=({'r4_bulk'} if key=='b' else {'r14_skinny16'} if case=='a22' else
                      {'r15_mixed'} if int(case[1:])<=12 else {'r15_compact','r15_radius'})
             if args.next or current: allowed=new_paths[case]
+            if latest and case in ('b13','b14','b15','b16') and run(case,pair[0],'trace')!={'r5_bulk'}:
+                route_errors.append(case+'-control')
             if args.panels and run(case,pair[0],'trace')!={'r7_fixed64'}:
                 route_errors.append(case+'-control')
             if args.stages and run(case,pair[0],'trace')!={'r17_two'}:
@@ -182,7 +206,7 @@ for k in sorted({c[0] for c in cases}):
     else:
         base,new=totals[k]
         print(k,args.suite,f'{base:.4f} -> {new:.4f} ms ({100*(new/base-1):+.2f}%)')
-        if paired and args.suite!='focus':
+        if paired and (args.suite!='focus' or args.safe):
             target=150 if k=='a' else 30
             print(k,'below',target,'ms',new<target)
 if route_errors:

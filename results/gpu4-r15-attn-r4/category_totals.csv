@@ -1,0 +1,3 @@
+category,case_count,timing_rows,baseline,candidate,change_pct,all_AC
+a,32,128,201.036,192.02249999999998,-4.483525338745309,True
+b,28,112,41.3205,39.4975,-4.411853680376565,True

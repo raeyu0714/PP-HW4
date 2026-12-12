@@ -1,0 +1,13 @@
+case,category,mode,log,paths,path_lines,result_case,status,error,trace_time_ms,workspace_mib
+a09,a,r15_keep,a09.r15_keep.trace.log,r15_mixed,4,a09,AC,1.105e-08,19.68,576.0
+a10,a,r15_keep,a10.r15_keep.trace.log,r15_mixed,4,a10,AC,7.368e-09,11.909,576.0
+a11,a,r15_keep,a11.r15_keep.trace.log,r15_mixed,4,a11,AC,1.078e-08,19.861,576.0
+a12,a,r15_keep,a12.r15_keep.trace.log,r15_mixed,4,a12,AC,1.174e-08,9.034,352.0
+a14,a,r15_keep,a14.r15_keep.trace.log,r15_compact,4,a14,AC,3.107e-14,24.138,2368.0
+a17,a,r15_keep,a17.r15_keep.trace.log,r15_compact,4,a17,AC,3.036e-14,24.206,2368.0
+a20,a,r15_keep,a20.r15_keep.trace.log,r15_compact,4,a20,AC,2.939e-14,12.397,1600.0
+a22,a,r15_keep,a22.r15_keep.trace.log,r14_skinny16,4,a22,AC,3.479e-17,5.501,32.0
+b13,b,r4,b13.r4.trace.log,r4_bulk,4,b13,AC,0.002055,10.065,40.0
+b14,b,r4,b14.r4.trace.log,r4_bulk,4,b14,AC,1.456e-05,5.065,40.0
+b15,b,r4,b15.r4.trace.log,r4_bulk,4,b15,AC,0.001585,11.288,40.0
+b16,b,r4,b16.r4.trace.log,r4_bulk,4,b16,AC,0.0002874,2.707,40.0

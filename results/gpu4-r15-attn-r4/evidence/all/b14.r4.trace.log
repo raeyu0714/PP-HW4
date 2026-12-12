@@ -1,0 +1,11 @@
+case b14: attention B=64 Nq=8192 Nkv=8192 D=64 fp16 causal=0 scale=0.125 tol=0.02
+PP_ATTN path=r4_bulk
+PP_ATTN path=r4_bulk
+PP_ATTN path=r4_bulk
+PP_ATTN path=r4_bulk
+run 1: 5.078 ms, max err 1.456e-05 at (41,3221,44)
+run 2: 5.065 ms, max err 1.456e-05 at (41,3221,44)
+run 3: 5.062 ms, max err 1.456e-05 at (41,3221,44)
+time: 5.078 5.065 5.062 ms, median 5.065 ms, limit 28.000 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b14 status=AC err=1.456e-05 at=(41,3221,44) time_ms=5.065 limit_ms=28.000 workspace_mib=40.0

@@ -1,0 +1,12 @@
+{
+  "trace_rows": 12,
+  "unique_cases": 12,
+  "all_trace_AC": true,
+  "path_counts": {
+    "r14_skinny16": 1,
+    "r15_compact": 3,
+    "r15_mixed": 4,
+    "r4_bulk": 4
+  },
+  "trace_timings_excluded_from_timing_totals": true
+}

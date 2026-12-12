@@ -13,6 +13,7 @@ P.add_argument('--starter',type=Path,default=Path('/work/share/pp26/hw4'))
 P.add_argument('--trials',type=int,default=1,help='driver already runs 3 timed calls per invocation')
 P.add_argument('--hip-src',type=Path,help='directory with the three student HIP files')
 P.add_argument('--hip-base',type=Path,help='optional pre-optimization HIP sources for comparison')
+P.add_argument('--nvidia-results',type=Path,help='existing NVIDIA public_summary.csv, for separate AMD stage')
 P.add_argument('--skip-ncu',action='store_true')
 P.add_argument('--skip-nsys',action='store_true')
 P.add_argument('--skip-phases',action='store_true',help='skip instrumented attention phase diagnostic')
@@ -142,12 +143,19 @@ def test(case,path,stage,mode='default',trial=1,trace=False,amd=False,cwd=COURSE
     label=stage+('_trace' if trace else '')
     log=OUT/'raw'/label/f'{case}.{mode}.{trial}.log'
     exe='./hw4'+key+('-amd' if amd else '')
-    rc=gpu([exe,str(path)],log,amd,cwd,mode_env(key,mode,trace))
+    rc=gpu([exe,str(path)],log,amd,cwd,mode_env(key,'default' if amd else mode,trace))
     row=enrich(parse(log,rc,case,stage,mode,trial,amd))
     # Custom input case identifier may be derived from file name by driver.
     actual=re.findall(r'^RESULT case=(\S+)',readtext(log),re.M)
     row['driver_case']='|'.join(actual)
     if actual!=[case]:row['ok']=0
+    # Validate the generated descriptor in the actual driver, not only the file.
+    if stage=='tol':
+        target_tol=float(('1e-2','3e-3','1e-3','3e-4','1e-4','1e-5','1e-6','1e-8','1e-10','1e-12')[int(case[-2:])])
+        if (row['M'],row['N'],row['K'])!=('8192','8192','8192') or row['tol']!=target_tol:row['ok']=0;row['descriptor_mismatch']=1
+    if stage=='skinny':
+        n=int(case[-3:])
+        if (row['M'],row['N'],row['K'],row['ldb'],row['ldc'])!=('16384',str(n),'16384',str(n),str(n)):row['ok']=0;row['descriptor_mismatch']=1
     return row
 def save_stage(stage,rows):
     writecsv(OUT/(stage+'_samples.csv'),rows)
@@ -158,7 +166,7 @@ CASES=[f'a{i:02}' for i in range(1,33)]+[f'b{i:02}' for i in range(1,29)]
 def casefile(c):return COURSE/'testcases'/f'{c}.case'
 def replace_field(s,key,value):
     # Match documented key/value records, never silently generate wrong shape.
-    pat=r'(?im)(?<![\w])('+re.escape(key)+r'\s*(?:[:=]\s*|\s+))([^\s,#;]+)'
+    pat=r'(?im)(?<![\w])('+re.escape(key)+r'["\']?\s*(?:[:=]\s*|\s+))([^\s,#;}]+)'
     s,n=re.subn(pat,lambda m:m.group(1)+str(value),s)
     if n!=1:raise ValueError(f'expected one {key} field, got {n}; inspect starter README/case syntax')
     return s
@@ -170,27 +178,29 @@ def sweep_files():
     try:
         square=readtext(casefile('a14'))
         for i,tol in enumerate(('1e-2','3e-3','1e-3','3e-4','1e-4','1e-5','1e-6','1e-8','1e-10','1e-12')):
-            c=f'tol{i:02}';s=rename_case(replace_field(square,'tol',tol),'a14',c)
+            c=f'a_tol{i:02}';s=rename_case(replace_field(square,'tol',tol),'a14',c)
             p=dest/(c+'.case');p.write_text(s);yield c,p,'tol'
         skinny=readtext(casefile('a22'))
         for n in (1,2,4,8,16,32,64,128,256):
-            c=f'skinny{n:03}';s=skinny
+            c=f'a_skinny{n:03}';s=skinny
             for k,v in [('N',n),('ldb',n),('ldc',n)]:s=replace_field(s,k,v)
             s=rename_case(s,'a22',c);p=dest/(c+'.case');p.write_text(s);yield c,p,'skinny'
     except ValueError as e:
         (OUT/'sweep_format_error.txt').write_text(str(e)+'\n')
         issues.append('sweep_case_format')
 def profile(case,tool,amd=False,cwd=COURSE,mode='default'):
-    key=case[0];folder=OUT/'profiles'/('amd' if amd else 'nvidia')/case;folder.mkdir(parents=True,exist_ok=True)
+    key=case[0];folder=OUT/'profiles'/('amd' if amd else 'nvidia')/case/mode;folder.mkdir(parents=True,exist_ok=True)
     exe='./hw4'+key+('-amd' if amd else '')
     arg=str(casefile(case));e=mode_env(key,mode,True)
     if tool=='ncu':
         # Match student kernels (not input generators/reference kernels). Full report retained.
         # Kernel selection can be overridden for local profiler naming/version differences.
-        filt=os.environ.get('NCU_KERNEL_REGEX_'+case.upper(), 'regex:.*(tma_tiles|crt_pipe|wide|wide_|mixed|int8|skinny|native|forward|attend|merge_parts|split|half|gemm|engine).*')
+        names={'a02':'tma_tiles|crt_pipe|tensor_kernel|ptx|native','a09':'crt_pipe','a14':'crt_pipe','a22':'skinny16',
+               'b13':'bulk::attend|native_pipe|forward','b15':'bulk::attend|native_pipe|forward','b21':'forward|native_pipe|bulk::attend'}
+        filt=os.environ.get('NCU_KERNEL_REGEX_'+case.upper(), 'regex:.*('+names.get(case,'tma_tiles|crt_pipe|mixed_pipe|skinny16|forward|native_pipe|bulk::attend')+').*')
         # skip/launch count are configurable; default collect up to 12 matching launches.
         cmd=['ncu','--target-processes','all','--kernel-name-base','demangled','--kernel-name',filt,
-             '--launch-count',os.environ.get('NCU_LAUNCH_COUNT','12'),'--section','SpeedOfLight',
+             '--launch-count',os.environ.get('NCU_LAUNCH_COUNT','1'),'--section','SpeedOfLight',
              '--section','Occupancy','--section','MemoryWorkloadAnalysis','--section','ComputeWorkloadAnalysis',
              '--section','LaunchStats','--force-overwrite','-o',str(folder/'capture'),exe,arg]
     elif tool=='nsys':
@@ -280,6 +290,10 @@ if A.stage in ('all','history'):
             for mode in modes if t%2 else reversed(modes):rows.append(test(c,casefile(c),'history',mode,t))
         writecsv(OUT/'history_samples.csv',rows)
     save_stage('history',rows)
+    if not A.skip_ncu:
+        for m in ('r3','r5'):profile('b13','ncu',mode=m)
+    if not A.skip_nsys:
+        for m in ('r3','r5'):profile('b13','nsys',mode=m)
 if A.stage in ('all','amd'):
     if not A.hip_src:
         (OUT/'amd_missing.txt').write_text('Supply --hip-src containing gemm.hip, gemm_device_hip.h, attn.hip. No CUDA-to-HIP performance is fabricated.\n')
@@ -309,6 +323,14 @@ if A.stage in ('all','amd'):
         ss=save_stage('amd',rows)
         for r in ss:r['paths']=next(x['paths'] for x in traces if x['case']==r['case'] and x['mode']==r['mode'])
         writecsv(OUT/'amd_summary.csv',ss)
+        if any(not r['ok'] for r in traces):issues.append('amd_trace')
+        nv=A.nvidia_results or OUT/'public_summary.csv'
+        if nv.is_file():
+            other={r['case']:r for r in csv.DictReader(nv.open())};comparison=[]
+            for r in ss:
+                n=other.get(r['case'],{});nt=finite(n.get('ms'));at=r['ms']
+                comparison.append(dict(case=r['case'],category=r['category'],amd_mode=r['mode'],nvidia_ms=nt,amd_ms=at,amd_over_nvidia=at/nt if at and nt else None,nvidia_path=n.get('paths'),amd_path=r['paths'],nvidia_err=n.get('err'),amd_err=r['err'],nvidia_effective_tflops=n.get('effective_tflops'),amd_effective_tflops=r.get('effective_tflops'),nvidia_logical_gbs=n.get('logical_gbs'),amd_logical_gbs=r.get('logical_gbs'),nvidia_logical_bw_fraction=finite(n.get('logical_gbs'))/1792 if finite(n.get('logical_gbs')) is not None else None,amd_logical_bw_fraction=r['logical_gbs']/640 if r.get('logical_gbs') is not None else None))
+            writecsv(OUT/'cross_gpu.csv',comparison)
 (OUT/'issues.json').write_text(json.dumps(issues,indent=2)+'\n')
 print('Evidence:',OUT,'issues:',issues,flush=True)
 sys.exit(bool(issues))

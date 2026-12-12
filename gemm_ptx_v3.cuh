@@ -2,71 +2,17 @@
 // PTX ISA mma.m16n8k16 f16/bf16 and mma.m16n8k32 s8; SM80+.
 // This header is included inside the existing anonymous namespace.
 namespace v3 {
-struct ARegs { unsigned x[4]; };
-struct BRegs { unsigned x[2]; };
-template<bool SW> __device__ __forceinline__ int slot(int r,int word){
-    // 16 words/row; preserve each 16-byte vector and permute its bank group.
-    if constexpr(SW) return ((word/4)^((r>>1)&3))*4+word%4;
-    return word;
-}
-template<bool SW> __device__ __forceinline__ unsigned* addr(unsigned* base,int r,int word){
-    return base+r*16+slot<SW>(r,word);
-}
-template<bool SW,bool LDM> __device__ __forceinline__ ARegs load_a(unsigned* base,int r,int k,int lane){
-    ARegs a;
-    if constexpr(LDM){
-        int rr=r+(lane&15),kk=k+(lane>>4)*4;
-        unsigned s=static_cast<unsigned>(__cvta_generic_to_shared(addr<SW>(base,rr,kk)));
-        asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0,%1,%2,%3}, [%4];"
-                     :"=r"(a.x[0]),"=r"(a.x[1]),"=r"(a.x[2]),"=r"(a.x[3]):"r"(s));
-    }else{
-        int rr=r+lane/4,kk=k+lane%4;
-        a.x[0]=*addr<SW>(base,rr,kk);
-        a.x[1]=*addr<SW>(base,rr+8,kk);
-        a.x[2]=*addr<SW>(base,rr,kk+4);
-        a.x[3]=*addr<SW>(base,rr+8,kk+4);
-    }
-    return a;
-}
-template<bool SW,bool LDM> __device__ __forceinline__ BRegs load_b(unsigned* base,int r,int k,int lane){
-    BRegs b;
-    if constexpr(LDM){
-        int rr=r+(lane&7),kk=k+((lane>>3)&1)*4;
-        unsigned s=static_cast<unsigned>(__cvta_generic_to_shared(addr<SW>(base,rr,kk)));
-        asm volatile("ldmatrix.sync.aligned.m8n8.x2.shared.b16 {%0,%1}, [%2];"
-                     :"=r"(b.x[0]),"=r"(b.x[1]):"r"(s));
-    }else{
-        int rr=r+lane/4,kk=k+lane%4;
-        b.x[0]=*addr<SW>(base,rr,kk);
-        b.x[1]=*addr<SW>(base,rr,kk+4);
-    }
-    return b;
-}
-template<bool BF> __device__ __forceinline__ void mma_f(float (&c)[4],ARegs a,BRegs b){
-    if constexpr(BF){
-        asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 "
-                     "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
-                     :"+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3])
-                     :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
-    }else{
-        asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 "
-                     "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
-                     :"+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3])
-                     :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
-    }
-}
-__device__ __forceinline__ void mma_i(int (&c)[4],ARegs a,BRegs b){
-    asm volatile("mma.sync.aligned.m16n8k32.row.col.s32.s8.s8.s32 "
-                 "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
-                 :"+r"(c[0]),"+r"(c[1]),"+r"(c[2]),"+r"(c[3])
-                 :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
-}
-__device__ __forceinline__ void async16(unsigned* dst,const void* src){
-    unsigned s=static_cast<unsigned>(__cvta_generic_to_shared(dst));
-    asm volatile("cp.async.cg.shared.global [%0], [%1], 16;"::"r"(s),"l"(src):"memory");
-}
-__device__ __forceinline__ void commit_copy(){asm volatile("cp.async.commit_group;":::"memory");}
-__device__ __forceinline__ void wait_copy(){asm volatile("cp.async.wait_group 0;":::"memory");}
+using ppg::tile::ARegs;
+using ppg::tile::BRegs;
+using ppg::tile::slot;
+using ppg::tile::addr;
+using ppg::tile::load_a;
+using ppg::tile::load_b;
+using ppg::tile::mma_f;
+using ppg::tile::mma_i;
+using ppg::tile::async16;
+using ppg::tile::commit_copy;
+using ppg::tile::wait_copy;
 
 // Native layout packing: no arithmetic conversion, preserve exact 16-bit bits.
 // Row-major logical K vectors. Transpose uses a padded 32x32 shared tile.

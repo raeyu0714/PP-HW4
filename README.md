@@ -1,3 +1,10 @@
+# PP-HW4 — HW4-b R1 on R12
+
+See [HW4B.md](HW4B.md) for the fused attention design, shared device API and GPU4 checks.
+This experimental branch defaults to R12 for HW4-a. Use the modular packer with
+`--with-attn` to build both programs from one library. The submission snapshot
+and the notes below describe earlier experiments.
+
 # PP-HW4 — GEMM experiments
 Experimental learning/reference implementation, not a validated submission. Course spec requires students to write their own code; verify permitted AI assistance and avoid sharing coursework solutions publicly. The repository is public as of initialization; no course-provided drivers, cases, or headers are included.
 
@@ -9,3 +16,4 @@ Judge packaging: use `python3 scripts/package_hw4a.py --out /path/to/course-copy
 
 ## R1 integration branch
 Default `integration` combines selected R1 candidates; explicit `judge` is the original 32/32 AC policy. `integration_safe` uses async64 for native GEMM and retains original INT8. See R1_INTEGRATION.md. Integration is not yet compiled or validated; no new judge result.
+

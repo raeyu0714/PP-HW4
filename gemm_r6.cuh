@@ -1,21 +1,9 @@
 // R6 research candidates. All new modes are opt-in.
 namespace r6 {
-__device__ __forceinline__ void cp16(unsigned dst,const void* src){
-    asm volatile("cp.async.cg.shared.global [%0], [%1], 16;"::"r"(dst),"l"(src):"memory");
-}
-__device__ __forceinline__ void wait1(){asm volatile("cp.async.wait_group 1;":::"memory");}
-__device__ __forceinline__ v3::ARegs frag_a(unsigned s){
-    v3::ARegs a;
-    asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0,%1,%2,%3}, [%4];"
-        :"=r"(a.x[0]),"=r"(a.x[1]),"=r"(a.x[2]),"=r"(a.x[3]):"r"(s));
-    return a;
-}
-__device__ __forceinline__ v3::BRegs frag_b(unsigned s){
-    v3::BRegs a;
-    asm volatile("ldmatrix.sync.aligned.m8n8.x2.shared.b16 {%0,%1}, [%2];"
-        :"=r"(a.x[0]),"=r"(a.x[1]):"r"(s));
-    return a;
-}
+using ppg::tile::cp16;
+using ppg::tile::wait1;
+using ppg::tile::frag_a;
+using ppg::tile::frag_b;
 // Interior-only packed INT8 engine. Precompute lane addresses once.
 // Same 128x64 CTA, 32x32 warp and 32 output accumulators/lane as R4.
 template<int S,bool X4,int P>

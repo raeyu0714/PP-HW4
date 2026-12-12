@@ -60,11 +60,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path, help="destination directory")
     parser.add_argument("--check", action="store_true", help="verify existing output without writing")
+    parser.add_argument("--with-attn", action="store_true", help="also package attn.cu for HW4-b")
     args = parser.parse_args()
     out = args.out.resolve()
     if out == ROOT:
         parser.error("refusing to replace modular repository sources")
     outputs = build_sources()
+    if args.with_attn:
+        outputs["attn.cu"] = (ROOT / "attn.cu").read_bytes()
     if not args.check:
         out.mkdir(parents=True, exist_ok=True)
     for name, data in outputs.items():
@@ -77,7 +80,7 @@ def main():
         else:
             dest.write_bytes(data)
         print(hashlib.sha256(data).hexdigest(), str(dest))
-    print("HW4-a two-file package OK (source packaging only; compile/test on GPU4).")
+    print("Source package OK. Compile and test on GPU4.")
 
 
 if __name__ == "__main__":

@@ -99,3 +99,218 @@ template<class T> __device__ __forceinline__ T warp_sum(T v) {
     return v;
 }
 } // namespace ppg
+
+// Shared register fragments, tensor operations and staging for both drivers.
+namespace ppg::tile {
+struct ARegs { unsigned x[4]; };
+struct BRegs { unsigned x[2]; };
+template<bool SW> __device__ __forceinline__ int slot(int r,int word){
+    // 16 words/row; preserve each 16-byte vector and permute its bank group.
+    if constexpr(SW) return ((word/4)^((r>>1)&3))*4+word%4;
+    return word;
+}
+template<bool SW> __device__ __forceinline__ unsigned* addr(unsigned* base,int r,int word){
+    return base+r*16+slot<SW>(r,word);
+}
+template<bool SW,bool LDM> __device__ __forceinline__ ARegs load_a(unsigned* base,int r,int k,int lane){
+    ARegs a;
+    if constexpr(LDM){
+        int rr=r+(lane&15),kk=k+(lane>>4)*4;
+        unsigned s=static_cast<unsigned>(__cvta_generic_to_shared(addr<SW>(base,rr,kk)));
+        asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0,%1,%2,%3}, [%4];"
+                     :"=r"(a.x[0]),"=r"(a.x[1]),"=r"(a.x[2]),"=r"(a.x[3]):"r"(s));
+    }else{
+        int rr=r+lane/4,kk=k+lane%4;
+        a.x[0]=*addr<SW>(base,rr,kk);
+        a.x[1]=*addr<SW>(base,rr+8,kk);
+        a.x[2]=*addr<SW>(base,rr,kk+4);
+        a.x[3]=*addr<SW>(base,rr+8,kk+4);
+    }
+    return a;
+}
+template<bool SW,bool LDM> __device__ __forceinline__ BRegs load_b(unsigned* base,int r,int k,int lane){
+    BRegs b;
+    if constexpr(LDM){
+        int rr=r+(lane&7),kk=k+((lane>>3)&1)*4;
+        unsigned s=static_cast<unsigned>(__cvta_generic_to_shared(addr<SW>(base,rr,kk)));
+        asm volatile("ldmatrix.sync.aligned.m8n8.x2.shared.b16 {%0,%1}, [%2];"
+                     :"=r"(b.x[0]),"=r"(b.x[1]):"r"(s));
+    }else{
+        int rr=r+lane/4,kk=k+lane%4;
+        b.x[0]=*addr<SW>(base,rr,kk);
+        b.x[1]=*addr<SW>(base,rr,kk+4);
+    }
+    return b;
+}
+template<bool BF> __device__ __forceinline__ void mma_f(float (&c)[4],ARegs a,BRegs b){
+    if constexpr(BF){
+        asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 "
+                     "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
+                     :"+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3])
+                     :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
+    }else{
+        asm volatile("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 "
+                     "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
+                     :"+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3])
+                     :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
+    }
+}
+__device__ __forceinline__ void mma_i(int (&c)[4],ARegs a,BRegs b){
+    asm volatile("mma.sync.aligned.m16n8k32.row.col.s32.s8.s8.s32 "
+                 "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
+                 :"+r"(c[0]),"+r"(c[1]),"+r"(c[2]),"+r"(c[3])
+                 :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
+}
+__device__ __forceinline__ void async16(unsigned* dst,const void* src){
+    unsigned s=static_cast<unsigned>(__cvta_generic_to_shared(dst));
+    asm volatile("cp.async.cg.shared.global [%0], [%1], 16;"::"r"(s),"l"(src):"memory");
+}
+__device__ __forceinline__ void commit_copy(){asm volatile("cp.async.commit_group;":::"memory");}
+__device__ __forceinline__ void wait_copy(){asm volatile("cp.async.wait_group 0;":::"memory");}
+
+__device__ __forceinline__ void cp16(unsigned dst,const void* src){
+    asm volatile("cp.async.cg.shared.global [%0], [%1], 16;"::"r"(dst),"l"(src):"memory");
+}
+__device__ __forceinline__ void wait1(){asm volatile("cp.async.wait_group 1;":::"memory");}
+__device__ __forceinline__ ARegs frag_a(unsigned s){
+    ARegs a;
+    asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0,%1,%2,%3}, [%4];"
+        :"=r"(a.x[0]),"=r"(a.x[1]),"=r"(a.x[2]),"=r"(a.x[3]):"r"(s));
+    return a;
+}
+__device__ __forceinline__ BRegs frag_b(unsigned s){
+    BRegs a;
+    asm volatile("ldmatrix.sync.aligned.m8n8.x2.shared.b16 {%0,%1}, [%2];"
+        :"=r"(a.x[0]),"=r"(a.x[1]):"r"(s));
+    return a;
+}
+// Each group of four lanes owns two rows of a 16x8 accumulator.
+// Registers 0,1 are row lane/4 and 2,3 are row lane/4+8.
+template<class F,int N> struct Acc {
+    F x[N/8][4];
+};
+
+template<class T,int D,int N>
+struct TensorTile {
+    using F=float;
+    static constexpr bool bf=std::is_same_v<T,__nv_bfloat16>;
+    static constexpr int pitch=D;
+    ARegs q[D/16];
+
+    __device__ static int offset(int row,int col){
+        // XOR eight aligned 16-byte chunks to spread rows over banks.
+        return row*D+(col^((row&7)*8));
+    }
+    __device__ static void stage(T* sm,const T* src,int rows){
+        for(int i=threadIdx.x;i<N*(D/8);i+=blockDim.x){
+            int r=i/(D/8),c=(i%(D/8))*8;
+            T* dst=sm+offset(r,c);
+            if(r<rows)async16(reinterpret_cast<unsigned*>(dst),src+r*D+c);
+            else *reinterpret_cast<uint4*>(dst)=make_uint4(0,0,0,0);
+        }
+        commit_copy();
+    }
+    __device__ static void ready(){wait_copy();__syncthreads();}
+    __device__ void load(const T* a,int rows){
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int k=0;k<D/16;k++){
+            #pragma unroll
+            for(int j=0;j<4;j++){
+                int r=lane/4+8*(j&1),c=16*k+8*(j>>1)+2*(lane&3);
+                q[k].x[j]=r<rows?*reinterpret_cast<const unsigned*>(a+r*D+c):0;
+            }
+        }
+    }
+    __device__ void abt(Acc<float,N>& s,const T* b) const {
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int k=0;k<D/16;k++){
+            #pragma unroll
+            for(int n=0;n<N/8;n++){
+                int pos=offset(8*n+(lane&7),16*k+8*((lane>>3)&1));
+                auto f=frag_b(static_cast<unsigned>(__cvta_generic_to_shared(b+pos)));
+                mma_f<bf>(s.x[n],q[k],f);
+            }
+        }
+    }
+    __device__ static unsigned pair(float x,float y){
+        if constexpr(bf)return unsigned(__bfloat16_as_ushort(__float2bfloat16_rn(x)))|
+            (unsigned(__bfloat16_as_ushort(__float2bfloat16_rn(y)))<<16);
+        else return unsigned(__half_as_ushort(__float2half_rn(x)))|
+            (unsigned(__half_as_ushort(__float2half_rn(y)))<<16);
+    }
+    __device__ static void ab(Acc<float,D>& o,const Acc<float,N>& p,const T* v){
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int k=0;k<N/16;k++){
+            ARegs a;
+            #pragma unroll
+            for(int j=0;j<4;j++){
+                const float* x=p.x[2*k+(j>>1)]+2*(j&1);
+                a.x[j]=pair(x[0],x[1]);
+            }
+            #pragma unroll
+            for(int n=0;n<D/8;n++){
+                unsigned ptr=static_cast<unsigned>(__cvta_generic_to_shared(v+offset(16*k+(lane&15),8*n)));
+                BRegs b;
+                asm volatile("ldmatrix.sync.aligned.m8n8.x2.trans.shared.b16 {%0,%1}, [%2];"
+                    :"=r"(b.x[0]),"=r"(b.x[1]):"r"(ptr));
+                mma_f<bf>(o.x[n],a,b);
+            }
+        }
+    }
+};
+
+// SIMT uses the same lane layout. Accumulate in double for tight FP32 cases.
+template<class T,int D,int N,class Real>
+struct SimtTile {
+    using F=Real;
+    static constexpr int pitch=D+1;
+    const T* q;
+    int valid;
+    __device__ void load(const T* a,int rows){q=a;valid=rows;}
+    __device__ static void stage(T* sm,const T* src,int rows){
+        for(int i=threadIdx.x;i<N*D;i+=blockDim.x)
+            sm[i+i/D]=i/D<rows?src[i]:T(0.0f);
+    }
+    __device__ static void ready(){__syncthreads();}
+    __device__ void abt(Acc<F,N>& s,const T* b) const {
+        int lane=threadIdx.x&31;
+        #pragma unroll 4
+        for(int k=0;k<D;k++){
+            F a0=lane/4<valid?F(q[lane/4*D+k]):0;
+            F a1=lane/4+8<valid?F(q[(lane/4+8)*D+k]):0;
+            #pragma unroll
+            for(int n=0;n<N/8;n++){
+                #pragma unroll
+                for(int j=0;j<2;j++){
+                    F x=F(b[(8*n+2*(lane&3)+j)*pitch+k]);
+                    s.x[n][j]=madd(a0,x,s.x[n][j]);
+                    s.x[n][j+2]=madd(a1,x,s.x[n][j+2]);
+                }
+            }
+        }
+    }
+    __device__ static void ab(Acc<F,D>& o,const Acc<F,N>& p,const T* v){
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int n=0;n<N/8;n++){
+            #pragma unroll
+            for(int k=0;k<8;k++){
+                F p0=__shfl_sync(0xffffffff,p.x[n][k&1],k/2,4);
+                F p1=__shfl_sync(0xffffffff,p.x[n][2+(k&1)],k/2,4);
+                #pragma unroll
+                for(int j=0;j<D/8;j++){
+                    #pragma unroll
+                    for(int z=0;z<2;z++){
+                        F x=F(v[(8*n+k)*pitch+8*j+2*(lane&3)+z]);
+                        o.x[j][z]=madd(p0,x,o.x[j][z]);
+                        o.x[j][z+2]=madd(p1,x,o.x[j][z+2]);
+                    }
+                }
+            }
+        }
+    }
+};
+} // namespace ppg::tile

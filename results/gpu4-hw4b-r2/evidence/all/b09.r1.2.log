@@ -1,0 +1,7 @@
+case b09: attention B=16 Nq=2048 Nkv=2048 D=128 fp16 causal=1 scale=0.0883883 tol=0.02
+run 1: 0.167 ms, max err 3.085e-04 at (0,2,48)
+run 2: 0.164 ms, max err 3.085e-04 at (0,2,48)
+run 3: 0.168 ms, max err 3.085e-04 at (0,2,48)
+time: 0.167 0.164 0.168 ms, median 0.167 ms, limit 1.400 ms
+workspace: 0.0 MiB (limit 1024 MiB)
+RESULT case=b09 status=AC err=3.085e-04 at=(0,2,48) time_ms=0.167 limit_ms=1.400 workspace_mib=0.0

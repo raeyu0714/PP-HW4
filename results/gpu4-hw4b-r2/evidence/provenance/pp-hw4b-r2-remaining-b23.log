@@ -1,0 +1,10 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+attn.cu: OK
+hw4a: OK
+hw4b: OK
+srun: job 374151 queued and waiting for resources
+srun: job 374151 has been allocated resources
+b23 r1 r2 0.5954999999999999 2.085 3.501259445843829
+FAIL-CLOSED b24 r2 1 0 TLE
+srun: error: gpu4: task 0: Exited with exit code 70

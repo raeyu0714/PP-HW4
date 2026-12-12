@@ -1,0 +1,7 @@
+case b14: attention B=64 Nq=8192 Nkv=8192 D=64 fp16 causal=0 scale=0.125 tol=0.02
+run 1: 5.844 ms, max err 1.456e-05 at (41,3221,44)
+run 2: 5.838 ms, max err 1.456e-05 at (41,3221,44)
+run 3: 5.828 ms, max err 1.456e-05 at (41,3221,44)
+time: 5.844 5.838 5.828 ms, median 5.838 ms, limit 28.000 ms
+workspace: 0.0 MiB (limit 1024 MiB)
+RESULT case=b14 status=AC err=1.456e-05 at=(41,3221,44) time_ms=5.838 limit_ms=28.000 workspace_mib=0.0

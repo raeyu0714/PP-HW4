@@ -1,0 +1,7 @@
+case a19: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-11
+run 1: 3.646 ms, max err 4.430e-13 at (0,134,3997)
+run 2: 3.651 ms, max err 4.430e-13 at (0,134,3997)
+run 3: 3.650 ms, max err 4.430e-13 at (0,134,3997)
+time: 3.646 3.651 3.650 ms, median 3.650 ms, limit 43.000 ms
+workspace: 1120.0 MiB (limit 4096 MiB)
+RESULT case=a19 status=AC err=4.430e-13 at=(0,134,3997) time_ms=3.650 limit_ms=43.000 workspace_mib=1120.0

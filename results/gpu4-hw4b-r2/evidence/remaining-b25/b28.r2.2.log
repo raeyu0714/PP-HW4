@@ -1,0 +1,7 @@
+case b28: attention B=1 Nq=1 Nkv=1 D=64 fp32 causal=0 scale=0.125 tol=0.005
+run 1: 0.011 ms, max err 0.000e+00 at (0,0,0)
+run 2: 0.011 ms, max err 0.000e+00 at (0,0,0)
+run 3: 0.011 ms, max err 0.000e+00 at (0,0,0)
+time: 0.011 0.011 0.011 ms, median 0.011 ms, limit 1.000 ms
+workspace: 0.0 MiB (limit 1024 MiB)
+RESULT case=b28 status=AC err=0.000e+00 at=- time_ms=0.011 limit_ms=1.000 workspace_mib=0.0

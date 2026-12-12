@@ -1,0 +1,7 @@
+case a04: gemm M=2048 N=2048 K=2048 op=TN bf16->bf16 lda=2048 ldb=2048 ldc=2048 batch=1 alpha=1 beta=0 tol=0.03
+run 1: 0.380 ms, max err 2.531e-04 at (0,1049,1533)
+run 2: 0.297 ms, max err 2.531e-04 at (0,1049,1533)
+run 3: 0.296 ms, max err 2.531e-04 at (0,1049,1533)
+time: 0.380 0.297 0.296 ms, median 0.297 ms, limit 1.000 ms
+workspace: 32.0 MiB (limit 4096 MiB)
+RESULT case=a04 status=AC err=2.531e-04 at=(0,1049,1533) time_ms=0.297 limit_ms=1.000 workspace_mib=32.0

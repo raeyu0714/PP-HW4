@@ -1,0 +1,4 @@
+scope,cases,log_records,AC,TLE,summary_rows,sample_table_rows
+B,28,104,101,3,25,104
+A,32,128,128,0,32,128
+ALL,60,232,229,3,57,232

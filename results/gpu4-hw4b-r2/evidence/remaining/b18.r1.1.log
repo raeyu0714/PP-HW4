@@ -1,0 +1,7 @@
+case b18: attention B=8 Nq=4096 Nkv=4096 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001
+run 1: 2.269 ms, max err 3.151e-07 at (3,1,109)
+run 2: 2.237 ms, max err 3.151e-07 at (3,1,109)
+run 3: 2.237 ms, max err 3.151e-07 at (3,1,109)
+time: 2.269 2.237 2.237 ms, median 2.237 ms, limit 15.000 ms
+workspace: 0.0 MiB (limit 1024 MiB)
+RESULT case=b18 status=AC err=3.151e-07 at=(3,1,109) time_ms=2.237 limit_ms=15.000 workspace_mib=0.0

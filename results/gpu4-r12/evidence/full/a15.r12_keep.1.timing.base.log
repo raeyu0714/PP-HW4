@@ -1,0 +1,7 @@
+case a15: gemm M=8192 N=8192 K=2048 op=NN fp64->fp64 lda=2048 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-11
+run 1: 13.012 ms, max err 8.237e-14 at (0,7473,7312)
+run 2: 12.780 ms, max err 8.237e-14 at (0,7473,7312)
+run 3: 12.872 ms, max err 8.237e-14 at (0,7473,7312)
+time: 13.012 12.780 12.872 ms, median 12.872 ms, limit 57.000 ms
+workspace: 672.0 MiB (limit 4096 MiB)
+RESULT case=a15 status=AC err=8.237e-14 at=(0,7473,7312) time_ms=12.872 limit_ms=57.000 workspace_mib=672.0

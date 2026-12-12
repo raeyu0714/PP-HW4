@@ -1,0 +1,6 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+hw4a: OK
+srun: job 369863 queued and waiting for resources
+srun: job 369863 has been allocated resources
+Evidence: /home/pp26s108/hw4-r12-eed48a6/focus ; inspect summary.csv and actual trace paths; no official judge performed

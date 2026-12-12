@@ -1,0 +1,7 @@
+case b12: attention B=8 Nq=8192 Nkv=8192 D=128 bf16 causal=1 scale=0.0883883 tol=0.02
+run 1: 0.899 ms, max err 1.791e-03 at (0,2,64)
+run 2: 0.891 ms, max err 1.791e-03 at (0,2,64)
+run 3: 0.891 ms, max err 1.791e-03 at (0,2,64)
+time: 0.899 0.891 0.891 ms, median 0.891 ms, limit 10.000 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b12 status=AC err=1.791e-03 at=(0,2,64) time_ms=0.891 limit_ms=10.000 workspace_mib=40.0

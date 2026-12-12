@@ -1,0 +1,7 @@
+case a10: gemm M=4096 N=4096 K=16384 op=NN fp32->fp32 lda=16384 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-05
+run 1: 7.173 ms, max err 2.493e-07 at (0,1200,1568)
+run 2: 7.159 ms, max err 2.493e-07 at (0,1200,1568)
+run 3: 7.130 ms, max err 2.493e-07 at (0,1200,1568)
+time: 7.173 7.159 7.130 ms, median 7.159 ms, limit 33.000 ms
+workspace: 928.0 MiB (limit 4096 MiB)
+RESULT case=a10 status=AC err=2.493e-07 at=(0,1200,1568) time_ms=7.159 limit_ms=33.000 workspace_mib=928.0

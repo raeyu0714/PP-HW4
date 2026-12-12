@@ -1,0 +1,7 @@
+case b22: attention B=4 Nq=16 Nkv=131072 D=64 bf16 causal=1 scale=0.125 tol=0.02
+run 1: 0.096 ms, max err 1.248e-05 at (0,3,49)
+run 2: 0.066 ms, max err 1.248e-05 at (0,3,49)
+run 3: 0.066 ms, max err 1.248e-05 at (0,3,49)
+time: 0.096 0.066 0.066 ms, median 0.066 ms, limit 1.000 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b22 status=AC err=1.248e-05 at=(0,3,49) time_ms=0.066 limit_ms=1.000 workspace_mib=40.0

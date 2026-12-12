@@ -8,7 +8,7 @@ from pathlib import Path
 
 P=argparse.ArgumentParser(description=__doc__)
 P.add_argument('--out',required=True,type=Path)
-P.add_argument('--stage',choices=['all','public','sweeps','profile','history','amd'],default='all')
+P.add_argument('--stage',choices=['all','nvidia','public','sweeps','profile','history','amd'],default='all')
 P.add_argument('--starter',type=Path,default=Path('/work/share/pp26/hw4'))
 P.add_argument('--trials',type=int,default=1,help='driver already runs 3 timed calls per invocation')
 P.add_argument('--hip-src',type=Path,help='directory with the three student HIP files')
@@ -160,7 +160,7 @@ def test(case,path,stage,mode='default',trial=1,trace=False,amd=False,cwd=COURSE
 def save_stage(stage,rows):
     writecsv(OUT/(stage+'_samples.csv'),rows)
     ss=summary(rows,OUT/(stage+'_summary.csv'))
-    if any(not r['ok'] for r in rows): issues.append(stage)
+    if not rows or any(not r['ok'] for r in rows): issues.append(stage)
     return ss
 CASES=[f'a{i:02}' for i in range(1,33)]+[f'b{i:02}' for i in range(1,29)]
 def casefile(c):return COURSE/'testcases'/f'{c}.case'
@@ -226,7 +226,7 @@ if A.stage!='amd':
     need(capture(['make','-B','hw4a','hw4b'],OUT/'build.log'),'CUDA build (load cuda/13.3 first)')
     manifest([COURSE/x for x in ('gemm.cu','gemm_device.cuh','attn.cu','hw4a','hw4b')],OUT/'nvidia_sources.sha256')
     gpu(['bash','-c','hostname; nvidia-smi -q; nvcc --version; ncu --version; nsys --version'],OUT/'nvidia_environment.log')
-if A.stage in ('all','public'):
+if A.stage in ('all','nvidia','public'):
     rows=[];traces=[]
     for c in CASES:
         for t in range(1,A.trials+1):
@@ -244,11 +244,13 @@ if A.stage in ('all','public'):
     for g in [f'A{i}' for i in range(1,9)]+[f'B{i}' for i in range(1,7)]+['Attention','GEMM']:
         rr=[r for r in ss if (r['category']==g or (g=='Attention' and r['case'][0]=='b') or (g=='GEMM' and r['case'][0]=='a'))]
         passed=[r for r in rr if r['ms'] is not None]
-        cat.append(dict(category=g,cases=len(rr),passed=len(passed),
-            median_sum_ms=sum(r['ms'] for r in passed) if len(passed)==len(rr) else None))
+        total=sum(r['ms'] for r in passed) if passed and len(passed)==len(rr) else None
+        flop=sum(r.get('useful_flops',0) for r in passed);bytes_=sum(r.get('logical_bytes',0) for r in passed)
+        cat.append(dict(category=g,cases=len(rr),passed=len(passed),median_sum_ms=total,
+            effective_tflops=flop/(total*1e9) if total else None,logical_gbs=bytes_/(total*1e6) if total else None))
     writecsv(OUT/'category_totals.csv',cat)
     if capture([sys.executable,ROOT/'scripts/spec_plots.py',OUT],OUT/'plot_public.log'):issues.append('plots_public')
-if A.stage in ('all','sweeps'):
+if A.stage in ('all','nvidia','sweeps'):
     rows=[];traces=[]
     for c,p,stage in sweep_files():
         for t in range(1,A.trials+1):rows.append(test(c,p,stage,trial=t))
@@ -258,7 +260,7 @@ if A.stage in ('all','sweeps'):
     for r in ss:r['paths']=next(x['paths'] for x in traces if x['case']==r['case'])
     writecsv(OUT/'sweep_summary.csv',ss)
     if capture([sys.executable,ROOT/'scripts/spec_plots.py',OUT],OUT/'plot_sweep.log'):issues.append('plots_sweep')
-if A.stage in ('all','profile'):
+if A.stage in ('all','nvidia','profile'):
     # Square low, FP32-level, strict/wide, skinny; large and few-query attention.
     # Override after inspecting public headers if the course changes cases.
     targets=os.environ.get('SPEC_PROFILE_CASES','a02 a09 a14 a22 b13 b15 b21').split()
@@ -286,7 +288,7 @@ if A.stage in ('all','profile'):
                     phase_rows.append(dict(case=c,kernel=f['kernel'],warp_leaders=int(f['warps']),total_cycles=total,qk_cycles=qk,pv_cycles=pv,combined_cycles=both,non_gemm_cycles=total-gemm,gemm_fraction=gemm/total,non_gemm_fraction=1-gemm/total,numerical_ok=check['numerical_ok'],instrumented_status=check['status'],path=check['paths'],log=str(log.relative_to(OUT))))
                 if not found or not check['numerical_ok']:issues.append('phase:'+c)
             writecsv(OUT/'attention_phase_cycles.csv',phase_rows)
-if A.stage in ('all','history'):
+if A.stage in ('all','nvidia','history'):
     # Same corrected binary, explicit historical modes. This is a policy comparison,
     # not a reconstruction of historical source binaries.
     rows=[]

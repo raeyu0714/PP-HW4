@@ -281,8 +281,9 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
     const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r4_submit";
-    // R10 research: baseline r92_keep remains unchanged and default is unchanged.
-    if(same(mode,"r10_keep")||same(mode,"r10_balanced")){
+    // R10 and R11 share workload guards and the R9.2 fallback.
+    if(same(mode,"r11_keep")||same(mode,"r10_keep")||same(mode,"r10_balanced")){
+        const bool r11=same(mode,"r11_keep");
         const bool balanced=same(mode,"r10_balanced");
         const bool fp=d.typeAB==PP_FP32||d.typeAB==PP_FP64;
         const double work=2.0*d.M*d.N*d.K;
@@ -293,14 +294,14 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
         if(valid&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
            d.M%128==0&&d.N%64==0&&std::min(d.M,d.N)>=1024&&
            d.K>=512&&work>=3e11&&d.tol>=1e-13&&d.tol<1e-5)
-            backend="r10_crt_pipe";
+            backend=r11?"r11_crt":"r10_crt_pipe";
         else if(valid&&work>=2e9&&d.tol>=1e-5&&d.tol<.001&&
                 d.M%128==0&&d.N%32==0&&d.K%32==0)
-            backend=balanced&&d.N%64==0?"r10_mixed_balanced":"r10_mixed_pipe";
+            backend=r11?"r11_mixed":balanced&&d.N%64==0?"r10_mixed_balanced":"r10_mixed_pipe";
         if(backend&&r10::dispatch(backend,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         mode="r92_keep";
     }
-    if(std::strncmp(mode,"r10_",4)==0){
+    if(std::strncmp(mode,"r10_",4)==0||std::strncmp(mode,"r11_",4)==0){
         if(r10::dispatch(mode,d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
         mode="r92_keep";
     }

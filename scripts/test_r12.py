@@ -61,15 +61,17 @@ int main(){
     rng.seed(1234);
     int checked=0,rejected=0,fewer=0,equal=0,more=0;
     for(bool compact:{false,true})
-    for(int k:{64,127,512,1025,4096,8192,16384,65536})
-    for(double tol:{1e-6,1e-8,1e-10,1e-12,1e-13})
+    for(int k:{64,127,512,1025,2048,4096,6144,8192,16384,65536})
+    for(double tol:{1e-5,1e-6,1e-8,1e-10,1e-12,1e-13})
     for(int shape=0;shape<8;shape++){
-        if(compact&&(k<4096||tol<1e-12))continue;
+        if(compact&&(k<2048||tol<1e-12))continue;
         int kp=(k+127)/128*128;
         pp_gemm_desc d{1,1,k,tol};
         r3::Plan plan{},old{};
         double radius=0;
-        assert(r12::radius_plan(k,tol,radius,plan,compact));
+        assert(r12::radius_plan(k,tol,radius,plan,compact,tol>=1e-5));
+        if(compact&&tol==1e-5&&k==8192)assert(plan.n==6);
+        if(compact&&tol==1e-5&&k==16384)assert(plan.n==7);
         if(k==8192&&tol==1e-12)assert(plan.n==(compact?12:13));
         std::vector<double> a(k),b(k);
         long double dot=0,aa=0,bb=0;

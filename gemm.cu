@@ -282,7 +282,39 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r15_keep";
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r16_keep";
+    if(same(mode,"r16_keep")||same(mode,"r16_medium")||same(mode,"r16_strict")||same(mode,"r16_half")){
+        bool all=same(mode,"r16_keep");
+        if(d.batch==1&&d.M>=1024&&d.N>=1024&&d.M%128==0&&d.N%128==0&&
+           d.K>=2048&&d.K<=16384&&d.K%128==0&&2.0*d.M*d.N*d.K>=1e11){
+            bool medium=d.tol>=1e-5&&d.tol<.001&&(all||same(mode,"r16_medium"));
+            bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.tol>=1e-12&&d.tol<1e-5&&
+                        (all||same(mode,"r16_strict"));
+            if((medium||strict)&&r10::crt<false,true,true,true,true,true,false,true,true>(
+                    d,A,B,C,st,medium?"r16_medium":"r16_strict"))
+                return cudaGetLastError()==cudaSuccess?0:1;
+            if((all||same(mode,"r16_half"))&&d.tol>=.001&&d.tol<.1){
+                if(d.typeAB==PP_FP16&&(d.typeC==PP_FP16||d.typeC==PP_FP32)&&
+                   d.opA==PP_OP_N&&d.opB==PP_OP_T&&d.tol>=.005&&
+                   std::isfinite(d.alpha)&&std::isfinite(d.beta)){
+                    CUtensorMap ma{},mb{};
+                    if(r8::map2d<true,128>(ma,A,2ull*d.K,d.M,2ull*d.lda,128)&&
+                       r8::map2d<true,128>(mb,B,2ull*d.K,d.N,2ull*d.ldb,128)&&
+                       r10::half128<0>(d,ma,mb,C,st)){
+                        log_path("r16_native");
+                        return cudaGetLastError()==cudaSuccess?0:1;
+                    }
+                }
+                bool ok=d.tol<.005?r9::scaled<256,true,true>(d,A,B,C,st,"r16_half_seg"):
+                                   r9::scaled<0,true,true>(d,A,B,C,st,"r16_half");
+                if(ok)return cudaGetLastError()==cudaSuccess?0:1;
+                // Keep the wide tile when direct conversion rejects the range.
+                if(d.tol>=.005&&r9::scaled<0,false,true>(d,A,B,C,st,"r16_scaled"))
+                    return cudaGetLastError()==cudaSuccess?0:1;
+            }
+        }
+        mode="r15_keep";
+    }
     const bool next=same(mode,"r15_keep")||same(mode,"r15_strict")||same(mode,"r15_float");
     if(next||same(mode,"r14_keep")||same(mode,"r14_strict")||same(mode,"r14_float")||same(mode,"r14_skinny")){
         bool all=same(mode,"r14_keep")||same(mode,"r15_keep");

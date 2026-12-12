@@ -4,17 +4,17 @@ using Bar=cuda::barrier<cuda::thread_scope_block>;
 
 // Runtime driver entry point, so the original course link command stays unchanged.
 // Tensor map metadata only; all packing and numerical work is on the GPU.
-template<bool SW>
+template<bool SW,int Bytes=64>
 bool map2d(CUtensorMap& map,const void* ptr,uint64_t width,uint64_t height,uint64_t stride,int rows){
-    if(!ptr||width<64||!height||stride<width||(stride&15)||
+    if(!ptr||width<Bytes||!height||stride<width||(stride&15)||
        (reinterpret_cast<uintptr_t>(ptr)&(SW?127:15)))return false;
     void* entry=nullptr;cudaDriverEntryPointQueryResult status{};
     if(cudaGetDriverEntryPointByVersion("cuTensorMapEncodeTiled",&entry,12000,cudaEnableDefault,&status)!=cudaSuccess||
        status!=cudaDriverEntryPointSuccess||!entry){cudaGetLastError();return false;}
-    uint64_t dims[2]={width,height},strides[1]={stride};uint32_t box[2]={64,uint32_t(rows)},elem[2]={1,1};
+    uint64_t dims[2]={width,height},strides[1]={stride};uint32_t box[2]={Bytes,uint32_t(rows)},elem[2]={1,1};
     auto fn=reinterpret_cast<PFN_cuTensorMapEncodeTiled_v12000>(entry);
     CUresult rc=fn(&map,CU_TENSOR_MAP_DATA_TYPE_UINT8,2,const_cast<void*>(ptr),dims,strides,box,elem,
-        CU_TENSOR_MAP_INTERLEAVE_NONE,SW?CU_TENSOR_MAP_SWIZZLE_64B:CU_TENSOR_MAP_SWIZZLE_NONE,
+        CU_TENSOR_MAP_INTERLEAVE_NONE,SW?(Bytes==128?CU_TENSOR_MAP_SWIZZLE_128B:CU_TENSOR_MAP_SWIZZLE_64B):CU_TENSOR_MAP_SWIZZLE_NONE,
         CU_TENSOR_MAP_L2_PROMOTION_NONE,CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE);
     if(rc!=CUDA_SUCCESS&&trace)std::fprintf(stderr,"R8_MAP_REJECT code=%d\n",int(rc));
     return rc==CUDA_SUCCESS;
@@ -26,7 +26,7 @@ __device__ __forceinline__ unsigned addr(unsigned base,int r,int byte){
     int chunk=byte/16;if constexpr(SW)chunk^=((base+r*64)>>7)&3;
     return base+r*64+chunk*16+(byte&15);
 }
-template<int BM,int BN>
+template<int BM,int BN,int Bytes=64>
 __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,void* a,void* b,
         const CUtensorMap* ma,const CUtensorMap* mb,int k,int ra,int rb){
     if(threadIdx.x==0){
@@ -34,7 +34,7 @@ __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,void* a,void* b,
         auto handle=cuda::device::barrier_native_handle(bar);
         cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,a,ma,ca,handle);
         cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,b,mb,cb,handle);
-        return cuda::device::barrier_arrive_tx(bar,1,(BM+BN)*64);
+        return cuda::device::barrier_arrive_tx(bar,1,(BM+BN)*Bytes);
     }
     return bar.arrive();
 }

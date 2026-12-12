@@ -73,11 +73,11 @@ template<class T>T quantize(double v){return T(v);}
 section=code.index('// A whole CTA')
 kernel=code.index('template<class T,int D,int N,int Warps')
 code=code[:kernel]+code[section:]+code[kernel:section]
-code=code.replace('bool Cache=false>\n__global__ void forward','bool Cache=false,bool Native=false>\n__global__ void forward')
+code=code.replace('bool Cache=false>\n__global__ void forward','bool Cache=false,bool Native=false,bool Lazy=false>\n__global__ void forward')
 code=code.replace('if constexpr(Fast){','''if constexpr(Native){
             if(key+N<=d.Nkv&&(!Causal||key+N<=q0+shift+1))
-                native_step<D,N,false>(s,out,mx,den,row,key,d.Nkv,shift,float(d.scale)*1.44269504f);
-            else native_step<D,N,true>(s,out,mx,den,row,key,d.Nkv,Causal?shift:d.Nkv,float(d.scale)*1.44269504f);
+                native_step<D,N,false,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,float(d.scale)*1.44269504f);
+            else native_step<D,N,true,Lazy>(s,out,mx,den,row,key,d.Nkv,Causal?shift:d.Nkv,float(d.scale)*1.44269504f);
         }else if constexpr(Fast){''')
 code+=r'''
 template<class Body>void run(int threads, Body f){
@@ -86,7 +86,7 @@ template<class Body>void run(int threads, Body f){
     for(int i=0;i<threads;i++)group.emplace_back([&,i]{threadIdx.x=i;f();});
     for(auto& t:group)t.join();
 }
-template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Native=false>void check(int nq,int nk,int splits){
+template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Native=false,bool Lazy=false>void check(int nq,int nk,int splits){
     pp_attn_desc d{1,nq,nk,D,0,Causal,1./sqrt(D),0};
     std::vector<float> q(nq*D),k(nk*D),v(nk*D),o(nq*D,NAN);
     std::vector<F> tmp(nq*splits*(D+2),NAN);
@@ -96,7 +96,7 @@ template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Nati
     for(int a=0;a<nq;a+=16)for(int z=0;z<splits;z++){
         blockIdx={a/16,0,z};
         using Tile=std::conditional_t<TF,ppg::tile::ResidualTile<D,N>,ppg::tile::SimtTile<float,D,N,F,Fast>>;
-        run(32,[&]{forward<float,D,N,1,Causal,Tile,Fast,Fast,Native>(d,q.data(),k.data(),v.data(),o.data(),splits==1?nullptr:tmp.data());});
+        run(32,[&]{forward<float,D,N,1,Causal,Tile,Fast,Fast,Native,Lazy>(d,q.data(),k.data(),v.data(),o.data(),splits==1?nullptr:tmp.data());});
     }
     if(splits>1)for(int i=0;i<nq;i++){
         blockIdx={i,0,0};
@@ -120,6 +120,8 @@ template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Nati
     assert(worst<(TF?2e-6:1e-6));
 }
 int main(){
+    check<64,64,true,float,true,false,true,true>(17,193,1);
+    check<128,64,false,float,true,false,true,true>(3,129,1);
     check<64,32,true,float,true,true>(17,67,2);
     check<128,32,false,float,true,true>(5,65,2);
     check<64,64,true,float,true,false,true>(17,193,1);

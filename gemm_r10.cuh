@@ -216,9 +216,14 @@ __device__ __forceinline__ void grouped_tile(int& y,int& x,int ny,int nx){
     x=linear/h;
 }
 
-template<bool LEADER,bool Wide=false,bool Byte=false,class Meta=int>
+template<bool LEADER,bool Wide=false,bool Byte=false,class Meta=int,
+         bool SW128=false,bool Half=false,int SEG=0>
 __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
-                    const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,int* raw,const __grid_constant__ Meta meta){
+                    const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,void* dst,const __grid_constant__ Meta meta){
+    static_assert(!SW128||(LEADER&&Wide));
+    static_assert(!Half||(SW128&&!Byte));
+    using Acc=std::conditional_t<Half,float,int>;
+    int* raw=static_cast<int*>(dst);
     // Wide: 32x64 outputs per warp. Keep BK128 to amortize TMA setup.
     constexpr int BM=128,BN=Wide?128:64,AS=BM*64,BS=BN*64,WN=BN/16;
     extern __shared__ __align__(512) unsigned char smem[];
@@ -231,35 +236,60 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     __syncthreads();
     int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*32,wc=w%2*(BN/2);
     int ty=blockIdx.y,tx=blockIdx.x;
-    if constexpr(Byte)grouped_tile(ty,tx,gridDim.y,gridDim.x);
+    if constexpr(Byte||Half)grouped_tile(ty,tx,gridDim.y,gridDim.x);
     int local=ty*BM,row=row0+local,col=tx*BN,mod=blockIdx.z;
     int ar=wr+(lane&15),ak=(lane>>4)*16,br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
-    int ra=row+mod*d.M,rb=col+mod*d.N,acc[2][WN][4]={};
+    int ra=row+mod*d.M,rb=col+mod*d.N;
+    Acc acc[2][WN][4]={};
+    float sum[2][WN][4]={};
+    // Precompute the XOR with the physical 128-byte line. Both
+    // slots start at identical phases of the 1024-byte swizzle.
+    unsigned a128=sa+ar*128+((((sa>>7)+ar)&7)*16^ak);
+    unsigned b128=sb+br*128+((((sb>>7)+br)&7)*16^bk);
     // With one participant, only the issuer needs a token. The CTA
     // rendezvous publishes completed loads and protects buffer reuse.
     const bool participant=!LEADER||threadIdx.x==0;
     if(participant){
-        auto first=issue_pair<BM,BN>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,ra,rb,0,0,false);
+        auto first=SW128?r8::issue<BM,BN,128>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,ra,rb)
+                        :issue_pair<BM,BN>(bars[0],As[0][0],Bs[0][0],&ma,&mb,0,ra,rb,0,0,false);
         bars[0].wait(std::move(first));
     }
     __syncthreads();
     for(int k=0;k<kp;k+=128){
         int buf=(k/128)&1,next=buf^1;
         Bar::arrival_token token;
-        if(participant&&k+128<kp)token=issue_pair<BM,BN>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+128,ra,rb,0,0,false);
+        if(participant&&k+128<kp)token=SW128?
+            r8::issue<BM,BN,128>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+128,ra,rb)
+            :issue_pair<BM,BN>(bars[next],As[next][0],Bs[next][0],&ma,&mb,k+128,ra,rb,0,0,false);
         #pragma unroll
         for(int p=0;p<2;p++){
             #pragma unroll
             for(int kk=0;kk<2;kk++){
-                auto a0=r6::frag_a(r8::addr<true>(sa+(2*buf+p)*AS,ar,kk*32+ak));
-                auto a1=r6::frag_a(r8::addr<true>(sa+(2*buf+p)*AS,ar+16,kk*32+ak));
+                int step=p*64+kk*32;
+                unsigned pa=(a128+buf*2*AS)^step;
+                unsigned pb=(b128+buf*2*BS)^step;
+                auto a0=r6::frag_a(SW128?pa:r8::addr<true>(sa+(2*buf+p)*AS,ar,kk*32+ak));
+                auto a1=r6::frag_a(SW128?pa+16*128:r8::addr<true>(sa+(2*buf+p)*AS,ar+16,kk*32+ak));
                 #pragma unroll
                 for(int n=0;n<WN/2;n++){
-                    auto b=r6::frag_a(r8::addr<true>(sb+(2*buf+p)*BS,br+16*n,kk*32+bk));
+                    auto b=r6::frag_a(SW128?pb+16*n*128:r8::addr<true>(sb+(2*buf+p)*BS,br+16*n,kk*32+bk));
                     v3::BRegs b0{{b.x[0],b.x[1]}},b1{{b.x[2],b.x[3]}};
-                    v3::mma_i(acc[0][2*n],a0,b0);v3::mma_i(acc[1][2*n],a1,b0);
-                    v3::mma_i(acc[0][2*n+1],a0,b1);v3::mma_i(acc[1][2*n+1],a1,b1);
+                    if constexpr(Half){
+                        v3::mma_f<false>(acc[0][2*n],a0,b0);v3::mma_f<false>(acc[1][2*n],a1,b0);
+                        v3::mma_f<false>(acc[0][2*n+1],a0,b1);v3::mma_f<false>(acc[1][2*n+1],a1,b1);
+                    }else{
+                        v3::mma_i(acc[0][2*n],a0,b0);v3::mma_i(acc[1][2*n],a1,b0);
+                        v3::mma_i(acc[0][2*n+1],a0,b1);v3::mma_i(acc[1][2*n+1],a1,b1);
+                    }
+                }
+            }
+        }
+        if constexpr(Half&&SEG>0){
+            if((k+128)%(2*SEG)==0||k+128==kp){
+                #pragma unroll
+                for(int a=0;a<2;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z++){
+                    sum[a][n][z]+=acc[a][n][z];acc[a][n][z]=0;
                 }
             }
         }
@@ -272,7 +302,15 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
         int i=local+wr+16*a+lane/4+(z>=2?8:0),j=col+wc+8*n+(lane%4)*2+(z&1);
         // N and j are even, and the partial buffer starts on a 256B boundary.
         int64_t idx=(int64_t(mod)*rows+i)*d.N+j;
-        if constexpr(Byte){
+        if constexpr(Half){
+            #pragma unroll
+            for(int u=0;u<2;u++){
+                double value=SEG?sum[a][n][z+u]:acc[a][n][z+u];
+                if constexpr(std::is_pointer_v<Meta>)
+                    value=scalbn(value,meta[i]+meta[d.M+j+u]);
+                ppg::finish(d,dst,0,i,j+u,value);
+            }
+        }else if constexpr(Byte){
             static_assert(Wide);
             Reducer m=meta.plane[mod];
             unsigned lo=residue_byte(acc[a][n][z],m);
@@ -283,7 +321,24 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     }
 }
 
-template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false,bool R15=false>
+// The same SW128 pipeline handles packed half pairs and INT8 residues.
+// kp and TMA coordinates are in bytes, including for half products.
+template<int SEG,bool Scaled>
+bool half128(pp_gemm_desc d,const CUtensorMap& ma,const CUtensorMap& mb,void* C,cudaStream_t st,const int* exps){
+    constexpr int bytes=65536;
+    using Meta=std::conditional_t<Scaled,const int*,int>;
+    Meta meta{};
+    if constexpr(Scaled)meta=exps;
+    if(cudaFuncSetAttribute(crt_pipe<true,true,false,Meta,true,true,SEG>,
+            cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
+        cudaGetLastError();return false;
+    }
+    crt_pipe<true,true,false,Meta,true,true,SEG><<<dim3(d.N/128,d.M/128),256,bytes,st>>>(
+            d,ma,mb,2*d.K,0,d.M,C,meta);
+    return true;
+}
+
+template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false,bool R15=false,bool SW128=false>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     if constexpr(Wide)if(d.N%128)return false;
     if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||
@@ -305,8 +360,8 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(cudaMemsetAsync(dev,0,16,st)!=cudaSuccess)return false;
     int q=0;r3::Plan plan{};double radius=0;
     if constexpr(RADIUS){
-        if(!r12::radius_plan(d.K,d.tol,radius,plan,COMPACT))return false;
-        if constexpr(COMPACT){
+        if(!r12::radius_plan(d.K,d.tol,radius,plan,COMPACT,SW128))return false;
+        if constexpr(COMPACT&&!SW128){
             r3::Plan conservative{};double unused=0;
             if(d.K<4096||d.tol<1e-12||!r12::radius_plan(d.K,d.tol,unused,conservative)||
                plan.n>=conservative.n)return false;
@@ -327,14 +382,14 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(!r5::reserve(total,st))return false;
     auto* a=static_cast<signed char*>(r5::arena);auto* b=a+pa;auto* partial=reinterpret_cast<int*>(b+pb);
     CUtensorMap ma{},mb{};
-    if(!r8::map2d<true>(ma,a,kp,uint64_t(plan.n)*d.M,kp,128)||
-       !r8::map2d<true>(mb,b,kp,uint64_t(plan.n)*d.N,kp,Wide?128:64))return false;
+    if(!r8::map2d<true,(SW128?128:64)>(ma,a,kp,uint64_t(plan.n)*d.M,kp,128)||
+       !r8::map2d<true,(SW128?128:64)>(mb,b,kp,uint64_t(plan.n)*d.N,kp,Wide?128:64))return false;
     // 48 KiB operand storage plus static barriers needs explicit opt-in.
     constexpr int BN=Wide?128:64,SHMEM=4*(128+BN)*64;
     using Meta=std::conditional_t<R15,Reducers,int>;
     Meta meta{};
     if constexpr(R15)meta=make_reducers(plan);
-    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide,R15,Meta>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
+    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide,R15,Meta,SW128>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
     if constexpr(R14){
         // The raw CRT slab is unused until both packing launches finish.
         if(d.opB==PP_OP_N&&d.K%32==0&&size_t(rows)*rb>=size_t(d.N)*d.K*sizeof(double))
@@ -354,7 +409,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=2 fast64=%d\n",q,plan.n,rows,int(FAST64));
     for(int r=0;r<d.M;r+=rows){
         int n=std::min(rows,d.M-r);
-        crt_pipe<LEADER,Wide,R15,Meta><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial,meta);
+        crt_pipe<LEADER,Wide,R15,Meta,SW128><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial,meta);
         int64_t count=int64_t(n)*d.N;
         if constexpr(R15){
             int blocks=int(std::min<int64_t>(65535,(count+255)/256));

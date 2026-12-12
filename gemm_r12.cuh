@@ -1,8 +1,8 @@
 // Scale each logical vector to a common L2 radius. This makes the number
 // of modular products independent of outlier rows and exponent range.
 namespace r12 {
-bool radius_plan(int k,double tol,double& radius,r3::Plan& plan,bool compact=false){
-    if(k<64||k>65536||!std::isfinite(tol)||tol<1e-13||tol>=1e-5)return false;
+bool radius_plan(int k,double tol,double& radius,r3::Plan& plan,bool compact=false,bool medium=false){
+    if(k<64||k>65536||!std::isfinite(tol)||tol<1e-13||tol>=(medium?.001:1e-5))return false;
     double root=std::sqrt(double(k));
     // Compact packing trades the worst-case rounding guarantee for a
     // measured per-vector test. Never use it when the guard rejects.

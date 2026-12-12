@@ -1,3 +1,7 @@
+# PP-HW4 — GEMM R16 and attention R5
+
+See [R16_R5.md](R16_R5.md) for the experimental defaults, the measured R15/R4 baseline and GPU4 commands. Use `scripts/paired_gpu4.py --next --suite both` to compare. Earlier branch notes follow.
+
 # PP-HW4 — GEMM R15 and attention R4
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the new experimental defaults and paired GPU4 run. Compare against R13 and R3 with `scripts/paired_gpu4.py --arch --suite both`. The sections below describe earlier branches.

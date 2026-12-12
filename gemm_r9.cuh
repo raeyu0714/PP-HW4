@@ -1,3 +1,6 @@
+namespace r10 {
+template<int SEG,bool Scaled=false> bool half128(pp_gemm_desc,const CUtensorMap&,const CUtensorMap&,void*,cudaStream_t,const int* =nullptr);
+}
 // R9: opt-in quantization, packing and CRT engine experiments.
 namespace r9 {
 template<int MOD>
@@ -177,7 +180,7 @@ __global__ void check_direct(const float2* stats,int tiles,int nr,int* bad,doubl
     double b=eps*.99-2e-7;
     if(b<=0||!isfinite(n)||!isfinite(e)||e>b*b*n)atomicOr(bad,1);
 }
-template<int SEG,bool DIRECT>
+template<int SEG,bool DIRECT,bool Wide=false>
 bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%128||d.N%64||
         d.K%32||d.K<32||d.K>16384||!std::isfinite(d.tol)||d.tol<.001||d.tol>=.1||
@@ -197,9 +200,11 @@ bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,c
     auto* sa=reinterpret_cast<float2*>(reinterpret_cast<char*>(flag)+256);
     auto* sb=reinterpret_cast<float2*>(reinterpret_cast<char*>(sa)+statA);
     CUtensorMap ma{},mb{};
-    constexpr bool SW=SEG>0;
-    if(!r8::map2d<SW>(ma,a,uint64_t(d.K)*2,d.M,uint64_t(d.K)*2,128)||
-       !r8::map2d<SW>(mb,b,uint64_t(d.K)*2,d.N,uint64_t(d.K)*2,64))return false;
+    constexpr bool SW=Wide||SEG>0;
+    constexpr int Bytes=Wide?128:64;
+    if constexpr(Wide)if(d.N%128||d.K%64)return false;
+    if(!r8::map2d<SW,Bytes>(ma,a,uint64_t(d.K)*2,d.M,uint64_t(d.K)*2,128)||
+       !r8::map2d<SW,Bytes>(mb,b,uint64_t(d.K)*2,d.N,uint64_t(d.K)*2,Wide?128:64))return false;
     if(cudaMemsetAsync(flag,0,4,st)!=cudaSuccess)return false;
     if constexpr(DIRECT){
         dim3 ga(unsigned(tiles),divup(d.M,32)),gb(unsigned(tiles),divup(d.N,32));
@@ -214,6 +219,11 @@ bool scaled(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,c
     int host=1;
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
        cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
+    if constexpr(Wide){
+        if(!r10::half128<SEG,!DIRECT>(d,ma,mb,C,st,ea))return false;
+        log_path(label);
+        return true;
+    }
     log_path(label);
     r8::tma_tiles<1,SW,2,SEG><<<dim3(d.N/64,d.M/128),256,0,st>>>(d,ma,mb,d.K*2,0,d.M,nullptr,C,DIRECT?nullptr:ea,DIRECT?nullptr:eb);
     return true;

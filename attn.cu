@@ -202,7 +202,17 @@ __global__ void merge_parts(const F* parts,T* o,int splits){
 
 // A whole CTA owns its output. Only the diagonal / ragged tiles need masking.
 // Positive scale preserves raw maxima. Subtract before scaling for tied logits.
-template<int D,int N,bool Mask>
+__device__ __forceinline__ float fast_pow2(float x){
+#ifdef __CUDA_ARCH__
+    float y;
+    asm("ex2.approx.ftz.f32 %0, %1;":"=f"(y):"f"(x));
+    return y;
+#else
+    return exp2f(x);
+#endif
+}
+
+template<int D,int N,bool Mask,bool Lazy=false>
 __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
         float (&mx)[2],float (&den)[2],int row,int key,int nk,int shift,float logscale){
     int lane=threadIdx.x&31;
@@ -219,10 +229,21 @@ __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
             }
             a=fmaxf(a,x[0]);b=fmaxf(b,x[1]);
         }
-        float top=row_max(fmaxf(a,b));
-        // A non-split range starts at key zero, visible to every valid row.
-        if(__any_sync(0xffffffff,top>mx[h])){
-            float alpha=exp2f((mx[h]-top)*logscale);
+        float peak=fmaxf(a,b);
+        float top=mx[h];
+        bool rescale;
+        if constexpr(Lazy){
+            // The shared anchor may trail a row's true maximum by up to
+            // six log2 units. Thus every unnormalized weight is <= 64.
+            // One warp vote usually replaces two shuffles and a rescale.
+            rescale=__any_sync(0xffffffff,(peak-top)*logscale>6.f);
+            if(rescale)top=row_max(peak);
+        }else{
+            top=row_max(peak);
+            rescale=__any_sync(0xffffffff,top>mx[h]);
+        }
+        if(rescale){
+            float alpha=Lazy?fast_pow2((mx[h]-top)*logscale):exp2f((mx[h]-top)*logscale);
             den[h]*=alpha;
             #pragma unroll
             for(int j=0;j<D/8;j++){
@@ -230,15 +251,23 @@ __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
                 out.x[j][2*h+1]*=alpha;
             }
         }
-        float l=0,r=0;
+        float l=0,r=0,u=0,v=0;
         #pragma unroll
         for(int n=0;n<N/8;n++){
             float* x=s.x[n]+2*h;
-            x[0]=exp2f((x[0]-top)*logscale);
-            x[1]=exp2f((x[1]-top)*logscale);
-            l+=x[0];r+=x[1];
+            if constexpr(Lazy){
+                x[0]=fast_pow2((x[0]-top)*logscale);
+                x[1]=fast_pow2((x[1]-top)*logscale);
+                if(n&1){u+=x[0];v+=x[1];}
+                else {l+=x[0];r+=x[1];}
+            }else{
+                x[0]=exp2f((x[0]-top)*logscale);
+                x[1]=exp2f((x[1]-top)*logscale);
+                l+=x[0];r+=x[1];
+            }
         }
-        den[h]+=l+r;
+        if constexpr(Lazy)den[h]+=(l+r)+(u+v);
+        else den[h]+=l+r;
         mx[h]=top;
     }
 }
@@ -337,11 +366,11 @@ __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,T* dst,
     return cuda::device::barrier_arrive_tx(bar,1,4*64*D);
 }
 
-template<class T,int D,bool Causal>
+template<class T,int D,bool Causal,bool Lazy>
 __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtensorMap km,
                        const __grid_constant__ CUtensorMap vm,T* O){
     constexpr int N=64,Rows=128;
-    using Tile=ppg::tile::PairTile<T,D,N,true>;
+    using Tile=ppg::tile::PairTile<T,D,N,true,Lazy>;
     extern __shared__ __align__(128) unsigned char scratch[];
     unsigned offset=(-unsigned(__cvta_generic_to_shared(scratch)))&1023u;
     T* buf=reinterpret_cast<T*>(scratch+offset);
@@ -374,8 +403,8 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
         Acc<float,N> s{};
         tile.abt(s,p);
         if(!Causal||key+N<=q0+shift+1)
-            native_step<D,N,false>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
-        else native_step<D,N,true>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
+            native_step<D,N,false,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
+        else native_step<D,N,true,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
         Tile::ab(out,s,p+N*D);
     }
     if(!tid){bars[0].~Bar();bars[1].~Bar();}
@@ -391,17 +420,17 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
 }
 
 // A negative result means there was no launch and R3 can safely take over.
-template<class T,int D,bool Causal>
+template<class T,int D,bool Causal,bool Lazy>
 int run(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
     CUtensorMap km{},vm{};
     if(!encode<D>(km,k,d.B*d.Nkv)||!encode<D>(vm,v,d.B*d.Nkv))return -1;
     constexpr int bytes=4*64*D*sizeof(T)+1024;
     if constexpr(bytes>48*1024){
-        if(cudaFuncSetAttribute(attend<T,D,Causal>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
+        if(cudaFuncSetAttribute(attend<T,D,Causal,Lazy>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
             cudaGetLastError();return -1;
         }
     }
-    attend<T,D,Causal><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<T*>(o));
+    attend<T,D,Causal,Lazy><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<T*>(o));
     return cudaGetLastError()==cudaSuccess?0:1;
 }
 } // namespace bulk
@@ -414,7 +443,7 @@ cudaStream_t owner{};
 bool bound=false;
 bool use_r3(){
     const char* m=std::getenv("PP_ATTN_MODE");
-    return !m||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
+    return !m||!std::strcmp(m,"r5")||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
 }
 
 template<class T,int D,int N,int W,class Tile,bool Fast=false,bool Cache=false>
@@ -462,10 +491,12 @@ int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaS
         bool pipeline=!mode||std::strcmp(mode,"r3_alloc")!=0;
         if constexpr(!std::is_same_v<T,float>){
             if(pipeline&&d.Nq>=256&&d.Nkv>=1024&&float(d.scale)>0&&float(d.scale)<1e30f){
-                if((!mode||!std::strcmp(mode,"r4"))&&d.Nq%128==0&&d.Nkv%64==0&&
+                if((!mode||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4"))&&d.Nq%128==0&&d.Nkv%64==0&&
                    d.Nkv>=2048&&d.B*(d.Nq/128)>=512){
-                    int rc=d.causal?bulk::run<T,D,true>(d,q,k,v,o,st):bulk::run<T,D,false>(d,q,k,v,o,st);
-                    if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=%s\n",rc<0?"r3_fallback":"r4_bulk");
+                    bool lazy=(!mode||!std::strcmp(mode,"r5"))&&d.tol>=.01&&float(d.scale)>=0x1p-30f;
+                    int rc=lazy?(d.causal?bulk::run<T,D,true,true>(d,q,k,v,o,st):bulk::run<T,D,false,true>(d,q,k,v,o,st)):
+                                (d.causal?bulk::run<T,D,true,false>(d,q,k,v,o,st):bulk::run<T,D,false,false>(d,q,k,v,o,st));
+                    if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=%s\n",rc<0?"r3_fallback":lazy?"r5_bulk":"r4_bulk");
                     if(rc>=0)return rc;
                 }
                 if constexpr(D==64){
@@ -475,7 +506,7 @@ int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaS
             }
             if(d.Nq<=16)old=true;
         }else{
-            if((!mode||!std::strcmp(mode,"r4")||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
+            if((!mode||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4")||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
                 // 48 KiB at D=128 and 32 KiB at D=64, including Q.
                 constexpr int W=D==128?2:4;
                 return launch<T,D,32,W,ppg::tile::ResidualTile<D,32>,true,true>(d,q,k,v,o,st);

@@ -264,9 +264,19 @@ struct TensorTile {
 
 // Load two adjacent 8-column B fragments in a single warp instruction.
 // The K tile is already transposed logically. V needs ldmatrix.trans.
-template<class T,int D,int N,bool Striped=false>
+template<class T,int D,int N,bool Striped=false,bool Packed=false>
 struct PairTile : TensorTile<T,D,N> {
     using Base=TensorTile<T,D,N>;
+    __device__ static unsigned weights(float x,float y){
+        if constexpr(!Packed)return Base::pair(x,y);
+        unsigned bits;
+        // PTX packs the first source in the upper half of the register.
+        if constexpr(Base::bf)
+            asm("cvt.rn.bf16x2.f32 %0, %2, %1;":"=r"(bits):"f"(x),"f"(y));
+        else
+            asm("cvt.rn.f16x2.f32 %0, %2, %1;":"=r"(bits):"f"(x),"f"(y));
+        return bits;
+    }
     __device__ static int index(int r,int c){
         if constexpr(Striped)return (c/64)*N*64+r*64+((c%64)^((r&7)*8));
         return Base::offset(r,c);
@@ -293,7 +303,7 @@ struct PairTile : TensorTile<T,D,N> {
             #pragma unroll
             for(int j=0;j<4;j++){
                 const float* x=p.x[2*k+(j>>1)]+2*(j&1);
-                a.x[j]=Base::pair(x[0],x[1]);
+                a.x[j]=weights(x[0],x[1]);
             }
             #pragma unroll
             for(int n=0;n<D/16;n++){

@@ -1,0 +1,7 @@
+case b17: attention B=4 Nq=2048 Nkv=2048 D=64 fp32 causal=0 scale=0.125 tol=0.0001
+run 1: 0.185 ms, max err 6.776e-08 at (3,398,55)
+run 2: 0.185 ms, max err 6.776e-08 at (3,398,55)
+run 3: 0.184 ms, max err 6.776e-08 at (3,398,55)
+time: 0.185 0.185 0.184 ms, median 0.185 ms, limit 1.000 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b17 status=AC err=6.776e-08 at=(3,398,55) time_ms=0.185 limit_ms=1.000 workspace_mib=40.0

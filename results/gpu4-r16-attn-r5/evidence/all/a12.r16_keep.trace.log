@@ -1,0 +1,15 @@
+case a12: gemm M=6144 N=6144 K=6144 op=NN fp32->fp32 lda=6144 ldb=6144 ldc=6144 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=r16_medium split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=6144 bk=128 stages=2 fast64=0
+PP_GEMM path=r16_medium split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=6144 bk=128 stages=2 fast64=0
+PP_GEMM path=r16_medium split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=6144 bk=128 stages=2 fast64=0
+PP_GEMM path=r16_medium split=1
+PP_GEMM r10 q=0 moduli=6 slab_rows=6144 bk=128 stages=2 fast64=0
+run 1: 6.031 ms, max err 3.509e-07 at (0,2228,4279)
+run 2: 6.046 ms, max err 3.509e-07 at (0,2228,4279)
+run 3: 6.038 ms, max err 3.509e-07 at (0,2228,4279)
+time: 6.031 6.046 6.038 ms, median 6.038 ms, limit 25.000 ms
+workspace: 704.0 MiB (limit 4096 MiB)
+RESULT case=a12 status=AC err=3.509e-07 at=(0,2228,4279) time_ms=6.038 limit_ms=25.000 workspace_mib=704.0

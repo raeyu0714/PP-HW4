@@ -1,0 +1,3 @@
+category,case_count,baseline_mode,baseline_sum_case_medians_ms,candidate_mode,candidate_sum_case_medians_ms,change_percent
+a,32,r15_keep,189.1135,r16_keep,168.6685,-10.81
+b,28,r4,39.5225,r5,38.5340,-2.50

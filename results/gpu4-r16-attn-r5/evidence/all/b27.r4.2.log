@@ -1,0 +1,7 @@
+case b27: attention B=8 Nq=777 Nkv=12345 D=64 fp32 causal=1 scale=0.125 tol=0.0001
+run 1: 0.823 ms, max err 2.891e-06 at (2,659,11)
+run 2: 0.811 ms, max err 2.891e-06 at (2,659,11)
+run 3: 0.816 ms, max err 2.891e-06 at (2,659,11)
+time: 0.823 0.811 0.816 ms, median 0.816 ms, limit 5.900 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b27 status=AC err=2.891e-06 at=(2,659,11) time_ms=0.816 limit_ms=5.900 workspace_mib=40.0

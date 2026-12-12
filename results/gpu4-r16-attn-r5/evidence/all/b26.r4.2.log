@@ -1,0 +1,7 @@
+case b26: attention B=2 Nq=4097 Nkv=4097 D=128 bf16 causal=0 scale=0.0883883 tol=0.02
+run 1: 0.190 ms, max err 3.424e-03 at (1,2714,79)
+run 2: 0.190 ms, max err 3.424e-03 at (1,2714,79)
+run 3: 0.190 ms, max err 3.424e-03 at (1,2714,79)
+time: 0.190 0.190 0.190 ms, median 0.190 ms, limit 3.100 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b26 status=AC err=3.424e-03 at=(1,2714,79) time_ms=0.190 limit_ms=3.100 workspace_mib=40.0

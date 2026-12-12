@@ -1,0 +1,7 @@
+case b21: attention B=32 Nq=1 Nkv=32768 D=128 fp16 causal=1 scale=0.0883883 tol=0.02
+run 1: 0.334 ms, max err 2.711e-06 at (4,0,20)
+run 2: 0.338 ms, max err 2.711e-06 at (4,0,20)
+run 3: 0.343 ms, max err 2.711e-06 at (4,0,20)
+time: 0.334 0.338 0.343 ms, median 0.338 ms, limit 4.500 ms
+workspace: 40.0 MiB (limit 1024 MiB)
+RESULT case=b21 status=AC err=2.711e-06 at=(4,0,20) time_ms=0.338 limit_ms=4.500 workspace_mib=40.0

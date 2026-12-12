@@ -40,23 +40,23 @@ template<class T>T __shfl_sync(unsigned,T v,int src,int width){return shuffle(v,
 template<class T>T __shfl_down_sync(unsigned,T v,int d){return shuffle(v,std::min(31,threadIdx.x+d));}
 namespace ppg {
 template<class T>T quantize(double v){return T(v);}
-''' + s[s.index('template<typename T> __device__ __forceinline__ T madd'):s.index('// Compute one thread')] + s[s.index('template<class T> __device__ __forceinline__ T warp_sum'):s.index('// Shared register')] + 'namespace ppg::tile {\n' +s[s.index('template<class F,int N> struct Acc'):s.index('template<class T,int D,int N>\nstruct TensorTile')] + s[s.index('// SIMT uses'):] + a[a.index('using ppg::tile::Acc'):a.index('template<class T,int D,int N,int W,class Tile>')] + r'''
+''' + s[s.index('template<typename T> __device__ __forceinline__ T madd'):s.index('// Compute one thread')] + s[s.index('template<class T> __device__ __forceinline__ T warp_sum'):s.index('// Shared register')] + 'namespace ppg::tile {\n' +s[s.index('template<class F,int N> struct Acc'):s.index('template<class T,int D,int N>\nstruct TensorTile')] + s[s.index('// SIMT uses'):] + a[a.index('using ppg::tile::Acc'):a.index('template<class T,int D,int N,int W,class Tile')] + r'''
 template<class Body>void run(int threads, Body f){
     std::barrier sync(threads);block=&sync;blockDim.x=threads;
     std::vector<std::thread> group;
     for(int i=0;i<threads;i++)group.emplace_back([&,i]{threadIdx.x=i;f();});
     for(auto& t:group)t.join();
 }
-template<int D,int N,bool Causal,class F>void check(int nq,int nk,int splits){
+template<int D,int N,bool Causal,class F,bool Fast=false>void check(int nq,int nk,int splits){
     pp_attn_desc d{1,nq,nk,D,0,Causal,1./sqrt(D),0};
     std::vector<float> q(nq*D),k(nk*D),v(nk*D),o(nq*D,NAN);
     std::vector<F> tmp(nq*splits*(D+2),NAN);
     std::mt19937 rng(99);
     for(auto ptr:{&q,&k,&v})for(float& x:*ptr)x=int(rng())*0x1p-31f;
-    gridDim.z=splits;
+    gridDim.z=splits;gridDim.x=(nq+15)/16;
     for(int a=0;a<nq;a+=16)for(int z=0;z<splits;z++){
         blockIdx={a/16,0,z};
-        run(32,[&]{forward<float,D,N,1,Causal,ppg::tile::SimtTile<float,D,N,F>>(d,q.data(),k.data(),v.data(),o.data(),splits==1?nullptr:tmp.data());});
+        run(32,[&]{forward<float,D,N,1,Causal,ppg::tile::SimtTile<float,D,N,F,Fast>,Fast,Fast>(d,q.data(),k.data(),v.data(),o.data(),splits==1?nullptr:tmp.data());});
     }
     if(splits>1)for(int i=0;i<nq;i++){
         blockIdx={i,0,0};
@@ -80,6 +80,11 @@ template<int D,int N,bool Causal,class F>void check(int nq,int nk,int splits){
     assert(worst<1e-6);
 }
 int main(){
+    check<64,16,true,float,true>(17,18,2);
+    check<128,16,true,float,true>(33,51,3);
+    check<128,16,false,float,true>(3,35,2);
+    check<64,32,true,float,true>(15,67,1);
+    check<64,64,false,float,true>(3,133,2);
     check<64,16,true,double>(17,18,2);
     check<128,16,false,double>(3,35,2);
     check<64,32,true,float>(15,67,1);

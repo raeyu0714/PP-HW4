@@ -1,3 +1,8 @@
+# PP-HW4 — Attention R2 and GEMM R13
+
+See [GPU4_R2.md](GPU4_R2.md) for the new branch defaults, paired GPU4 runs and limitations.
+The historical notes below describe earlier revisions.
+
 # PP-HW4 — HW4-b R1 on R12
 
 See [HW4B.md](HW4B.md) for the fused attention design, shared device API and GPU4 checks.

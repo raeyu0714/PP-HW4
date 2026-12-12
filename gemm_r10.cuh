@@ -89,10 +89,11 @@ __global__ void reconstruct_lazy(pp_gemm_desc d,const int* raw,void* C,const Sca
     }
 }
 
-template<bool LEADER>
+template<bool LEADER,bool Wide=false>
 __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                     const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,int* raw){
-    constexpr int BM=128,BN=64,AS=BM*64,BS=BN*64;
+    // Wide: 32x64 outputs per warp. Keep BK128 to amortize TMA setup.
+    constexpr int BM=128,BN=Wide?128:64,AS=BM*64,BS=BN*64,WN=BN/16;
     extern __shared__ __align__(512) unsigned char smem[];
     auto* As=reinterpret_cast<unsigned char (*)[2][AS]>(smem);
     auto* Bs=reinterpret_cast<unsigned char (*)[2][BS]>(smem+4*AS);
@@ -101,11 +102,11 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     __shared__ Bar bars[2];
     if(threadIdx.x==0){init(&bars[0],LEADER?1:blockDim.x);init(&bars[1],LEADER?1:blockDim.x);cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);}
     __syncthreads();
-    int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*32,wc=w%2*32;
+    int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*32,wc=w%2*(BN/2);
     int local=blockIdx.y*BM,row=row0+local,col=blockIdx.x*BN,mod=blockIdx.z;
     int ar=wr+(lane&15),ak=(lane>>4)*16,br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
-    int ra=row+mod*d.M,rb=col+mod*d.N,acc[2][4][4]={};
+    int ra=row+mod*d.M,rb=col+mod*d.N,acc[2][WN][4]={};
     // With one participant, only the issuer needs a token. The CTA
     // rendezvous publishes completed loads and protects buffer reuse.
     const bool participant=!LEADER||threadIdx.x==0;
@@ -125,7 +126,7 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                 auto a0=r6::frag_a(r8::addr<true>(sa+(2*buf+p)*AS,ar,kk*32+ak));
                 auto a1=r6::frag_a(r8::addr<true>(sa+(2*buf+p)*AS,ar+16,kk*32+ak));
                 #pragma unroll
-                for(int n=0;n<2;n++){
+                for(int n=0;n<WN/2;n++){
                     auto b=r6::frag_a(r8::addr<true>(sb+(2*buf+p)*BS,br+16*n,kk*32+bk));
                     v3::BRegs b0{{b.x[0],b.x[1]}},b1{{b.x[2],b.x[3]}};
                     v3::mma_i(acc[0][2*n],a0,b0);v3::mma_i(acc[1][2*n],a1,b0);
@@ -138,20 +139,24 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     }
     if(threadIdx.x==0){bars[0].~Bar();bars[1].~Bar();}
     #pragma unroll
-    for(int a=0;a<2;a++)for(int n=0;n<4;n++)for(int z=0;z<4;z++){
+    for(int a=0;a<2;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z+=(Wide?2:1)){
         int i=local+wr+16*a+lane/4+(z>=2?8:0),j=col+wc+8*n+(lane%4)*2+(z&1);
-        raw[(int64_t(mod)*rows+i)*d.N+j]=acc[a][n][z];
+        // N and j are even, and the partial buffer starts on a 256B boundary.
+        auto dst=raw+(int64_t(mod)*rows+i)*d.N+j;
+        if constexpr(Wide)*reinterpret_cast<int2*>(dst)=make_int2(acc[a][n][z],acc[a][n][z+1]);
+        else *dst=acc[a][n][z];
     }
 }
 
-template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false>
+template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
+    if constexpr(Wide)if(d.N%128)return false;
     if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||
        (d.typeC!=PP_FP64&&d.typeC!=PP_FP32)||d.batch!=1||d.M%128||d.N%64||
        d.K<64||d.K>65536||!std::isfinite(d.tol)||
        (d.tol<1e-13||d.tol>=.001||(d.typeC==PP_FP32&&d.tol<1e-5))||
        !std::isfinite(d.alpha)||!std::isfinite(d.beta)||2.0*d.M*d.N*d.K<2e8)return false;
-    constexpr size_t BUDGET=3ull<<30,SLAB=256ull<<20;
+    constexpr size_t BUDGET=3ull<<30,SLAB=(Wide?768ull:256ull)<<20;
     constexpr int BK=128;
     int kp=divup(d.K,BK)*BK;
     if(int64_t(d.K)*127*127>2147483647ll)return false;
@@ -188,10 +193,10 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     auto* a=static_cast<signed char*>(r5::arena);auto* b=a+pa;auto* partial=reinterpret_cast<int*>(b+pb);
     CUtensorMap ma{},mb{};
     if(!r8::map2d<true>(ma,a,kp,uint64_t(plan.n)*d.M,kp,128)||
-       !r8::map2d<true>(mb,b,kp,uint64_t(plan.n)*d.N,kp,64))return false;
+       !r8::map2d<true>(mb,b,kp,uint64_t(plan.n)*d.N,kp,Wide?128:64))return false;
     // 48 KiB operand storage plus static barriers needs explicit opt-in.
-    constexpr int SHMEM=4*(128+64)*64;
-    if(cudaFuncSetAttribute(crt_pipe<LEADER>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
+    constexpr int BN=Wide?128:64,SHMEM=4*(128+BN)*64;
+    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
     if constexpr(RADIUS){
         r12::pack_radius<<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,COMPACT);
         r12::pack_radius<<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,COMPACT);
@@ -206,7 +211,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=2 fast64=%d\n",q,plan.n,rows,int(FAST64));
     for(int r=0;r<d.M;r+=rows){
         int n=std::min(rows,d.M-r);
-        crt_pipe<LEADER><<<dim3(d.N/64,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial);
+        crt_pipe<LEADER,Wide><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial);
         int64_t count=int64_t(n)*d.N;
         if constexpr(FAST64) r9::reconstruct64<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
         else if constexpr(LAZY) reconstruct_lazy<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
@@ -216,11 +221,17 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
 }
 
 
-template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false>
 __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                           const __grid_constant__ CUtensorMap mb,void* C,const int* ea,const int* eb){
-    constexpr int BM=BALANCED?64:128,BN=BALANCED?64:32,WA=BALANCED?1:2,WN=BALANCED?4:2,AS=BM*64,BS=BN*64;
-    __shared__ __align__(512) unsigned char As[2][2][AS],Bs[2][2][BS];
+    constexpr int BM=BALANCED?64:128,BN=(Wide||BALANCED)?64:32,WA=BALANCED?1:2,WN=(Wide||BALANCED)?4:2,AS=BM*64,BS=BN*64;
+    // Leave the baseline's staging static. The wider variant needs
+    // opt-in dynamic storage for 48 KiB plus the two static barriers.
+    extern __shared__ __align__(512) unsigned char smem[];
+    __shared__ __align__(512) unsigned char fixed[Wide?1:4*(AS+BS)];
+    auto* storage=Wide?smem:fixed;
+    auto* As=reinterpret_cast<unsigned char (*)[2][AS]>(storage);
+    auto* Bs=reinterpret_cast<unsigned char (*)[2][BS]>(storage+4*AS);
     using Bar=r8::Bar;
     #pragma nv_diag_suppress static_var_with_dynamic_init
     __shared__ Bar bars[2];
@@ -292,9 +303,9 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
     }
 }
 
-template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false>
 bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
-    constexpr int BM=BALANCED?64:128,BN=BALANCED?64:32;
+    constexpr int BM=BALANCED?64:128,BN=(Wide||BALANCED)?64:32;
     if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%BM||d.N%BN||d.K%32||
        d.K<64||d.K>16384||!std::isfinite(d.tol)||d.tol<1e-5||d.tol>=.001||
        (d.typeC!=PP_FP32&&d.typeC!=PP_FP64)||!std::isfinite(d.alpha)||!std::isfinite(d.beta)||
@@ -312,18 +323,28 @@ bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,co
     CUtensorMap ma{},mb{};
     if(!r8::map2d<true>(ma,a,uint64_t(d.K)*2,2ull*d.M,uint64_t(d.K)*2,JOIN?2*BM:BM)||
        !r8::map2d<true>(mb,b,uint64_t(d.K)*2,2ull*d.N,uint64_t(d.K)*2,JOIN?2*BN:BN))return false;
+    constexpr int bytes=4*(BM+BN)*64;
+    if constexpr(Wide){
+        if(cudaFuncSetAttribute(mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide>,
+                cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
+            cudaGetLastError();return false;
+        }
+    }
     if(cudaMemsetAsync(flag,0,4,st)!=cudaSuccess)return false;
     r1_a2::pack_fast<2,(JOIN?BM:0)><<<d.M,256,0,st>>>(d,A,a,ea,flag,true,eps);
     r1_a2::pack_fast<2,(JOIN?BN:0)><<<d.N,256,0,st>>>(d,B,b,eb,flag,false,eps);
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
        cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
     log_path(label);
-    mixed_pipe<SEG,BALANCED,LEADER,JOIN><<<dim3(d.N/BN,d.M/BM),256,0,st>>>(d,ma,mb,C,ea,eb);
+    mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide><<<dim3(d.N/BN,d.M/BM),256,(Wide?bytes:0),st>>>(d,ma,mb,C,ea,eb);
     return true;
 }
 
 bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     if(d.M<=0||d.N<=0||d.K<=0)return false;
+    if(same(mode,"r13_compact"))return crt<false,true,true,true,true,true>(d,A,B,C,st,mode);
+    if(same(mode,"r13_radius"))return crt<false,true,true,true,false,true>(d,A,B,C,st,mode);
+    if(same(mode,"r13_mixed"))return mixed<64,false,true,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r12_compact"))return crt<false,true,true,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r12_radius"))return crt<false,true,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r12_join"))return mixed<64,false,true,true>(d,A,B,C,st,mode);

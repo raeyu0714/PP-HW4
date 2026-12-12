@@ -282,8 +282,23 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r12_keep";
-    // R12 is the branch default. Explicit historical policies remain available.
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r13_keep";
+    // The two optional policies isolate changes to strict and mixed paths.
+    if(same(mode,"r13_keep")||same(mode,"r13_strict")||same(mode,"r13_float")){
+        const double work=2.0*d.M*d.N*d.K;
+        if(d.batch==1&&d.M>0&&d.N>0&&d.K>0&&d.M%128==0){
+            if(!same(mode,"r13_float")&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
+               d.N%128==0&&std::min(d.M,d.N)>=1024&&d.K>=512&&
+               work>=1e11&&d.tol>=1e-13&&d.tol<1e-5){
+                if(r10::dispatch("r13_compact",d,A,B,C,st)||
+                   r10::dispatch("r13_radius",d,A,B,C,st))return cudaGetLastError()==cudaSuccess?0:1;
+            }
+            if(!same(mode,"r13_strict")&&d.N%64==0&&d.K%32==0&&work>=1e11&&
+               d.tol>=1e-5&&d.tol<.001&&r10::dispatch("r13_mixed",d,A,B,C,st))
+                return cudaGetLastError()==cudaSuccess?0:1;
+        }
+        mode="r12_keep";
+    }
     if(same(mode,"r12_keep")||same(mode,"r11_keep")||same(mode,"r10_keep")||same(mode,"r10_balanced")){
         const bool r12mode=same(mode,"r12_keep");
         const bool r11=same(mode,"r11_keep");

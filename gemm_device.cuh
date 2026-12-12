@@ -262,14 +262,68 @@ struct TensorTile {
     }
 };
 
+// Load two adjacent 8-column B fragments in a single warp instruction.
+// The K tile is already transposed logically. V needs ldmatrix.trans.
+template<class T,int D,int N>
+struct PairTile : TensorTile<T,D,N> {
+    using Base=TensorTile<T,D,N>;
+    static_assert(N%16==0 && D%16==0);
+    __device__ void abt(Acc<float,N>& s,const T* b) const {
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int k=0;k<D/16;k++){
+            #pragma unroll
+            for(int n=0;n<N/16;n++){
+                int pos=Base::offset(16*n+(lane&7)+8*(lane>>4),16*k+8*((lane>>3)&1));
+                auto f=frag_a(static_cast<unsigned>(__cvta_generic_to_shared(b+pos)));
+                mma_f<Base::bf>(s.x[2*n],this->q[k],BRegs{{f.x[0],f.x[1]}});
+                mma_f<Base::bf>(s.x[2*n+1],this->q[k],BRegs{{f.x[2],f.x[3]}});
+            }
+        }
+    }
+    __device__ static void ab(Acc<float,D>& o,const Acc<float,N>& p,const T* v){
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int k=0;k<N/16;k++){
+            ARegs a;
+            #pragma unroll
+            for(int j=0;j<4;j++){
+                const float* x=p.x[2*k+(j>>1)]+2*(j&1);
+                a.x[j]=Base::pair(x[0],x[1]);
+            }
+            #pragma unroll
+            for(int n=0;n<D/16;n++){
+                int pos=Base::offset(16*k+(lane&15),16*n+8*(lane>>4));
+                unsigned ptr=static_cast<unsigned>(__cvta_generic_to_shared(v+pos));
+                ARegs f;
+                asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0,%1,%2,%3}, [%4];"
+                    :"=r"(f.x[0]),"=r"(f.x[1]),"=r"(f.x[2]),"=r"(f.x[3]):"r"(ptr));
+                mma_f<Base::bf>(o.x[2*n],a,BRegs{{f.x[0],f.x[1]}});
+                mma_f<Base::bf>(o.x[2*n+1],a,BRegs{{f.x[2],f.x[3]}});
+            }
+        }
+    }
+};
+
 // SIMT uses the same lane layout. Accumulate in double for tight FP32 cases.
-template<class T,int D,int N,class Real>
+template<class T,int D,int N,class Real,bool Cache=false>
 struct SimtTile {
     using F=Real;
     static constexpr int pitch=D+1;
     const T* q;
     int valid;
     __device__ void load(const T* a,int rows){q=a;valid=rows;}
+    __device__ void cache_query(T* sm,const T* a,int rows){
+        for(int i=threadIdx.x&31;i<16*D;i+=32){
+            int r=i/D,c=i%D;
+            sm[r*D+(c^r)]=r<rows?a[i]:T(0);
+        }
+        q=sm;valid=16;
+    }
+    __device__ F query(int r,int k) const {
+        if constexpr(Cache)return F(q[r*D+(k^r)]);
+        else return r<valid?F(q[r*D+k]):0;
+    }
     __device__ static void stage(T* sm,const T* src,int rows){
         for(int i=threadIdx.x;i<N*D;i+=blockDim.x)
             sm[i+i/D]=i/D<rows?src[i]:T(0.0f);
@@ -279,8 +333,8 @@ struct SimtTile {
         int lane=threadIdx.x&31;
         #pragma unroll 4
         for(int k=0;k<D;k++){
-            F a0=lane/4<valid?F(q[lane/4*D+k]):0;
-            F a1=lane/4+8<valid?F(q[(lane/4+8)*D+k]):0;
+            F a0=query(lane/4,k);
+            F a1=query(lane/4+8,k);
             #pragma unroll
             for(int n=0;n<N/8;n++){
                 #pragma unroll

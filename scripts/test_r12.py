@@ -35,7 +35,7 @@ void finish(pp_gemm_desc,void* p,int,int,int,double x){*static_cast<double*>(p)=
 namespace v2 {
 double operand(pp_gemm_desc,const void* src,bool,int,int,int k){return static_cast<const double*>(src)[k];}
 }
-''' + r3[r3.index('namespace r3 {'):r3.index('template<bool DIRECT>')] + r3[r3.index('bool choose_plan'):r3.index('template<bool ASYNC,bool DIRECT>',r3.index('bool choose_plan'))] + '}\n' + r12 + r10[r10.index('struct WideSum'):r10.index('template<bool LEADER>')] + r'''
+''' + r3[r3.index('namespace r3 {'):r3.index('template<bool DIRECT>')] + r3[r3.index('bool choose_plan'):r3.index('template<bool ASYNC,bool DIRECT>',r3.index('bool choose_plan'))] + '}\n' + r12 + r10[r10.index('struct WideSum'):r10.index('template<bool LEADER,')] + r'''
 int main(){
     std::mt19937 rng(1234);
     int checked=0,rejected=0,fewer=0,equal=0,more=0;
@@ -110,7 +110,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     '-fno-sanitize-recover=all','-x','c++','-','-o',exe],
                    input=src,text=True,check=True)
     subprocess.run([exe], check=True)
-for tile in (32,128):
+for tile in (32,64,128):
     for tiles in (1,2,7,64):
         rows = set()
         for r in range(tile*tiles):

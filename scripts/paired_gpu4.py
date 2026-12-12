@@ -1,4 +1,4 @@
-"""Pair the measured R1/R12 policies with R2/R13 on one GPU allocation."""
+"""Compare two GEMM and attention policies on one GPU allocation."""
 import argparse
 import csv
 import hashlib
@@ -15,15 +15,28 @@ parser.add_argument('out',type=Path)
 parser.add_argument('--suite',choices=['focus','b','a','both'],default='focus')
 parser.add_argument('--attention',choices=['r2','narrow'],default='r2')
 parser.add_argument('--gemm',choices=['r13_keep','r13_strict','r13_float'],default='r13_keep')
+parser.add_argument('--arch',action='store_true',help='R13 vs R15 and R3 vs R4, using unset defaults for candidates')
+parser.add_argument('--trials',type=int,default=None)
 args = parser.parse_args()
+if args.trials is None:
+    args.trials=6 if args.arch else 2
+if args.trials<2 or args.trials%2:
+    parser.error('Choose an even number of trials >= 2')
+if args.arch and (args.gemm!='r13_keep' or args.attention!='r2'):
+    parser.error('--arch selects its own modes')
 modes = {'b':('r1',args.attention), 'a':('r12_keep',args.gemm)}
+if args.arch:
+    modes={'a':('r13_keep','r15_keep'),'b':('r3','r4')}
 cases = [f'{k}{i:02}' for k,n in [('b',28),('a',32)] if args.suite in (k,'both')
          for i in range(1,n+1)]
 if args.suite=='focus':
     cases = 'b03 b13 b14 b15 b16 b18 b20 b24 b27 a09 a10 a11 a12 a13 a14 a15 a17 a18 a19 a20'.split()
+    if args.arch:
+        cases.extend(['a16','a22','a27'])
 files = ['gemm.cu','gemm_device.cuh']+(['attn.cu'] if 'b' in {c[0] for c in cases} else [])
 files += sorted({'hw4'+c[0] for c in cases})
-for name in files+[f'testcases/{c}.case' for c in cases]:
+files += [f'testcases/{c}.case' for c in cases]
+for name in files:
     if not Path(name).is_file():
         parser.error('Missing '+name)
 args.out.mkdir(parents=True)
@@ -34,9 +47,12 @@ with (args.out/'sha256.txt').open('w') as f:
 def run(case,mode,trial):
     key=case[0]
     env=os.environ.copy()
-    for name in ['PP_GEMM_MODE','PP_ATTN_MODE','PP_GEMM_TRACE']:
+    for name in ['PP_GEMM_MODE','PP_ATTN_MODE','PP_GEMM_TRACE','PP_ATTN_TRACE']:
         env.pop(name,None)
-    env['PP_GEMM_MODE' if key=='a' else 'PP_ATTN_MODE']=mode
+    if not args.arch or mode!=modes[key][1]:
+        env['PP_GEMM_MODE' if key=='a' else 'PP_ATTN_MODE']=mode
+    if trial=='trace':
+        env['PP_GEMM_TRACE' if key=='a' else 'PP_ATTN_TRACE']='1'
     path=args.out/f'{case}.{mode}.{trial}.log'
     with path.open('w') as f:
         try:
@@ -45,10 +61,16 @@ def run(case,mode,trial):
         except subprocess.TimeoutExpired:
             rc=124
     s=path.read_text(errors='replace')
+    if trial=='trace':
+        paths=set(re.findall(r'PP_(?:ATTN|GEMM) path=(\w+)',s))
+        return paths if rc==0 else set()
     hit=re.findall(r'^RESULT case=(\S+) status=(\S+).*?\btime_ms=([\d.eE+-]+)',s,re.M)
     status,ms='CHECK_LOG',None
     if len(hit)==1 and hit[0][0]==case:
-        status,ms=hit[0][1],float(hit[0][2])
+        try:
+            status,ms=hit[0][1],float(hit[0][2])
+        except ValueError:
+            pass
     raw.writerow([case,mode,trial,rc,status,ms,path.name])
     log.flush()
     if rc or status!='AC' or ms is None or not math.isfinite(ms) or ms<=0:
@@ -57,16 +79,19 @@ def run(case,mode,trial):
 
 totals={}
 failed=set()
+route_errors=[]
+expected={'b13','b14','b15','b16','a09','a10','a11','a12','a14','a17','a20','a22'}
 with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples.csv').open('w',newline='') as log:
     raw=csv.writer(log)
     raw.writerow(['case','mode','trial','exit','status','ms','log'])
     out=csv.writer(summary)
-    out.writerow(['case','base','candidate','base_ms','candidate_ms','ratio'])
+    out.writerow(['case','base','candidate','base_ms','candidate_ms','ratio','base_mad_ms','candidate_mad_ms','trace_paths'])
     for case in cases:
         key=case[0]
         pair=modes[key]
         values={m:[] for m in pair}
-        for trial,order in enumerate([pair,pair[::-1]],1):
+        for trial in range(1,args.trials+1):
+            order=pair if trial%2 else pair[::-1]
             for m in order:
                 values[m].append(run(case,m,trial))
         med=[statistics.median(values[m]) if None not in values[m] else None for m in pair]
@@ -76,6 +101,17 @@ with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples
             prev=totals.get(key,[0.,0.])
             totals[key]=[x+y for x,y in zip(prev,med)]
         row=[case,*pair,*med,med[1]/med[0] if None not in med else '']
+        for m,x in zip(pair,med):
+            row.append(statistics.median(abs(v-x) for v in values[m]) if x is not None else '')
+        if args.arch and case in expected:
+            paths=run(case,pair[1],'trace')
+            allowed=({'r4_bulk'} if key=='b' else {'r14_skinny16'} if case=='a22' else
+                     {'r15_mixed'} if int(case[1:])<=12 else {'r15_compact','r15_radius'})
+            if not paths or not paths<=allowed:
+                route_errors.append(case)
+            row.append('|'.join(sorted(paths)) or 'CHECK_LOG')
+        else:
+            row.append('')
         out.writerow(row)
         summary.flush()
         print(*row,flush=True)
@@ -85,4 +121,9 @@ for k in sorted({c[0] for c in cases}):
     else:
         base,new=totals[k]
         print(k,args.suite,f'{base:.4f} -> {new:.4f} ms ({100*(new/base-1):+.2f}%)')
-sys.exit(int(bool(failed)))
+        if args.arch and args.suite!='focus':
+            target=150 if k=='a' else 30
+            print(k,'below',target,'ms',new<target)
+if route_errors:
+    print('Inspect candidate trace logs for fallback or failed launch:',*route_errors)
+sys.exit(int(bool(failed or route_errors)))

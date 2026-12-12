@@ -282,9 +282,10 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r14_keep";
-    if(same(mode,"r14_keep")||same(mode,"r14_strict")||same(mode,"r14_float")||same(mode,"r14_skinny")){
-        bool all=same(mode,"r14_keep");
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r15_keep";
+    const bool next=same(mode,"r15_keep")||same(mode,"r15_strict")||same(mode,"r15_float");
+    if(next||same(mode,"r14_keep")||same(mode,"r14_strict")||same(mode,"r14_float")||same(mode,"r14_skinny")){
+        bool all=same(mode,"r14_keep")||same(mode,"r15_keep");
         double work=2.0*d.M*d.N*d.K;
         if(d.batch==1&&d.M>0&&d.N>0&&d.K>0&&std::isfinite(d.alpha)&&std::isfinite(d.beta)){
             if((all||same(mode,"r14_skinny"))&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
@@ -296,12 +297,12 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
                 return cudaGetLastError()==cudaSuccess?0:1;
             }
             if(work>=1e11&&d.M%128==0){
-                if((all||same(mode,"r14_strict"))&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
+                if((all||same(mode,"r15_strict")||same(mode,"r14_strict"))&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
                    d.N%128==0&&std::min(d.M,d.N)>=1024&&d.K>=512&&d.tol>=1e-13&&d.tol<1e-5&&
-                   (r10::dispatch("r14_compact",d,A,B,C,st)||r10::dispatch("r14_radius",d,A,B,C,st)))
+                   (r10::dispatch(next?"r15_compact":"r14_compact",d,A,B,C,st)||r10::dispatch(next?"r15_radius":"r14_radius",d,A,B,C,st)))
                     return cudaGetLastError()==cudaSuccess?0:1;
-                if((all||same(mode,"r14_float"))&&d.N%64==0&&d.K%32==0&&
-                   d.tol>=1e-5&&d.tol<.001&&r10::dispatch("r14_mixed",d,A,B,C,st))
+                if((all||same(mode,"r15_float")||same(mode,"r14_float"))&&d.N%64==0&&d.K%32==0&&
+                   d.tol>=1e-5&&d.tol<.001&&r10::dispatch(next?"r15_mixed":"r14_mixed",d,A,B,C,st))
                     return cudaGetLastError()==cudaSuccess?0:1;
             }
         }

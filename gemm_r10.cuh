@@ -117,15 +117,18 @@ struct WideSum {
 // For each CRT term t*(M/P), accumulate a lower bound on t/P in Q24.
 // The total discarded fraction is below 16*251/2^24 < 1, so at most
 // one conditional subtraction remains. The first 12 plans fit 96 bits.
-template<int Words>
+template<int Words,bool Reduced=false>
 struct QuotientSum {
     unsigned long long limb[Words];
     unsigned fraction;
 
     template<int P>
     __device__ __forceinline__ void add(int dot,unsigned inv,r3::U128 coeff){
-        int r=dot%P;
-        if(r<0)r+=P;
+        int r=dot;
+        if constexpr(!Reduced){
+            r=dot%P;
+            if(r<0)r+=P;
+        }
         unsigned t=(unsigned(r)*inv)%P;
         fraction+=t*((1u<<24)/P);
         #pragma unroll
@@ -153,8 +156,8 @@ struct QuotientSum {
     }
 };
 
-template<class Scale,class Sum=WideSum>
-__global__ void reconstruct_lazy(pp_gemm_desc d,const int* raw,void* C,const Scale* ea,const Scale* eb,r3::Plan plan,int row0,int rows){
+template<class Scale,class Sum=WideSum,class Raw=int>
+__global__ void reconstruct_lazy(pp_gemm_desc d,const Raw* raw,void* C,const Scale* ea,const Scale* eb,r3::Plan plan,int row0,int rows){
     int64_t plane=int64_t(rows)*d.N;
     for(int64_t idx=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;idx<plane;idx+=int64_t(gridDim.x)*blockDim.x){
         Sum sum{};
@@ -185,9 +188,37 @@ __global__ void reconstruct_lazy(pp_gemm_desc d,const int* raw,void* C,const Sca
     }
 }
 
-template<bool LEADER,bool Wide=false>
+// The INT8 product is bounded by 65536*127^2. Bias by a multiple
+// of p so unsigned arithmetic covers negative and positive products.
+// A floor reciprocal underestimates the quotient by at most one.
+struct Reducer {unsigned p,bias,recip;};
+struct Reducers {Reducer plane[16];};
+inline Reducers make_reducers(const r3::Plan& plan){
+    Reducers result{};
+    for(int i=0;i<plan.n;i++){
+        unsigned p=plan.mod[i];
+        result.plane[i]={p,(0x7fffffffu/p)*p,unsigned((1ull<<32)/p)};
+    }
+    return result;
+}
+__device__ __forceinline__ unsigned residue_byte(int dot,Reducer m){
+    unsigned x=unsigned(dot)+m.bias;
+    unsigned r=x-__umulhi(x,m.recip)*m.p;
+    return r>=m.p?r-m.p:r;
+}
+
+// Within each group of eight M tiles, visit the same B tile first.
+// The last group can be short. The grid is still rectangular.
+__device__ __forceinline__ void grouped_tile(int& y,int& x,int ny,int nx){
+    int first=(y/8)*8,h=min(8,ny-first);
+    int linear=(y-first)*nx+x;
+    y=first+linear%h;
+    x=linear/h;
+}
+
+template<bool LEADER,bool Wide=false,bool Byte=false,class Meta=int>
 __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
-                    const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,int* raw){
+                    const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,int* raw,const __grid_constant__ Meta meta){
     // Wide: 32x64 outputs per warp. Keep BK128 to amortize TMA setup.
     constexpr int BM=128,BN=Wide?128:64,AS=BM*64,BS=BN*64,WN=BN/16;
     extern __shared__ __align__(512) unsigned char smem[];
@@ -199,7 +230,9 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     if(threadIdx.x==0){init(&bars[0],LEADER?1:blockDim.x);init(&bars[1],LEADER?1:blockDim.x);cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);}
     __syncthreads();
     int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*32,wc=w%2*(BN/2);
-    int local=blockIdx.y*BM,row=row0+local,col=blockIdx.x*BN,mod=blockIdx.z;
+    int ty=blockIdx.y,tx=blockIdx.x;
+    if constexpr(Byte)grouped_tile(ty,tx,gridDim.y,gridDim.x);
+    int local=ty*BM,row=row0+local,col=tx*BN,mod=blockIdx.z;
     int ar=wr+(lane&15),ak=(lane>>4)*16,br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
     int ra=row+mod*d.M,rb=col+mod*d.N,acc[2][WN][4]={};
@@ -238,13 +271,19 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     for(int a=0;a<2;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z+=(Wide?2:1)){
         int i=local+wr+16*a+lane/4+(z>=2?8:0),j=col+wc+8*n+(lane%4)*2+(z&1);
         // N and j are even, and the partial buffer starts on a 256B boundary.
-        auto dst=raw+(int64_t(mod)*rows+i)*d.N+j;
-        if constexpr(Wide)*reinterpret_cast<int2*>(dst)=make_int2(acc[a][n][z],acc[a][n][z+1]);
-        else *dst=acc[a][n][z];
+        int64_t idx=(int64_t(mod)*rows+i)*d.N+j;
+        if constexpr(Byte){
+            static_assert(Wide);
+            Reducer m=meta.plane[mod];
+            unsigned lo=residue_byte(acc[a][n][z],m);
+            unsigned hi=residue_byte(acc[a][n][z+1],m);
+            reinterpret_cast<unsigned short*>(raw)[idx/2]=static_cast<unsigned short>(lo|(hi<<8));
+        }else if constexpr(Wide)*reinterpret_cast<int2*>(raw+idx)=make_int2(acc[a][n][z],acc[a][n][z+1]);
+        else raw[idx]=acc[a][n][z];
     }
 }
 
-template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false>
+template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false,bool R15=false>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     if constexpr(Wide)if(d.N%128)return false;
     if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||
@@ -280,7 +319,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
         q=std::max(8,host[0]);if(!r3::choose_plan(d.K,q,plan))return false;
     }
     if constexpr(FAST64){if(plan.n>8)return false;}
-    size_t pa=size_t(plan.n)*d.M*kp,pb=size_t(plan.n)*d.N*kp,rb=size_t(plan.n)*d.N*4;
+    size_t pa=size_t(plan.n)*d.M*kp,pb=size_t(plan.n)*d.N*kp,rb=size_t(plan.n)*d.N*(R15?1:4);
     if(pa>BUDGET||pb>BUDGET-pa||es+256>BUDGET-pa-pb)return false;
     size_t cap=std::min(SLAB,BUDGET-pa-pb-es-256)/rb;
     if(cap<size_t(d.M))cap=cap/128*128;if(!cap)return false;
@@ -292,7 +331,10 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
        !r8::map2d<true>(mb,b,kp,uint64_t(plan.n)*d.N,kp,Wide?128:64))return false;
     // 48 KiB operand storage plus static barriers needs explicit opt-in.
     constexpr int BN=Wide?128:64,SHMEM=4*(128+BN)*64;
-    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
+    using Meta=std::conditional_t<R15,Reducers,int>;
+    Meta meta{};
+    if constexpr(R15)meta=make_reducers(plan);
+    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide,R15,Meta>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
     if constexpr(R14){
         // The raw CRT slab is unused until both packing launches finish.
         if(d.opB==PP_OP_N&&d.K%32==0&&size_t(rows)*rb>=size_t(d.N)*d.K*sizeof(double))
@@ -312,9 +354,14 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=2 fast64=%d\n",q,plan.n,rows,int(FAST64));
     for(int r=0;r<d.M;r+=rows){
         int n=std::min(rows,d.M-r);
-        crt_pipe<LEADER,Wide><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial);
+        crt_pipe<LEADER,Wide,R15,Meta><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial,meta);
         int64_t count=int64_t(n)*d.N;
-        if constexpr(R14){
+        if constexpr(R15){
+            int blocks=int(std::min<int64_t>(65535,(count+255)/256));
+            auto* bytes=reinterpret_cast<const unsigned char*>(partial);
+            if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3,true>><<<blocks,256,0,st>>>(d,bytes,C,ea,eb,plan,r,n);
+            else reconstruct_lazy<double,QuotientSum<4,true>><<<blocks,256,0,st>>>(d,bytes,C,ea,eb,plan,r,n);
+        }else if constexpr(R14){
             int blocks=int(std::min<int64_t>(65535,(count+255)/256));
             if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3>><<<blocks,256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
             else reconstruct_lazy<double,QuotientSum<4>><<<blocks,256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
@@ -327,7 +374,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
 }
 
 
-template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false,bool R14=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false,bool R14=false,bool R15=false>
 __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                           const __grid_constant__ CUtensorMap mb,void* C,const int* ea,const int* eb){
     constexpr int BM=BALANCED?64:128,BN=(Wide||BALANCED)?64:32,WA=BALANCED?1:2,WN=(Wide||BALANCED)?4:2,AS=BM*64,BS=BN*64;
@@ -344,7 +391,9 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
     if(threadIdx.x==0){init(&bars[0],LEADER?1:blockDim.x);init(&bars[1],LEADER?1:blockDim.x);cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);}
     __syncthreads();
     int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*(16*WA),wc=w%2*(8*WN);
-    int row=blockIdx.y*BM,col=blockIdx.x*BN,ar=wr+(lane&15),ak=(lane>>4)*16;
+    int ty=blockIdx.y,tx=blockIdx.x;
+    if constexpr(R15)grouped_tile(ty,tx,gridDim.y,gridDim.x);
+    int row=ty*BM,col=tx*BN,ar=wr+(lane&15),ak=(lane>>4)*16;
     int br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
     float localSum[WA][WN][4]={};
@@ -390,6 +439,21 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
         if((k+64)%(SEG*2)==0||k+64==d.K*2){
             #pragma unroll
             for(int a=0;a<WA;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z++){
+                if constexpr(R15){
+                    // Keep the small cross terms in their own MMA chain
+                    // for 512 K. Feed the outer rounding residual into the
+                    // next local group, removing a full compensation tile.
+                    float part=__fadd_rn(localSum[a][n][z],hi[a][n][z]);
+                    hi[a][n][z]=0;
+                    if((k+64)%(16*SEG)==0||k+64==d.K*2){
+                        float v=fmaf(cross[a][n][z],0x1p-10f,part);
+                        float prev=sum[a][n][z],t=__fadd_rn(prev,v);
+                        localSum[a][n][z]=__fsub_rn(v,__fsub_rn(t,prev));
+                        sum[a][n][z]=t;
+                        cross[a][n][z]=0;
+                    }else localSum[a][n][z]=part;
+                    continue;
+                }
                 {
                     float v=fmaf(cross[a][n][z],0x1p-10f,hi[a][n][z]);
                     if constexpr(R14){
@@ -420,7 +484,7 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
     }
 }
 
-template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false,bool R14=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false,bool R14=false,bool R15=false>
 bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     constexpr int BM=BALANCED?64:128,BN=(Wide||BALANCED)?64:32;
     if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%BM||d.N%BN||d.K%32||
@@ -429,9 +493,10 @@ bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,co
        2.0*d.M*d.N*d.K<2e8)return false;
     double eps=std::min(1e-6,d.tol/32),u=0x1p-24;
     double r=0x1p-11+sqrt(double(d.K))*0x1p-24+eps;
-    double g=SEG*u/(1-SEG*u),g2=2*SEG*u/(1-2*SEG*u);
+    double ck=(R15?16:2)*SEG;
+    double g=SEG*u/(1-SEG*u),g2=ck*u/(1-ck*u);
     // Conservative arithmetic-model margin, not a proof of all tensor/epilogue behaviors.
-    const double group_error=R14?(7*u/(1-7*u))*(1+4*r):0;
+    const double group_error=R15?(8*u/(1-8*u))*(1+4*r):R14?(7*u/(1-7*u))*(1+4*r):0;
     if(group_error+2*eps+eps*eps+r*r+2*g*(1+r)*(1+r)+4*g2*r*(1+r)+5e-7>=d.tol)return false;
     size_t ra=d.M,rb=d.N,pa=r5::align256(ra*d.K*4),pb=r5::align256(rb*d.K*4),es=r5::align256((ra+rb)*4);
     size_t used=pa+pb+es+256;
@@ -447,7 +512,7 @@ bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,co
        !r8::map2d<true>(mb,b,uint64_t(d.K)*2,2ull*d.N,uint64_t(d.K)*2,JOIN?2*BN:BN))return false;
     constexpr int bytes=4*(BM+BN)*64;
     if constexpr(Wide){
-        if(cudaFuncSetAttribute(mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide,R14>,
+        if(cudaFuncSetAttribute(mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide,R14,R15>,
                 cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
             cudaGetLastError();return false;
         }
@@ -466,12 +531,15 @@ bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,co
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
        cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
     log_path(label);
-    mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide,R14><<<dim3(d.N/BN,d.M/BM),256,(Wide?bytes:0),st>>>(d,ma,mb,C,ea,eb);
+    mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide,R14,R15><<<dim3(d.N/BN,d.M/BM),256,(Wide?bytes:0),st>>>(d,ma,mb,C,ea,eb);
     return true;
 }
 
 bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     if(d.M<=0||d.N<=0||d.K<=0)return false;
+    if(same(mode,"r15_compact"))return crt<false,true,true,true,true,true,false,true>(d,A,B,C,st,mode);
+    if(same(mode,"r15_radius"))return crt<false,true,true,true,false,true,false,true>(d,A,B,C,st,mode);
+    if(same(mode,"r15_mixed"))return mixed<64,false,true,true,true,false,true>(d,A,B,C,st,mode);
     if(same(mode,"r14_compact"))return crt<false,true,true,true,true,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r14_radius"))return crt<false,true,true,true,false,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r14_mixed"))return mixed<64,false,true,true,true,true>(d,A,B,C,st,mode);

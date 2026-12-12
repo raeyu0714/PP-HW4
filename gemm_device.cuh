@@ -264,9 +264,13 @@ struct TensorTile {
 
 // Load two adjacent 8-column B fragments in a single warp instruction.
 // The K tile is already transposed logically. V needs ldmatrix.trans.
-template<class T,int D,int N>
+template<class T,int D,int N,bool Striped=false>
 struct PairTile : TensorTile<T,D,N> {
     using Base=TensorTile<T,D,N>;
+    __device__ static int index(int r,int c){
+        if constexpr(Striped)return (c/64)*N*64+r*64+((c%64)^((r&7)*8));
+        return Base::offset(r,c);
+    }
     static_assert(N%16==0 && D%16==0);
     __device__ void abt(Acc<float,N>& s,const T* b) const {
         int lane=threadIdx.x&31;
@@ -274,7 +278,7 @@ struct PairTile : TensorTile<T,D,N> {
         for(int k=0;k<D/16;k++){
             #pragma unroll
             for(int n=0;n<N/16;n++){
-                int pos=Base::offset(16*n+(lane&7)+8*(lane>>4),16*k+8*((lane>>3)&1));
+                int pos=index(16*n+(lane&7)+8*(lane>>4),16*k+8*((lane>>3)&1));
                 auto f=frag_a(static_cast<unsigned>(__cvta_generic_to_shared(b+pos)));
                 mma_f<Base::bf>(s.x[2*n],this->q[k],BRegs{{f.x[0],f.x[1]}});
                 mma_f<Base::bf>(s.x[2*n+1],this->q[k],BRegs{{f.x[2],f.x[3]}});
@@ -293,7 +297,7 @@ struct PairTile : TensorTile<T,D,N> {
             }
             #pragma unroll
             for(int n=0;n<D/16;n++){
-                int pos=Base::offset(16*k+(lane&15),16*n+8*(lane>>4));
+                int pos=index(16*k+(lane&15),16*n+8*(lane>>4));
                 unsigned ptr=static_cast<unsigned>(__cvta_generic_to_shared(v+pos));
                 ARegs f;
                 asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0,%1,%2,%3}, [%4];"

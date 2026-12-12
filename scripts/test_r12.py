@@ -17,6 +17,8 @@ src = r'''
 #include <random>
 #include <vector>
 using std::isfinite;
+using std::min;
+unsigned __umulhi(unsigned x,unsigned y){return (uint64_t(x)*y)>>32;}
 #define __device__
 #define __global__
 #define __shared__
@@ -38,6 +40,25 @@ double operand(pp_gemm_desc,const void* src,bool,int,int,int k){return static_ca
 ''' + r3[r3.index('namespace r3 {'):r3.index('template<bool DIRECT>')] + r3[r3.index('bool choose_plan'):r3.index('template<bool ASYNC,bool DIRECT>',r3.index('bool choose_plan'))] + '}\n' + r12 + r10[r10.index('struct WideSum'):r10.index('template<bool LEADER,')] + r'''
 int main(){
     std::mt19937 rng(1234);
+    for(auto plan:r3::plans){
+        auto table=make_reducers(plan);
+        for(int j=0;j<plan.n;j++){
+            int p=plan.mod[j],bound=65536*127*127;
+            for(int t=0;t<10000;t++){
+                int x=t==0?-bound:t==1?bound:t==2?-1:t==3?0:int(rng()%(2*bound+1))-bound;
+                assert(int(residue_byte(x,table.plane[j]))==(x%p+p)%p);
+            }
+        }
+    }
+    for(int ny=1;ny<=75;ny++)for(int nx:{1,13,64,128}){
+        std::vector<int> hits(nx*ny);
+        for(int i=0;i<ny;i++)for(int j=0;j<nx;j++){
+            int y=i,x=j;
+            grouped_tile(y,x,ny,nx);
+            assert(x>=0&&x<nx&&y>=0&&y<ny&&++hits[y*nx+x]==1);
+        }
+    }
+    rng.seed(1234);
     int checked=0,rejected=0,fewer=0,equal=0,more=0;
     for(bool compact:{false,true})
     for(int k:{64,127,512,1025,4096,8192,16384,65536})
@@ -77,6 +98,13 @@ int main(){
         if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3>>(d,raw,&fast,&ia,&ib,plan,0,1);
         else reconstruct_lazy<double,QuotientSum<4>>(d,raw,&fast,&ia,&ib,plan,0,1);
         assert(fast==out);
+        unsigned char bytes[16]={};
+        auto table=make_reducers(plan);
+        for(int i=0;i<plan.n;i++)bytes[i]=residue_byte(raw[i],table.plane[i]);
+        double packed;
+        if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3,true>>(d,bytes,&packed,&ia,&ib,plan,0,1);
+        else reconstruct_lazy<double,QuotientSum<4,true>>(d,bytes,&packed,&ia,&ib,plan,0,1);
+        assert(packed==out);
         assert(fabsl(out-dot)<=tol*sqrtl(aa*bb));
         checked++;
         if(shape==7&&!compact){

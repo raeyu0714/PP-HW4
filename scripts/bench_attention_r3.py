@@ -32,8 +32,7 @@ def run(case,mode,trial):
     env=os.environ.copy()
     for name in ['PP_GEMM_MODE','PP_GEMM_TRACE','PP_ATTN_MODE']:
         env.pop(name,None)
-    if mode!='r3':  # Test the actual unset default.
-        env['PP_ATTN_MODE']=mode
+    env['PP_ATTN_MODE']=mode
     path=args.out/f'{case}.{mode}.{trial}.log'
     with path.open('w') as log:
         try:

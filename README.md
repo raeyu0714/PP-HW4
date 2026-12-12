@@ -1,3 +1,7 @@
+# PP-HW4 — GEMM R15 and attention R4
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the new experimental defaults and paired GPU4 run. Compare against R13 and R3 with `scripts/paired_gpu4.py --arch --suite both`. The sections below describe earlier branches.
+
 # PP-HW4 — GEMM R14 and Attention R3
 
 See [GEMM_R14.md](GEMM_R14.md) for the experimental HW4-a default, the R13 comparison and GPU4 commands. HW4-b retains [Attention R3](ATTENTION_R3.md). Earlier branch notes follow.

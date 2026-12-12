@@ -1,3 +1,60 @@
+// A warp consumes two contiguous A rows and reuses a padded 32x16 B panel.
+// Lane zero owns the final stores. The reduction remains FP64.
+namespace r14 {
+__global__ void skinny16(pp_gemm_desc d,const double* A,const double* B,void* C){
+    __shared__ double panel[32][17];
+    int tid=threadIdx.x,lane=tid&31,warp=tid>>5;
+    int row=blockIdx.x*16+2*warp;
+    double sum[2][16]={};
+    for(int k=0;k<d.K;k+=32){
+        #pragma unroll
+        for(int u=0;u<2;u++){
+            int i=tid/16+16*u;
+            panel[i][tid%16]=B[int64_t(k+i)*d.ldb+tid%16];
+        }
+        __syncthreads();
+        double a=A[int64_t(row)*d.lda+k+lane];
+        double b=A[int64_t(row+1)*d.lda+k+lane];
+        #pragma unroll
+        for(int j=0;j<16;j++){
+            double v=panel[lane][j];
+            sum[0][j]=fma(a,v,sum[0][j]);
+            sum[1][j]=fma(b,v,sum[1][j]);
+        }
+        __syncthreads();
+    }
+    #pragma unroll
+    for(int r=0;r<2;r++){
+        #pragma unroll
+        for(int j=0;j<16;j++){
+            double v=ppg::warp_sum(sum[r][j]);
+            if(!lane)ppg::finish(d,C,0,row+r,j,v);
+        }
+    }
+}
+}
+
+namespace r14 {
+// Materialize a strided logical B vector once. The packing kernels can then
+// scan it twice in contiguous order. Only whole, aligned tiles enter here.
+template<class T>
+__global__ void transpose_b(const T* src,T* dst,int64_t ld,int k){
+    __shared__ T tile[32][33];
+    int x=threadIdx.x%32,y=threadIdx.x/32;
+    int i=blockIdx.y*32,j=blockIdx.x*32;
+    #pragma unroll
+    for(int t=0;t<32;t+=8)tile[y+t][x]=src[int64_t(i+y+t)*ld+j+x];
+    __syncthreads();
+    #pragma unroll
+    for(int t=0;t<32;t+=8)dst[int64_t(j+y+t)*k+i+x]=tile[x][y+t];
+}
+template<class T>
+bool stage_b(pp_gemm_desc& d,const void*& b,void* scratch,cudaStream_t st){
+    transpose_b<<<dim3(d.N/32,d.K/32),256,0,st>>>(static_cast<const T*>(b),static_cast<T*>(scratch),d.ldb,d.K);
+    if(cudaGetLastError()!=cudaSuccess)return false;
+    d.opB=PP_OP_T;d.ldb=d.K;b=scratch;return true;
+}
+}
 // R10: experimental two-stage TMA pipelines; same guarded numerical models.
 namespace r10 {
 template<int BM,int BN>
@@ -57,27 +114,66 @@ struct WideSum {
     }
 };
 
-template<class Scale>
+// For each CRT term t*(M/P), accumulate a lower bound on t/P in Q24.
+// The total discarded fraction is below 16*251/2^24 < 1, so at most
+// one conditional subtraction remains. The first 12 plans fit 96 bits.
+template<int Words>
+struct QuotientSum {
+    unsigned long long limb[Words];
+    unsigned fraction;
+
+    template<int P>
+    __device__ __forceinline__ void add(int dot,unsigned inv,r3::U128 coeff){
+        int r=dot%P;
+        if(r<0)r+=P;
+        unsigned t=(unsigned(r)*inv)%P;
+        fraction+=t*((1u<<24)/P);
+        #pragma unroll
+        for(int i=0;i<Words;i++)limb[i]+=static_cast<unsigned long long>(coeff.w[i])*t;
+    }
+    __device__ __forceinline__ r3::U128 reduce(r3::U128 m) const {
+        r3::U128 x{},multiple{};
+        unsigned long long carry=0,mc=0;
+        unsigned q=fraction>>24;
+        #pragma unroll
+        for(int i=0;i<Words;i++){
+            carry+=limb[i];
+            mc+=static_cast<unsigned long long>(m.w[i])*q;
+            x.w[i]=unsigned(carry);
+            multiple.w[i]=unsigned(mc);
+            carry>>=32;mc>>=32;
+        }
+        if constexpr(Words==3){
+            x.w[3]=unsigned(carry);
+            multiple.w[3]=unsigned(mc);
+        }
+        x=r3::sub(x,multiple);
+        if(r3::compare(x,m)>=0)x=r3::sub(x,m);
+        return x;
+    }
+};
+
+template<class Scale,class Sum=WideSum>
 __global__ void reconstruct_lazy(pp_gemm_desc d,const int* raw,void* C,const Scale* ea,const Scale* eb,r3::Plan plan,int row0,int rows){
     int64_t plane=int64_t(rows)*d.N;
     for(int64_t idx=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;idx<plane;idx+=int64_t(gridDim.x)*blockDim.x){
-        WideSum sum{};
-        if(plan.n>0)sum.add<251>(raw[int64_t(0)*plane+idx],plan.inv[0],plan.coeff[0]);
-        if(plan.n>1)sum.add<241>(raw[int64_t(1)*plane+idx],plan.inv[1],plan.coeff[1]);
-        if(plan.n>2)sum.add<239>(raw[int64_t(2)*plane+idx],plan.inv[2],plan.coeff[2]);
-        if(plan.n>3)sum.add<233>(raw[int64_t(3)*plane+idx],plan.inv[3],plan.coeff[3]);
-        if(plan.n>4)sum.add<229>(raw[int64_t(4)*plane+idx],plan.inv[4],plan.coeff[4]);
-        if(plan.n>5)sum.add<227>(raw[int64_t(5)*plane+idx],plan.inv[5],plan.coeff[5]);
-        if(plan.n>6)sum.add<223>(raw[int64_t(6)*plane+idx],plan.inv[6],plan.coeff[6]);
-        if(plan.n>7)sum.add<211>(raw[int64_t(7)*plane+idx],plan.inv[7],plan.coeff[7]);
-        if(plan.n>8)sum.add<199>(raw[int64_t(8)*plane+idx],plan.inv[8],plan.coeff[8]);
-        if(plan.n>9)sum.add<197>(raw[int64_t(9)*plane+idx],plan.inv[9],plan.coeff[9]);
-        if(plan.n>10)sum.add<193>(raw[int64_t(10)*plane+idx],plan.inv[10],plan.coeff[10]);
-        if(plan.n>11)sum.add<191>(raw[int64_t(11)*plane+idx],plan.inv[11],plan.coeff[11]);
-        if(plan.n>12)sum.add<181>(raw[int64_t(12)*plane+idx],plan.inv[12],plan.coeff[12]);
-        if(plan.n>13)sum.add<179>(raw[int64_t(13)*plane+idx],plan.inv[13],plan.coeff[13]);
-        if(plan.n>14)sum.add<173>(raw[int64_t(14)*plane+idx],plan.inv[14],plan.coeff[14]);
-        if(plan.n>15)sum.add<167>(raw[int64_t(15)*plane+idx],plan.inv[15],plan.coeff[15]);
+        Sum sum{};
+        if(plan.n>0)sum.template add<251>(raw[int64_t(0)*plane+idx],plan.inv[0],plan.coeff[0]);
+        if(plan.n>1)sum.template add<241>(raw[int64_t(1)*plane+idx],plan.inv[1],plan.coeff[1]);
+        if(plan.n>2)sum.template add<239>(raw[int64_t(2)*plane+idx],plan.inv[2],plan.coeff[2]);
+        if(plan.n>3)sum.template add<233>(raw[int64_t(3)*plane+idx],plan.inv[3],plan.coeff[3]);
+        if(plan.n>4)sum.template add<229>(raw[int64_t(4)*plane+idx],plan.inv[4],plan.coeff[4]);
+        if(plan.n>5)sum.template add<227>(raw[int64_t(5)*plane+idx],plan.inv[5],plan.coeff[5]);
+        if(plan.n>6)sum.template add<223>(raw[int64_t(6)*plane+idx],plan.inv[6],plan.coeff[6]);
+        if(plan.n>7)sum.template add<211>(raw[int64_t(7)*plane+idx],plan.inv[7],plan.coeff[7]);
+        if(plan.n>8)sum.template add<199>(raw[int64_t(8)*plane+idx],plan.inv[8],plan.coeff[8]);
+        if(plan.n>9)sum.template add<197>(raw[int64_t(9)*plane+idx],plan.inv[9],plan.coeff[9]);
+        if(plan.n>10)sum.template add<193>(raw[int64_t(10)*plane+idx],plan.inv[10],plan.coeff[10]);
+        if(plan.n>11)sum.template add<191>(raw[int64_t(11)*plane+idx],plan.inv[11],plan.coeff[11]);
+        if(plan.n>12)sum.template add<181>(raw[int64_t(12)*plane+idx],plan.inv[12],plan.coeff[12]);
+        if(plan.n>13)sum.template add<179>(raw[int64_t(13)*plane+idx],plan.inv[13],plan.coeff[13]);
+        if(plan.n>14)sum.template add<173>(raw[int64_t(14)*plane+idx],plan.inv[14],plan.coeff[14]);
+        if(plan.n>15)sum.template add<167>(raw[int64_t(15)*plane+idx],plan.inv[15],plan.coeff[15]);
         auto x=sum.reduce(plan.modulus);
         bool neg=r3::compare(x,plan.half)>0;
         if(neg)x=r3::sub(plan.modulus,x);
@@ -148,7 +244,7 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     }
 }
 
-template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false>
+template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     if constexpr(Wide)if(d.N%128)return false;
     if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||
@@ -197,6 +293,11 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     // 48 KiB operand storage plus static barriers needs explicit opt-in.
     constexpr int BN=Wide?128:64,SHMEM=4*(128+BN)*64;
     if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
+    if constexpr(R14){
+        // The raw CRT slab is unused until both packing launches finish.
+        if(d.opB==PP_OP_N&&d.K%32==0&&size_t(rows)*rb>=size_t(d.N)*d.K*sizeof(double))
+            if(!r14::stage_b<double>(d,B,partial,st))return false;
+    }
     if constexpr(RADIUS){
         r12::pack_radius<<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,COMPACT);
         r12::pack_radius<<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,COMPACT);
@@ -213,7 +314,12 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
         int n=std::min(rows,d.M-r);
         crt_pipe<LEADER,Wide><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial);
         int64_t count=int64_t(n)*d.N;
-        if constexpr(FAST64) r9::reconstruct64<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
+        if constexpr(R14){
+            int blocks=int(std::min<int64_t>(65535,(count+255)/256));
+            if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3>><<<blocks,256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
+            else reconstruct_lazy<double,QuotientSum<4>><<<blocks,256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
+        }
+        else if constexpr(FAST64) r9::reconstruct64<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
         else if constexpr(LAZY) reconstruct_lazy<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
         else r3::crt_reconstruct<<<int(std::min<int64_t>(65535,(count+255)/256)),256,0,st>>>(d,partial,C,ea,eb,plan,r,n);
     }
@@ -221,7 +327,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
 }
 
 
-template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false,bool R14=false>
 __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                           const __grid_constant__ CUtensorMap mb,void* C,const int* ea,const int* eb){
     constexpr int BM=BALANCED?64:128,BN=(Wide||BALANCED)?64:32,WA=BALANCED?1:2,WN=(Wide||BALANCED)?4:2,AS=BM*64,BS=BN*64;
@@ -241,6 +347,7 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
     int row=blockIdx.y*BM,col=blockIdx.x*BN,ar=wr+(lane&15),ak=(lane>>4)*16;
     int br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
+    float localSum[WA][WN][4]={};
     float hi[WA][WN][4]={},cross[WA][WN][4]={},sum[WA][WN][4]={},comp[WA][WN][4]={};
     // With one participant, only the issuer needs a token. The CTA
     // rendezvous publishes completed loads and protects buffer reuse.
@@ -285,6 +392,16 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
             for(int a=0;a<WA;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z++){
                 {
                     float v=fmaf(cross[a][n][z],0x1p-10f,hi[a][n][z]);
+                    if constexpr(R14){
+                        // Eight segments per local reduction. Flush partial
+                        // groups at K tails before the compensated outer sum.
+                        localSum[a][n][z]=__fadd_rn(localSum[a][n][z],v);
+                        if((k+64)%(16*SEG)!=0&&k+64!=d.K*2){
+                            hi[a][n][z]=0;cross[a][n][z]=0;
+                            continue;
+                        }
+                        v=localSum[a][n][z];localSum[a][n][z]=0;
+                    }
                     float y=__fsub_rn(v,comp[a][n][z]);
                     float t=__fadd_rn(sum[a][n][z],y);
                     comp[a][n][z]=__fsub_rn(__fsub_rn(t,sum[a][n][z]),y);sum[a][n][z]=t;
@@ -303,7 +420,7 @@ __global__ void mixed_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma
     }
 }
 
-template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false>
+template<int SEG,bool BALANCED,bool LEADER=false,bool JOIN=false,bool Wide=false,bool R14=false>
 bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     constexpr int BM=BALANCED?64:128,BN=(Wide||BALANCED)?64:32;
     if((d.typeAB!=PP_FP32&&d.typeAB!=PP_FP64)||d.batch!=1||d.M%BM||d.N%BN||d.K%32||
@@ -314,9 +431,14 @@ bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,co
     double r=0x1p-11+sqrt(double(d.K))*0x1p-24+eps;
     double g=SEG*u/(1-SEG*u),g2=2*SEG*u/(1-2*SEG*u);
     // Conservative arithmetic-model margin, not a proof of all tensor/epilogue behaviors.
-    if(2*eps+eps*eps+r*r+2*g*(1+r)*(1+r)+4*g2*r*(1+r)+5e-7>=d.tol)return false;
+    const double group_error=R14?(7*u/(1-7*u))*(1+4*r):0;
+    if(group_error+2*eps+eps*eps+r*r+2*g*(1+r)*(1+r)+4*g2*r*(1+r)+5e-7>=d.tol)return false;
     size_t ra=d.M,rb=d.N,pa=r5::align256(ra*d.K*4),pb=r5::align256(rb*d.K*4),es=r5::align256((ra+rb)*4);
-    if(pa+pb+es+256>v2::MAX_TEMP||!r5::reserve(pa+pb+es+256,st))return false;
+    size_t used=pa+pb+es+256;
+    if(used>v2::MAX_TEMP)return false;
+    size_t scratch=R14&&d.opB==PP_OP_N?size_t(d.N)*d.K*(d.typeAB==PP_FP64?8:4):0;
+    if(scratch>v2::MAX_TEMP-used)scratch=0;
+    if(!r5::reserve(used+scratch,st))return false;
     auto* a=static_cast<__half*>(r5::arena);auto* b=reinterpret_cast<__half*>(reinterpret_cast<char*>(a)+pa);
     auto* ea=reinterpret_cast<int*>(reinterpret_cast<char*>(b)+pb);auto* eb=ea+d.M;
     int* flag=reinterpret_cast<int*>(reinterpret_cast<char*>(ea)+es);int host=1;
@@ -325,23 +447,34 @@ bool mixed(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,co
        !r8::map2d<true>(mb,b,uint64_t(d.K)*2,2ull*d.N,uint64_t(d.K)*2,JOIN?2*BN:BN))return false;
     constexpr int bytes=4*(BM+BN)*64;
     if constexpr(Wide){
-        if(cudaFuncSetAttribute(mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide>,
+        if(cudaFuncSetAttribute(mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide,R14>,
                 cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
             cudaGetLastError();return false;
         }
     }
     if(cudaMemsetAsync(flag,0,4,st)!=cudaSuccess)return false;
+    if constexpr(R14){
+        if(scratch){
+            auto* tmp=static_cast<char*>(r5::arena)+used;
+            bool ok=d.typeAB==PP_FP64?r14::stage_b<double>(d,B,tmp,st):
+                                     r14::stage_b<float>(d,B,tmp,st);
+            if(!ok)return false;
+        }
+    }
     r1_a2::pack_fast<2,(JOIN?BM:0)><<<d.M,256,0,st>>>(d,A,a,ea,flag,true,eps);
     r1_a2::pack_fast<2,(JOIN?BN:0)><<<d.N,256,0,st>>>(d,B,b,eb,flag,false,eps);
     if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&host,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
        cudaStreamSynchronize(st)!=cudaSuccess||host)return false;
     log_path(label);
-    mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide><<<dim3(d.N/BN,d.M/BM),256,(Wide?bytes:0),st>>>(d,ma,mb,C,ea,eb);
+    mixed_pipe<SEG,BALANCED,LEADER,JOIN,Wide,R14><<<dim3(d.N/BN,d.M/BM),256,(Wide?bytes:0),st>>>(d,ma,mb,C,ea,eb);
     return true;
 }
 
 bool dispatch(const char* mode,pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
     if(d.M<=0||d.N<=0||d.K<=0)return false;
+    if(same(mode,"r14_compact"))return crt<false,true,true,true,true,true,true>(d,A,B,C,st,mode);
+    if(same(mode,"r14_radius"))return crt<false,true,true,true,false,true,true>(d,A,B,C,st,mode);
+    if(same(mode,"r14_mixed"))return mixed<64,false,true,true,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r13_compact"))return crt<false,true,true,true,true,true>(d,A,B,C,st,mode);
     if(same(mode,"r13_radius"))return crt<false,true,true,true,false,true>(d,A,B,C,st,mode);
     if(same(mode,"r13_mixed"))return mixed<64,false,true,true,true>(d,A,B,C,st,mode);

@@ -73,6 +73,10 @@ int main(){
         for(int j=0;j<plan.n;j++)for(int i=j*kp;i<(j+1)*kp;i++)
             raw[j]+=int(u[i])*int(v[i]);
         reconstruct_lazy(d,raw,&out,&ia,&ib,plan,0,1);
+        double fast;
+        if(plan.n<=12)reconstruct_lazy<double,QuotientSum<3>>(d,raw,&fast,&ia,&ib,plan,0,1);
+        else reconstruct_lazy<double,QuotientSum<4>>(d,raw,&fast,&ia,&ib,plan,0,1);
+        assert(fast==out);
         assert(fabsl(out-dot)<=tol*sqrtl(aa*bb));
         checked++;
         if(shape==7&&!compact){

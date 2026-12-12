@@ -1,0 +1,7 @@
+case b02: attention B=2 Nq=512 Nkv=512 D=64 fp32 causal=1 scale=0.125 tol=0.005
+run 1: 0.247 ms, max err 2.188e-07 at (0,41,60)
+run 2: 0.251 ms, max err 2.188e-07 at (0,41,60)
+run 3: 0.237 ms, max err 2.188e-07 at (0,41,60)
+time: 0.247 0.251 0.237 ms, median 0.247 ms, limit 20.000 ms
+workspace: 0.0 MiB (limit 1024 MiB)
+RESULT case=b02 status=AC err=2.188e-07 at=(0,41,60) time_ms=0.247 limit_ms=20.000 workspace_mib=0.0

@@ -1,0 +1,36 @@
+gemm.cu: OK
+gemm_device.cuh: OK
+attn.cu: OK
+hw4a: OK
+hw4b: OK
+srun: job 370712 queued and waiting for resources
+srun: job 370712 has been allocated resources
+b01 AC 0
+b02 AC 0
+b03 AC 0
+b04 AC 0
+b05 AC 0
+b06 AC 0
+b07 AC 0
+b08 AC 0
+b09 AC 0
+b10 AC 0
+b11 AC 0
+b12 AC 0
+b13 AC 0
+b14 AC 0
+b15 AC 0
+b16 AC 0
+b17 AC 0
+b18 AC 0
+b19 AC 0
+b20 AC 0
+b21 AC 0
+b22 AC 0
+b23 AC 0
+b24 AC 0
+b25 AC 0
+b26 AC 0
+b27 AC 0
+b28 AC 0
+28/28 AC. Logs in /home/pp26s108/hw4b-r1-e57ef7e/attention

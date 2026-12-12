@@ -5,6 +5,21 @@ import tempfile
 root = Path(__file__).resolve().parents[1]
 s=(root/'gemm_device.cuh').read_text()
 a=(root/'attn.cu').read_text()
+# Keep the real TF32 lane packing and replace PTX by a CPU warp collective.
+residual=s[s.index('// FP32 input, split'):s.index('// SIMT uses')]
+residual=residual[:residual.index('        unsigned r;')]+r"""
+        return (std::bit_cast<unsigned>(x)+0x1000u)&0xffffe000u;
+"""+residual[residual.index('    }\n    __device__ static Split split'):]
+residual=residual[:residual.index('        asm volatile')]+r"""
+        static float A[16][8],B[8][8];
+        int l=threadIdx.x;
+        for(int j=0;j<4;j++)A[l/4+8*(j%2)][l%4+4*(j/2)]=__uint_as_float(a.x[j]);
+        for(int j=0;j<2;j++)B[l%4+4*j][l/4]=__uint_as_float(b.x[j]);
+        warp.arrive_and_wait();
+        for(int j=0;j<4;j++)for(int t=0;t<8;t++)
+            c[j]+=A[l/4+8*(j/2)][t]*B[t][2*(l%4)+j%2];
+        warp.arrive_and_wait();
+"""+residual[residual.index('    }\n    __device__ static int off'):]
 code=r'''
 #include <algorithm>
 #include <cmath>
@@ -14,6 +29,11 @@ code=r'''
 #include <cstdio>
 #include <cassert>
 #include <random>
+#include <bit>
+#define __any_sync(mask,v) any_lane(v)
+#define __uint_as_float(x) std::bit_cast<float>(unsigned(x))
+struct float4 {float x,y,z,w;};
+float4 make_float4(float x,float y,float z,float w){return {x,y,z,w};}
 using std::min;using std::max;
 #define __device__
 #define __expf expf
@@ -28,6 +48,7 @@ Dim blockDim,blockIdx,gridDim;
 std::barrier warp(32);
 std::barrier<> *block;
 void __syncthreads(){block->arrive_and_wait();}
+bool any_lane(bool pred){static int flag[32];flag[threadIdx.x]=pred;warp.arrive_and_wait();bool result=std::any_of(flag,flag+32,[](int x){return x!=0;});warp.arrive_and_wait();return result;}
 template<class T>T shuffle(T v,int other){
     static T x[32];x[threadIdx.x]=v;
     warp.arrive_and_wait();
@@ -39,15 +60,33 @@ template<class T>T __shfl_xor_sync(unsigned,T v,int mask){return shuffle(v,threa
 template<class T>T __shfl_sync(unsigned,T v,int src,int width){return shuffle(v,(threadIdx.x/width)*width+src);}
 template<class T>T __shfl_down_sync(unsigned,T v,int d){return shuffle(v,std::min(31,threadIdx.x+d));}
 namespace ppg {
+namespace tile {
+struct ARegs {unsigned x[4];};
+struct BRegs {unsigned x[2];};
+void async16(unsigned* a,const void* b){*reinterpret_cast<float4*>(a)=*static_cast<const float4*>(b);}
+void commit_copy(){}
+void wait_copy(){}
+}
 template<class T>T quantize(double v){return T(v);}
-''' + s[s.index('template<typename T> __device__ __forceinline__ T madd'):s.index('// Compute one thread')] + s[s.index('template<class T> __device__ __forceinline__ T warp_sum'):s.index('// Shared register')] + 'namespace ppg::tile {\n' +s[s.index('template<class F,int N> struct Acc'):s.index('template<class T,int D,int N>\nstruct TensorTile')] + s[s.index('// SIMT uses'):] + a[a.index('using ppg::tile::Acc'):a.index('template<class T,int D,int N,int W,class Tile')] + r'''
+''' + s[s.index('template<typename T> __device__ __forceinline__ T madd'):s.index('// Compute one thread')] + s[s.index('template<class T> __device__ __forceinline__ T warp_sum'):s.index('// Shared register')] + 'namespace ppg::tile {\n' +s[s.index('template<class F,int N> struct Acc'):s.index('template<class T,int D,int N>\nstruct TensorTile')] + residual + s[s.index('// SIMT uses'):] + a[a.index('using ppg::tile::Acc'):a.index('template<class T,int D,int W,bool Causal>')] + r'''
+''' 
+section=code.index('// A whole CTA')
+kernel=code.index('template<class T,int D,int N,int Warps')
+code=code[:kernel]+code[section:]+code[kernel:section]
+code=code.replace('bool Cache=false>\n__global__ void forward','bool Cache=false,bool Native=false>\n__global__ void forward')
+code=code.replace('if constexpr(Fast){','''if constexpr(Native){
+            if(key+N<=d.Nkv&&(!Causal||key+N<=q0+shift+1))
+                native_step<D,N,false>(s,out,mx,den,row,key,d.Nkv,shift,float(d.scale)*1.44269504f);
+            else native_step<D,N,true>(s,out,mx,den,row,key,d.Nkv,Causal?shift:d.Nkv,float(d.scale)*1.44269504f);
+        }else if constexpr(Fast){''')
+code+=r'''
 template<class Body>void run(int threads, Body f){
     std::barrier sync(threads);block=&sync;blockDim.x=threads;
     std::vector<std::thread> group;
     for(int i=0;i<threads;i++)group.emplace_back([&,i]{threadIdx.x=i;f();});
     for(auto& t:group)t.join();
 }
-template<int D,int N,bool Causal,class F,bool Fast=false>void check(int nq,int nk,int splits){
+template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Native=false>void check(int nq,int nk,int splits){
     pp_attn_desc d{1,nq,nk,D,0,Causal,1./sqrt(D),0};
     std::vector<float> q(nq*D),k(nk*D),v(nk*D),o(nq*D,NAN);
     std::vector<F> tmp(nq*splits*(D+2),NAN);
@@ -56,7 +95,8 @@ template<int D,int N,bool Causal,class F,bool Fast=false>void check(int nq,int n
     gridDim.z=splits;gridDim.x=(nq+15)/16;
     for(int a=0;a<nq;a+=16)for(int z=0;z<splits;z++){
         blockIdx={a/16,0,z};
-        run(32,[&]{forward<float,D,N,1,Causal,ppg::tile::SimtTile<float,D,N,F,Fast>,Fast,Fast>(d,q.data(),k.data(),v.data(),o.data(),splits==1?nullptr:tmp.data());});
+        using Tile=std::conditional_t<TF,ppg::tile::ResidualTile<D,N>,ppg::tile::SimtTile<float,D,N,F,Fast>>;
+        run(32,[&]{forward<float,D,N,1,Causal,Tile,Fast,Fast,Native>(d,q.data(),k.data(),v.data(),o.data(),splits==1?nullptr:tmp.data());});
     }
     if(splits>1)for(int i=0;i<nq;i++){
         blockIdx={i,0,0};
@@ -77,9 +117,13 @@ template<int D,int N,bool Causal,class F,bool Fast=false>void check(int nq,int n
         }
     }
     printf("D=%d nq=%d nk=%d splits=%d worst=%.3g\n",D,nq,nk,splits,worst);
-    assert(worst<1e-6);
+    assert(worst<(TF?2e-6:1e-6));
 }
 int main(){
+    check<64,32,true,float,true,true>(17,67,2);
+    check<128,32,false,float,true,true>(5,65,2);
+    check<64,64,true,float,true,false,true>(17,193,1);
+    check<128,64,false,float,true,false,true>(3,129,1);
     check<64,16,true,float,true>(17,18,2);
     check<128,16,true,float,true>(33,51,3);
     check<128,16,false,float,true>(3,35,2);

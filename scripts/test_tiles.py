@@ -32,3 +32,24 @@ for d,n in [(64,64),(128,32),(128,64)]:
             starts=[(groups-1-i)*16*warps for i in range(groups)]
             assert sorted(x for start in starts for x in range(start,min(nq,start+16*warps)))==list(range(nq))
 print("CTA coverage and x4 vs x2 addresses passed")
+
+# Verify the outstanding copy groups and panel reuse for the three-buffer loop.
+for steps in (1,2,3,4,5,17,64,128,512,2048):
+    panels=[None]*3
+    pending=[(0,0),(1,1)]
+    k,v,free=0,1,2
+    for i in range(steps):
+        more=i+1<steps
+        while len(pending)>1:
+            slot,item=pending.pop(0)
+            panels[slot]=item
+        assert panels[k]==2*i and len({k,v,free})==3
+        if more: pending.append((free,2*i+2))
+        while len(pending)>int(more):
+            slot,item=pending.pop(0)
+            panels[slot]=item
+        assert panels[v]==2*i+1
+        if more: pending.append((k,2*i+3))
+        k,v,free=free,k,v
+    assert not pending
+print("Three-panel copy schedule passed")

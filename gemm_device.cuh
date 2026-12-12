@@ -305,6 +305,112 @@ struct PairTile : TensorTile<T,D,N> {
     }
 };
 
+// FP32 input, split each operand into two TF32 terms. Keep the correction
+// products separate from the large product until the end of the tile.
+template<int D,int N>
+struct ResidualTile {
+    using F=float;
+    static constexpr int pitch=D;
+    const float* q;
+    struct Split {unsigned hi,lo;};
+    __device__ static unsigned round_tf(float x){
+        unsigned r;
+        asm("cvt.rna.tf32.f32 %0, %1;":"=r"(r):"f"(x));
+        return r;
+    }
+    __device__ static Split split(float x){
+        unsigned h=round_tf(x);
+        return {h,round_tf(x-__uint_as_float(h))};
+    }
+    __device__ static void product(float (&c)[4],ARegs a,BRegs b){
+        asm volatile("mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32 "
+            "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
+            :"+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3])
+            :"r"(a.x[0]),"r"(a.x[1]),"r"(a.x[2]),"r"(a.x[3]),"r"(b.x[0]),"r"(b.x[1]));
+    }
+    __device__ static int off(int r,int c){return r*D+(c^((r&7)*4));}
+    __device__ void cache_query(float* sm,const float* src,int rows){
+        for(int i=threadIdx.x&31;i<16*(D/4);i+=32){
+            int r=i/(D/4),c=(i%(D/4))*4;
+            *reinterpret_cast<float4*>(sm+off(r,c))=r<rows?
+                *reinterpret_cast<const float4*>(src+r*D+c):make_float4(0,0,0,0);
+        }
+        q=sm;
+    }
+    __device__ static void stage(float* sm,const float* src,int rows){
+        for(int i=threadIdx.x;i<N*(D/4);i+=blockDim.x){
+            int r=i/(D/4),c=(i%(D/4))*4;
+            float* dst=sm+off(r,c);
+            if(r<rows)async16(reinterpret_cast<unsigned*>(dst),src+r*D+c);
+            else *reinterpret_cast<float4*>(dst)=make_float4(0,0,0,0);
+        }
+        commit_copy();
+    }
+    __device__ static void ready(){wait_copy();__syncthreads();}
+    __device__ void abt(Acc<float,N>& s,const float* k) const {
+        int lane=threadIdx.x&31;
+        Acc<float,N> correction{};
+        #pragma unroll 2
+        for(int i=0;i<D;i+=8){
+            ARegs hi,lo;
+            #pragma unroll
+            for(int j=0;j<4;j++){
+                Split a=split(q[off(lane/4+8*(j&1),i+4*(j>>1)+(lane&3))]);
+                hi.x[j]=a.hi;lo.x[j]=a.lo;
+            }
+            #pragma unroll
+            for(int n=0;n<N/8;n++){
+                BRegs bh,bl;
+                #pragma unroll
+                for(int j=0;j<2;j++){
+                    Split b=split(k[off(n*8+lane/4,i+j*4+(lane&3))]);
+                    bh.x[j]=b.hi;bl.x[j]=b.lo;
+                }
+                product(s.x[n],hi,bh);
+                product(correction.x[n],lo,bh);
+                product(correction.x[n],hi,bl);
+            }
+        }
+        #pragma unroll
+        for(int n=0;n<N/8;n++)for(int j=0;j<4;j++)s.x[n][j]+=correction.x[n][j];
+    }
+    __device__ static void ab(Acc<float,D>& out,const Acc<float,N>& p,const float* v){
+        int lane=threadIdx.x&31;
+        ARegs hi[N/8],lo[N/8];
+        #pragma unroll
+        for(int n=0;n<N/8;n++){
+            #pragma unroll
+            for(int j=0;j<4;j++){
+                // P has adjacent columns in each lane. TF32 A needs
+                // consecutive lanes to represent consecutive columns.
+                int src=(lane&3)/2+2*(j>>1);
+                float x=__shfl_sync(0xffffffff,p.x[n][2*(j&1)],src,4);
+                float y=__shfl_sync(0xffffffff,p.x[n][2*(j&1)+1],src,4);
+                Split a=split((lane&1)?y:x);
+                hi[n].x[j]=a.hi;lo[n].x[j]=a.lo;
+            }
+        }
+        #pragma unroll
+        for(int col=0;col<D/8;col++){
+            float main[4]={},corr[4]={};
+            #pragma unroll
+            for(int n=0;n<N/8;n++){
+                BRegs bh,bl;
+                #pragma unroll
+                for(int j=0;j<2;j++){
+                    Split b=split(v[off(n*8+j*4+(lane&3),col*8+lane/4)]);
+                    bh.x[j]=b.hi;bl.x[j]=b.lo;
+                }
+                product(main,hi[n],bh);
+                product(corr,lo[n],bh);
+                product(corr,hi[n],bl);
+            }
+            #pragma unroll
+            for(int j=0;j<4;j++)out.x[col][j]+=main[j]+corr[j];
+        }
+    }
+};
+
 // SIMT uses the same lane layout. Accumulate in double for tight FP32 cases.
 template<class T,int D,int N,class Real,bool Cache=false>
 struct SimtTile {

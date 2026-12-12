@@ -1,3 +1,7 @@
+# PP-HW4 — Attention R3
+
+See [ATTENTION_R3.md](ATTENTION_R3.md) for the attention candidate, latest paired evidence, and GPU4 test commands. The default GEMM policy remains R13. Earlier versions are documented below.
+
 # PP-HW4 — Attention R2 and GEMM R13
 
 See [GPU4_R2.md](GPU4_R2.md) for the new branch defaults, paired GPU4 runs and limitations.

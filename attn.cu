@@ -114,7 +114,7 @@ __global__ void forward(pp_attn_desc d,const T* __restrict__ Q,const T* __restri
     using F=typename Tile::F;
     constexpr int Rows=16*Warps;
     __shared__ __align__(16) T keys[N*Tile::pitch],values[N*Tile::pitch];
-    __shared__ T queries[Cache?Rows*D:1];
+    __shared__ __align__(16) T queries[Cache?Rows*D:1];
     int qb=(Fast&&Causal)?int(gridDim.x)-1-int(blockIdx.x):int(blockIdx.x);
     int b=blockIdx.y,first=qb*Rows,warp=threadIdx.x/32,lane=threadIdx.x&31;
     int q0=first+16*warp,row=q0+lane/4;
@@ -194,6 +194,120 @@ __global__ void merge_parts(const F* parts,T* o,int splits){
     o[int64_t(blockIdx.x)*D+t]=ppg::quantize<T>(x*inv);
 }
 
+// A whole CTA owns its output. Only the diagonal / ragged tiles need masking.
+// Positive scale preserves raw maxima. Subtract before scaling for tied logits.
+template<int D,int N,bool Mask>
+__device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
+        float (&mx)[2],float (&den)[2],int row,int key,int nk,int shift,float logscale){
+    int lane=threadIdx.x&31;
+    #pragma unroll
+    for(int h=0;h<2;h++){
+        float a=mx[h],b=mx[h];
+        #pragma unroll
+        for(int n=0;n<N/8;n++){
+            float* x=s.x[n]+2*h;
+            if constexpr(Mask){
+                int col=key+8*n+2*(lane&3),limit=min(nk,row+8*h+shift+1);
+                if(col>=limit)x[0]=-INFINITY;
+                if(col+1>=limit)x[1]=-INFINITY;
+            }
+            a=fmaxf(a,x[0]);b=fmaxf(b,x[1]);
+        }
+        float top=row_max(fmaxf(a,b));
+        // A non-split range starts at key zero, visible to every valid row.
+        if(__any_sync(0xffffffff,top>mx[h])){
+            float alpha=exp2f((mx[h]-top)*logscale);
+            den[h]*=alpha;
+            #pragma unroll
+            for(int j=0;j<D/8;j++){
+                out.x[j][2*h]*=alpha;
+                out.x[j][2*h+1]*=alpha;
+            }
+        }
+        float l=0,r=0;
+        #pragma unroll
+        for(int n=0;n<N/8;n++){
+            float* x=s.x[n]+2*h;
+            x[0]=exp2f((x[0]-top)*logscale);
+            x[1]=exp2f((x[1]-top)*logscale);
+            l+=x[0];r+=x[1];
+        }
+        den[h]+=l+r;
+        mx[h]=top;
+    }
+}
+
+template<class T,int D,int W,bool Causal>
+__global__ void native_pipe(pp_attn_desc d,const T* Q,const T* K,const T* V,T* O){
+    constexpr int N=64,Rows=W*16;
+    using Tile=ppg::tile::PairTile<T,D,N>;
+    __shared__ __align__(16) T panel[3][N*D];
+    int b=blockIdx.y,warp=threadIdx.x/32,lane=threadIdx.x&31;
+    int first=(Causal?int(gridDim.x)-1-int(blockIdx.x):int(blockIdx.x))*Rows;
+    int q0=first+warp*16,row=q0+lane/4,shift=d.Nkv-d.Nq;
+    int end=Causal?min(d.Nkv,first+Rows+shift):d.Nkv;
+    int64_t kv=int64_t(b)*d.Nkv*D;
+    K+=kv;V+=kv;
+    Tile::stage(panel[0],K,min(N,end));
+    Tile::stage(panel[1],V,min(N,end));
+    Tile tile;
+    tile.load(Q+(int64_t(b)*d.Nq+min(q0,d.Nq))*D,max(0,d.Nq-q0));
+    Acc<float,D> out{};
+    float mx[2]={-INFINITY,-INFINITY},den[2]={};
+    float logscale=float(d.scale)*1.4426950408889634f;
+    // Rotate K, V and free panel. Each wait is followed by a CTA
+    // rendezvous before recycling the previous consumer's storage.
+    int kslot=0,vslot=1,spare=2;
+    for(int key=0;key<end;key+=N){
+        bool more=key+N<end;
+        ppg::tile::wait1();
+        __syncthreads();
+        if(more)Tile::stage(panel[spare],K+(key+N)*D,min(N,end-key-N));
+        Acc<float,N> s{};
+        tile.abt(s,panel[kslot]);
+        if(more)ppg::tile::wait1();
+        else ppg::tile::wait_copy();
+        __syncthreads();
+        if(more)Tile::stage(panel[kslot],V+(key+N)*D,min(N,end-key-N));
+        if(key+N<=d.Nkv&&(!Causal||key+N<=q0+shift+1))
+            native_step<D,N,false>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
+        else native_step<D,N,true>(s,out,mx,den,row,key,d.Nkv,Causal?shift:d.Nkv,logscale);
+        Tile::ab(out,s,panel[vslot]);
+        int freed=vslot;vslot=kslot;kslot=spare;spare=freed;
+    }
+    #pragma unroll
+    for(int h=0;h<2;h++){
+        float inv=1.f/row_sum(den[h]);
+        int i=row+8*h;
+        if(i>=d.Nq)continue;
+        #pragma unroll
+        for(int n=0;n<D/8;n++){
+            int64_t pos=(int64_t(b)*d.Nq+i)*D+8*n+2*(lane&3);
+            *reinterpret_cast<unsigned*>(O+pos)=Tile::pair(out.x[n][2*h]*inv,out.x[n][2*h+1]*inv);
+        }
+    }
+}
+
+template<class T,int D,int W>
+int run_native(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
+    dim3 grid((d.Nq+16*W-1)/(16*W),d.B);
+    auto Q=static_cast<const T*>(q),K=static_cast<const T*>(k),V=static_cast<const T*>(v);
+    if(d.causal)native_pipe<T,D,W,true><<<grid,32*W,0,st>>>(d,Q,K,V,static_cast<T*>(o));
+    else native_pipe<T,D,W,false><<<grid,32*W,0,st>>>(d,Q,K,V,static_cast<T*>(o));
+    return cudaGetLastError()!=cudaSuccess;
+}
+
+// A single stream owns the retained scratch slot. Calls on another
+// stream use independent stream-ordered storage. No input or result reuse.
+constexpr size_t slot_bytes=40ull<<20;
+void* slot=nullptr;
+cudaStream_t owner{};
+bool bound=false;
+bool use_r3(){
+    const char* m=std::getenv("PP_ATTN_MODE");
+    return !m||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
+}
+
 template<class T,int D,int N,int W,class Tile,bool Fast=false,bool Cache=false>
 int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cudaStream_t st){
     using F=typename Tile::F;
@@ -202,10 +316,15 @@ int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cuda
     int splits=std::min({128,(512+active-1)/active,std::max(1,d.Nkv/256)});
     // Avoid the extra kernel and temporary allocation on short KV ranges.
     if constexpr(Fast)if(d.Nkv<=1024 && active>=32)splits=1;
+    bool reuse=use_r3();
+    if(reuse&&d.Nq<=16&&d.Nkv>=8192)
+        splits=std::min({128,(2048+active-1)/active,d.Nkv/128});
     F* tmp=nullptr;
     if(splits>1){
         size_t bytes=size_t(d.B)*d.Nq*splits*(D+2)*sizeof(F);
-        if(bytes>(128ull<<20)||cudaMallocAsync(reinterpret_cast<void**>(&tmp),bytes,st)!=cudaSuccess){
+        if(reuse&&slot&&bytes<=slot_bytes&&(!bound||owner==st)){
+            owner=st;bound=true;tmp=static_cast<F*>(slot);
+        }else if(bytes>(128ull<<20)||cudaMallocAsync(reinterpret_cast<void**>(&tmp),bytes,st)!=cudaSuccess){
             cudaGetLastError();
             tmp=nullptr;splits=1;
         }
@@ -221,7 +340,7 @@ int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cuda
             merge_parts<T,D><<<d.B*d.Nq,D,0,st>>>(tmp,o,splits);
             rc=cudaGetLastError();
         }
-        if(cudaFreeAsync(tmp,st)!=cudaSuccess)return 1;
+        if(tmp!=slot&&cudaFreeAsync(tmp,st)!=cudaSuccess)return 1;
     }
     return rc==cudaSuccess?0:1;
 }
@@ -230,6 +349,25 @@ template<class T,int D>
 int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
     const char* mode=std::getenv("PP_ATTN_MODE");
     bool old=mode&&std::strcmp(mode,"r1")==0;
+    if(use_r3()){
+        bool pipeline=!mode||std::strcmp(mode,"r3_alloc")!=0;
+        if constexpr(!std::is_same_v<T,float>){
+            if(pipeline&&d.Nq>=256&&d.Nkv>=1024&&float(d.scale)>0&&float(d.scale)<1e30f){
+                if constexpr(D==64){
+                    if(d.B*(d.Nq/128)>=512)return run_native<T,D,8>(d,q,k,v,o,st);
+                }
+                return run_native<T,D,4>(d,q,k,v,o,st);
+            }
+            if(d.Nq<=16)old=true;
+        }else{
+            if((!mode||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
+                // 48 KiB at D=128 and 32 KiB at D=64, including Q.
+                constexpr int W=D==128?2:4;
+                return launch<T,D,32,W,ppg::tile::ResidualTile<D,32>,true,true>(d,q,k,v,o,st);
+            }
+            if(D==128||d.Nkv<=1024)old=true;
+        }
+    }
     if constexpr(std::is_same_v<T,float>){
         if(d.tol<1e-4)
             return launch<T,D,16,2,ppg::tile::SimtTile<T,D,16,double>>(d,q,k,v,o,st);
@@ -276,8 +414,16 @@ int dispatch(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cu
 }
 } // namespace
 
-int pp_attn_init(){return 0;}
-void pp_attn_finalize(){}
+int pp_attn_init(){
+    if(use_r3()&&!slot&&cudaMalloc(&slot,slot_bytes)!=cudaSuccess){
+        slot=nullptr;cudaGetLastError();
+    }
+    return 0;
+}
+void pp_attn_finalize(){
+    if(slot)cudaFree(slot);
+    slot=nullptr;bound=false;
+}
 int pp_attention(const pp_attn_desc* desc,const void* q,const void* k,
                             const void* v,void* o,cudaStream_t stream){
     if(!desc||!q||!k||!v||!o||desc->B<1||desc->B>256||

@@ -281,6 +281,14 @@ struct PairTile : TensorTile<T,D,N> {
         if constexpr(Striped)return (c/64)*N*64+r*64+((c%64)^((r&7)*8));
         return Base::offset(r,c);
     }
+    __device__ static __forceinline__ ARegs load_value(const T* value,int i,int j,int lane){
+        int va=index(16*i+(lane&15),16*j+8*(lane>>4));
+        unsigned ptr=static_cast<unsigned>(__cvta_generic_to_shared(value+va));
+        ARegs v;
+        asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0,%1,%2,%3}, [%4];"
+            :"=r"(v.x[0]),"=r"(v.x[1]),"=r"(v.x[2]),"=r"(v.x[3]):"r"(ptr));
+        return v;
+    }
     static_assert(N%16==0 && D%16==0);
     __device__ void abt(Acc<float,N>& s,const T* b) const {
         int lane=threadIdx.x&31;
@@ -307,11 +315,7 @@ struct PairTile : TensorTile<T,D,N> {
             }
             #pragma unroll
             for(int n=0;n<D/16;n++){
-                int pos=index(16*k+(lane&15),16*n+8*(lane>>4));
-                unsigned ptr=static_cast<unsigned>(__cvta_generic_to_shared(v+pos));
-                ARegs f;
-                asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0,%1,%2,%3}, [%4];"
-                    :"=r"(f.x[0]),"=r"(f.x[1]),"=r"(f.x[2]),"=r"(f.x[3]):"r"(ptr));
+                auto f=load_value(v,k,n,lane);
                 mma_f<Base::bf>(o.x[2*n],a,BRegs{{f.x[0],f.x[1]}});
                 mma_f<Base::bf>(o.x[2*n+1],a,BRegs{{f.x[2],f.x[3]}});
             }
@@ -333,14 +337,7 @@ struct PipelinedTile : PairTile<T,D,64,true,true> {
             prob[k].x[j]=Base::weights(x[0],x[1]);
         }
     }
-    __device__ static __forceinline__ ARegs load_value(const T* value,int i,int j,int lane){
-        int va=Base::index(16*i+(lane&15),16*j+8*(lane>>4));
-        unsigned ptr=static_cast<unsigned>(__cvta_generic_to_shared(value+va));
-        ARegs v;
-        asm volatile("ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%0,%1,%2,%3}, [%4];"
-            :"=r"(v.x[0]),"=r"(v.x[1]),"=r"(v.x[2]),"=r"(v.x[3]):"r"(ptr));
-        return v;
-    }
+    using Base::load_value;
     __device__ __forceinline__ void products(Acc<float,64>& s,Acc<float,D>& o,
                                             const T* key,const T* value) const {
         constexpr int stripes=D/16;

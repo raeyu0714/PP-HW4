@@ -282,7 +282,16 @@ extern "C" void pp_gemm_finalize() {
 extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void* C,cudaStream_t st) {
     pp_gemm_desc d=*desc;
     if(d.batch==1) d.strideA=d.strideB=d.strideC=0;
-    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r17_keep";
+    const char* mode=std::getenv("PP_GEMM_MODE"); if(!mode) mode="r18_keep";
+    bool wide18=same(mode,"r18_keep")||same(mode,"r18_wide");
+    bool guard18=same(mode,"r18_keep")||same(mode,"r18_guard");
+    if(guard18&&d.batch==1&&d.typeAB==PP_FP64&&d.typeC==PP_FP64&&
+       d.M>=512&&d.N>=512&&d.M<=8192&&d.N<=8192&&(d.M%128||d.N%128)&&
+       d.K>=512&&d.K<=1024&&d.tol>=1e-12&&d.tol<1e-10&&
+       r10::crt<false,true,true,true,true,true,false,true,true,true,3,false,true>(
+           d,A,B,C,st,"r18_padded"))
+        return cudaGetLastError()==cudaSuccess?0:1;
+    if(wide18||guard18)mode="r17_keep";
     bool r17=same(mode,"r17_keep")||same(mode,"r17_two");
     bool triple=same(mode,"r17_keep");
     bool separate=r17||same(mode,"r17_scale");
@@ -294,6 +303,10 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
             bool medium=d.tol>=1e-5&&d.tol<.001&&(all||same(mode,"r16_medium"));
             bool strict=d.typeAB==PP_FP64&&d.typeC==PP_FP64&&d.tol>=1e-12&&d.tol<1e-5&&
                         (all||same(mode,"r16_strict"));
+            if(wide18&&(medium||strict)&&d.N%256==0&&
+               r10::crt<false,true,true,true,true,true,false,true,true,true,2,true>(
+                   d,A,B,C,st,"r18_wide"))
+                return cudaGetLastError()==cudaSuccess?0:1;
             if(r17&&(medium||strict)){
                 if(triple&&r10::crt<false,true,true,true,true,true,false,true,true,true,3>(
                         d,A,B,C,st,"r17_three"))
@@ -306,6 +319,8 @@ extern "C" int pp_gemm(const pp_gemm_desc* desc,const void* A,const void* B,void
                     d,A,B,C,st,medium?"r16_medium":"r16_strict"))
                 return cudaGetLastError()==cudaSuccess?0:1;
             if((all||same(mode,"r16_half"))&&d.tol>=.001&&d.tol<.1){
+                if(guard18&&r10::single_byte(d,A,B,C,st))
+                    return cudaGetLastError()==cudaSuccess?0:1;
                 if(d.typeAB==PP_FP16&&(d.typeC==PP_FP16||d.typeC==PP_FP32)&&
                    d.opA==PP_OP_N&&d.opB==PP_OP_T&&d.tol>=.005&&
                    std::isfinite(d.alpha)&&std::isfinite(d.beta)){

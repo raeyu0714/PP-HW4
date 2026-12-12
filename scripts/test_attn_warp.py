@@ -63,7 +63,7 @@ namespace ppg {
 namespace tile {
 struct ARegs {unsigned x[4];};
 struct BRegs {unsigned x[2];};
-void async16(unsigned* a,const void* b){*reinterpret_cast<float4*>(a)=*static_cast<const float4*>(b);}
+void async16(unsigned* a,const void* b){__builtin_memcpy(a,b,16);}
 void commit_copy(){}
 void wait_copy(){}
 }
@@ -73,12 +73,69 @@ template<class T>T quantize(double v){return T(v);}
 section=code.index('// A whole CTA')
 kernel=code.index('template<class T,int D,int N,int Warps')
 code=code[:kernel]+code[section:]+code[kernel:section]
-code=code.replace('bool Cache=false>\n__global__ void forward','bool Cache=false,bool Native=false,bool Lazy=false>\n__global__ void forward')
-code=code.replace('if constexpr(Fast){','''if constexpr(Native){
+code=code.replace('bool Cache=false>\n__global__ void forward','bool Cache=false,bool Native=false,bool Lazy=false,bool Fixed=false>\n__global__ void forward')
+code=code.replace('if constexpr(Fast){','''if constexpr(Fixed){
+            if(!Causal||key+N<=q0+shift+1)
+                fixed_step<N,false>(s,den,row,key,shift,float(d.scale)*1.44269504f);
+            else fixed_step<N,true>(s,den,row,key,shift,float(d.scale)*1.44269504f);
+        }else if constexpr(Native){
             if(key+N<=d.Nkv&&(!Causal||key+N<=q0+shift+1))
                 native_step<D,N,false,Lazy,Lazy>(s,out,mx,den,row,key,d.Nkv,shift,float(d.scale)*1.44269504f);
             else native_step<D,N,true,Lazy,Lazy>(s,out,mx,den,row,key,d.Nkv,Causal?shift:d.Nkv,float(d.scale)*1.44269504f);
         }else if constexpr(Fast){''')
+# Replay the R7 FP32 kernel with real binary16 rounding and simulated
+# ldmatrix and MMA collectives. Host addresses must keep all pointer bits.
+split=a[a.index('template<int D>\n__global__ void pack'):a.index('template<int D>\nint residual')]
+split=split.replace('static_cast<unsigned>(__cvta_generic_to_shared(', '((')
+code+=r'''
+#include <cstring>
+using __half=_Float16;
+__half __float2half_rn(float x){return __half(x);}
+float __half2float(__half x){return x;}
+void atomicOr(int* x,int y){*x|=y;}
+struct uint4{unsigned a,b,c,d;};
+uint4 make_uint4(unsigned a,unsigned b,unsigned c,unsigned d){return {a,b,c,d};}
+namespace ppg::tile {
+unsigned pair16(__half a,__half b){
+    return std::bit_cast<unsigned short>(a)|(unsigned(std::bit_cast<unsigned short>(b))<<16);
+}
+float unpack16(unsigned v,int j){return std::bit_cast<__half>(static_cast<unsigned short>(v>>(16*j)));}
+ARegs frag_a(const __half* pos,bool trans=false){
+    static const __half* addr[32];
+    int lane=threadIdx.x,r=lane/4,c=2*(lane%4);
+    addr[lane]=pos;
+    warp.arrive_and_wait();
+    ARegs a;
+    for(int i=0;i<4;i++){
+        auto p=addr+8*i;
+        a.x[i]=trans?pair16(p[c][r],p[c+1][r]):pair16(p[r][c],p[r][c+1]);
+    }
+    warp.arrive_and_wait();
+    return a;
+}
+template<bool BF>void mma_f(float (&z)[4],ARegs a,BRegs b){
+    static float A[16][16],B[16][8];
+    int l=threadIdx.x,r=l/4,c=2*(l%4);
+    for(int j=0;j<4;j++)for(int u=0;u<2;u++)
+        A[r+8*(j%2)][c+u+8*(j/2)]=unpack16(a.x[j],u);
+    for(int j=0;j<2;j++)for(int u=0;u<2;u++)
+        B[c+u+8*j][r]=unpack16(b.x[j],u);
+    warp.arrive_and_wait();
+    for(int j=0;j<4;j++)for(int k=0;k<16;k++)
+        z[j]+=A[r+8*(j/2)][k]*B[k][c+j%2];
+    warp.arrive_and_wait();
+}
+template<class T,int D,int N,bool S,bool P>struct PairTile {
+    ARegs q[D/16];
+    static int index(int r,int c){return r*D+(c^((r&7)*8));}
+    static void ready(){__syncthreads();}
+    static unsigned weights(float a,float b){return pair16(__half(a),__half(b));}
+    static ARegs load_value(const T* v,int i,int j,int l){
+        return frag_a(v+index(16*i+(l&15),16*j+8*(l>>4)),true);
+    }
+};
+}
+''' + split
 code+=r'''
 template<class Body>void run(int threads, Body f){
     std::barrier sync(threads);block=&sync;blockDim.x=threads;
@@ -86,17 +143,30 @@ template<class Body>void run(int threads, Body f){
     for(int i=0;i<threads;i++)group.emplace_back([&,i]{threadIdx.x=i;f();});
     for(auto& t:group)t.join();
 }
-template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Native=false,bool Lazy=false>void check(int nq,int nk,int splits){
+template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Native=false,bool Lazy=false,bool Fixed=false,bool Split=false>void check(int nq,int nk,int splits){
     pp_attn_desc d{1,nq,nk,D,0,Causal,1./sqrt(D),0};
     std::vector<float> q(nq*D),k(nk*D),v(nk*D),o(nq*D,NAN);
     std::vector<F> tmp(nq*splits*(D+2),NAN);
     std::mt19937 rng(99);
     for(auto ptr:{&q,&k,&v})for(float& x:*ptr)x=int(rng())*0x1p-31f;
+    auto convert=[](std::vector<float>& in){
+        std::vector<float> result(in.size());
+        int bad=0;
+        blockIdx.x=0;
+        for(int i=0;i<int(in.size());i++){
+            threadIdx.x=i;
+            pack<D>(in.data(),reinterpret_cast<__half*>(result.data()),int(in.size()),&bad);
+        }
+        assert(!bad);
+        return result;
+    };
+    auto q0=Split?convert(q):q,k0=Split?convert(k):k,v0=Split?convert(v):v;
     gridDim.z=splits;gridDim.x=(nq+15)/16;
     for(int a=0;a<nq;a+=16)for(int z=0;z<splits;z++){
         blockIdx={a/16,0,z};
-        using Tile=std::conditional_t<TF,ppg::tile::ResidualTile<D,N>,ppg::tile::SimtTile<float,D,N,F,Fast>>;
-        run(32,[&]{forward<float,D,N,1,Causal,Tile,Fast,Fast,Native,Lazy>(d,q.data(),k.data(),v.data(),o.data(),splits==1?nullptr:tmp.data());});
+        using Regular=std::conditional_t<TF,ppg::tile::ResidualTile<D,N>,ppg::tile::SimtTile<float,D,N,F,Fast>>;
+        using Tile=std::conditional_t<Split,SplitTile<D,N>,Regular>;
+        run(32,[&]{forward<float,D,N,1,Causal,Tile,Fast,(Fast&&!Split),Native,Lazy,Fixed>(d,q0.data(),k0.data(),v0.data(),o.data(),splits==1?nullptr:tmp.data());});
     }
     if(splits>1)for(int i=0;i<nq;i++){
         blockIdx={i,0,0};
@@ -117,9 +187,15 @@ template<int D,int N,bool Causal,class F,bool Fast=false,bool TF=false,bool Nati
         }
     }
     printf("D=%d nq=%d nk=%d splits=%d worst=%.3g\n",D,nq,nk,splits,worst);
-    assert(worst<(TF?2e-6:1e-6));
+    assert(worst<(Split?3e-6:TF?2e-6:1e-6));
 }
 int main(){
+    check<64,32,true,float,true,false,false,false,false,true>(17,67,2);
+    check<128,32,false,float,true,false,false,false,false,true>(5,65,2);
+    check<64,128,true,float,true,false,true,true,true>(17,256,1);
+    check<64,128,false,float,true,false,true,true,true>(5,256,1);
+    check<128,64,true,float,true,false,true,true,true>(17,128,1);
+    check<128,64,false,float,true,false,true,true,true>(3,128,1);
     check<64,64,true,float,true,false,true,true>(17,193,1);
     check<128,64,false,float,true,false,true,true>(3,129,1);
     check<64,32,true,float,true,true>(17,67,2);
@@ -139,6 +215,6 @@ int main(){
 '''
 with tempfile.TemporaryDirectory() as tmp:
     exe = Path(tmp)/'warp'
-    subprocess.run(['g++','-std=c++20','-O2','-pthread','-x','c++','-','-o',exe],
+    subprocess.run(['g++','-std=c++20','-O2','-pthread','-fno-strict-aliasing','-x','c++','-','-o',exe],
                    input=code, text=True, check=True)
     subprocess.run([exe], timeout=90, check=True)

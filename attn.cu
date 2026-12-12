@@ -276,6 +276,28 @@ __device__ __forceinline__ void native_step(Acc<float,N>& s,Acc<float,D>& out,
     }
 }
 
+// With a verified exponent range there is no loop-carried maximum,
+// no vote and no output rescaling. Keep four independent FP32 sums.
+template<int N,bool Mask>
+__device__ __forceinline__ void fixed_step(Acc<float,N>& s,float (&den)[2],
+                                         int row,int key,int shift,float logscale){
+    #pragma unroll
+    for(int h=0;h<2;h++){
+        float subtotal[4]={};
+        #pragma unroll
+        for(int n=0;n<N/8;n++){
+            #pragma unroll
+            for(int j=0;j<2;j++){
+                float& x=s.x[n][2*h+j];
+                int col=key+n*8+2*(threadIdx.x&3)+j;
+                x=(Mask&&col>row+8*h+shift)?0.f:fast_pow2(x*logscale);
+                subtotal[2*(n&1)+j]+=x;
+            }
+        }
+        den[h]+=(subtotal[0]+subtotal[1])+(subtotal[2]+subtotal[3]);
+    }
+}
+
 template<class T,int D,int W,bool Causal>
 __global__ void native_pipe(pp_attn_desc d,const T* Q,const T* K,const T* V,T* O){
     constexpr int N=64,Rows=W*16;
@@ -340,7 +362,7 @@ int run_native(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,
 // Align the first stripe to the full 1024-byte swizzle period.
 namespace bulk {
 using Bar=cuda::barrier<cuda::thread_scope_block>;
-template<int D>
+template<int D,int N>
 bool encode(CUtensorMap& map,const void* src,int rows){
     if(reinterpret_cast<uintptr_t>(src)&127)return false;
     void* entry=nullptr;
@@ -348,14 +370,14 @@ bool encode(CUtensorMap& map,const void* src,int rows){
     if(cudaGetDriverEntryPointByVersion("cuTensorMapEncodeTiled",&entry,12000,cudaEnableDefault,&status)!=cudaSuccess||
        status!=cudaDriverEntryPointSuccess||!entry){cudaGetLastError();return false;}
     uint64_t dims[]={2*D,uint64_t(rows)},stride[]={2*D};
-    uint32_t box[]={128,64},step[]={1,1};
+    uint32_t box[]={128,N},step[]={1,1};
     auto fn=reinterpret_cast<PFN_cuTensorMapEncodeTiled_v12000>(entry);
     return fn(&map,CU_TENSOR_MAP_DATA_TYPE_UINT8,2,const_cast<void*>(src),dims,stride,box,step,
               CU_TENSOR_MAP_INTERLEAVE_NONE,CU_TENSOR_MAP_SWIZZLE_128B,
               CU_TENSOR_MAP_L2_PROMOTION_NONE,CU_TENSOR_MAP_FLOAT_OOB_FILL_NONE)==CUDA_SUCCESS;
 }
 
-template<class T,int D,bool Stagger=false>
+template<class T,int D,bool Stagger,int N>
 __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,T* dst,
         const CUtensorMap* km,const CUtensorMap* vm,int start,bool has_k=true,bool has_v=true){
     auto handle=cuda::device::barrier_native_handle(bar);
@@ -364,20 +386,21 @@ __device__ __forceinline__ Bar::arrival_token issue(Bar& bar,T* dst,
         int32_t coord[]={128*s,start};
         if(!Stagger||has_k)
             cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,
-                dst+s*4096,km,coord,handle);
-        if constexpr(Stagger)coord[1]-=64;
+                dst+s*N*64,km,coord,handle);
+        if constexpr(Stagger)coord[1]-=N;
         if(!Stagger||has_v)
             cuda::ptx::cp_async_bulk_tensor(cuda::ptx::space_shared,cuda::ptx::space_global,
-                dst+64*D+s*4096,vm,coord,handle);
+                dst+N*D+s*N*64,vm,coord,handle);
     }
     int panels=Stagger?int(has_k)+int(has_v):2;
-    return cuda::device::barrier_arrive_tx(bar,1,panels*2*64*D);
+    return cuda::device::barrier_arrive_tx(bar,1,panels*2*N*D);
 }
 
-template<class T,int D,bool Causal,bool Lazy,bool Stagger=false>
+template<class T,int D,bool Causal,bool Lazy,bool Stagger=false,bool Fixed=false,int N=64>
 __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtensorMap km,
                        const __grid_constant__ CUtensorMap vm,T* O){
-    constexpr int N=64,Rows=128;
+    static_assert(N==64||(N==128&&Fixed&&D==64&&!Stagger));
+    constexpr int Rows=128;
     using Tile=std::conditional_t<Stagger,ppg::tile::PipelinedTile<T,D>,
                                   ppg::tile::PairTile<T,D,N,true,Lazy>>;
     extern __shared__ __align__(128) unsigned char scratch[];
@@ -393,7 +416,7 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
     if(!tid){
         init(&bars[0],1);init(&bars[1],1);
         cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);
-        token=issue<T,D,Stagger>(bars[0],buf,&km,&vm,b*d.Nkv,true,!Stagger);
+        token=issue<T,D,Stagger,N>(bars[0],buf,&km,&vm,b*d.Nkv,true,!Stagger);
     }
     Tile tile;
     tile.load(Q+(int64_t(b)*d.Nq+q0)*D,16);
@@ -409,7 +432,7 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
         // Publish this pair and retire the previous one in the same barrier.
         __syncthreads();
         if(!tid&&key+N<stop)
-            token=issue<T,D,Stagger>(bars[slot^1],buf+(slot^1)*2*N*D,&km,&vm,
+            token=issue<T,D,Stagger,N>(bars[slot^1],buf+(slot^1)*2*N*D,&km,&vm,
                                      b*d.Nkv+key+N,key+N<end,true);
         const T* p=buf+slot*2*N*D;
         Acc<float,N> s{};
@@ -425,7 +448,10 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
             if(Causal&&key>=q0+16+shift)continue;
             tile.abt(s,p);
         }
-        if(!Causal||key+N<=q0+shift+1)
+        if constexpr(Fixed){
+            if(!Causal||key+N<=q0+shift+1)fixed_step<N,false>(s,den,row,key,shift,logscale);
+            else fixed_step<N,true>(s,den,row,key,shift,logscale);
+        }else if(!Causal||key+N<=q0+shift+1)
             native_step<D,N,false,Lazy,Stagger>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
         else native_step<D,N,true,Lazy,Stagger>(s,out,mx,den,row,key,d.Nkv,shift,logscale);
         if constexpr(Stagger)tile.retain(s);
@@ -444,17 +470,17 @@ __global__ void attend(pp_attn_desc d,const T* Q,const __grid_constant__ CUtenso
 }
 
 // A negative result means there was no launch and R3 can safely take over.
-template<class T,int D,bool Causal,bool Lazy,bool Stagger=false>
+template<class T,int D,bool Causal,bool Lazy,bool Stagger=false,bool Fixed=false,int N=64>
 int run(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
     CUtensorMap km{},vm{};
-    if(!encode<D>(km,k,d.B*d.Nkv)||!encode<D>(vm,v,d.B*d.Nkv))return -1;
-    constexpr int bytes=4*64*D*sizeof(T)+1024;
+    if(!encode<D,N>(km,k,d.B*d.Nkv)||!encode<D,N>(vm,v,d.B*d.Nkv))return -1;
+    constexpr int bytes=4*N*D*sizeof(T)+1024;
     if constexpr(bytes>48*1024){
-        if(cudaFuncSetAttribute(attend<T,D,Causal,Lazy,Stagger>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
+        if(cudaFuncSetAttribute(attend<T,D,Causal,Lazy,Stagger,Fixed,N>,cudaFuncAttributeMaxDynamicSharedMemorySize,bytes)!=cudaSuccess){
             cudaGetLastError();return -1;
         }
     }
-    attend<T,D,Causal,Lazy,Stagger><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<T*>(o));
+    attend<T,D,Causal,Lazy,Stagger,Fixed,N><<<dim3(d.Nq/128,d.B),256,bytes,st>>>(d,static_cast<const T*>(q),km,vm,static_cast<T*>(o));
     return cudaGetLastError()==cudaSuccess?0:1;
 }
 } // namespace bulk
@@ -465,9 +491,58 @@ constexpr size_t slot_bytes=40ull<<20;
 void* slot=nullptr;
 cudaStream_t owner{};
 bool bound=false;
+namespace r7 {
+// One warp per vector. Bound every scaled QK entry by the product of
+// the maximum Q and K norms, even for non-square causal attention.
+template<class T,int D>
+__global__ void norms(const T* src,int rows,unsigned* result){
+    int lane=threadIdx.x&31;
+    int r=blockIdx.x*8+threadIdx.x/32;
+    if(r>=rows)return;
+    float sum=0;
+    #pragma unroll
+    for(int c=0;c<D;c+=32){
+        float x=float(src[int64_t(r)*D+c+lane]);
+        sum=fmaf(x,x,sum);
+    }
+    sum=ppg::warp_sum(sum);
+    if(!lane)atomicMax(result,__float_as_uint(isfinite(sum)?sum:INFINITY));
+}
+
+template<class T,int D>
+int bounded(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st,bool narrow){
+    if(!slot||(bound&&owner!=st))return -1;
+    owner=st;bound=true;
+    auto* data=static_cast<unsigned*>(slot);
+    if(cudaMemsetAsync(data,0,12,st)!=cudaSuccess)return 1;
+    int nq=d.B*d.Nq,nk=d.B*d.Nkv;
+    norms<T,D><<<(nq+7)/8,256,0,st>>>(static_cast<const T*>(q),nq,data);
+    norms<T,D><<<(nk+7)/8,256,0,st>>>(static_cast<const T*>(k),nk,data+1);
+    norms<T,D><<<(nk+7)/8,256,0,st>>>(static_cast<const T*>(v),nk,data+2);
+    float m[3];
+    if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(m,data,12,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+       cudaStreamSynchronize(st)!=cudaSuccess)return 1;
+    // Leave slack for FP32 reductions and MMA rounding. V's norm cap
+    // leaves room for up to 2^17 terms, even with BF16 probabilities.
+    double limit=std::is_same_v<T,__half>?13.0:48.0;
+    double exponent=std::sqrt(double(m[0])*m[1])*double(float(d.scale))*1.4426950408889634;
+    if(!(exponent<=limit&&m[2]<=0x1p60f))return -1;
+    int rc;
+    constexpr int N=D==64?128:64;
+    bool wide=N==128&&!narrow&&d.Nkv%128==0;
+    if(wide)rc=d.causal?bulk::run<T,D,true,true,false,true,N>(d,q,k,v,o,st):
+                        bulk::run<T,D,false,true,false,true,N>(d,q,k,v,o,st);
+    else rc=d.causal?bulk::run<T,D,true,true,false,true>(d,q,k,v,o,st):
+                     bulk::run<T,D,false,true,false,true>(d,q,k,v,o,st);
+    if(rc==0&&std::getenv("PP_ATTN_TRACE"))
+        std::fprintf(stderr,"PP_ATTN path=r7_fixed%d bound=%.4g\n",wide?128:64,exponent);
+    return rc;
+}
+} // namespace r7
+
 bool use_r3(){
     const char* m=std::getenv("PP_ATTN_MODE");
-    return !m||!std::strcmp(m,"r6")||!std::strcmp(m,"r5")||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
+    return !m||!std::strcmp(m,"r7")||!std::strcmp(m,"r7_narrow")||!std::strcmp(m,"r6")||!std::strcmp(m,"r5")||!std::strcmp(m,"r4")||!std::strcmp(m,"r3")||!std::strcmp(m,"r3_alloc")||!std::strcmp(m,"r3_pipe");
 }
 
 template<class T,int D,int N,int W,class Tile,bool Fast=false,bool Cache=false>
@@ -507,18 +582,165 @@ int launch(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,cuda
     return rc==cudaSuccess?0:1;
 }
 
+namespace r7 {
+// Each logical float row becomes two contiguous half rows, so forward's
+// row stride and split/merge storage remain unchanged. Pack only once.
+template<int D>
+__global__ void pack(const float* src,__half* dst,int count,int* bad){
+    int i=blockIdx.x*blockDim.x+threadIdx.x;
+    if(i>=count)return;
+    float x=src[i];
+    __half h=__float2half_rn(x);
+    __half l=__float2half_rn((x-__half2float(h))*1024.f);
+    float err=fabsf((x-__half2float(h))-__half2float(l)*0x1p-10f);
+    if(!(fabsf(x)<=16.f&&err<=5e-7f*fabsf(x)+3e-11f))atomicOr(bad,1);
+    int pos=i+i/D*D;
+    dst[pos]=h;
+    dst[pos+D]=l;
+}
+
+template<int D,int N>
+struct SplitTile {
+    using F=float;
+    using Tile=ppg::tile::PairTile<__half,D,N,false,true>;
+    static constexpr int pitch=D;
+    Tile qh,ql;
+    __device__ void load(const float* src,int rows){
+        int lane=threadIdx.x&31;
+        auto p=reinterpret_cast<const __half*>(src);
+        #pragma unroll
+        for(int k=0;k<D/16;k++)for(int j=0;j<4;j++){
+            int r=lane/4+8*(j&1),c=16*k+8*(j>>1)+2*(lane&3);
+            qh.q[k].x[j]=r<rows?*reinterpret_cast<const unsigned*>(p+2*r*D+c):0;
+            ql.q[k].x[j]=r<rows?*reinterpret_cast<const unsigned*>(p+(2*r+1)*D+c):0;
+        }
+    }
+    __device__ static void stage(float* buf,const float* src,int rows){
+        auto p=reinterpret_cast<const __half*>(src);
+        auto sm=reinterpret_cast<__half*>(buf);
+        for(int i=threadIdx.x;i<N*(D/8);i+=blockDim.x){
+            int r=i/(D/8),c=(i%(D/8))*8;
+            auto dst=sm+Tile::index(r,c);
+            if(r<rows){
+                ppg::tile::async16(reinterpret_cast<unsigned*>(dst),p+2*r*D+c);
+                ppg::tile::async16(reinterpret_cast<unsigned*>(dst+N*D),p+(2*r+1)*D+c);
+            }else{
+                *reinterpret_cast<uint4*>(dst)=make_uint4(0,0,0,0);
+                *reinterpret_cast<uint4*>(dst+N*D)=make_uint4(0,0,0,0);
+            }
+        }
+        ppg::tile::commit_copy();
+    }
+    __device__ static void ready(){Tile::ready();}
+    using ARegs=ppg::tile::ARegs;
+    using BRegs=ppg::tile::BRegs;
+    // Load each high fragment just once. Share it between the main
+    // and cross terms and keep only 16 columns of partial PV sums.
+    __device__ static __forceinline__ void product(float (&main)[2][4],float (&cross)[2][4],
+            ARegs ah,ARegs al,ARegs bh,ARegs bl){
+        #pragma unroll
+        for(int t=0;t<2;t++){
+            BRegs h{{bh.x[2*t],bh.x[2*t+1]}},l{{bl.x[2*t],bl.x[2*t+1]}};
+            ppg::tile::mma_f<false>(main[t],ah,h);
+            ppg::tile::mma_f<false>(cross[t],al,h);
+            ppg::tile::mma_f<false>(cross[t],ah,l);
+        }
+    }
+    __device__ void abt(Acc<float,N>& scores,const float* buf) const {
+        auto k=reinterpret_cast<const __half*>(buf);
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int n=0;n<N/16;n++){
+            float main[2][4]={},cross[2][4]={};
+            #pragma unroll
+            for(int i=0;i<D/16;i++){
+                int pos=Tile::index(16*n+(lane&7)+8*(lane>>4),16*i+8*((lane>>3)&1));
+                auto hi=ppg::tile::frag_a(static_cast<unsigned>(__cvta_generic_to_shared(k+pos)));
+                auto lo=ppg::tile::frag_a(static_cast<unsigned>(__cvta_generic_to_shared(k+pos+N*D)));
+                product(main,cross,qh.q[i],ql.q[i],hi,lo);
+            }
+            #pragma unroll
+            for(int t=0;t<2;t++)for(int j=0;j<4;j++)
+                scores.x[2*n+t][j]=fmaf(cross[t][j],0x1p-10f,main[t][j]);
+        }
+    }
+    __device__ static void ab(Acc<float,D>& out,const Acc<float,N>& p,const float* buf){
+        auto v=reinterpret_cast<const __half*>(buf);
+        ARegs hi[N/16],lo[N/16];
+        #pragma unroll
+        for(int i=0;i<N/16;i++)for(int j=0;j<4;j++){
+            const float* x=p.x[2*i+(j>>1)]+2*(j&1);
+            hi[i].x[j]=Tile::weights(x[0],x[1]);
+            float a=(x[0]-__half2float(__float2half_rn(x[0])))*1024.f;
+            float b=(x[1]-__half2float(__float2half_rn(x[1])))*1024.f;
+            lo[i].x[j]=Tile::weights(a,b);
+        }
+        int lane=threadIdx.x&31;
+        #pragma unroll
+        for(int n=0;n<D/16;n++){
+            float main[2][4]={},cross[2][4]={};
+            #pragma unroll
+            for(int i=0;i<N/16;i++){
+                auto vh=Tile::load_value(v,i,n,lane);
+                auto vl=Tile::load_value(v+N*D,i,n,lane);
+                product(main,cross,hi[i],lo[i],vh,vl);
+            }
+            #pragma unroll
+            for(int t=0;t<2;t++)for(int j=0;j<4;j++)
+                out.x[2*n+t][j]+=fmaf(cross[t][j],0x1p-10f,main[t][j]);
+        }
+    }
+};
+
+template<int D>
+int residual(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
+    size_t nq=size_t(d.B)*d.Nq*D,nk=size_t(d.B)*d.Nkv*D;
+    size_t bytes=(nq+2*nk)*sizeof(float);
+    if(bytes>(80ull<<20))return -1;
+    void* storage=nullptr;
+    if(cudaMallocAsync(&storage,bytes+256,st)!=cudaSuccess){cudaGetLastError();return -1;}
+    auto* base=static_cast<__half*>(storage);
+    auto* keys=base+2*nq;
+    auto* values=keys+2*nk;
+    auto* flag=reinterpret_cast<int*>(values+2*nk);
+    int rc=1;
+    if(cudaMemsetAsync(flag,0,sizeof(int),st)==cudaSuccess){
+        pack<D><<<(nq+255)/256,256,0,st>>>(static_cast<const float*>(q),base,int(nq),flag);
+        pack<D><<<(nk+255)/256,256,0,st>>>(static_cast<const float*>(k),keys,int(nk),flag);
+        pack<D><<<(nk+255)/256,256,0,st>>>(static_cast<const float*>(v),values,int(nk),flag);
+        int bad=1;
+        if(cudaGetLastError()==cudaSuccess&&cudaMemcpyAsync(&bad,flag,sizeof(int),cudaMemcpyDeviceToHost,st)==cudaSuccess&&
+           cudaStreamSynchronize(st)==cudaSuccess){
+            if(bad)rc=-1;
+            else{
+                if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=r7_split16\n");
+                rc=launch<float,D,32,4,SplitTile<D,32>,true>(d,base,keys,values,o,st);
+            }
+        }
+    }
+    if(cudaFreeAsync(storage,st)!=cudaSuccess)return 1;
+    return rc;
+}
+} // namespace r7
+
 template<class T,int D>
 int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaStream_t st){
     const char* mode=std::getenv("PP_ATTN_MODE");
+    bool narrow=mode&&!std::strcmp(mode,"r7_narrow");
+    bool latest=!mode||!std::strcmp(mode,"r7")||narrow;
     bool old=mode&&std::strcmp(mode,"r1")==0;
     if(use_r3()){
         bool pipeline=!mode||std::strcmp(mode,"r3_alloc")!=0;
         if constexpr(!std::is_same_v<T,float>){
             if(pipeline&&d.Nq>=256&&d.Nkv>=1024&&float(d.scale)>0&&float(d.scale)<1e30f){
-                if((!mode||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4"))&&d.Nq%128==0&&d.Nkv%64==0&&
+                if((latest||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4"))&&d.Nq%128==0&&d.Nkv%64==0&&
                    d.Nkv>=2048&&d.B*(d.Nq/128)>=512){
-                    bool lazy=(!mode||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5"))&&d.tol>=.01&&float(d.scale)>=0x1p-30f;
-                    bool stagger=lazy&&(!mode||!std::strcmp(mode,"r6"))&&d.Nkv>=4096;
+                    bool lazy=(latest||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5"))&&d.tol>=.01&&float(d.scale)>=0x1p-30f;
+                    if(latest&&lazy&&d.Nkv>=4096){
+                        int rc=r7::bounded<T,D>(d,q,k,v,o,st,narrow);
+                        if(rc>=0)return rc;
+                    }
+                    bool stagger=lazy&&mode&&!std::strcmp(mode,"r6")&&d.Nkv>=4096;
                     int rc=stagger?(d.causal?bulk::run<T,D,true,true,true>(d,q,k,v,o,st):
                                               bulk::run<T,D,false,true,true>(d,q,k,v,o,st)):
                            lazy?(d.causal?bulk::run<T,D,true,true>(d,q,k,v,o,st):bulk::run<T,D,false,true>(d,q,k,v,o,st)):
@@ -533,7 +755,13 @@ int route(pp_attn_desc d,const void* q,const void* k,const void* v,void* o,cudaS
             }
             if(d.Nq<=16)old=true;
         }else{
-            if((!mode||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4")||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
+            if((latest||!std::strcmp(mode,"r6")||!std::strcmp(mode,"r5")||!std::strcmp(mode,"r4")||!std::strcmp(mode,"r3"))&&d.tol>=1e-4&&d.Nkv>=512){
+                if(latest&&d.Nq>=512&&d.Nkv>=4096&&d.Nkv<=16384&&
+                   d.scale>0&&d.scale<=.125&&d.tol>=1e-4){
+                    int rc=r7::residual<D>(d,q,k,v,o,st);
+                    if(rc>=0)return rc;
+                    if(std::getenv("PP_ATTN_TRACE"))std::fprintf(stderr,"PP_ATTN path=r7_tf32_fallback\n");
+                }
                 // 48 KiB at D=128 and 32 KiB at D=64, including Q.
                 constexpr int W=D==128?2:4;
                 return launch<T,D,32,W,ppg::tile::ResidualTile<D,32>,true,true>(d,q,k,v,o,st);

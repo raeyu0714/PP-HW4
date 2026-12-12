@@ -37,9 +37,16 @@ __device__ __forceinline__ signed char centered(long long v){
 
 template<int Bits=0>
 __global__ void pack_radius(pp_gemm_desc d,const void* src,signed char* dst,
-                            double* inverse,int* bad,bool isA,int n,int kp,double radius,bool compact=false,bool tighter=false){
+                            double* inverse,int* bad,bool isA,int n,int kp,double radius,bool compact=false,bool tighter=false,int valid=0){
     int r=blockIdx.x,t=threadIdx.x,lane=t&31,w=t>>5;
     int64_t plane=int64_t(isA?d.M:d.N)*kp;
+    // Only the internal packed matrices are padded. Never read a padded row.
+    if(valid&&r>=valid){
+        if(!t)inverse[r]=0;
+        for(int k=t;k<kp;k+=256)
+            for(int j=0;j<n;j++)dst[j*plane+int64_t(r)*kp+k]=0;
+        return;
+    }
     __shared__ double sums[8],peaks[8],scale,undo,norm_total;
     double norm=0,peak=0;
     for(int k=t;k<d.K;k+=256){
@@ -58,7 +65,9 @@ __global__ void pack_radius(pp_gemm_desc d,const void* src,signed char* dst,
         if(!isfinite(total)||(mx!=0&&(mx<0x1p-451||mx>=0x1p450))){
             atomicOr(bad,1);scale=0;undo=0;
         }else{
-            scale=mx==0?1.0:radius/sqrt(total);
+            // A single signed byte is sufficient only if the measured loss passes.
+            if constexpr(Bits==8)scale=mx==0?1.0:127.0/mx;
+            else scale=mx==0?1.0:radius/sqrt(total);
             undo=1.0/scale;
         }
         norm_total=total;inverse[r]=undo;
@@ -73,6 +82,10 @@ __global__ void pack_radius(pp_gemm_desc d,const void* src,signed char* dst,
         loss=fma(error,error,loss);
         qn=fma(double(v),double(v),qn);
         int64_t off=int64_t(r)*kp+k;
+        if constexpr(Bits==8){
+            dst[off]=static_cast<signed char>(v);
+            continue;
+        }
         if(n>0)dst[int64_t(0)*plane+off]=centered<Bits,251>(v);
         if(n>1)dst[int64_t(1)*plane+off]=centered<Bits,241>(v);
         if(n>2)dst[int64_t(2)*plane+off]=centered<Bits,239>(v);
@@ -100,7 +113,9 @@ __global__ void pack_radius(pp_gemm_desc d,const void* src,signed char* dst,
         // Cauchy-Schwarz bounds the dot perturbation by (2 eps + eps^2)
         // times the product of input norms, before the FP64 epilogue.
         double eps=d.tol*(tighter?0.42:compact?0.39:0.125),limit=(radius+0.5*sqrt(double(d.K)))*1.000001;
-        if(!(e<=eps*eps*norm_total && q2<=limit*limit))atomicOr(bad,1);
+        if constexpr(Bits==8){
+            if(!(e<=0.0048*0.0048*norm_total))atomicOr(bad,1);
+        }else if(!(e<=eps*eps*norm_total && q2<=limit*limit))atomicOr(bad,1);
     }
 }
 } // namespace r12

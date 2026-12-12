@@ -41,6 +41,55 @@ double operand(pp_gemm_desc,const void* src,bool,int,int,int k){return static_ca
 ''' + r3[r3.index('namespace r3 {'):r3.index('template<bool DIRECT>')] + r3[r3.index('bool choose_plan'):r3.index('template<bool ASYNC,bool DIRECT>',r3.index('bool choose_plan'))] + '}\n' + r12 + r10[r10.index('struct WideSum'):r10.index('template<bool LEADER,')] + r'''
 int main(){
     std::mt19937 rng(1234);
+    {
+        pp_gemm_desc loose{1,1,8192,.01};
+        int k=loose.K;
+        std::vector<double> x(k),y(k);
+        std::vector<signed char> a(k),b(k);
+        for(int t=0;t<100;t++){
+            long double na=0,nb=0,dot=0;
+            for(int j=0;j<k;j++){
+                x[j]=int(rng())*0x1p-31;
+                y[j]=t%2?x[j]:int(rng())*0x1p-31;
+                if(t==0)x[j]=0;
+                if(t==1)y[j]*=0x1p-60;
+                na+=x[j]*x[j];nb+=y[j]*y[j];dot+=x[j]*y[j];
+            }
+            double ia,ib;
+            int bad=0,raw=0;
+            r12::pack_radius<8>(loose,x.data(),a.data(),&ia,&bad,true,1,k,0);
+            r12::pack_radius<8>(loose,y.data(),b.data(),&ib,&bad,false,1,k,0);
+            assert(!bad);
+            for(int j=0;j<k;j++)raw+=int(a[j])*int(b[j]);
+            assert(fabsl((raw*ia)*ib-dot)<=.00963*sqrtl(na*nb));
+        }
+        int bad=0;
+        double inv;
+        x.assign(k,.49/127);x[0]=1;
+        r12::pack_radius<8>(loose,x.data(),a.data(),&inv,&bad,true,1,k,0);
+        assert(bad);
+        pp_gemm_desc pad{128,128,777,1e-12};
+        r3::Plan plan{};Projection proj{};double radius=0;
+        assert(r12::radius_plan(pad.K,pad.tol,radius,plan,false,true));
+        assert(radius<.999*0x1p47&&project_plan(plan,pad.K,radius,pad.tol,proj));
+        std::vector<signed char> data(128*896*plan.n,123);
+        double ea[128]={},eb[128]={};
+        blockIdx.x=127;bad=0;
+        r12::pack_radius<48>(pad,nullptr,data.data(),ea,&bad,true,plan.n,896,radius,false,false,127);
+        for(int j=0;j<plan.n;j++)for(int t=0;t<896;t++){
+            assert(data[(j*128+127)*896+t]==0);
+            assert(data[(j*128+126)*896+t]==123);
+        }
+        blockIdx.x=0;
+        double output=7;
+        threadIdx.x=127;
+        project_rows<0,true>(pad,nullptr,&output,ea,eb,proj,0,128,127,127);
+        threadIdx.x=0;blockIdx.y=127;
+        project_rows<0,true>(pad,nullptr,&output,ea,eb,proj,0,128,127,127);
+        assert(output==7);
+        blockIdx.y=0;
+        printf("100 INT8 comparisons, guard rejection and ragged CRT padding passed\n");
+    }
     for(auto plan:r3::plans){
         auto table=make_reducers(plan);
         for(int j=0;j<plan.n;j++){

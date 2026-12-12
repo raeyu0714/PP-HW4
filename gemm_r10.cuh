@@ -253,28 +253,35 @@ __device__ __forceinline__ double projected_dot(const Projection& p,const unsign
     uint64_t x=a+b;
     return ((x>>63)?-double(0ull-x):double(x))*p.unit;
 }
-template<int Count>
+template<int Count,bool Pad=false>
 __global__ void project_rows(pp_gemm_desc d,const unsigned char* raw,void* C,const double* ea,
-                            const double* eb,const __grid_constant__ Projection p,int start,int rows){
+                            const double* eb,const __grid_constant__ Projection p,int start,int rows,int validM,int validN){
     int j=blockIdx.x*128+threadIdx.x;
+    if constexpr(Pad)if(j>=validN)return;
     int64_t plane=int64_t(rows)*d.N;
     for(int i=blockIdx.y;i<rows;i+=gridDim.y){
+        if constexpr(Pad)if(start+i>=validM)break;
         double x=projected_dot<Count>(p,raw+int64_t(i)*d.N+j,plane);
         ppg::finish(d,C,0,start+i,j,(x*ea[start+i])*eb[j]);
     }
 }
 
 template<bool LEADER,bool Wide=false,bool Byte=false,class Meta=int,
-         bool SW128=false,bool Half=false,int SEG=0,int Stages=2>
+         bool SW128=false,bool Half=false,int SEG=0,int Stages=2,bool DoubleN=false>
 __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                     const __grid_constant__ CUtensorMap mb,int kp,int row0,int rows,void* dst,const __grid_constant__ Meta meta){
-    static_assert(Stages==2||(Stages==3&&SW128&&Byte));
+    constexpr bool Single=std::is_same_v<Meta,const double*>;
+    static_assert(Stages==2||(Stages==3&&SW128&&(Byte||Single)));
+    static_assert(!DoubleN||(Stages==2&&Byte&&SW128));
     static_assert(!SW128||(LEADER&&Wide));
     static_assert(!Half||(SW128&&!Byte));
     using Acc=std::conditional_t<Half,float,int>;
     int* raw=static_cast<int*>(dst);
     // Wide: 32x64 outputs per warp. Keep BK128 to amortize TMA setup.
-    constexpr int BM=128,BN=Wide?128:64,AS=BM*64,BS=BN*64,WN=BN/16;
+    // R18 doubles the output columns per CTA. Four warp columns and two
+    // warp rows keep both MMA operands live for a 64 x 64 warp tile.
+    constexpr int BM=128,BN=DoubleN?256:Wide?128:64,AS=BM*64,BS=BN*64;
+    constexpr int WA=DoubleN?4:2,WN=Wide?8:4,cols=DoubleN?4:2;
     extern __shared__ __align__(512) unsigned char smem[];
     auto* As=reinterpret_cast<unsigned char (*)[2][AS]>(smem);
     auto* Bs=reinterpret_cast<unsigned char (*)[2][BS]>(smem+2*Stages*AS);
@@ -283,14 +290,14 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     __shared__ Bar bars[Stages];
     if(threadIdx.x==0){init(&bars[0],LEADER?1:blockDim.x);init(&bars[1],LEADER?1:blockDim.x);if constexpr(Stages==3)init(&bars[2],1);cuda::ptx::fence_proxy_async(cuda::ptx::space_shared);}
     __syncthreads();
-    int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/2*32,wc=w%2*(BN/2);
+    int lane=threadIdx.x&31,w=threadIdx.x>>5,wr=w/cols*(16*WA),wc=w%cols*(8*WN);
     int ty=blockIdx.y,tx=blockIdx.x;
-    if constexpr(Byte||Half)grouped_tile(ty,tx,gridDim.y,gridDim.x);
+    if constexpr(Byte||Half||Single)grouped_tile(ty,tx,gridDim.y,gridDim.x);
     int local=ty*BM,row=row0+local,col=tx*BN,mod=blockIdx.z;
     int ar=wr+(lane&15),ak=(lane>>4)*16,br=wc+(lane&7)+(lane>>4)*8,bk=((lane>>3)&1)*16;
     unsigned sa=static_cast<unsigned>(__cvta_generic_to_shared(As)),sb=static_cast<unsigned>(__cvta_generic_to_shared(Bs));
     int ra=row+mod*d.M,rb=col+mod*d.N;
-    Acc acc[2][WN][4]={};
+    Acc acc[WA][WN][4]={};
     float sum[2][WN][4]={};
     // Precompute the XOR with the physical 128-byte line. Both
     // slots start at identical phases of the 1024-byte swizzle.
@@ -328,6 +335,11 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                 unsigned pb=(b128+buf*2*BS)^step;
                 auto a0=r6::frag_a(SW128?pa:r8::addr<true>(sa+(2*buf+p)*AS,ar,kk*32+ak));
                 auto a1=r6::frag_a(SW128?pa+16*128:r8::addr<true>(sa+(2*buf+p)*AS,ar+16,kk*32+ak));
+                auto a2=a0,a3=a1;
+                if constexpr(DoubleN){
+                    a2=r6::frag_a(pa+32*128);
+                    a3=r6::frag_a(pa+48*128);
+                }
                 #pragma unroll
                 for(int n=0;n<WN/2;n++){
                     auto b=r6::frag_a(SW128?pb+16*n*128:r8::addr<true>(sb+(2*buf+p)*BS,br+16*n,kk*32+bk));
@@ -338,6 +350,10 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                     }else{
                         v3::mma_i(acc[0][2*n],a0,b0);v3::mma_i(acc[1][2*n],a1,b0);
                         v3::mma_i(acc[0][2*n+1],a0,b1);v3::mma_i(acc[1][2*n+1],a1,b1);
+                        if constexpr(DoubleN){
+                            v3::mma_i(acc[2][2*n],a2,b0);v3::mma_i(acc[3][2*n],a3,b0);
+                            v3::mma_i(acc[2][2*n+1],a2,b1);v3::mma_i(acc[3][2*n+1],a3,b1);
+                        }
                     }
                 }
             }
@@ -360,7 +376,7 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
     }
     if(threadIdx.x==0){bars[0].~Bar();bars[1].~Bar();if constexpr(Stages==3)bars[2].~Bar();}
     #pragma unroll
-    for(int a=0;a<2;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z+=(Wide?2:1)){
+    for(int a=0;a<WA;a++)for(int n=0;n<WN;n++)for(int z=0;z<4;z+=(Wide?2:1)){
         int i=local+wr+16*a+lane/4+(z>=2?8:0),j=col+wc+8*n+(lane%4)*2+(z&1);
         // N and j are even, and the partial buffer starts on a 256B boundary.
         int64_t idx=(int64_t(mod)*rows+i)*d.N+j;
@@ -372,6 +388,10 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
                     value=scalbn(value,meta[i]+meta[d.M+j+u]);
                 ppg::finish(d,dst,0,i,j+u,value);
             }
+        }else if constexpr(Single){
+            #pragma unroll
+            for(int u=0;u<2;u++)
+                ppg::finish(d,dst,0,i,j+u,(double(acc[a][n][z+u])*meta[i])*meta[d.M+j+u]);
         }else if constexpr(Byte){
             static_assert(Wide);
             Reducer m=meta.plane[mod];
@@ -381,6 +401,40 @@ __global__ void crt_pipe(pp_gemm_desc d,const __grid_constant__ CUtensorMap ma,
         }else if constexpr(Wide)*reinterpret_cast<int2*>(raw+idx)=make_int2(acc[a][n][z],acc[a][n][z+1]);
         else raw[idx]=acc[a][n][z];
     }
+}
+
+// Large loose-tolerance FP32 products. The caller checks aligned geometry.
+// Reject before any output write if even one vector exceeds its error budget.
+bool single_byte(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st){
+    if(d.typeAB!=PP_FP32||d.typeC!=PP_FP32||d.tol<.01||d.tol>=.1||
+       d.alpha!=1||d.beta!=0||d.opA!=PP_OP_N||d.K>16384)return false;
+    size_t pa=size_t(d.M)*d.K,pb=size_t(d.N)*d.K;
+    size_t es=r5::align256((size_t(d.M)+d.N)*sizeof(double));
+    size_t bytes=pa+pb+es+256+(d.opB==PP_OP_N?pb*sizeof(float):0);
+    if(bytes>v2::MAX_TEMP||!r5::reserve(bytes,st))return false;
+    auto* a=static_cast<signed char*>(r5::arena);
+    auto* b=a+pa;
+    auto* undo=reinterpret_cast<double*>(b+pb);
+    auto* flag=reinterpret_cast<int*>(b+pb+es);
+    CUtensorMap ma{},mb{};
+    if(!r8::map2d<true,128>(ma,a,d.K,d.M,d.K,128)||
+       !r8::map2d<true,128>(mb,b,d.K,d.N,d.K,128))return false;
+    constexpr int shared=96*1024;
+    if(cudaFuncSetAttribute(crt_pipe<true,true,false,const double*,true,false,0,3>,
+            cudaFuncAttributeMaxDynamicSharedMemorySize,shared)!=cudaSuccess){
+        cudaGetLastError();return false;
+    }
+    if(d.opB==PP_OP_N&&!r14::stage_b<float>(d,B,b+pb+es+256,st))return false;
+    if(cudaMemsetAsync(flag,0,4,st)!=cudaSuccess)return false;
+    r12::pack_radius<8><<<d.M,256,0,st>>>(d,A,a,undo,flag,true,1,d.K,0);
+    r12::pack_radius<8><<<d.N,256,0,st>>>(d,B,b,undo+d.M,flag,false,1,d.K,0);
+    int bad=1;
+    if(cudaGetLastError()!=cudaSuccess||cudaMemcpyAsync(&bad,flag,4,cudaMemcpyDeviceToHost,st)!=cudaSuccess||
+       cudaStreamSynchronize(st)!=cudaSuccess||bad)return false;
+    log_path("r18_int8");
+    crt_pipe<true,true,false,const double*,true,false,0,3><<<dim3(d.N/128,d.M/128),256,shared,st>>>(
+        d,ma,mb,d.K,0,d.M,C,undo);
+    return true;
 }
 
 // The same SW128 pipeline handles packed half pairs and INT8 residues.
@@ -400,10 +454,17 @@ bool half128(pp_gemm_desc d,const CUtensorMap& ma,const CUtensorMap& mb,void* C,
     return true;
 }
 
-template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false,bool R15=false,bool SW128=false,bool Project=false,int Stages=2>
+template<bool FAST64=false,bool LEADER=false,bool LAZY=false,bool RADIUS=false,bool COMPACT=false,bool Wide=false,bool R14=false,bool R15=false,bool SW128=false,bool Project=false,int Stages=2,bool DoubleN=false,bool Pad=false>
 bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,const char* label){
     static_assert(!Project||(SW128&&R15&&RADIUS&&COMPACT));
-    if constexpr(Wide)if(d.N%128)return false;
+    static_assert(!Pad||(Project&&!DoubleN));
+    const int validM=d.M,validN=d.N;
+    if constexpr(Pad){
+        d.M=divup(d.M,128)*128;
+        d.N=divup(d.N,128)*128;
+    }
+    constexpr int BN=DoubleN?256:Wide?128:64;
+    if(d.N%BN)return false;
     if((d.typeAB!=PP_FP64&&d.typeAB!=PP_FP32)||
        (d.typeC!=PP_FP64&&d.typeC!=PP_FP32)||d.batch!=1||d.M%128||d.N%64||
        d.K<64||d.K>65536||!std::isfinite(d.tol)||
@@ -423,7 +484,7 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(cudaMemsetAsync(dev,0,16,st)!=cudaSuccess)return false;
     int q=0;r3::Plan plan{};double radius=0;
     if constexpr(RADIUS){
-        if(!r12::radius_plan(d.K,d.tol,radius,plan,COMPACT,SW128))return false;
+        if(!r12::radius_plan(d.K,d.tol,radius,plan,COMPACT&&!Pad,SW128))return false;
         if constexpr(COMPACT&&!SW128){
             r3::Plan conservative{};double unused=0;
             if(d.K<4096||d.tol<1e-12||!r12::radius_plan(d.K,d.tol,unused,conservative)||
@@ -457,13 +518,13 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     auto* a=static_cast<signed char*>(r5::arena);auto* b=a+pa;auto* partial=reinterpret_cast<int*>(b+pb);
     CUtensorMap ma{},mb{};
     if(!r8::map2d<true,(SW128?128:64)>(ma,a,kp,uint64_t(plan.n)*d.M,kp,128)||
-       !r8::map2d<true,(SW128?128:64)>(mb,b,kp,uint64_t(plan.n)*d.N,kp,Wide?128:64))return false;
+       !r8::map2d<true,(SW128?128:64)>(mb,b,kp,uint64_t(plan.n)*d.N,kp,BN))return false;
     // 48 KiB operand storage plus static barriers needs explicit opt-in.
-    constexpr int BN=Wide?128:64,SHMEM=2*Stages*(128+BN)*64;
+    constexpr int SHMEM=2*Stages*(128+BN)*64;
     using Meta=std::conditional_t<R15,Reducers,int>;
     Meta meta{};
     if constexpr(R15)meta=make_reducers(plan);
-    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide,R15,Meta,SW128,false,0,Stages>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
+    if(cudaFuncSetAttribute(crt_pipe<LEADER,Wide,R15,Meta,SW128,false,0,Stages,DoubleN>,cudaFuncAttributeMaxDynamicSharedMemorySize,SHMEM)!=cudaSuccess){cudaGetLastError();return false;}
     if constexpr(R14){
         // The raw CRT slab is unused until both packing launches finish.
         if(d.opB==PP_OP_N&&d.K%32==0&&size_t(rows)*rb>=size_t(d.N)*d.K*sizeof(double))
@@ -471,12 +532,12 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     }
     if constexpr(RADIUS){
         if constexpr(Project){
-            if(radius<0x1p29){
+            if(!Pad&&radius<0x1p29){
                 r12::pack_radius<32><<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,true,tighter);
                 r12::pack_radius<32><<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,true,tighter);
             }else{
-                r12::pack_radius<48><<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,true);
-                r12::pack_radius<48><<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,true);
+                r12::pack_radius<48><<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,!Pad,false,Pad?validM:0);
+                r12::pack_radius<48><<<d.N,256,0,st>>>(d,B,b,eb,dev,false,plan.n,kp,radius,!Pad,false,Pad?validN:0);
             }
         }else{
             r12::pack_radius<0><<<d.M,256,0,st>>>(d,A,a,ea,dev,true,plan.n,kp,radius,COMPACT);
@@ -493,14 +554,14 @@ bool crt(pp_gemm_desc d,const void* A,const void* B,void* C,cudaStream_t st,cons
     if(trace)std::fprintf(stderr,"PP_GEMM r10 q=%d moduli=%d slab_rows=%d bk=128 stages=%d fast64=%d project=%d tighter=%d\n",q,plan.n,rows,Stages,int(FAST64),int(Project),int(tighter));
     for(int r=0;r<d.M;r+=rows){
         int n=std::min(rows,d.M-r);
-        crt_pipe<LEADER,Wide,R15,Meta,SW128,false,0,Stages><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial,meta);
+        crt_pipe<LEADER,Wide,R15,Meta,SW128,false,0,Stages,DoubleN><<<dim3(d.N/BN,n/128,plan.n),256,SHMEM,st>>>(d,ma,mb,kp,r,n,partial,meta);
         int64_t count=int64_t(n)*d.N;
         if constexpr(Project){
             dim3 grid(d.N/128,std::min(n,65535));
             auto* bytes=reinterpret_cast<const unsigned char*>(partial);
-            if(plan.n==12)project_rows<12><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n);
-            else if(plan.n==6)project_rows<6><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n);
-            else project_rows<0><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n);
+            if(plan.n==12)project_rows<12,Pad><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n,validM,validN);
+            else if(plan.n==6)project_rows<6,Pad><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n,validM,validN);
+            else project_rows<0,Pad><<<grid,128,0,st>>>(d,bytes,C,ea,eb,proj,r,n,validM,validN);
         }else if constexpr(R15){
             int blocks=int(std::min<int64_t>(65535,(count+255)/256));
             auto* bytes=reinterpret_cast<const unsigned char*>(partial);

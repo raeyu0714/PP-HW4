@@ -18,11 +18,13 @@ parser.add_argument('--gemm',choices=['r13_keep','r13_strict','r13_float'],defau
 compare=parser.add_mutually_exclusive_group()
 compare.add_argument('--arch',action='store_true',help='R13 vs R15 and R3 vs R4')
 compare.add_argument('--next',action='store_true',help='R15 vs R16, R4 vs R5')
-compare.add_argument('--r17',action='store_true',help='R16 vs default R17, R5 vs default R6')
+compare.add_argument('--r17',action='store_true',help='R16 vs R17, R5 vs R6')
+compare.add_argument('--r18',action='store_true',help='R17 vs default R18, R5 vs default R7')
+compare.add_argument('--panels',action='store_true',help='R7 fixed softmax with 64 vs 128 keys on D=64')
 compare.add_argument('--stages',action='store_true',help='R17 two vs three stages, CRT cases only')
 parser.add_argument('--trials',type=int,default=None)
 args = parser.parse_args()
-current=args.r17 or args.stages
+current=args.r17 or args.stages or args.r18 or args.panels
 paired=args.arch or args.next or current
 if args.trials is None:
     args.trials=6 if paired else 2
@@ -37,6 +39,8 @@ if args.next:
     modes={'a':('r15_keep','r16_keep'),'b':('r4','r5')}
 if current:
     modes={'a':('r17_two' if args.stages else 'r16_keep','r17_keep'),'b':('r5','r6')}
+if args.r18 or args.panels:
+    modes={'a':('r17_keep','r18_keep'),'b':('r7_narrow' if args.panels else 'r5','r7')}
 cases = [f'{k}{i:02}' for k,n in [('b',28),('a',32)] if args.suite in (k,'both')
          for i in range(1,n+1)]
 if args.suite=='focus':
@@ -45,6 +49,10 @@ if args.suite=='focus':
         cases.extend(['a02','a05','a06','a08'])
     if paired:
         cases.extend(['a16','a22','a27'])
+if args.panels:
+    if args.suite!='focus':
+        parser.error('--panels only supports the default focus suite')
+    cases=['b14','b15']
 if args.stages:
     if args.suite!='focus':
         parser.error('--stages only supports the default focus suite')
@@ -65,7 +73,7 @@ def run(case,mode,trial):
     env=os.environ.copy()
     for name in ['PP_GEMM_MODE','PP_ATTN_MODE','PP_GEMM_TRACE','PP_ATTN_TRACE']:
         env.pop(name,None)
-    if not current or mode!=modes[key][1]:
+    if not args.r18 or mode!=modes[key][1]:
         env['PP_GEMM_MODE' if key=='a' else 'PP_ATTN_MODE']=mode
     if trial=='trace':
         env['PP_GEMM_TRACE' if key=='a' else 'PP_ATTN_TRACE']='1'
@@ -112,6 +120,19 @@ if current:
             new_paths[f'a{i:02}']={'r17_three'}
     for i in range(13,17):
         new_paths[f'b{i:02}']={'r6_stagger'}
+if args.r18 or args.panels:
+    for i in range(9,21):
+        if i!=16:
+            new_paths[f'a{i:02}']={'r18_wide'}
+    for i in (13,16):
+        new_paths[f'b{i:02}']={'r7_fixed64'}
+    for i in (14,15):
+        new_paths[f'b{i:02}']={'r7_fixed128'}
+    for i in (18,19,20,27):
+        new_paths[f'b{i:02}']={'r7_split16'}
+    for i in (5,6):
+        new_paths[f'a{i:02}'].add('r18_int8')
+    new_paths['a27']={'r18_padded'}
 if args.next or current:
     expected=set(new_paths)
 with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples.csv').open('w',newline='') as log:
@@ -141,9 +162,13 @@ with (args.out/'summary.csv').open('w',newline='') as summary,(args.out/'samples
             allowed=({'r4_bulk'} if key=='b' else {'r14_skinny16'} if case=='a22' else
                      {'r15_mixed'} if int(case[1:])<=12 else {'r15_compact','r15_radius'})
             if args.next or current: allowed=new_paths[case]
+            if args.panels and run(case,pair[0],'trace')!={'r7_fixed64'}:
+                route_errors.append(case+'-control')
             if args.stages and run(case,pair[0],'trace')!={'r17_two'}:
                 route_errors.append(case+'-control')
-            if not paths or not paths<=allowed:
+            if args.r18 and case in ('a05','a06') and paths and paths!={'r18_int8'}:
+                print(case,'INT8 guard declined or kernel unavailable, inspect trace')
+            if len(paths)!=1 or not paths<=allowed:
                 route_errors.append(case)
             row.append('|'.join(sorted(paths)) or 'CHECK_LOG')
         else:

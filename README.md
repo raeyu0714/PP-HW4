@@ -1,3 +1,7 @@
+# PP-HW4 — GEMM R18 and attention R7
+
+See [R18_R7.md](R18_R7.md) for the new defaults, CPU checks and GPU4 commands. Run `scripts/paired_gpu4.py OUT --r18 --suite both --trials 4` against R17 and R5. Earlier branch notes follow.
+
 # PP-HW4 — GEMM R17 and attention R6
 
 See [R17_R6.md](R17_R6.md) for the experimental defaults, error checks and GPU4 commands. Run `scripts/paired_gpu4.py --r17 --suite both` against R16 and R5. Earlier branch notes follow.

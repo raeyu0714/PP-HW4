@@ -177,7 +177,8 @@ int try_matrix(pp_attn_desc d,const void* Q,const void* K,const void* V,void* O,
     double ku=D*0x1p-24,gamma=ku/(1-ku),scale=fabs(d.scale);
     double eps=0x1p-11;
     if(scale>0.){
-        double budget=d.tol/(16.*scale*D)-16.*gamma;
+        // Score perturbation <= tol/8; softmax L1 perturbation <= 2*delta.
+        double budget=d.tol/(8.*scale*D)-16.*gamma;
         if(budget<=0.)return -1;
         eps=std::min(eps,budget/9.);
     }

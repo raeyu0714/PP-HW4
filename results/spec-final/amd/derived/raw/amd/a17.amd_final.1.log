@@ -1,0 +1,9 @@
+srun: job 405652 queued and waiting for resources
+srun: job 405652 has been allocated resources
+case a17: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+run 1: 1362.219 ms, max err 5.040e-16 at (0,1208,3331)
+run 2: 1368.251 ms, max err 5.040e-16 at (0,1208,3331)
+run 3: 1371.914 ms, max err 5.040e-16 at (0,1208,3331)
+time: 1362.219 1368.251 1371.914 ms, median 1368.251 ms, limit 290.000 ms
+workspace: 2.0 MiB (limit 4096 MiB)
+RESULT case=a17 status=TLE err=5.040e-16 at=(0,1208,3331) time_ms=1368.251 limit_ms=290.000 workspace_mib=2.0

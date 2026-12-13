@@ -1,0 +1,13 @@
+srun: job 405670 queued and waiting for resources
+srun: job 405670 has been allocated resources
+case a21: gemm M=16384 N=1 K=16384 op=NN fp32->fp32 lda=16384 ldb=1 ldc=1 batch=1 alpha=1 beta=0 tol=1e-05
+PP_GEMM path=amd_wave32_skinny
+PP_GEMM path=amd_wave32_skinny
+PP_GEMM path=amd_wave32_skinny
+PP_GEMM path=amd_wave32_skinny
+run 1: 3.361 ms, max err 1.387e-09 at (0,8300,0)
+run 2: 3.641 ms, max err 1.387e-09 at (0,8300,0)
+run 3: 3.395 ms, max err 1.387e-09 at (0,8300,0)
+time: 3.361 3.641 3.395 ms, median 3.395 ms, limit 5.100 ms
+workspace: 2.0 MiB (limit 4096 MiB)
+RESULT case=a21 status=AC err=1.387e-09 at=(0,8300,0) time_ms=3.395 limit_ms=5.100 workspace_mib=2.0

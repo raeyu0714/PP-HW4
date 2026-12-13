@@ -1,0 +1,5 @@
+case,base_path,final_path,base_ms,final_ms,speedup,base_error,final_error
+a21,amd_fp64_tile32,amd_wave32_skinny,24.012,3.416,7.029274004683841,1.387e-09,1.387e-09
+a22,amd_fp64_tile32,amd_wave32_skinny,28.703,39.948,0.7185090617803144,2.386e-17,2.603e-17
+b21,amd_fp64_online4,amd_fp64_online8,48.156,39.566,1.2171055957134913,2.711e-06,2.711e-06
+b24,amd_fp64_online4,amd_fp64_online8,238.93,93.884,2.544949086106259,2.351e-10,2.351e-10

@@ -1,0 +1,2 @@
+Exact HIP half/BF16 storage converter round-trip and midpoint tests passed
+HIP tile coverage, LDS capacity and online softmax host models passed

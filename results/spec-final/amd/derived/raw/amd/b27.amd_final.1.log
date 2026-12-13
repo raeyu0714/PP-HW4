@@ -1,0 +1,9 @@
+srun: job 405810 queued and waiting for resources
+srun: job 405810 has been allocated resources
+case b27: attention B=8 Nq=777 Nkv=12345 D=64 fp32 causal=1 scale=0.125 tol=0.0001
+run 1: 104.630 ms, max err 5.624e-08 at (3,430,16)
+run 2: 104.501 ms, max err 5.624e-08 at (3,430,16)
+run 3: 102.309 ms, max err 5.624e-08 at (3,430,16)
+time: 104.630 104.501 102.309 ms, median 104.501 ms, limit 5.900 ms
+workspace: 2.0 MiB (limit 1024 MiB)
+RESULT case=b27 status=TLE err=5.624e-08 at=(3,430,16) time_ms=104.501 limit_ms=5.900 workspace_mib=2.0

@@ -1,0 +1,13 @@
+srun: job 405638 queued and waiting for resources
+srun: job 405638 has been allocated resources
+case a13: gemm M=4096 N=4096 K=4096 op=NN fp64->fp64 lda=4096 ldb=4096 ldc=4096 batch=1 alpha=1 beta=0 tol=1e-12
+PP_GEMM path=amd_fp64_tile32x64
+PP_GEMM path=amd_fp64_tile32x64
+PP_GEMM path=amd_fp64_tile32x64
+PP_GEMM path=amd_fp64_tile32x64
+run 1: 172.530 ms, max err 4.791e-16 at (0,4081,2271)
+run 2: 174.733 ms, max err 4.791e-16 at (0,4081,2271)
+run 3: 172.156 ms, max err 4.791e-16 at (0,4081,2271)
+time: 172.530 174.733 172.156 ms, median 172.530 ms, limit 35.000 ms
+workspace: 2.0 MiB (limit 4096 MiB)
+RESULT case=a13 status=TLE err=4.791e-16 at=(0,4081,2271) time_ms=172.530 limit_ms=35.000 workspace_mib=2.0

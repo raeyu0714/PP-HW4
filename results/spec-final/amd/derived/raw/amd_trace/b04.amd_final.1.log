@@ -1,0 +1,13 @@
+srun: job 405694 queued and waiting for resources
+srun: job 405694 has been allocated resources
+case b04: attention B=1 Nq=1000 Nkv=1000 D=64 fp32 causal=1 scale=0.125 tol=0.005
+PP_ATTN path=amd_fp64_online8
+PP_ATTN path=amd_fp64_online8
+PP_ATTN path=amd_fp64_online8
+PP_ATTN path=amd_fp64_online8
+run 1: 1.264 ms, max err 1.752e-08 at (0,6,27)
+run 2: 1.296 ms, max err 1.752e-08 at (0,6,27)
+run 3: 1.261 ms, max err 1.752e-08 at (0,6,27)
+time: 1.264 1.296 1.261 ms, median 1.264 ms, limit 20.000 ms
+workspace: 2.0 MiB (limit 1024 MiB)
+RESULT case=b04 status=AC err=1.752e-08 at=(0,6,27) time_ms=1.264 limit_ms=20.000 workspace_mib=2.0

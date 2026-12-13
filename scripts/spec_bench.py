@@ -14,7 +14,7 @@ P.add_argument('--stage',choices=['all','nvidia','public','sweeps','profile','hi
 P.add_argument('--starter',type=Path,default=Path('/work/share/pp26/hw4'))
 P.add_argument('--trials',type=int,default=1,help='driver already runs 3 timed calls per invocation')
 P.add_argument('--hip-src',type=Path,help='directory with the three student HIP files')
-P.add_argument('--hip-base',type=Path,help='optional separate generic HIP source directory; defaults to same source with amd_base policy')
+P.add_argument('--hip-base',type=Path,help='optional separate HIP baseline source directory; defaults to --hip-src with amd_base policy')
 P.add_argument('--amd-base-all',action='store_true',help='compare baseline across all selected AMD cases instead of four focused shapes')
 P.add_argument('--amd-vector-only',action='store_true',help='explicitly disable rocWMMA in disposable HIP build; record variant')
 P.add_argument('--amd-all',action='store_true',help='run all 60 AMD public cases instead of two per category')
@@ -144,12 +144,18 @@ def mode_env(key,mode,trace=False):
     if mode!='default':e[prefix+'_MODE']=mode
     if trace:e[prefix+'_TRACE']='1'
     return e
-def test(case,path,stage,mode='default',trial=1,trace=False,amd=False,cwd=COURSE):
+def amd_build_targets(): return ('hw4a','hw4b')
+def amd_executables(hip): return (hip/'hw4a',hip/'hw4b')
+def executable(key,amd=False): return './hw4'+key
+def amd_policy(mode,separate_base=False):
+    return 'amd_base' if mode=='amd_base' and not separate_base else 'default'
+def test(case,path,stage,mode='default',trial=1,trace=False,amd=False,cwd=COURSE,env_mode=None):
     key='a' if stage in ('tol','skinny') else case[0]
     label=stage+('_trace' if trace else '')
     log=OUT/'raw'/label/f'{case}.{mode}.{trial}.log'
-    exe='./hw4'+key+('-amd' if amd else '')
-    rc=gpu([exe,str(path)],log,amd,cwd,mode_env(key,mode,trace))
+    exe=executable(key,amd)
+    run_mode=env_mode if env_mode is not None else ('default' if amd else mode)
+    rc=gpu([exe,str(path)],log,amd,cwd,mode_env(key,run_mode,trace))
     row=enrich(parse(log,rc,case,stage,mode,trial,amd))
     # Custom input case identifier may be derived from file name by driver.
     actual=re.findall(r'^RESULT case=(\S+)',readtext(log),re.M)
@@ -197,7 +203,7 @@ def sweep_files():
         issues.append('sweep_case_format')
 def profile(case,tool,amd=False,cwd=COURSE,mode='default'):
     key=case[0];folder=OUT/'profiles'/('amd' if amd else 'nvidia')/case/mode;folder.mkdir(parents=True,exist_ok=True)
-    exe='./hw4'+key+('-amd' if amd else '')
+    exe=executable(key,amd)
     arg=str(casefile(case));e=mode_env(key,mode,True)
     if tool=='ncu':
         # Match student kernels (not input generators/reference kernels). Full report retained.
@@ -319,12 +325,13 @@ if A.stage in ('all','amd'):
         (OUT/'amd_missing.txt').write_text('Supply --hip-src containing gemm.hip, gemm_device_hip.h, attn.hip. No CUDA-to-HIP performance is fabricated.\n')
         issues.append('amd_sources_missing')
     else:
+        base_src=A.hip_base or A.hip_src
         names=('gemm.hip','gemm_device_hip.h','attn.hip')
         rows=[];traces=[]
         amd_cases=CASES if A.amd_all else [f'a{i:02}' for i in (1,2,5,8,9,10,13,14,17,20,21,22,25,27,29,32)]+[f'b{i:02}' for i in (1,4,6,8,13,15,17,18,21,24,25,27)]
         (OUT/'amd_case_selection.txt').write_text(' '.join(amd_cases)+'\n')
         shutil.copy2(ROOT/'SPEC_AMD_PREDICTIONS.md',OUT/'amd_predictions_before_run.md')
-        for mode,src in [('amd_final',A.hip_src),('amd_base',A.hip_base or A.hip_src)]:
+        for mode,src in [('amd_final',A.hip_src),('amd_base',base_src)]:
             if not src:continue
             src=src.resolve();hip=COURSE/'hip'
             for name in names:
@@ -333,16 +340,20 @@ if A.stage in ('all','amd'):
             if A.amd_vector_only:
                 p=hip/'gemm_device_hip.h';p.write_text('#define PP_AMD_DISABLE_WMMA 1\n'+p.read_text())
             manifest([hip/name for name in names],OUT/(mode+'_sources.sha256'))
-            if gpu(['make','-B','hw4a-amd','hw4b-amd'],OUT/(mode+'_build.log'),True,hip):
+            if gpu(['make','-B',*amd_build_targets()],OUT/(mode+'_build.log'),True,hip):
                 issues.append(mode+'_build');continue
-            manifest([hip/'hw4a-amd',hip/'hw4b-amd'],OUT/(mode+'_binaries.sha256'))
+            manifest(amd_executables(hip),OUT/(mode+'_binaries.sha256'))
             gpu(['bash','-c','hostname; rocminfo; hipcc --version; rocprofv3 --version'],OUT/(mode+'_environment.log'),True,hip)
             # Default: two public cases per category. --amd-all extends coverage.
             selected=amd_cases if mode=='amd_final' or A.amd_base_all else [c for c in ('a21','a22','b21','b24') if c in amd_cases]
             for c in selected:
                 for t in range(1,A.trials+1):
-                    r=test(c,casefile(c),'amd',mode,t,amd=True,cwd=hip);rows.append(r)
-                traces.append(test(c,casefile(c),'amd',mode,trace=True,amd=True,cwd=hip))
+                    # A same-source comparison selects policy via PP_*_MODE; a
+                    # separately supplied baseline tree is tested in its default mode.
+                    policy=amd_policy(mode,A.hip_base is not None)
+                    rows.append(test(c,casefile(c),'amd',mode,t,amd=True,cwd=hip,env_mode=policy))
+                policy=amd_policy(mode,A.hip_base is not None)
+                traces.append(test(c,casefile(c),'amd',mode,trace=True,amd=True,cwd=hip,env_mode=policy))
                 writecsv(OUT/'amd_samples.csv',rows);writecsv(OUT/'amd_trace.csv',traces)
             if mode=='amd_final':
                 for c in ('a14','b13'):profile(c,'rocprofv3',True,hip)

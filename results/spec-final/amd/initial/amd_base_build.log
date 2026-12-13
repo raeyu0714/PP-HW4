@@ -1,0 +1,4 @@
+srun: job 405010 queued and waiting for resources
+srun: job 405010 has been allocated resources
+make: *** No rule to make target 'hw4a-amd'.  Stop.
+srun: error: gpu4: task 0: Exited with exit code 2

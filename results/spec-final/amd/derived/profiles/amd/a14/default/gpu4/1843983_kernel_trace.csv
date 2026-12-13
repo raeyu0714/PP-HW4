@@ -1,0 +1,41 @@
+"Kind","Agent_Id","Queue_Id","Stream_Id","Thread_Id","Dispatch_Id","Kernel_Id","Kernel_Name","Correlation_Id","Start_Timestamp","End_Timestamp","LDS_Block_Size","Scratch_Size","VGPR_Count","Accum_VGPR_Count","SGPR_Count","Workgroup_Size_X","Workgroup_Size_Y","Workgroup_Size_Z","Grid_Size_X","Grid_Size_Y","Grid_Size_Z"
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,1,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",59,12783070027639,12783094330348,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,2,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",63,12783094345748,12783116333639,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,3,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",67,12783116346959,12783117136045,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,4,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",71,12783117148885,12783138036248,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,7,5,"__amd_rocclr_fillBufferUnAligned",81,12783159727487,12783159729567,0,0,8,0,128,256,1,1,256,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,5,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",75,12783138048857,12783158909083,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,6,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",79,12783158922363,12783159714287,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,8,26,"void ppd::k_scan_values<double>(double const*, ppd::Geo, unsigned long long*)",84,12783159733607,12783160713571,0,0,24,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,9,6,"__amd_rocclr_copyBuffer",85,12783160726411,12783160728971,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,10,5,"__amd_rocclr_fillBufferUnAligned",86,12783163067273,12783163069153,0,0,8,0,128,256,1,1,256,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,11,26,"void ppd::k_scan_values<double>(double const*, ppd::Geo, unsigned long long*)",89,12783163073913,12783163920357,0,0,24,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,12,6,"__amd_rocclr_copyBuffer",90,12783163933757,12783163936037,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,13,45,"void ppd::k_ref_gemm<double>(double const*, double const*, double*, ppd::RefGeo, int, long)",93,12783163975213,12784670922931,4608,0,88,0,128,256,1,1,67108864,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,14,57,"void ppd::k_norms<double>(double const*, double*, int, long, long, long, int)",97,12784670937411,12784671783215,2048,0,16,0,128,256,1,1,2097152,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,15,57,"void ppd::k_norms<double>(double const*, double*, int, long, long, long, int)",100,12784671796095,12784698740185,2048,0,16,0,128,256,1,1,2097152,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,16,53,"void ppd::k_ref_combine<double>(double*, double const*, double const*, ppd::RefGeo, int, long, long, double, double)",104,12784698753505,12784700577917,0,0,32,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",2,1,1843983,17,64,"void (anonymous namespace)::vector_gemm<32, 64, 16, 4, 2, false>(pp_gemm_desc, void const*, void const*, void*)",113,12784704930029,12786075505309,12800,0,96,0,128,256,1,1,32768,256,1
+"KERNEL_DISPATCH","Agent 8",2,1,1843983,18,64,"void (anonymous namespace)::vector_gemm<32, 64, 16, 4, 2, false>(pp_gemm_desc, void const*, void const*, void*)",1405,12786075931837,12787426949255,12800,0,96,0,128,256,1,1,32768,256,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,19,23,"void ppd::k_gemm_err<double>(double const*, double const*, double const*, double const*, double const*, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart*)",2671,12787427075695,12787430371155,6144,0,32,0,128,256,1,1,524288,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,20,6,"__amd_rocclr_copyBuffer",2698,12787456085987,12787456089427,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,21,48,"void ppd::k_check_padding<double>(double const*, ppd::Geo, unsigned long long*)",2701,12787456182618,12787456554460,0,0,24,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,22,6,"__amd_rocclr_copyBuffer",2702,12787456559980,12787456562620,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,23,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",2705,12787456644980,12787480899053,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,24,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",2709,12787480912792,12787502343323,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,25,30,"void ppd::k_negate<double>(double*, ppd::Geo)",2713,12787502356683,12787504211733,0,0,16,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,26,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",2717,12787504224774,12787505069419,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",2,1,1843983,27,64,"void (anonymous namespace)::vector_gemm<32, 64, 16, 4, 2, false>(pp_gemm_desc, void const*, void const*, void*)",2769,12787505696432,12788860206673,12800,0,96,0,128,256,1,1,32768,256,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,28,23,"void ppd::k_gemm_err<double>(double const*, double const*, double const*, double const*, double const*, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart*)",4036,12788860397745,12788863694284,6144,0,32,0,128,256,1,1,524288,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,29,6,"__amd_rocclr_copyBuffer",4043,12788864100567,12788864103687,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,30,48,"void ppd::k_check_padding<double>(double const*, ppd::Geo, unsigned long long*)",4046,12788864159177,12788864464259,0,0,24,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,31,6,"__amd_rocclr_copyBuffer",4047,12788864469379,12788864471939,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,32,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",4050,12788864535219,12788884728025,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,33,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",4054,12788884742025,12788904933550,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,34,30,"void ppd::k_negate<double>(double*, ppd::Geo)",4058,12788904946990,12788906813682,0,0,16,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,35,36,"void ppd::k_generate<double>(double*, ppd::GenSpec, ppd::GenKey)",4062,12788906826562,12788907674447,0,0,40,0,128,256,1,1,1392640,1,1
+"KERNEL_DISPATCH","Agent 8",2,1,1843983,36,64,"void (anonymous namespace)::vector_gemm<32, 64, 16, 4, 2, false>(pp_gemm_desc, void const*, void const*, void*)",4108,12788907842589,12790258032054,12800,0,96,0,128,256,1,1,32768,256,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,37,23,"void ppd::k_gemm_err<double>(double const*, double const*, double const*, double const*, double const*, ppd::RefGeo, long, long, double, double, double, ppd::ErrPart*)",5366,12790258844538,12790262142599,6144,0,32,0,128,256,1,1,524288,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,38,6,"__amd_rocclr_copyBuffer",5373,12790263069735,12790263072655,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,40,6,"__amd_rocclr_copyBuffer",5377,12790263425797,12790263428237,0,0,16,0,128,512,1,1,512,1,1
+"KERNEL_DISPATCH","Agent 8",4,0,1843983,39,48,"void ppd::k_check_padding<double>(double const*, ppd::Geo, unsigned long long*)",5376,12790263116475,12790263420717,0,0,24,0,128,256,1,1,1392640,1,1

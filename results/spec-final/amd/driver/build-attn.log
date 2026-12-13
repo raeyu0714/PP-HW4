@@ -1,0 +1,124 @@
+In file included from driver_attn.hip:11:
+./driver_common_hip.h:632:38: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  632 | static void gemm_free(GemmBufs &b) { hipFree(b.A); hipFree(b.B); hipFree(b.C); b = GemmBufs(); }
+      |                                      ^~~~~~~~~~~~
+./driver_common_hip.h:632:52: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  632 | static void gemm_free(GemmBufs &b) { hipFree(b.A); hipFree(b.B); hipFree(b.C); b = GemmBufs(); }
+      |                                                    ^~~~~~~~~~~~
+./driver_common_hip.h:632:66: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  632 | static void gemm_free(GemmBufs &b) { hipFree(b.A); hipFree(b.B); hipFree(b.C); b = GemmBufs(); }
+      |                                                                  ^~~~~~~~~~~~
+./driver_common_hip.h:792:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |     ^~~~~~~~~~~~
+./driver_common_hip.h:792:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                   ^~~~~~~~~~~~~~~
+./driver_common_hip.h:792:36: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                    ^~~~~~~~~~~~~
+./driver_common_hip.h:792:51: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                   ^~~~~~~~~~~~~
+./driver_common_hip.h:792:66: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                                  ^~~~~~~~~~~~~
+./driver_common_hip.h:792:81: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                                                 ^~~~~~~~~~~~~~~~
+./driver_common_hip.h:792:99: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                                                                   ^~~~~~~~~~~~~~~~~~
+./driver_common_hip.h:926:38: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                      ^~~~~~~~~~~~
+./driver_common_hip.h:926:52: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                                    ^~~~~~~~~~~~
+./driver_common_hip.h:926:66: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                                                  ^~~~~~~~~~~~
+./driver_common_hip.h:926:80: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                                                                ^~~~~~~~~~~~
+./driver_common_hip.h:1026:41: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                         ^~~~~~~~~~~~
+./driver_common_hip.h:1026:55: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                                       ^~~~~~~~~~~~~~~
+./driver_common_hip.h:1026:72: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                                                        ^~~~~~~~~~~~~~~~
+./driver_common_hip.h:1026:90: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                                                                          ^~~~~~~~~~~~~~~~~~
+./driver_common_hip.h:1089:22: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1089 |         int dev = 0; hipGetDevice(&dev);
+      |                      ^~~~~~~~~~~~~~~~~~
+./driver_common_hip.h:1091:13: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1091 |             hipSetDevice(dev);
+      |             ^~~~~~~~~~~~~~~~~
+20 warnings generated when compiling for gfx1201.
+In file included from driver_attn.hip:11:
+./driver_common_hip.h:632:38: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  632 | static void gemm_free(GemmBufs &b) { hipFree(b.A); hipFree(b.B); hipFree(b.C); b = GemmBufs(); }
+      |                                      ^~~~~~~~~~~~
+./driver_common_hip.h:632:52: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  632 | static void gemm_free(GemmBufs &b) { hipFree(b.A); hipFree(b.B); hipFree(b.C); b = GemmBufs(); }
+      |                                                    ^~~~~~~~~~~~
+./driver_common_hip.h:632:66: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  632 | static void gemm_free(GemmBufs &b) { hipFree(b.A); hipFree(b.B); hipFree(b.C); b = GemmBufs(); }
+      |                                                                  ^~~~~~~~~~~~
+./driver_common_hip.h:792:5: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |     ^~~~~~~~~~~~
+./driver_common_hip.h:792:19: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                   ^~~~~~~~~~~~~~~
+./driver_common_hip.h:792:36: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                    ^~~~~~~~~~~~~
+./driver_common_hip.h:792:51: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                   ^~~~~~~~~~~~~
+./driver_common_hip.h:792:66: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                                  ^~~~~~~~~~~~~
+./driver_common_hip.h:792:81: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                                                 ^~~~~~~~~~~~~~~~
+./driver_common_hip.h:792:99: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  792 |     hipFree(r.R); hipFree(r.part); hipFree(r.na); hipFree(r.nb); hipFree(r.C0); hipFree(r.parts); hipFree(r.scratch);
+      |                                                                                                   ^~~~~~~~~~~~~~~~~~
+./driver_common_hip.h:926:38: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                      ^~~~~~~~~~~~
+./driver_common_hip.h:926:52: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                                    ^~~~~~~~~~~~
+./driver_common_hip.h:926:66: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                                                  ^~~~~~~~~~~~
+./driver_common_hip.h:926:80: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  926 | static void attn_free(AttnBufs &b) { hipFree(b.Q); hipFree(b.K); hipFree(b.V); hipFree(b.O); b = AttnBufs(); }
+      |                                                                                ^~~~~~~~~~~~
+./driver_common_hip.h:1026:41: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                         ^~~~~~~~~~~~
+./driver_common_hip.h:1026:55: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                                       ^~~~~~~~~~~~~~~
+./driver_common_hip.h:1026:72: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                                                        ^~~~~~~~~~~~~~~~
+./driver_common_hip.h:1026:90: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1026 | static void attn_ref_free(AttnRef &r) { hipFree(r.R); hipFree(r.vmax); hipFree(r.parts); hipFree(r.scratch); r = AttnRef(); }
+      |                                                                                          ^~~~~~~~~~~~~~~~~~
+./driver_common_hip.h:1089:22: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1089 |         int dev = 0; hipGetDevice(&dev);
+      |                      ^~~~~~~~~~~~~~~~~~
+./driver_common_hip.h:1091:13: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+ 1091 |             hipSetDevice(dev);
+      |             ^~~~~~~~~~~~~~~~~
+20 warnings generated when compiling for host.

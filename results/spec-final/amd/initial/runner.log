@@ -1,0 +1,4 @@
+git_status.txt
+amd_final_build.log
+amd_base_build.log
+Evidence: /home/pp26s108/hw4-spec-amd issues: ['amd_final_build', 'amd_base_build', 'amd', 'amd_optimization_missing']

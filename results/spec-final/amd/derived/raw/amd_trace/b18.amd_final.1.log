@@ -1,0 +1,13 @@
+srun: job 405781 queued and waiting for resources
+srun: job 405781 has been allocated resources
+case b18: attention B=8 Nq=4096 Nkv=4096 D=128 fp32 causal=1 scale=0.0883883 tol=0.0001
+PP_ATTN path=amd_fp64_online8
+PP_ATTN path=amd_fp64_online8
+PP_ATTN path=amd_fp64_online8
+PP_ATTN path=amd_fp64_online8
+run 1: 174.988 ms, max err 3.202e-08 at (5,1,24)
+run 2: 171.663 ms, max err 3.202e-08 at (5,1,24)
+run 3: 168.187 ms, max err 3.202e-08 at (5,1,24)
+time: 174.988 171.663 168.187 ms, median 171.663 ms, limit 15.000 ms
+workspace: 2.0 MiB (limit 1024 MiB)
+RESULT case=b18 status=TLE err=3.202e-08 at=(5,1,24) time_ms=171.663 limit_ms=15.000 workspace_mib=2.0

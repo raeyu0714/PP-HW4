@@ -1,0 +1,26 @@
+srun: job 405818 queued and waiting for resources
+srun: job 405818 has been allocated resources
+case a14: gemm M=8192 N=8192 K=8192 op=NN fp64->fp64 lda=8192 ldb=8192 ldc=8192 batch=1 alpha=1 beta=0 tol=1e-12
+W1213 08:56:58.540773 1843983 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.001846 sec
+W1213 08:56:58.541113 1843983 tool.cpp:3348] HIP (compiler) version 7.15.0 initialized (instance=0)
+W1213 08:56:58.541188 1843983 simple_timer.cpp:55] [rocprofv3] './hw4a /home/pp26s108/hw4-spec-amd-derived-ad6f65e/course/testcases/a14.case' ::     0.000000 sec
+W1213 08:56:58.541397 1843983 tool.cpp:3348] HIP (runtime) version 7.15.0 initialized (instance=0)
+W1213 08:56:58.634983 1843983 tool.cpp:3348] HSA version 1.21.0 initialized (instance=0)
+W1213 08:56:58.649828 1843983 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 105876304341328 (priority and CU-mask from the descriptor are not preserved)
+W1213 08:56:58.760308 1843983 queue_controller.cpp:170] [queue-intercept] device-memory ring-buffer requested but profiling requires system-memory InterceptQueue; falling back to system-memory ring for agent 105876304341328 (priority and CU-mask from the descriptor are not preserved)
+PP_GEMM path=amd_fp64_tile32x64
+PP_GEMM path=amd_fp64_tile32x64
+PP_GEMM path=amd_fp64_tile32x64
+PP_GEMM path=amd_fp64_tile32x64
+run 1: 1351.110 ms, max err 5.122e-16 at (0,643,3734)
+run 2: 1354.648 ms, max err 5.122e-16 at (0,643,3734)
+run 3: 1351.042 ms, max err 5.122e-16 at (0,643,3734)
+time: 1351.110 1354.648 1351.042 ms, median 1351.110 ms, limit 290.000 ms
+workspace: 2.0 MiB (limit 4096 MiB)
+RESULT case=a14 status=TLE err=5.122e-16 at=(0,643,3734) time_ms=1351.110 limit_ms=290.000 workspace_mib=2.0
+W1213 08:57:05.992767 1843983 simple_timer.cpp:55] [rocprofv3] './hw4a /home/pp26s108/hw4-spec-amd-derived-ad6f65e/course/testcases/a14.case' ::     7.451578 sec
+E1213 08:57:06.004967 1843983 output_stream.cpp:110] Opened result file: /home/pp26s108/hw4-spec-amd-derived-ad6f65e/profiles/amd/a14/default/gpu4/1843983_kernel_trace.csv
+E1213 08:57:06.024981 1843983 output_stream.cpp:110] Opened result file: /home/pp26s108/hw4-spec-amd-derived-ad6f65e/profiles/amd/a14/default/gpu4/1843983_hip_api_trace.csv
+E1213 08:57:06.063168 1843983 output_stream.cpp:110] Opened result file: /home/pp26s108/hw4-spec-amd-derived-ad6f65e/profiles/amd/a14/default/gpu4/1843983_agent_info.csv
+W1213 08:57:06.067385 1843983 simple_timer.cpp:55] [rocprofv3] output generation ::     0.069550 sec
+W1213 08:57:06.067497 1843983 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.069724 sec

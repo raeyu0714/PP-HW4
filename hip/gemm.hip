@@ -71,20 +71,30 @@ __global__ void skinny_wave32(pp_gemm_desc d,const void* A,const void* B,void* C
 }
 
 #if PP_AMD_WMMA
-// Bound the relative storage conversion error on every real input element.
-// Exclude subnormal half inputs and overflow; no padding is examined.
+// Row-wise relative L2 guard, matching the normalized GEMM error model.
+// Explicitly zero half subnormals in both guard and compute.
 __global__ void half_guard(pp_gemm_desc d,const void* p,bool left,int* reject,double eps){
-    int64_t rows=left?d.M:d.N,per=rows*d.K,n=per*d.batch;
-    for(int64_t x=int64_t(blockIdx.x)*blockDim.x+threadIdx.x;x<n;x+=int64_t(blockDim.x)*gridDim.x){
-        int batch=x/per,r=x%per/d.K,k=x%d.K;
-        double v=load(p,d.typeAB,left?ai(d,batch,r,k):bi(d,batch,k,r));
-        double av=fabs(v);
-        bool bad=!isfinite(v)||av>32768.||(av!=0.&&av<0x1p-14);
-        if(!bad&&av!=0.){
-            double q=double(__half2float(__float2half_rn(float(v))));
-            bad=fabs(q-v)>eps*av;
+    int rows=left?d.M:d.N;
+    int64_t total=int64_t(rows)*d.batch;
+    __shared__ double norms[256],errs[256];
+    int tid=threadIdx.x;
+    for(int64_t z=blockIdx.x;z<total;z+=gridDim.x){
+        int batch=z/rows,r=z%rows;
+        double n=0.,e=0.;bool bad=false;
+        for(int k=tid;k<d.K;k+=256){
+            double v=load(p,d.typeAB,left?ai(d,batch,r,k):bi(d,batch,k,r));
+            if(!isfinite(v)||fabs(v)>32768.){bad=true;continue;}
+            double delta=double(tile::half_value(v))-v;
+            n=fma(v,v,n);e=fma(delta,delta,e);
         }
         if(bad)atomicExch(reject,1);
+        norms[tid]=n;errs[tid]=e;__syncthreads();
+        for(int step=128;step;step/=2){
+            if(tid<step){norms[tid]+=norms[tid+step];errs[tid]+=errs[tid+step];}
+            __syncthreads();
+        }
+        if(!tid&&errs[0]>eps*eps*norms[0])atomicExch(reject,1);
+        __syncthreads();
     }
 }
 bool guarded_half(pp_gemm_desc d,const void* A,const void* B,hipStream_t st){
@@ -95,8 +105,8 @@ bool guarded_half(pp_gemm_desc d,const void* A,const void* B,hipStream_t st){
     if(hipMalloc(reinterpret_cast<void**>(&flag),sizeof(int))!=hipSuccess)return false;
     bool ok=hipMemsetAsync(flag,0,sizeof(int),st)==hipSuccess;
     if(ok){
-        half_guard<<<1024,256,0,st>>>(d,A,true,flag,eps);
-        half_guard<<<1024,256,0,st>>>(d,B,false,flag,eps);
+        half_guard<<<int(std::min<int64_t>(65535,int64_t(d.M)*d.batch)),256,0,st>>>(d,A,true,flag,eps);
+        half_guard<<<int(std::min<int64_t>(65535,int64_t(d.N)*d.batch)),256,0,st>>>(d,B,false,flag,eps);
         ok=hipGetLastError()==hipSuccess&&hipMemcpyAsync(&host,flag,sizeof(int),hipMemcpyDeviceToHost,st)==hipSuccess;
     }
     // Free only after queued uses finish, including a failed copy/launch.
@@ -115,11 +125,11 @@ __global__ void matrix_gemm(pp_gemm_desc d,const void* A,const void* B,void* C){
     for(int k0=0;k0<d.K;k0+=16){
         for(int x=tid;x<BM*16;x+=TH){
             int i=x/16,k=x%16;
-            a[i][k]=H(row+i<d.M&&k0+k<d.K?float(load(A,d.typeAB,ai(d,batch,row+i,k0+k))):0.f);
+            a[i][k]=tile::half_stage(row+i<d.M&&k0+k<d.K?load(A,d.typeAB,ai(d,batch,row+i,k0+k)):0.);
         }
         for(int x=tid;x<16*BN;x+=TH){
             int k=x/BN,j=x%BN;
-            b[k][j]=H(col+j<d.N&&k0+k<d.K?float(load(B,d.typeAB,bi(d,batch,k0+k,col+j))):0.f);
+            b[k][j]=tile::half_stage(col+j<d.N&&k0+k<d.K?load(B,d.typeAB,bi(d,batch,k0+k,col+j)):0.);
         }
         __syncthreads();
         tile::product<false>(accum,&a[r][0],16,&b[0][c],BN);

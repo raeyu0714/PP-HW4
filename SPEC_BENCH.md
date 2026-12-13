@@ -35,18 +35,16 @@ Phase counters measure the sum of warp-leader elapsed cycles across instrumented
 
 Custom cases are generated only in output/custom_cases. The official case files and headers are not modified. Since the raw starter case file format is only available on GPU4, the generator checks key/value fields and verifies the actual driver descriptor. If the syntax differs, fix the generator using the starter README before claiming the sweep passed. The pipeline records missing or invalid results in issues.json.
 
-## AMD report stage (requires real HIP sources)
+## AMD report stage
 
-The branch does not provide a verified HIP port. Supply the student HIP files from an actual port (gemm.hip, gemm_device_hip.h, attn.hip). Load the appropriate course ROCm environment. Review SPEC_AMD_PREDICTIONS.md before measurement. Run:
+The in-tree HIP port is now in hip/; see [AMD_PORT.md](AMD_PORT.md). The production NVIDIA files remain unchanged. Load the GPU4 ROCm environment and run on the login node:
 
 ```bash
-python3 scripts/spec_bench.py --stage amd --out "$HOME/hw4-spec-amd" \
-  --hip-src /absolute/path/to/optimized-hip \
-  --hip-base /absolute/path/to/generic-hip \
-  --nvidia-results "$HOME/hw4-spec-nvidia/public_summary.csv"
+python3 scripts/test_hip_port.py
+python3 scripts/spec_bench.py --stage amd --out "$HOME/hw4-spec-amd"
 ```
 
---hip-base can be omitted, but then the AMD-specific optimization comparison is still missing. Default 16 GEMM and 12 attention cases cover two cases from each category; --amd-all runs all 60. For a complete NVIDIA+AMD workflow, use --stage all and both HIP source directories. If HIP paths do not emit PP_GEMM/PP_ATTN traces, supply instrumentation in the HIP port or explain that path evidence is missing; don't infer path from storage dtype. The script reports logical bandwidth fractions across GPUs, not actual DRAM utilization. Use the recorded path and hardware peak table to calculate the relevant arithmetic-peak fractions for AMD. AMD profiler counter availability is not assumed.
+Default: 28 optimized measurements (16 GEMM, 12 attention), four generic-policy control cases, separate path traces and rocprofv3 captures. Existing NVIDIA results are selected automatically. Use --amd-base-all for all baseline cases, --amd-all for all public cases, --hip-src/--hip-base for external source directories, or --amd-vector-only for an explicitly recorded vector-only build. The port is not yet GPU-validated. See the port document for dispatch, precision, limitations and evidence requirements.
 
 ## Evidence to commit
 

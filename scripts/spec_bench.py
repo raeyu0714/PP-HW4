@@ -14,7 +14,9 @@ P.add_argument('--stage',choices=['all','nvidia','public','sweeps','profile','hi
 P.add_argument('--starter',type=Path,default=Path('/work/share/pp26/hw4'))
 P.add_argument('--trials',type=int,default=1,help='driver already runs 3 timed calls per invocation')
 P.add_argument('--hip-src',type=Path,help='directory with the three student HIP files')
-P.add_argument('--hip-base',type=Path,help='optional pre-optimization HIP sources for comparison')
+P.add_argument('--hip-base',type=Path,help='optional separate generic HIP source directory; defaults to same source with amd_base policy')
+P.add_argument('--amd-base-all',action='store_true',help='compare baseline across all selected AMD cases instead of four focused shapes')
+P.add_argument('--amd-vector-only',action='store_true',help='explicitly disable rocWMMA in disposable HIP build; record variant')
 P.add_argument('--amd-all',action='store_true',help='run all 60 AMD public cases instead of two per category')
 P.add_argument('--nvidia-results',type=Path,help='existing NVIDIA public_summary.csv, for separate AMD stage')
 P.add_argument('--skip-ncu',action='store_true')
@@ -84,7 +86,8 @@ def parse(log,rc,case,stage,mode,trial,amd=False):
     status=f.get('status','MISSING') if len(matches)==1 else 'MISSING'
     if not amd and status=='AC' and (limit is None or ms is None or ms>limit): status='CHECK_LIMIT'
     # AMD uses RTX time limits: a timing-only TLE is not numerical failure.
-    ok=(rc==0 and numeric_ok and ms is not None and ms>0 and
+    exit_ok=rc==0 or (amd and rc==1 and status=='TLE')
+    ok=(exit_ok and numeric_ok and ms is not None and ms>0 and
         ws is not None and 0<=ws<=(4096 if case.startswith('a') or stage in ('tol','skinny') else 1024)
         and (status=='AC' or (amd and status=='TLE')))
     row=dict(stage=stage,case=case,mode=mode,trial=trial,exit=rc,status=status,ok=int(ok),
@@ -146,7 +149,7 @@ def test(case,path,stage,mode='default',trial=1,trace=False,amd=False,cwd=COURSE
     label=stage+('_trace' if trace else '')
     log=OUT/'raw'/label/f'{case}.{mode}.{trial}.log'
     exe='./hw4'+key+('-amd' if amd else '')
-    rc=gpu([exe,str(path)],log,amd,cwd,mode_env(key,'default' if amd else mode,trace))
+    rc=gpu([exe,str(path)],log,amd,cwd,mode_env(key,mode,trace))
     row=enrich(parse(log,rc,case,stage,mode,trial,amd))
     # Custom input case identifier may be derived from file name by driver.
     actual=re.findall(r'^RESULT case=(\S+)',readtext(log),re.M)
@@ -311,6 +314,7 @@ if A.stage in ('all','nvidia','history'):
     if not A.skip_nsys:
         for m in ('r3','r5'):profile('b13','nsys',mode=m)
 if A.stage in ('all','amd'):
+    if not A.hip_src and (ROOT/'hip/gemm.hip').is_file():A.hip_src=ROOT/'hip'
     if not A.hip_src:
         (OUT/'amd_missing.txt').write_text('Supply --hip-src containing gemm.hip, gemm_device_hip.h, attn.hip. No CUDA-to-HIP performance is fabricated.\n')
         issues.append('amd_sources_missing')
@@ -320,19 +324,22 @@ if A.stage in ('all','amd'):
         amd_cases=CASES if A.amd_all else [f'a{i:02}' for i in (1,2,5,8,9,10,13,14,17,20,21,22,25,27,29,32)]+[f'b{i:02}' for i in (1,4,6,8,13,15,17,18,21,24,25,27)]
         (OUT/'amd_case_selection.txt').write_text(' '.join(amd_cases)+'\n')
         shutil.copy2(ROOT/'SPEC_AMD_PREDICTIONS.md',OUT/'amd_predictions_before_run.md')
-        for mode,src in [('amd_final',A.hip_src),('amd_base',A.hip_base)]:
+        for mode,src in [('amd_final',A.hip_src),('amd_base',A.hip_base or A.hip_src)]:
             if not src:continue
             src=src.resolve();hip=COURSE/'hip'
             for name in names:
                 if not (src/name).is_file():raise SystemExit('missing HIP source '+str(src/name))
                 shutil.copy2(src/name,hip/name)
+            if A.amd_vector_only:
+                p=hip/'gemm_device_hip.h';p.write_text('#define PP_AMD_DISABLE_WMMA 1\n'+p.read_text())
             manifest([hip/name for name in names],OUT/(mode+'_sources.sha256'))
             if gpu(['make','-B','hw4a-amd','hw4b-amd'],OUT/(mode+'_build.log'),True,hip):
                 issues.append(mode+'_build');continue
             manifest([hip/'hw4a-amd',hip/'hw4b-amd'],OUT/(mode+'_binaries.sha256'))
             gpu(['bash','-c','hostname; rocminfo; hipcc --version; rocprofv3 --version'],OUT/(mode+'_environment.log'),True,hip)
             # Default: two public cases per category. --amd-all extends coverage.
-            for c in amd_cases:
+            selected=amd_cases if mode=='amd_final' or A.amd_base_all else [c for c in ('a21','a22','b21','b24') if c in amd_cases]
+            for c in selected:
                 for t in range(1,A.trials+1):
                     r=test(c,casefile(c),'amd',mode,t,amd=True,cwd=hip);rows.append(r)
                 traces.append(test(c,casefile(c),'amd',mode,trace=True,amd=True,cwd=hip))
@@ -342,13 +349,21 @@ if A.stage in ('all','amd'):
         ss=save_stage('amd',rows)
         for r in ss:r['paths']=next(x['paths'] for x in traces if x['case']==r['case'] and x['mode']==r['mode'])
         writecsv(OUT/'amd_summary.csv',ss)
-        if any(not r['ok'] for r in traces):issues.append('amd_trace')
+        if any(not r['ok'] or not r['paths'] for r in traces):issues.append('amd_trace')
+        final={r['case']:r for r in ss if r['mode']=='amd_final'};base={r['case']:r for r in ss if r['mode']=='amd_base'}
+        pairs=[]
+        for c in sorted(final.keys()&base.keys()):
+            a,b=final[c],base[c];at,bt=a['ms'],b['ms']
+            pairs.append(dict(case=c,base_path=b['paths'],final_path=a['paths'],base_ms=bt,final_ms=at,speedup=bt/at if at and bt else None,base_error=b['err'],final_error=a['err']))
+        writecsv(OUT/'amd_optimization.csv',pairs)
+        if not pairs:issues.append('amd_optimization_missing')
         nv=A.nvidia_results or OUT/'public_summary.csv'
+        if not nv.is_file() and (ROOT/'results/spec-final/nvidia/public_summary.csv').is_file():nv=ROOT/'results/spec-final/nvidia/public_summary.csv'
         if nv.is_file():
             other={r['case']:r for r in csv.DictReader(nv.open())};comparison=[]
             for r in ss:
                 n=other.get(r['case'],{});nt=finite(n.get('ms'));at=r['ms']
-                comparison.append(dict(case=r['case'],category=r['category'],amd_mode=r['mode'],nvidia_ms=nt,amd_ms=at,amd_over_nvidia=at/nt if at and nt else None,nvidia_path=n.get('paths'),amd_path=r['paths'],nvidia_err=n.get('err'),amd_err=r['err'],nvidia_effective_tflops=n.get('effective_tflops'),amd_effective_tflops=r.get('effective_tflops'),nvidia_logical_gbs=n.get('logical_gbs'),amd_logical_gbs=r.get('logical_gbs'),nvidia_logical_bw_fraction=finite(n.get('logical_gbs'))/1792 if finite(n.get('logical_gbs')) is not None else None,amd_logical_bw_fraction=r['logical_gbs']/640 if r.get('logical_gbs') is not None else None))
+                comparison.append(dict(case=r['case'],category=r['category'],amd_mode=r['mode'],nvidia_ms=nt,amd_ms=at,amd_over_nvidia=at/nt if at and nt else None,nvidia_path=n.get('paths'),amd_path=r['paths'],nvidia_err=n.get('err'),amd_err=r['err'],nvidia_effective_tflops=n.get('effective_tflops'),amd_effective_tflops=r.get('effective_tflops'),nvidia_logical_gbs=n.get('logical_gbs'),amd_logical_gbs=r.get('logical_gbs'),nvidia_logical_bw_fraction=finite(n.get('logical_gbs'))/1792 if finite(n.get('logical_gbs')) is not None else None,amd_logical_bw_fraction=r['logical_gbs']/640 if r.get('logical_gbs') is not None else None,amd_peak_tflops=191. if 'amd_wmma' in r['paths'] else 1.5 if r['paths'].startswith(('amd_fp64','amd_wave32')) else None,amd_useful_over_peak=r['effective_tflops']/(191. if 'amd_wmma' in r['paths'] else 1.5) if r.get('effective_tflops') is not None and ('amd_wmma' in r['paths'] or r['paths'].startswith(('amd_fp64','amd_wave32'))) else None))
             writecsv(OUT/'cross_gpu.csv',comparison)
 (OUT/'issues.json').write_text(json.dumps(issues,indent=2)+'\n')
 print('Evidence:',OUT,'issues:',issues,flush=True)

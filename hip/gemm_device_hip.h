@@ -2,10 +2,10 @@
 // HIP version of the common GEMM device API. No NVIDIA PTX/TMA dependency.
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
-#if __has_include("pp_gemm.h")
-#include "pp_gemm.h"
-#elif __has_include("pp_gemm_hip.h")
+#if __has_include("pp_gemm_hip.h")
 #include "pp_gemm_hip.h"
+#elif __has_include("pp_gemm.h")
+#include "pp_gemm.h"
 #else
 #error "Use the official HIP course interface header"
 #endif
@@ -136,6 +136,12 @@ __device__ __forceinline__ void simt(const F (&a)[BM][BK+1],const F (&b)[BK][BN+
 }
 #if PP_AMD_WMMA
 using Half=rocwmma::float16_t;
+// Explicitly flush half subnormals; guards measure this same conversion.
+__device__ __forceinline__ float half_value(double v){
+    float q=__half2float(__float2half_rn(float(v)));
+    return fabsf(q)<0x1p-14f?0.f:q;
+}
+__device__ __forceinline__ Half half_stage(double v){return Half(half_value(v));}
 using Acc=rocwmma::fragment<rocwmma::accumulator,16,16,16,float>;
 __device__ __forceinline__ void clear(Acc& c){rocwmma::fill_fragment(c,0.f);}
 template<bool BT>
